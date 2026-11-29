@@ -32,3 +32,15 @@ export function pickAtRandom<T>(items: readonly T[], count: number, random: () =
   const chosen = new Set(draws.sort(([a], [b]) => a - b).slice(0, Math.max(0, count)).map(([, index]) => index));
   return items.filter((_, index) => chosen.has(index));
 }
+
+/** The `count` items to show: every one to keep, then `fill`'s choice among the rest. */
+export function keepAndFill<T>(
+  items: readonly T[],
+  count: number,
+  isKept: (item: T) => boolean,
+  fill: (rest: readonly T[], room: number) => readonly T[],
+): ReadonlySet<T> {
+  const kept = items.filter(isKept);
+  const rest = items.filter((item) => !isKept(item));
+  return new Set([...kept, ...fill(rest, Math.max(0, count - kept.length))]);
+}

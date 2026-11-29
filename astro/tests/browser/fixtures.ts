@@ -182,7 +182,7 @@ export async function stabilise(page: Page): Promise<void> {
       });
     } else {
       for (const grid of document.querySelectorAll(".goodreads-widget .gr_grid_container")) {
-        fillShelf(grid, grid.querySelector(".gr_grid_book_placeholder") === null ? 12 : 9);
+        fillShelf(grid, grid.querySelector(".gr_grid_book_placeholder") === null ? 12 : 14);
       }
     }
   });

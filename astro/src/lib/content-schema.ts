@@ -144,11 +144,18 @@ const skillsSchema = z.strictObject({
 });
 
 // A pick missing from the snapshot is skipped by the home page, so it is not an error here.
-const featuredBooksSchema = z.strictObject({
-  books: z
-    .array(z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }))
-    .refine((names) => new Set(names).size === names.length, { error: "lists a book twice" }),
-});
+const coverList = z
+  .array(z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }))
+  .refine((names) => new Set(names).size === names.length, { error: "lists a book twice" });
+const featuredBooksSchema = z
+  .strictObject({
+    /** On the home shelf on every visit; the rest of `books` take turns. */
+    always: coverList,
+    books: coverList,
+  })
+  .refine(({ always, books }) => always.every((name) => books.includes(name)), {
+    error: "`always` names a book that `books` does not list",
+  });
 
 /* ---------- Generated files ---------- */
 

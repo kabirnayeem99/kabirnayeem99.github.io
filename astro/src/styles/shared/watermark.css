@@ -6,7 +6,7 @@
 /* Gulzar cut down to the six words below, so a page does not fetch the whole face for one of
    them. After changing a word, run this from public/assets/fonts:
    uvx --with brotli --from fonttools pyftsubset gulzar_arabic_normal_400.woff2 --flavor=woff2
-     --output-file=gulzar-watermark_arabic_normal_400.woff2 --text="سلام مطالعہ کام منصوبے قلم اعداد" */
+     --output-file=gulzar-watermark_arabic_normal_400.woff2 --text="سلام مطالعہ روزگار تخلیقات قلم حساب" */
 @font-face {
   font-family: "Gulzar Watermark";
   src: url("../fonts/gulzar-watermark_arabic_normal_400.woff2") format("woff2");
@@ -41,11 +41,11 @@
   }
 
   body[data-page-id="work"]::before {
-    content: "کام" / "";
+    content: "روزگار" / "";
   }
 
   body[data-page-id="project"]::before {
-    content: "منصوبے" / "";
+    content: "تخلیقات" / "";
   }
 
   body[data-page-id="blog"]::before {
@@ -53,7 +53,7 @@
   }
 
   body[data-page-id="stats"]::before {
-    content: "اعداد" / "";
+    content: "حساب" / "";
   }
 
   @media print, (forced-colors: active) {

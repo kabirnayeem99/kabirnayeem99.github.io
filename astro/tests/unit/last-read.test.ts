@@ -5,7 +5,7 @@ import { isNewRead, parseKnownReviewIds, reviewIdOf } from "../../src/lib/last-r
 import { fillLastFinished, withLastFinished } from "../../src/lib/last-finished.ts";
 import { displayTitle } from "../../src/lib/book-title.ts";
 import { showLastFinished } from "../../src/scripts/modules/last-finished-link.ts";
-import { pickAtRandom, selectShelfPicks } from "../../src/lib/home-shelf.ts";
+import { keepAndFill, pickAtRandom, selectShelfPicks } from "../../src/lib/home-shelf.ts";
 import snapshot from "../../src/data/site-content/goodreads-snapshot.json" with { type: "json" };
 
 const review = (id: number) => `https://www.goodreads.com/review/show/${id}?utm_medium=api`;
@@ -106,4 +106,11 @@ test("pickAtRandom keeps the original order and never picks more than asked or a
   assert.deepEqual(pickAtRandom(["a", "b", "c", "d"], 2, random), ["b", "d"]);
   assert.equal(pickAtRandom(["a", "b"], 5).length, 2);
   assert.deepEqual(pickAtRandom(["a", "b"], 0), []);
+});
+
+test("keepAndFill shows every kept item and fills the remaining room", () => {
+  const first = (rest: readonly string[], room: number): readonly string[] => rest.slice(0, room);
+  const kept = (item: string): boolean => item === "d";
+  assert.deepEqual([...keepAndFill(["a", "b", "c", "d"], 3, kept, first)].sort(), ["a", "b", "d"]);
+  assert.deepEqual([...keepAndFill(["a", "d"], 0, kept, first)], ["d"]);
 });

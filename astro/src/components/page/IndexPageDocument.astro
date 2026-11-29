@@ -19,7 +19,7 @@ import {
   type PageId,
 } from "../../lib/index-content";
 import { LANGS } from "../../lib/locale-config";
-import { selectShelfPicks } from "../../lib/home-shelf";
+import { keepAndFill, selectShelfPicks } from "../../lib/home-shelf";
 import { displayTitle } from "../../lib/book-title";
 import {
   buildOgImageUrl,
@@ -158,9 +158,11 @@ function resolveAction(action: IndexAction): ResolvedAction {
 // swaps in a newer one from cache or live Goodreads), then hand-picked covers
 // (featured-books.json lists their file names); the stats page holds the full wall.
 // Picks missing from the snapshot are skipped; with none left, recent reads fill in.
-// Every pick is rendered, the newest SHELF_PICKS visible; shelf-shuffle swaps in a random
-// SHELF_PICKS for each visit and removes the rest, so without scripts the shelf still works.
-const SHELF_PICKS = 8;
+// Every pick is rendered, SHELF_PICKS of them visible: those listed under `always`, then the
+// newest. shelf-shuffle swaps the others for a random choice on each visit and removes the
+// rest, so without scripts the shelf still works.
+// With "Last read" ahead of them, 14 books in all.
+const SHELF_PICKS = 13;
 const lastReadBook = goodreadsSnapshot.books[0];
 const shelfPicks = selectShelfPicks(goodreadsSnapshot.books, featuredBooks.books, featuredBooks.books.length);
 const toShelfBook = (book: (typeof goodreadsSnapshot.books)[number]) => ({
@@ -169,7 +171,11 @@ const toShelfBook = (book: (typeof goodreadsSnapshot.books)[number]) => ({
   readDate: formatReadDate(book.dateRead ?? undefined, lang),
 });
 const lastReadShelfBook = lastReadBook ? toShelfBook(lastReadBook) : undefined;
-const goodreadsBooks = shelfPicks.map(toShelfBook);
+const goodreadsBooks = shelfPicks.map((book) => ({
+  ...toShelfBook(book),
+  keep: featuredBooks.always.includes(book.imageFileName),
+}));
+const visibleBooks = keepAndFill(goodreadsBooks, SHELF_PICKS, (book) => book.keep, (rest, room) => rest.slice(0, room));
 // Review ids already in the snapshot: a live "newest" book outside this set is a genuine
 // new read; one inside it is just Goodreads' unreliable widget order (see goodreads-loader).
 const knownReviewIds = goodreadsSnapshot.books.flatMap((book) => /\/review\/show\/(\d+)/.exec(book.href)?.[1] ?? []);
@@ -417,8 +423,8 @@ function buildSectionClassName(
                 </div>
               ) : null}
               {
-                goodreadsBooks.map((book, index) => (
-                  <div class="gr_grid_book_container" data-shelf-pick hidden={index >= SHELF_PICKS}>
+                goodreadsBooks.map((book) => (
+                  <div class="gr_grid_book_container" data-shelf-pick data-shelf-keep={book.keep ? "" : undefined} hidden={!visibleBooks.has(book)}>
                     {hasText(book.readDate) ? (
                       <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span>
                     ) : null}
