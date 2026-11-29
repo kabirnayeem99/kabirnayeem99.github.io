@@ -1,43 +1,67 @@
-/* Home "work": one mixed spread of website windows and phones, each standing on its own. */
+/* Home "work": one spread of website windows and phones, laid out like a contact sheet.
+   Row one: the wide window with the two phones overlapping beside it, every item standing
+   on one baseline so the captions line up. Row two: two shorter windows, staggered. */
 
 @layer pages {
   .work-showcase {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    gap: 36px 24px;
-    margin-block: 40px 32px;
+    align-items: end;
+    gap: 40px 28px;
+    margin-block: 44px 36px;
   }
 
   .showcase-item {
+    position: relative;
     margin: 0;
   }
 
-  /* row one: a wide window and two phones; row two: two windows */
   .showcase-item--window {
     grid-column: span 6;
-  }
-
-  .showcase-item--phone {
-    grid-column: span 2;
   }
 
   .showcase-item:first-child {
     grid-column: span 8;
   }
 
+  /* the two phones share the last four columns and lean into each other */
+  .showcase-item--phone {
+    grid-column: span 2;
+  }
+
+  .showcase-item--phone:nth-child(2) {
+    z-index: 1;
+    margin-inline-end: -22%;
+  }
+
+  .showcase-item--phone:nth-child(3) {
+    margin-inline-start: -22%;
+    margin-block-end: 28px;
+  }
+
+  .showcase-item--window:nth-child(4) {
+    align-self: start;
+  }
+
+  .showcase-item--window:nth-child(5) {
+    align-self: start;
+    margin-block-start: 56px;
+  }
+
   .showcase-window {
     overflow: hidden;
     border: 1px solid var(--hair-strong);
-    border-radius: 7px;
+    border-radius: 8px;
     background: var(--bg);
-    box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--text) 45%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+      0 22px 40px -28px color-mix(in srgb, var(--text) 50%, transparent);
   }
 
   .showcase-bar {
     display: flex;
-    gap: 4px;
-    padding: 6px 8px;
+    gap: 5px;
+    padding: 7px 10px;
     border-block-end: 1px solid var(--hair);
     background: var(--surface);
   }
@@ -56,37 +80,44 @@
   }
 
   .showcase-phone {
-    padding: 3px;
+    padding: 4px;
     border: 1px solid var(--hair-strong);
-    border-radius: 9px;
+    border-radius: 14px;
     background: #1d1a16;
-    box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--text) 60%, transparent);
+    box-shadow: 0 20px 34px -20px color-mix(in srgb, var(--text) 65%, transparent);
   }
 
-  /* the phones lean a little, each its own way */
   .showcase-item--phone:nth-child(2) .showcase-phone {
-    rotate: -3deg;
+    rotate: -4deg;
   }
 
   .showcase-item--phone:nth-child(3) .showcase-phone {
-    rotate: 2deg;
+    rotate: 3deg;
   }
 
   .showcase-phone img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 9 / 17;
+    aspect-ratio: 9 / 18;
     object-fit: cover;
     object-position: top;
-    border-radius: 6px;
+    border-radius: 10px;
   }
 
+  /* row two: shorter frames, the second set lower */
+  .showcase-item--window:nth-child(n + 4) .showcase-window img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* captions read as labels, like the "These days" margin */
   .showcase-item figcaption {
-    margin-block-start: 12px;
-    font-size: 0.85rem;
-    font-style: italic;
-    line-height: 1.35;
+    margin-block-start: 14px;
+    font: 400 0.68rem/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--muted);
   }
 
@@ -115,7 +146,7 @@
     /* a window across, the two phones side by side, then the other windows */
     .work-showcase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px 20px;
+      gap: 32px 0;
     }
 
     .showcase-item--window,
@@ -123,9 +154,22 @@
       grid-column: 1 / -1;
     }
 
+    .showcase-item--window:nth-child(5) {
+      margin-block-start: 0;
+    }
+
     .showcase-item--phone {
       grid-column: span 1;
-      padding-inline: 12%;
+      padding-inline: 14%;
+    }
+
+    .showcase-item--phone:nth-child(2) {
+      margin-inline-end: -10%;
+    }
+
+    .showcase-item--phone:nth-child(3) {
+      margin-inline-start: -10%;
+      margin-block-end: 20px;
     }
   }
 }

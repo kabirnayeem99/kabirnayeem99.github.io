@@ -27,7 +27,6 @@ export function GET(): Response {
 
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sections.githubCommits.title)}`);
-  lines.push(`- ${toMarkdownText(content.sections.githubCommits.description)}`);
   lines.push(`- Source: [${toMarkdownText(content.sections.githubCommits.sourceText)}](${content.sections.githubCommits.sourceHref})`);
   lines.push(`- Contributions API: ${content.sections.githubCommits.contribUrl}`);
 
@@ -44,7 +43,6 @@ export function GET(): Response {
 
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sections.goodreads.title)}`);
-  lines.push(`- ${toMarkdownText(content.sections.goodreads.copy)}`);
   lines.push(`- Profile: [${toMarkdownText(content.sections.goodreads.userName)}](${content.sections.goodreads.profileHref})`);
 
   lines.push("");

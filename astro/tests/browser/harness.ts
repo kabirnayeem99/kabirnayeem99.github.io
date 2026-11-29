@@ -7,6 +7,7 @@ import { extname, join, normalize, resolve as resolvePath, sep } from "node:path
 import { fileURLToPath } from "node:url";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { routesSchema } from "../../src/lib/content-schema.ts";
+import { DARK_THEME_ENABLED } from "../../src/lib/theme-config.ts";
 
 /** The built site; SITE_DIST points the checks at another build of it. */
 const DIST = resolvePath(process.env["SITE_DIST"] ?? fileURLToPath(new URL("../../dist", import.meta.url))) + sep;
@@ -124,13 +125,25 @@ export async function openContext(
   return context;
 }
 
-/** Opens a page of the built site and waits until its fonts and the theme are in place. */
+/**
+ * Opens a page of the built site and waits until its fonts and the theme are in place.
+ * With the dark theme switched off, a page must set no theme itself; the wanted one is then
+ * applied by hand, so the dark styles stay covered until the switch goes back on.
+ */
 export async function visit(page: Page, origin: string, path: string, theme: Theme): Promise<void> {
   const response = await page.goto(`${origin}/${path}`, { waitUntil: "load" });
   assert.equal(response?.status(), 200, `${path}: HTTP ${String(response?.status())}`);
   await page.evaluate(async () => {
     await document.fonts.ready;
   });
-  const shown = await page.locator("html").getAttribute("data-theme");
-  assert.equal(shown, theme, `${path}: the page did not take the ${theme} theme`);
+  const root = page.locator("html");
+  const shown = await root.getAttribute("data-theme");
+  if (DARK_THEME_ENABLED) {
+    assert.equal(shown, theme, `${path}: the page did not take the ${theme} theme`);
+    return;
+  }
+  assert.equal(shown, null, `${path}: the page took a theme although the dark theme is off`);
+  await root.evaluate((element, wanted) => {
+    element.setAttribute("data-theme", wanted);
+  }, theme);
 }

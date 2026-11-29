@@ -1,0 +1,52 @@
+/* One huge Urdu word behind each page, in Nastaliq (Gulzar), barely there and cut off by the
+   bottom-left corner of the screen, under the empty end of the sidebar (the word's own rtl
+   direction puts its inline end on the left, on every page). It stays put while the page
+   scrolls over it. The empty alt text keeps it out of screen readers: texture, not content. */
+
+@layer pages {
+  body[data-page-id]::before {
+    position: fixed;
+    z-index: -1;
+    inset-block-end: -0.32em;
+    inset-inline-end: -0.06em;
+    font-family: "Gulzar", var(--serif);
+    font-size: clamp(9rem, 30vw, 30rem);
+    line-height: 1;
+    color: var(--text);
+    opacity: 0.045;
+    white-space: nowrap;
+    direction: rtl;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  body[data-page-id="index"]::before {
+    content: "سلام" / "";
+  }
+
+  body[data-page-id="reading"]::before {
+    content: "مطالعہ" / "";
+  }
+
+  body[data-page-id="work"]::before {
+    content: "کام" / "";
+  }
+
+  body[data-page-id="project"]::before {
+    content: "منصوبے" / "";
+  }
+
+  body[data-page-id="blog"]::before {
+    content: "قلم" / "";
+  }
+
+  body[data-page-id="stats"]::before {
+    content: "اعداد" / "";
+  }
+
+  @media print, (forced-colors: active) {
+    body[data-page-id]::before {
+      content: none;
+    }
+  }
+}

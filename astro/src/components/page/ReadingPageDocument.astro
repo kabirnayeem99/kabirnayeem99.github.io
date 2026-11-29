@@ -8,7 +8,7 @@ import PageFooter from "./PageFooter.astro";
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
 import { formatReadDate } from "../../lib/notebook";
-import { withoutSeries } from "../../lib/book-title";
+import { displayTitle } from "../../lib/book-title";
 import {
   buildOgImageUrl,
   buildPageAssetHrefs,
@@ -160,7 +160,7 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
                 dir="auto"
                 data-last-finished
               >
-                {withoutSeries(lastRead.title)}
+                {displayTitle(lastRead.title)}
               </a>
             </p>
           ) : null}
@@ -210,7 +210,6 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
         <section class="stats-report-section stats-report-section--books" id="shelf" data-umami-track-view="books-full">
           <div class="summary-card stats-card stats-bookshelf">
             <h2 class="section-title">{content.shelf.title}</h2>
-            <p>{content.shelf.copy}</p>
             <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
             <div class="goodreads-widget" id={`gr_grid_widget_${goodreads.widgetId}`}>
               {shelfGroups.map((group) => (
@@ -234,10 +233,10 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
                     {group.books.map((book) => (
                       <div class="gr_grid_book_container">
                         {hasText(book.readDate) ? <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span> : null}
-                        <a title={book.title} rel="nofollow noreferrer" href={book.href} target="_blank" data-umami-track-book="true" data-cursor-plain>
+                        <a title={displayTitle(book.title)} rel="nofollow noreferrer" href={book.href} target="_blank" data-umami-track-book="true" data-cursor-plain>
                           <img alt={book.alt} src={assetHref(content.route, book.imageLocal.replace(/^\/+/, ""))} loading="lazy" decoding="async" />
                         </a>
-                        <span class="book-strip book-strip--title" dir="auto" lang={scriptLang(book.title)}>{book.title}</span>
+                        <span class="book-strip book-strip--title" dir="auto" lang={scriptLang(book.title)}>{displayTitle(book.title)}</span>
                       </div>
                     ))}
                   </div>

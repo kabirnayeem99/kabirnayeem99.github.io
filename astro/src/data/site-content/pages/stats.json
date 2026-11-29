@@ -37,7 +37,6 @@
         },
         "github_commits": {
           "title": "GitHub Personal Commits",
-          "description": "Public contributions from my GitHub profile.",
           "status_text": "Loading GitHub contributions…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "Source:",
@@ -65,8 +64,6 @@
         "goodreads": {
           "title": "Read Books",
           "index_title": "Recent Favourites",
-          "copy": "Books I’ve logged on Goodreads since 2012, many added from memory.",
-          "index_copy": "Recent reads I’d keep: faith, philosophy, Bangla classics, literary fiction, and one for the day job.",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
@@ -99,7 +96,7 @@
         "site_title": "পরিসংখ্যান",
         "tagline": "একগাদা বেকার ডাটা!"
       },
-      "intro": ["অনেক এবং অনেক ডাটা। পার্সোনাল লাইফ বলে কিছুই নাই।"],
+      "intro": [],
       "sections": {
         "wakatime": {
           "title": "ওয়াকাটাইম স্ট্যাটস",
@@ -125,7 +122,6 @@
         },
         "github_commits": {
           "title": "গিটহাব ব্যক্তিগত কমিট",
-          "description": "আমার গিটহাব প্রোফাইলের পাবলিক কন্ট্রিবিউশন ডাটা।",
           "status_text": "গিটহাব কন্ট্রিবিউশন লোড হচ্ছে…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "সোর্স:",
@@ -153,8 +149,6 @@
         "goodreads": {
           "title": "এ বইগুলো সাম্প্রতিক পড়া হয়েছে",
           "index_title": "সাম্প্রতিক প্রিয় বই",
-          "copy": "এ বইগুলো সাম্প্রতিক পড়া হয়েছে। বা আগে পড়েছিলাম, সাম্প্রতিক এগুলোকে গুডরিডসে এড করলাম। ",
-          "index_copy": "সম্প্রতি পড়া বইগুলোর মধ্যে মনে রাখার মতো কয়েকটা, গুডরিডস থেকে বেছে নেওয়া: ঈমান, দর্শন, বাংলা সাহিত্য, সাহিত্যধর্মী উপন্যাস, আর কাজের জন্য একটা।",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
@@ -187,7 +181,7 @@
         "site_title": "ٱلْإِحْصَائِيَّاتُ",
         "tagline": "كَمٌّ كَبِيرٌ مِنَ ٱلْبَيَانَاتِ ٱلْعَبَثِيَّةِ!"
       },
-      "intro": ["بَيَانَاتٌ كَثِيرَةٌ جِدًّا. لَا وُجُودَ لِشَيْءٍ ٱسْمُهُ حَيَاةٌ شَخْصِيَّةٌ."],
+      "intro": [],
       "sections": {
         "wakatime": {
           "title": "إِحْصَائِيَّاتُ WakaTime",
@@ -213,7 +207,6 @@
         },
         "github_commits": {
           "title": "ٱلْكُومِتَاتُ ٱلشَّخْصِيَّةُ عَلَى GitHub",
-          "description": "ٱلْمُسَاهَمَاتُ ٱلْعَلَنِيَّةُ فِي مِلَفِّي عَلَى GitHub.",
           "status_text": "جَارٍ تَحْمِيلُ مُسَاهَمَاتِ GitHub…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "ٱلْمَصْدَر:",
@@ -241,8 +234,6 @@
         "goodreads": {
           "title": "هٰذِهِ ٱلْكُتُبُ قُرِئَتْ مُؤَخَّرًا",
           "index_title": "مِنْ أَحَبِّ قِرَاءَاتِي ٱلْأَخِيرَةِ",
-          "copy": "هٰذِهِ ٱلْكُتُبُ قُرِئَتْ مُؤَخَّرًا. أَوْ كُنْتُ قَدْ قَرَأْتُهَا مِنْ قَبْلُ، وَلٰكِنِّي أَضَفْتُهَا إِلَى Goodreads مُؤَخَّرًا.",
-          "index_copy": "بَعْضُ مَا يَسْتَحِقُّ ٱلذِّكْرَ مِمَّا قَرَأْتُهُ مُؤَخَّرًا، مُخْتَارٌ مِنْ رَفِّي عَلَىٰ جُودْرِيدْز: إِيمَانٌ وَفَلْسَفَةٌ وَأَدَبٌ بَنْغَالِيٌّ وَرِوَايَاتٌ أَدَبِيَّةٌ، وَكِتَابٌ لِلْعَمَلِ.",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
@@ -275,7 +266,7 @@
         "site_title": "اعداد و شمار",
         "tagline": "ایک ڈھیر فضول ڈیٹا!"
       },
-      "intro": ["بہت اور بہت سا ڈیٹا۔ پرسنل لائف نام کی کوئی چیز نہیں۔"],
+      "intro": [],
       "sections": {
         "wakatime": {
           "title": "WakaTime اسٹیٹس",
@@ -301,7 +292,6 @@
         },
         "github_commits": {
           "title": "GitHub ذاتی کمیٹس",
-          "description": "میری GitHub پروفائل کا پبلک کنٹریبیوشن ڈیٹا۔",
           "status_text": "GitHub کنٹریبیوشنز لوڈ ہو رہی ہیں…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "ماخذ:",
@@ -329,8 +319,6 @@
         "goodreads": {
           "title": "یہ کتابیں حال ہی میں پڑھی گئی ہیں",
           "index_title": "حالیہ پسندیدہ کتابیں",
-          "copy": "یہ کتابیں حال ہی میں پڑھی گئی ہیں۔ یا پہلے پڑھ چکا تھا، بس حال ہی میں انہیں Goodreads میں ایڈ کیا۔",
-          "index_copy": "حال ہی میں پڑھی گئی کتابوں میں سے چند جو یاد رکھنے کے قابل ہیں، گُڈریڈز سے چنی ہوئی: ایمان، فلسفہ، بنگلہ ادب، ادبی ناول، اور ایک کام کے لیے۔",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",

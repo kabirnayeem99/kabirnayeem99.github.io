@@ -82,7 +82,6 @@ interface WakaTimeSection {
 
 interface GoodreadsSection {
   readonly title: string;
-  readonly copy: string;
   readonly statusText: string;
   readonly widgetId: string;
   readonly scriptSrc: string;
@@ -475,20 +474,6 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
           readString(
             statsGoodreads,
             "title",
-            `root.pages.stats.locales.${lang}.sections.goodreads`,
-          ),
-        // The compact index-page widget uses its own shorter blurb about the picks -
-        // the stats page's `copy` is the fuller, autobiographical one. Locales
-        // without an `index_copy` override just reuse `copy`.
-        copy:
-          readOptionalString(
-            statsGoodreads,
-            "index_copy",
-            `root.pages.stats.locales.${lang}.sections.goodreads`,
-          ) ??
-          readString(
-            statsGoodreads,
-            "copy",
             `root.pages.stats.locales.${lang}.sections.goodreads`,
           ),
         statusText: readString(

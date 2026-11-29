@@ -162,7 +162,6 @@ interface CommonPageContent {
 }
 
 export interface WorkPageContent extends CommonPageContent {
-  readonly summary: string;
   readonly sectionTitle: string;
   readonly entries: readonly ContentCard[];
   readonly heroImages: readonly CardImage[];
@@ -347,7 +346,6 @@ export function loadWorkPageContent(lang: Lang): WorkPageContent {
   const page = asRecord(asRecord(context.root.pages, "root.pages")["work"], "root.pages.work");
   return {
     ...common,
-    summary: readString(localePage, "summary", path),
     sectionTitle: readString(localePage, "section_title", path),
     entries: readContentCards(localePage, "entries", path),
     heroImages: readCardImages(localePage, "hero_images", path),

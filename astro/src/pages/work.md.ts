@@ -13,7 +13,6 @@ export function GET(): Response {
   lines.push(`Canonical: ${canonicalUrl}`);
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sectionTitle)}`);
-  lines.push(toMarkdownText(content.summary));
 
   for (const entry of content.entries) {
     lines.push("");

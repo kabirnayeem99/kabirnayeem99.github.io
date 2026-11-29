@@ -5,7 +5,6 @@ import HandArrow from "./HandArrow.astro";
 import JournalEntry from "./JournalEntry.astro";
 
 interface Props {
-  readonly summary: string;
   readonly sectionTitle: string;
   readonly entries: readonly ContentCard[];
   readonly heroImages: readonly CardImage[];
@@ -15,16 +14,13 @@ interface Props {
   readonly pictureCredits: readonly PictureCredit[];
 }
 
-const { summary, sectionTitle, entries, heroImages, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
+const { sectionTitle, entries, heroImages, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
   Astro.props;
 const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
 const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
 ---
 
 <section class="page-intro work-intro">
-  <div class="summary-card">
-    <p set:html={summary} />
-  </div>
   <p class="work-projects-link">
     <a class="action-chip" href={projectsLink.href} data-nav-page-id="project">
       <span>{projectsLink.label}</span>

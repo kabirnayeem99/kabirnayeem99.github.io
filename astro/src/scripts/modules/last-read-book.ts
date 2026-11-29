@@ -1,4 +1,5 @@
 import { isNewRead, LAST_READ_CACHE_KEY, parseKnownReviewIds, reviewIdOf } from "../../lib/last-read";
+import { displayTitle } from "../../lib/book-title";
 import { applyScriptLang } from "../../lib/script-lang";
 import { isRecord } from "./guards";
 import { showLastFinished } from "./last-finished-link";
@@ -74,12 +75,13 @@ export function setupLastReadSlot(widget: HTMLElement): LastReadSlot | null {
 
   const show = (entry: LastReadEntry): void => {
     link.href = entry.href;
-    link.title = entry.title;
+    const title = displayTitle(entry.title);
+    link.title = title;
     image.src = entry.imageSrc;
     image.alt = entry.title;
     if (titleStrip) {
-      titleStrip.textContent = entry.title;
-      applyScriptLang(titleStrip, entry.title);
+      titleStrip.textContent = title;
+      applyScriptLang(titleStrip, title);
     }
     // Only the snapshot knows read dates; a book newer than it has none to show yet.
     if (dateStrip) dateStrip.hidden = true;

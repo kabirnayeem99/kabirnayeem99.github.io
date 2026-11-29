@@ -22,11 +22,6 @@
     color: var(--soft);
   }
 
-  /* no trailing space under the lede */
-  .work-intro .summary-card p {
-    margin: 0;
-  }
-
   .summary-card p:last-child {
     margin-block-end: 0;
   }

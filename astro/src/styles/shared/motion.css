@@ -1,6 +1,8 @@
-/* Motion, simple and iOS-like: nothing moves on its own. Motion answers the reader only:
-   hover/focus eases colour over --dur-fast; press sinks tappable things to 97%; back to
-   top fades in; a page change cross-dissolves while the nav stays put.
+/* Motion, simple and iOS-like. Mostly it answers the reader: hover/focus eases colour over
+   --dur-fast; press sinks tappable things to 97%; back to top fades in; a page change
+   cross-dissolves while the nav stays put. A little also moves on its own, slowly enough to
+   feel alive rather than busy: the flower by the avatar sways, the paper grain shifts.
+   Nothing ambient is fast, bright or in the way of reading.
    prefers-reduced-motion turns all of it off. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -41,6 +43,55 @@
 }
 
 @layer ornaments {
+  /* ambient: a flower in a slow breeze, pivoting where its stem would be */
+  @media (prefers-reduced-motion: no-preference) {
+    .sleeve-flower {
+      transform-origin: 30% 90%;
+      animation: flower-sway 7s ease-in-out infinite alternate;
+    }
+
+    /* ambient: the paper grain steps to a new spot every few seconds, like light moving */
+    body::after {
+      animation: grain-shift 24s steps(1) infinite;
+    }
+  }
+
+  @keyframes flower-sway {
+    from {
+      rotate: -4deg;
+    }
+
+    to {
+      rotate: 5deg;
+    }
+  }
+
+  @keyframes grain-shift {
+    0% {
+      translate: 0 0;
+    }
+
+    17% {
+      translate: -23px 11px;
+    }
+
+    33% {
+      translate: 14px -19px;
+    }
+
+    50% {
+      translate: -9px -27px;
+    }
+
+    67% {
+      translate: 26px 8px;
+    }
+
+    83% {
+      translate: -17px 21px;
+    }
+  }
+
   :is(
     .action-chip,
     .shelf-more-card,

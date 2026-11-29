@@ -20,6 +20,7 @@ import {
 } from "../../lib/index-content";
 import { LANGS } from "../../lib/locale-config";
 import { selectShelfPicks } from "../../lib/home-shelf";
+import { displayTitle } from "../../lib/book-title";
 import {
   buildOgImageUrl,
   buildPageAssetHrefs,
@@ -157,11 +158,14 @@ function resolveAction(action: IndexAction): ResolvedAction {
 // swaps in a newer one from cache or live Goodreads), then hand-picked covers
 // (featured-books.json lists their file names); the stats page holds the full wall.
 // Picks missing from the snapshot are skipped; with none left, recent reads fill in.
+// Every pick is rendered, the newest SHELF_PICKS visible; shelf-shuffle swaps in a random
+// SHELF_PICKS for each visit and removes the rest, so without scripts the shelf still works.
 const SHELF_PICKS = 8;
 const lastReadBook = goodreadsSnapshot.books[0];
-const shelfPicks = selectShelfPicks(goodreadsSnapshot.books, featuredBooks.books, SHELF_PICKS);
+const shelfPicks = selectShelfPicks(goodreadsSnapshot.books, featuredBooks.books, featuredBooks.books.length);
 const toShelfBook = (book: (typeof goodreadsSnapshot.books)[number]) => ({
   ...book,
+  title: displayTitle(book.title),
   readDate: formatReadDate(book.dateRead ?? undefined, lang),
 });
 const lastReadShelfBook = lastReadBook ? toShelfBook(lastReadBook) : undefined;
@@ -192,7 +196,7 @@ const SHELF_MORE_COUNT: Readonly<Record<Lang, (count: string) => string>> = {
 };
 const NUMBER_LOCALE: Readonly<Record<Lang, string>> = { en: "en-GB", bn: "bn-BD", ar: "ar-EG", ur: "ur-PK" };
 // The stats page lists at most 300 books.
-const remainingBooks = Math.max(0, Math.min(goodreadsSnapshot.books.length, 300) - goodreadsBooks.length);
+const remainingBooks = Math.max(0, Math.min(goodreadsSnapshot.books.length, 300) - Math.min(goodreadsBooks.length, SHELF_PICKS));
 const shelfMoreCount = SHELF_MORE_COUNT[lang](new Intl.NumberFormat(NUMBER_LOCALE[lang]).format(remainingBooks));
 // English: the full shelf lives on the reading page; other locales still use the stats page.
 const statsBooksHref =
@@ -380,12 +384,12 @@ function buildSectionClassName(
           <div class="section-head">
             <h2 class="section-title">{content.statsCompact.goodreads.title}</h2>
           </div>
-          <p>{content.statsCompact.goodreads.copy}</p>
           <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
           <div
             class="goodreads-widget"
             id={`gr_grid_widget_${content.statsCompact.goodreads.widgetId}`}
             data-stats-books-href={statsBooksHref}
+            data-shelf-picks={SHELF_PICKS}
           >
             <div class="gr_grid_container">
               {lastReadShelfBook ? (
@@ -413,8 +417,8 @@ function buildSectionClassName(
                 </div>
               ) : null}
               {
-                goodreadsBooks.map((book) => (
-                  <div class="gr_grid_book_container">
+                goodreadsBooks.map((book, index) => (
+                  <div class="gr_grid_book_container" data-shelf-pick hidden={index >= SHELF_PICKS}>
                     {hasText(book.readDate) ? (
                       <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span>
                     ) : null}

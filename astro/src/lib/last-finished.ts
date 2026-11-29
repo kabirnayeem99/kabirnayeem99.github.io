@@ -1,5 +1,5 @@
 import goodreadsSnapshot from "../data/site-content/goodreads-snapshot.json" with { type: "json" };
-import { withoutSeries } from "./book-title.ts";
+import { displayTitle } from "./book-title.ts";
 import { scriptLang } from "./script-lang.ts";
 
 // Page copy writes <last-finished/> where it names the last book finished. It is filled from
@@ -19,7 +19,7 @@ export function fillLastFinished(
     if (!book) {
       throw new Error("goodreads-snapshot.json has no books to fill <last-finished/>");
     }
-    const title = withoutSeries(book.title);
+    const title = displayTitle(book.title);
     const lang = scriptLang(title);
     return (
       `<a href="${escapeHtml(book.href)}" target="_blank" rel="nofollow noreferrer" dir="auto"` +

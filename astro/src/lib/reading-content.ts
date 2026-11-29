@@ -43,7 +43,6 @@ interface ReadingNote {
 
 export interface ShelfText {
   readonly title: string;
-  readonly copy: string;
   /** Heading for undated books at the top of the shelf: the newest arrivals. */
   readonly recentLabel: string;
   /** Heading for any other book without a read date. */
@@ -99,7 +98,6 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
     notes,
     shelf: {
       title: shelf.title,
-      copy: shelf.copy,
       recentLabel: shelf.recent_label,
       undatedLabel: shelf.undated_label,
       countOne: shelf.count_one,

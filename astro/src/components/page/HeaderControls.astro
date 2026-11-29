@@ -1,5 +1,6 @@
 ---
 import { LOCALIZATION_ENABLED, SWITCHER_LANGS, type Lang } from "../../lib/locale-config";
+import { DARK_THEME_ENABLED } from "../../lib/theme-config";
 import { routeHref } from "../../lib/work-project-content";
 import Icon from "./Icon.astro";
 
@@ -27,19 +28,23 @@ const {
 ---
 
 <div class="header-controls">
-  <button
-    class="theme-toggle"
-    type="button"
-    aria-label={themeDarkLabel}
-    title={themeDarkLabel}
-    aria-pressed="false"
-    data-theme-toggle
-    data-dark-label={themeDarkLabel}
-    data-light-label={themeLightLabel}
-  >
-    <Icon name="dark_mode" class="theme-toggle-icon theme-toggle-icon--dark" />
-    <Icon name="light_mode" class="theme-toggle-icon theme-toggle-icon--light" />
-  </button>
+  {
+    DARK_THEME_ENABLED ? (
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label={themeDarkLabel}
+        title={themeDarkLabel}
+        aria-pressed="false"
+        data-theme-toggle
+        data-dark-label={themeDarkLabel}
+        data-light-label={themeLightLabel}
+      >
+        <Icon name="dark_mode" class="theme-toggle-icon theme-toggle-icon--dark" />
+        <Icon name="light_mode" class="theme-toggle-icon theme-toggle-icon--light" />
+      </button>
+    ) : null
+  }
   {
     LOCALIZATION_ENABLED ? (
       <div class="language-switcher" data-language-switcher>

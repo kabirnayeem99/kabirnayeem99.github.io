@@ -26,7 +26,6 @@ interface WakaTimeSection {
 
 interface GitHubCommitsSection {
   readonly title: string;
-  readonly description: string;
   readonly statusText: string;
   readonly contribUrl: string;
   readonly sourceLabel: string;
@@ -56,7 +55,6 @@ interface LearningPathSection {
 
 interface GoodreadsSection {
   readonly title: string;
-  readonly copy: string;
   readonly statusText: string;
   readonly widgetId: string;
   readonly userId: string;
@@ -184,11 +182,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
           "title",
           `root.pages.stats.locales.${lang}.sections.github_commits`,
         ),
-        description: readString(
-          githubCommits,
-          "description",
-          `root.pages.stats.locales.${lang}.sections.github_commits`,
-        ),
         statusText: readString(
           githubCommits,
           "status_text",
@@ -255,7 +248,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
       },
       goodreads: {
         title: readString(goodreads, "title", `root.pages.stats.locales.${lang}.sections.goodreads`),
-        copy: readString(goodreads, "copy", `root.pages.stats.locales.${lang}.sections.goodreads`),
         statusText: readString(
           goodreads,
           "status_text",

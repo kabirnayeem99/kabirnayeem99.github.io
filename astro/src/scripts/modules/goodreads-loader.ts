@@ -1,3 +1,4 @@
+import { displayTitle } from "../../lib/book-title";
 import { applyScriptLang } from "../../lib/script-lang";
 import { onFirstInteraction } from "./first-interaction";
 import { isRecord } from "./guards";
@@ -170,8 +171,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (link instanceof HTMLAnchorElement) {
       link.setAttribute("data-cursor-plain", "");
       if (book.querySelector(".book-strip--title") === null) {
-        const title = link.getAttribute("title") ?? link.querySelector("img")?.getAttribute("alt") ?? "";
+        const title = displayTitle(link.getAttribute("title") ?? link.querySelector("img")?.getAttribute("alt") ?? "");
         if (title.length > 0) {
+          link.title = title;
           const strip = document.createElement("span");
           strip.className = "book-strip book-strip--title";
           strip.dir = "auto";

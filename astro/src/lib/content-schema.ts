@@ -312,7 +312,6 @@ const workPageSchema = z.strictObject({
     z.strictObject({
       meta,
       header,
-      summary: text,
       section_title: text,
       entries: z.array(card),
       footer_html: text,
@@ -378,7 +377,6 @@ const statsSections = z.strictObject({
   }),
   github_commits: z.strictObject({
     title: text,
-    description: text,
     status_text: text,
     contrib_url: webUrl,
     source_label: text,
@@ -400,8 +398,6 @@ const statsSections = z.strictObject({
   goodreads: z.strictObject({
     title: text,
     index_title: text.optional(),
-    copy: text,
-    index_copy: text.optional(),
     widget_id: digits,
     user_id: digits,
     user_name: text,
@@ -475,7 +471,6 @@ export const readingPageSchema = z.strictObject({
       }),
       shelf: z.strictObject({
         title: text,
-        copy: text,
         recent_label: text,
         undated_label: text,
         count_one: countText,

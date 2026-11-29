@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 
 import { isNewRead, parseKnownReviewIds, reviewIdOf } from "../../src/lib/last-read.ts";
 import { fillLastFinished, withLastFinished } from "../../src/lib/last-finished.ts";
-import { withoutSeries } from "../../src/lib/book-title.ts";
+import { displayTitle } from "../../src/lib/book-title.ts";
 import { showLastFinished } from "../../src/scripts/modules/last-finished-link.ts";
-import { selectShelfPicks } from "../../src/lib/home-shelf.ts";
+import { pickAtRandom, selectShelfPicks } from "../../src/lib/home-shelf.ts";
 import snapshot from "../../src/data/site-content/goodreads-snapshot.json" with { type: "json" };
 
 const review = (id: number) => `https://www.goodreads.com/review/show/${id}?utm_medium=api`;
@@ -33,13 +33,14 @@ test("a book is a new read only when neither shown nor in the snapshot", () => {
   assert.equal(isNewRead("3", null, new Set()), true);
 });
 
-test("withoutSeries drops only a trailing series marker", () => {
-  assert.equal(withoutSeries("Lonesome Dove (Lonesome Dove, #1)"), "Lonesome Dove");
-  assert.equal(withoutSeries("Edge (Saga, #2.5) "), "Edge");
-  assert.equal(withoutSeries("Omnibus (Saga, #1-3)"), "Omnibus");
-  assert.equal(withoutSeries("Omnibus (Saga, #0.5–2)"), "Omnibus");
-  assert.equal(withoutSeries("Dune (Deluxe Edition)"), "Dune (Deluxe Edition)");
-  assert.equal(withoutSeries("(Saga, #1) Prelude"), "(Saga, #1) Prelude");
+test("displayTitle drops every bracketed aside and keeps a title made only of one", () => {
+  assert.equal(displayTitle("Lonesome Dove (Lonesome Dove, #1)"), "Lonesome Dove");
+  assert.equal(displayTitle("Edge (Saga, #2.5) "), "Edge");
+  assert.equal(displayTitle("Dune (Deluxe Edition)"), "Dune");
+  assert.equal(displayTitle("Pather Panchali (পথের পাঁচালী) (অপুর পাঁচালী #1)"), "Pather Panchali");
+  assert.equal(displayTitle("(Saga, #1) Prelude"), "Prelude");
+  assert.equal(displayTitle("Outer (with (nested) aside) title"), "Outer title");
+  assert.equal(displayTitle("[Untitled]"), "[Untitled]");
 });
 
 test("fillLastFinished writes an escaped link wherever the tag appears", () => {
@@ -96,4 +97,13 @@ test("with no usable pick, recent reads after the last one fill the shelf", () =
   assert.deepEqual(names(selectShelfPicks(BOOKS, ["last", "gone"], 2)), ["a", "b"]);
   assert.deepEqual(names(selectShelfPicks([], ["a"], 2)), []);
   assert.deepEqual(names(selectShelfPicks([shelf("only")], [], 2)), []);
+});
+
+test("pickAtRandom keeps the original order and never picks more than asked or available", () => {
+  const draws = [0.9, 0.1, 0.5, 0.3];
+  let call = 0;
+  const random = (): number => draws[call++ % draws.length] ?? 0;
+  assert.deepEqual(pickAtRandom(["a", "b", "c", "d"], 2, random), ["b", "d"]);
+  assert.equal(pickAtRandom(["a", "b"], 5).length, 2);
+  assert.deepEqual(pickAtRandom(["a", "b"], 0), []);
 });

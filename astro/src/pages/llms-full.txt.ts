@@ -76,7 +76,6 @@ function buildWorkSection(): string {
   lines.push(`Canonical: ${canonicalUrl}`);
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sectionTitle)}`);
-  lines.push(toMarkdownText(content.summary));
   for (const entry of content.entries) {
     lines.push("");
     lines.push(`### ${toMarkdownText(entry.title)}`);
@@ -166,7 +165,6 @@ function buildStatsSection(): string {
   lines.push(`- Summary JSON: ${content.sections.wakatime.summaryUrl}`);
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sections.githubCommits.title)}`);
-  lines.push(`- ${toMarkdownText(content.sections.githubCommits.description)}`);
   lines.push(`- Source: [${toMarkdownText(content.sections.githubCommits.sourceText)}](${content.sections.githubCommits.sourceHref})`);
   lines.push(`- Contributions API: ${content.sections.githubCommits.contribUrl}`);
   lines.push("");
@@ -179,7 +177,6 @@ function buildStatsSection(): string {
   lines.push(`- Roadmap: ${content.sections.learningPath.href}`);
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sections.goodreads.title)}`);
-  lines.push(`- ${toMarkdownText(content.sections.goodreads.copy)}`);
   lines.push(`- Profile: [${toMarkdownText(content.sections.goodreads.userName)}](${content.sections.goodreads.profileHref})`);
   return lines.join("\n");
 }

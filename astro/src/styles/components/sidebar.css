@@ -94,8 +94,8 @@
     display: grid;
     gap: 2px;
     margin: 0;
-    padding: 20px 0 0;
-    background: var(--pencil-scribble) left top / 72px 8px no-repeat;
+    padding: 22px 0 0;
+    background: var(--pencil-scribble) left top / 56px 8px no-repeat;
     list-style: none;
   }
 

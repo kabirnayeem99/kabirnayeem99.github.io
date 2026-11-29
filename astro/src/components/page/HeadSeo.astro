@@ -2,6 +2,7 @@
 import { hasText } from "../../scripts/modules/guards";
 import PAGE_ARRIVAL_SCRIPT from "../../inline/page-arrival.ts?es5-script";
 import THEME_BOOTSTRAP_SCRIPT from "../../inline/theme-bootstrap.ts?es5-script";
+import { DARK_THEME_ENABLED } from "../../lib/theme-config";
 import UMAMI_LOADER from "../../inline/umami-loader.ts?es5-script";
 import {
   resolveCanonicalHostname,
@@ -173,24 +174,27 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageUrl} />
-  <meta
-    name="theme-color"
-    content="#faf8f3"
-    media="(prefers-color-scheme: light)"
-  />
-  <meta
-    name="theme-color"
-    content="#12100d"
-    media="(prefers-color-scheme: dark)"
-  />
-  <meta name="color-scheme" content="light dark" />
+  {
+    DARK_THEME_ENABLED ? (
+      <>
+        <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#12100d" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+      </>
+    ) : (
+      <>
+        <meta name="theme-color" content="#faf8f3" />
+        <meta name="color-scheme" content="light" />
+      </>
+    )
+  }
   <script is:inline type="application/ld+json" set:html={schemaGraphJson} />
   {
     shouldLoadUmami ? (
       <script is:inline set:html={buildUmamiLoader(umamiWebsiteId, canonicalHostname)} />
     ) : null
   }
-  <script is:inline set:html={THEME_BOOTSTRAP_SCRIPT} />
+  {DARK_THEME_ENABLED ? <script is:inline set:html={THEME_BOOTSTRAP_SCRIPT} /> : null}
   <script is:inline set:html={PAGE_ARRIVAL_SCRIPT} />
   <script is:inline type="speculationrules" set:html={SPECULATION_RULES} />
   <link

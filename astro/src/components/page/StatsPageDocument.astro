@@ -1,6 +1,7 @@
 ---
 import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
+import { displayTitle } from "../../lib/book-title";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
 import PageFooter from "./PageFooter.astro";
@@ -129,7 +130,7 @@ const typingCopy =
 
 const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
   ...book,
-  title: transliterateLocalizedText(book.title, lang),
+  title: transliterateLocalizedText(displayTitle(book.title), lang),
   alt: transliterateLocalizedText(book.alt, lang),
   readDate: formatReadDate(book.dateRead ?? undefined, lang),
 }));
@@ -218,7 +219,6 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
         <section class="stats-report-section stats-report-section--github">
           <div class="summary-card stats-card">
             <h2 class="section-title">{content.sections.githubCommits.title}</h2>
-            <p>{content.sections.githubCommits.description}</p>
             <div
               class="github-commits-widget"
               data-github-commits-widget
@@ -361,7 +361,6 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
         <section class="stats-report-section stats-report-section--books" data-umami-track-view="books-full">
           <div class="summary-card stats-card stats-bookshelf">
             <h2 class="section-title">{content.sections.goodreads.title}</h2>
-            <p>{content.sections.goodreads.copy}</p>
             <div class="goodreads-widget" id={`gr_grid_widget_${content.sections.goodreads.widgetId}`}>
               <div class="gr_grid_container">
                 {goodreadsBooks.map((book) => (

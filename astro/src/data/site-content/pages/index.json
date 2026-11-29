@@ -13,7 +13,7 @@
       },
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "Nayeem here, from Bangladesh. Love <mark class=\"mark--line\">nature</mark>, <mark>solitude</mark> and <mark class=\"mark--line\">poetry</mark>. Once wanted to be a writer, gave up on that pretty early. Still read a lot, though.",
+        "Nayeem here, from Bangladesh. Love <mark class=\"mark--line\">nature</mark>, <mark>solitude</mark> and <mark class=\"mark--line\">poetry</mark>. Once wanted to be a writer, gave up on that pretty early. Still read a lot, though: murder mysteries one week, classics the next. Grew up on Humayun Ahmed and never really left.",
         "I write software for a living. Currently at <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>Syarah</a>, building their internal tools. Also, trying to build a business with <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>Multazim Solutions</a>."
       ],
       "sections": [
@@ -32,7 +32,7 @@
             },
             {
               "label": "Reading",
-              "html": "Just finished <strong><em><last-finished/></em></strong>. Going through <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>, by Dr. Mufti Yasir Nadim al-Wajidi. Also reading <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> out loud, to practise speaking clearly.",
+              "html": "Just finished <strong><em><last-finished/></em></strong>. Now on Dr. Mufti Yasir Nadim al-Wajidi's <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>, and reading <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> out loud to practise speaking clearly.",
               "image": {
                 "src": "assets/images/now/tahafutul-malahida.webp",
                 "alt": "Cover of Tahafutul Malahida by Dr. Mufti Yasir Nadim al-Wajidi",
@@ -42,7 +42,7 @@
             },
             {
               "label": "Revisiting",
-              "html": "The <mark>CS fundamentals</mark>, starting with <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\"><strong>operating systems</strong></a>. Picking up another framework feels less useful these days than knowing the basics well.",
+              "html": "The <mark>CS fundamentals</mark>, starting with <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\"><strong>operating systems</strong></a>. Another framework matters less to me now than knowing the basics well.",
               "image": {
                 "src": "assets/images/now/neso-operating-system.webp",
                 "alt": "Screenshot of Neso Academy's Operating System course playlist on YouTube",
@@ -155,7 +155,7 @@
       },
       "summary_card": [
         "আসসালামু আলাইকুম। আমি নাঈমুল। এটা ইন্টারনেটে আমার নিজের একটা কোণ: <mark>কী পড়ছি, কী শিখছি, কী নিয়ে ভাবছি</mark>।",
-        "অবসরের বেশিরভাগ সময় যায় বইয়ে: রহস্য আর থ্রিলার, কিছু সাহিত্য, আর দর্শন, ইসলামি আকিদা ও ইতিহাসের নন-ফিকশন। পাশাপাশি ধীরে ধীরে <mark>উর্দু পড়া শিখছি</mark>।",
+        "অবসরের বেশিরভাগ সময় যায় বইয়ে: রহস্য আর থ্রিলার, কিছু সাহিত্য, আর দর্শন, ইসলামি আকিদা ও ইতিহাসের নন-ফিকশন। বড় হয়েছি হুমায়ূন আহমেদ পড়ে, তাঁকে আর কখনো ছাড়া হয়নি। পাশাপাশি ধীরে ধীরে <mark>উর্দু পড়া শিখছি</mark>।",
         "পেশায় সফটওয়্যার লিখি, এখন <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">সাইয়ারাহ</a>-তে ইন্টার্নাল টুল বানাচ্ছি। বিস্তারিত আছে <a href=\"/bn/work.html\">কাজের পাতায়</a>।"
       ],
       "sections": [
@@ -253,7 +253,7 @@
       },
       "summary_card": [
         "ٱلسَّلَامُ عَلَيْكُمْ. أَنَا نَعِيمُول، وَهٰذَا رُكْنِي ٱلْخَاصُّ عَلَى ٱلْإِنْتَرْنِت: <mark>مَا أَقْرَأُهُ، وَمَا أَتَعَلَّمُهُ، وَمَا أُفَكِّرُ فِيهِ</mark>.",
-        "يَذْهَبُ مُعْظَمُ وَقْتِ فَرَاغِي إِلَى ٱلْكُتُبِ: رِوَايَاتُ ٱلْغُمُوضِ وَٱلْإِثَارَةِ، وَشَيْءٌ مِنَ ٱلْأَدَبِ، وَكُتُبٌ فِي ٱلْفَلْسَفَةِ وَٱلْعَقِيدَةِ ٱلْإِسْلَامِيَّةِ وَٱلتَّارِيخِ. وَأَتَعَلَّمُ أَيْضًا، عَلَىٰ مَهْلٍ، <mark>قِرَاءَةَ ٱلْأُرْدِيَّةِ</mark>.",
+        "يَذْهَبُ مُعْظَمُ وَقْتِ فَرَاغِي إِلَى ٱلْكُتُبِ: رِوَايَاتُ ٱلْغُمُوضِ وَٱلْإِثَارَةِ، وَشَيْءٌ مِنَ ٱلْأَدَبِ، وَكُتُبٌ فِي ٱلْفَلْسَفَةِ وَٱلْعَقِيدَةِ ٱلْإِسْلَامِيَّةِ وَٱلتَّارِيخِ. نَشَأْتُ عَلَىٰ كُتُبِ هُمَايُون أَحْمَد، وَلَمْ أُفَارِقْهَا حَقًّا. وَأَتَعَلَّمُ أَيْضًا، عَلَىٰ مَهْلٍ، <mark>قِرَاءَةَ ٱلْأُرْدِيَّةِ</mark>.",
         "أَكْسِبُ رِزْقِي مِنْ كِتَابَةِ ٱلْبَرْمَجِيَّاتِ، وَأَبْنِي حَالِيًّا أَدَوَاتٍ دَاخِلِيَّةً فِي <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سَيَّارَة</a>. ٱلتَّفَاصِيلُ فِي <a href=\"/ar/work.html\">صَفْحَةِ ٱلْعَمَلِ</a>."
       ],
       "sections": [
@@ -351,7 +351,7 @@
       },
       "summary_card": [
         "السلام علیکم۔ میں نعیم ہوں۔ یہ انٹرنیٹ پر میرا اپنا گوشہ ہے: <mark>میں کیا پڑھ رہا ہوں، کیا سیکھ رہا ہوں، اور کن باتوں پر سوچتا ہوں</mark>۔",
-        "فرصت کا زیادہ تر وقت کتابوں میں گزرتا ہے: جاسوسی اور سنسنی خیز ناول، کچھ ادبی فکشن، اور فلسفہ، اسلامی عقائد اور تاریخ پر غیر افسانوی کتابیں۔ ساتھ ساتھ آہستہ آہستہ <mark>اردو پڑھنا سیکھ رہا ہوں</mark>۔",
+        "فرصت کا زیادہ تر وقت کتابوں میں گزرتا ہے: جاسوسی اور سنسنی خیز ناول، کچھ ادبی فکشن، اور فلسفہ، اسلامی عقائد اور تاریخ پر غیر افسانوی کتابیں۔ ہمایوں احمد کو پڑھ کر بڑا ہوا، اور ان کا ساتھ کبھی چھوٹا نہیں۔ ساتھ ساتھ آہستہ آہستہ <mark>اردو پڑھنا سیکھ رہا ہوں</mark>۔",
         "روزی کے لیے سافٹ ویئر لکھتا ہوں، آج کل <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سیارہ</a> میں اندرونی ٹولز بنا رہا ہوں۔ تفصیل <a href=\"/ur/work.html\">کام کے صفحے</a> پر ہے۔"
       ],
       "sections": [
