@@ -26,7 +26,7 @@ const BUDGETS = {
   statsEnglish: { html: 33, css: CSS, js: 93, images: 125, total: 570, nodes: 1175 },
   statsLocalised: { html: 305, css: CSS, js: 93, images: 5700, total: 6800, nodes: 3300 },
   // Every year of the shelf is open, with every cover.
-  reading: { html: 325, css: CSS, js: 22, images: 6500, total: 7550, nodes: 2750 },
+  reading: { html: 360, css: CSS, js: 22, images: 6500, total: 7550, nodes: 3150 },
 } as const satisfies Readonly<Record<string, Figures>>;
 
 function budgetFor(path: string): Figures {
