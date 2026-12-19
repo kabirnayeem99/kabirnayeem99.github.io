@@ -3,7 +3,6 @@ import { hasText } from "../../scripts/modules/guards";
 import skillsData from "../../data/site-content/skills.json";
 import type { Lang } from "../../lib/locale-config";
 import { toIconName } from "../../lib/icons";
-import Icon from "./Icon.astro";
 
 interface Props {
   readonly lang: Lang;
@@ -14,6 +13,7 @@ const { lang, title } = Astro.props;
 
 // Skills sit on a sticker sheet: one row of die-cut stickers per group (skills.json).
 // Brand names stay as written in every locale; spoken languages carry their own script.
+// The logos come from one cached sprite (src/pages/assets/icons/skills.svg.ts), not inlined.
 const skillGroups = skillsData.groups.map((group) => ({
   label: group.label[lang],
   items: group.items.map((item) => {
@@ -39,8 +39,9 @@ const skillGroups = skillsData.groups.map((group) => ({
         <ul class="sticker-row">
           {group.items.map((item) => (
             <li class="skill-sticker" data-spoken={hasText(item.lang) ? "" : undefined}>
-              {item.icon !== undefined ? <Icon name={item.icon} /> : null}
-              <span lang={item.lang} dir={hasText(item.lang) ? "auto" : undefined}>{item.name}</span>
+              {item.icon !== undefined ? <svg class="icon" aria-hidden="true" focusable="false"><use href={`/assets/icons/skills.svg#${item.icon}`} /></svg> : null}
+              {/* a bare name needs no element of its own (the page has a node budget) */}
+              {hasText(item.lang) ? <span lang={item.lang} dir="auto">{item.name}</span> : item.name}
               {hasText(item.note) ? <small class="skill-sticker-note">{item.note}</small> : null}
             </li>
           ))}

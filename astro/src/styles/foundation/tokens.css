@@ -1,8 +1,5 @@
 /* Design tokens, per theme and per script. Contrast notes sit beside the colours.
-   --chart-* / --lc-*: colour only where it tells things apart (language bars and donuts,
-   LeetCode difficulty), in muted inks that sit on paper. Each theme's set passes the
-   dataviz validator in this order (3:1 on the page, neighbours CVD-safe); text labels
-   accompany every colour. Magnitude (heatmap, yearly bars) stays ink.
+   The chart colours live with the charts, in widgets/chart-tokens.css (stats only).
    --pencil-* / --doodle-arrow: the hand-drawn strokes, inline SVG (no images, fonts or
    script). Painted lines are baked per theme; icons and arrows are masks. */
 
@@ -25,35 +22,30 @@
     --focus: var(--accent);
 
     /* every stack names all scripts; unicode-range sends each character to its own face */
-    --serif: "Newsreader", "Tiro Bangla", "Amiri", Georgia, serif;
-    --serif-ur: "Newsreader", "Tiro Bangla", "Gulzar", "Amiri", Georgia, serif;
+    --serif: "Newsreader", "Newsreader Fallback", "Tiro Bangla", "Amiri", Georgia, serif;
+    --serif-ur: "Newsreader", "Newsreader Fallback", "Tiro Bangla", "Gulzar", "Amiri", Georgia, serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --font-site: var(--serif);
 
+    /* redesign: one big thing per screen. Display sizes for single words, chapter
+       numerals and headline numbers; headline for one-sentence openers. */
+    --display-l: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+    --headline: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+    --map-ink: var(--faint); /* pencil maps: outlines, routes, hatching */
+    --map-stroke: 1.2px;
+
     --measure: 720px;
     --gap: 24px;
-    --space: 96px; /* between sections */
+    --space: 56px; /* between sections: close, so a page reads as one sheet */
     --radius: 6px;
 
-    /* motion: only in answer to a tap, hover or page change. One curve, close to the
-       curve iOS uses for sheets; short and quiet. */
+    /* motion: in answer to a tap, hover or page change, and as things arrive on screen
+       (lines drawing in, blocks settling: reveal.ts). Never a loop that pulls the eye while
+       reading. One curve, close to the curve iOS uses for sheets. */
     --ease: cubic-bezier(0.32, 0.72, 0, 1);
     --dur-fast: 150ms;
     --dur: 250ms;
 
-    /* aliases kept for any script that reads them */
-    --text-muted: var(--muted);
-    --card: var(--bg);
-    --rose: var(--accent);
-    --chart-1: #5585bf;
-    --chart-2: #a47829;
-    --chart-3: #229882;
-    --chart-4: #823e21;
-    --chart-5: #9068a6;
-    --chart-6: #737923;
-    --lc-easy: var(--chart-3);
-    --lc-medium: var(--chart-2);
-    --lc-hard: var(--chart-4);
     --pencil-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 6' fill='none' stroke='%23c4bdae' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' preserveAspectRatio='none'%3E%3Cpath d='M0 3C70 2 130 4.2 210 3.1S350 1.9 430 3.3 560 3.8 600 3'/%3E%3Cpath d='M0 3.6C90 4.2 160 2.6 260 3.4S420 4.3 600 3.6' stroke-opacity='.45' stroke-width='.8'/%3E%3C/svg%3E");
     --pencil-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12' fill='none' stroke='%238f887b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8C30 4.8 64 9.8 100 6.2S130 6.4 137 5'/%3E%3Cpath d='M10 10.4C44 8.6 82 11.2 124 8.4' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E");
     --pencil-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' fill='none' stroke='%231d5c43' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' preserveAspectRatio='none' stroke-opacity='.6'%3E%3Cpath d='M1 5C40 2.6 92 7 140 4.2S188 5.2 199 3.8'/%3E%3C/svg%3E");
@@ -72,12 +64,6 @@
     --hair: #2a2620;
     --hair-strong: #3e3830;
     --accent: #8fd1b0;
-    --chart-1: #306da4;
-    --chart-2: #ac8637;
-    --chart-3: #41b098;
-    --chart-4: #994f42;
-    --chart-5: #a878b7;
-    --chart-6: #838d3e;
     --pencil-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 6' fill='none' stroke='%23423c33' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' preserveAspectRatio='none'%3E%3Cpath d='M0 3C70 2 130 4.2 210 3.1S350 1.9 430 3.3 560 3.8 600 3'/%3E%3Cpath d='M0 3.6C90 4.2 160 2.6 260 3.4S420 4.3 600 3.6' stroke-opacity='.45' stroke-width='.8'/%3E%3C/svg%3E");
     --pencil-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12' fill='none' stroke='%237a7266' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8C30 4.8 64 9.8 100 6.2S130 6.4 137 5'/%3E%3Cpath d='M10 10.4C44 8.6 82 11.2 124 8.4' stroke-opacity='.5' stroke-width='1'/%3E%3C/svg%3E");
     --pencil-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' fill='none' stroke='%238fd1b0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' preserveAspectRatio='none' stroke-opacity='.6'%3E%3Cpath d='M1 5C40 2.6 92 7 140 4.2S188 5.2 199 3.8'/%3E%3C/svg%3E");
@@ -115,7 +101,7 @@
 
   @media (max-width: 760px) {
     :root {
-      --space: 64px;
+      --space: 40px;
       --gap: 20px;
     }
   }

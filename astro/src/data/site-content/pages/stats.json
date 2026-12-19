@@ -61,6 +61,16 @@
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
+        "reading_stats": {
+          "title": "Reading by year",
+          "headline_total": "{count} books.",
+          "headline_bangla": "{count} in Bangla.",
+          "headline_year": "{count} in {year} alone.",
+          "bangla_label": "Bangla",
+          "english_label": "English",
+          "other_label": "Urdu & Arabic",
+          "chart_aria_label": "Books read each year since 2012, split by language"
+        },
         "goodreads": {
           "title": "Read Books",
           "index_title": "Recent Favourites",
@@ -83,6 +93,41 @@
           "repos_aria_label": "Most starred GitHub repositories",
           "language_aria_label": "Programming language distribution across GitHub repositories"
         }
+      },
+      "typing": {
+        "title": "Typing Speed",
+        "tracked_on": "Tracked on",
+        "site_name": "Monkeytype",
+        "summary": "60-second tests, English with punctuation.",
+        "recorded": "tests recorded.",
+        "personal_best": "Personal Best",
+        "recent_average": "Recent Avg (10)",
+        "all_time_average": "All-Time Avg",
+        "accuracy": "Avg Accuracy",
+        "wpm": "WPM"
+      },
+      "widget_labels": {
+        "total_coded": "Total coded",
+        "daily_average": "Daily average",
+        "best_day": "Best day",
+        "tracking_range": "Tracking range",
+        "all_time_contributions": "All-time contributions",
+        "year_contributions": "{year} contributions",
+        "last_30_days": "Last 30 days",
+        "most_active_day": "Most active day",
+        "less": "Less",
+        "more": "More",
+        "merged_prs": "Merged PRs",
+        "issues_opened": "Issues opened",
+        "solved": "Solved",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "acceptance": "Acceptance",
+        "hours": "hrs",
+        "minutes": "mins",
+        "repo": "repo",
+        "repos": "repos"
       },
       "footer_html": "Questions about any of this? My inbox is open."
     },
@@ -146,6 +191,16 @@
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
+        "reading_stats": {
+          "title": "বছরে বছরে পড়া",
+          "headline_total": "{count}টি বই।",
+          "headline_bangla": "বাংলায় {count}টি।",
+          "headline_year": "শুধু {year} সালেই {count}টি।",
+          "bangla_label": "বাংলা",
+          "english_label": "ইংরেজি",
+          "other_label": "উর্দু ও আরবি",
+          "chart_aria_label": "২০১২ থেকে প্রতি বছরে পড়া বই, ভাষা অনুযায়ী ভাগ করা"
+        },
         "goodreads": {
           "title": "এ বইগুলো সাম্প্রতিক পড়া হয়েছে",
           "index_title": "সাম্প্রতিক প্রিয় বই",
@@ -168,6 +223,41 @@
           "repos_aria_label": "সবচেয়ে বেশি স্টার পাওয়া GitHub রিপোজিটরি",
           "language_aria_label": "GitHub রিপোজিটরিগুলোতে প্রোগ্রামিং ভাষার বিতরণ"
         }
+      },
+      "typing": {
+        "title": "টাইপিংয়ের গতি",
+        "tracked_on": "ট্র্যাক করি",
+        "site_name": "মাংকিটাইপে",
+        "summary": "— ষাট সেকেন্ডের ইংরেজি টেস্ট, যতিচিহ্নসহ।",
+        "recorded": "টেস্ট রেকর্ড হয়েছে।",
+        "personal_best": "ব্যক্তিগত সেরা",
+        "recent_average": "সাম্প্রতিক গড় (১০)",
+        "all_time_average": "সব মিলিয়ে গড়",
+        "accuracy": "গড় নির্ভুলতা",
+        "wpm": "শব্দ/মিনিট"
+      },
+      "widget_labels": {
+        "total_coded": "মোট কোডিং",
+        "daily_average": "দৈনিক গড়",
+        "best_day": "সেরা দিন",
+        "tracking_range": "ট্র্যাকিংয়ের সময়কাল",
+        "all_time_contributions": "সব মিলিয়ে কন্ট্রিবিউশন",
+        "year_contributions": "{year} সালের কন্ট্রিবিউশন",
+        "last_30_days": "গত ৩০ দিন",
+        "most_active_day": "সবচেয়ে ব্যস্ত দিন",
+        "less": "কম",
+        "more": "বেশি",
+        "merged_prs": "মার্জ হওয়া PR",
+        "issues_opened": "খোলা ইস্যু",
+        "solved": "সমাধান",
+        "easy": "সহজ",
+        "medium": "মাঝারি",
+        "hard": "কঠিন",
+        "acceptance": "গ্রহণযোগ্যতা",
+        "hours": "ঘণ্টা",
+        "minutes": "মিনিট",
+        "repo": "রিপো",
+        "repos": "রিপো"
       },
       "footer_html": "আর কোন ডাটা লাগলে, নক দিতে পারেন। ইমেইল খোলা আছে।"
     },
@@ -231,6 +321,16 @@
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
+        "reading_stats": {
+          "title": "ٱلْقِرَاءَةُ عَامًا بَعْدَ عَامٍ",
+          "headline_total": "كُتُبٌ قَرَأْتُهَا: {count}.",
+          "headline_bangla": "بِٱلْبَنْغَالِيَّةِ: {count}.",
+          "headline_year": "فِي عَامِ {year} وَحْدَهُ: {count}.",
+          "bangla_label": "ٱلْبَنْغَالِيَّةُ",
+          "english_label": "ٱلْإِنْجْلِيزِيَّةُ",
+          "other_label": "ٱلْأُرْدِيَّةُ وَٱلْعَرَبِيَّةُ",
+          "chart_aria_label": "ٱلْكُتُبُ ٱلْمَقْرُوءَةُ كُلَّ عَامٍ مُنْذُ 2012، مُقَسَّمَةً حَسَبَ ٱللُّغَةِ"
+        },
         "goodreads": {
           "title": "هٰذِهِ ٱلْكُتُبُ قُرِئَتْ مُؤَخَّرًا",
           "index_title": "مِنْ أَحَبِّ قِرَاءَاتِي ٱلْأَخِيرَةِ",
@@ -253,6 +353,41 @@
           "repos_aria_label": "أَكْثَرُ مُسْتَوْدَعَاتِ GitHub نُجُومًا",
           "language_aria_label": "تَوْزِيعُ لُغَاتِ ٱلْبَرْمَجَةِ عَبْرَ مُسْتَوْدَعَاتِ GitHub"
         }
+      },
+      "typing": {
+        "title": "سُرْعَةُ ٱلطِّبَاعَةِ",
+        "tracked_on": "يَتِمُّ تَتَبُّعُهَا عَلَىٰ",
+        "site_name": "مَنْكِي تَايْب",
+        "summary": "ٱخْتِبَارَاتٌ لِمُدَّةِ سِتِّينَ ثَانِيَةً بِٱلْإِنْجِلِيزِيَّةِ مَعَ عَلامَاتِ ٱلتَّرْقِيمِ.",
+        "recorded": "ٱخْتِبَارًا مُسَجَّلًا.",
+        "personal_best": "أَفْضَلُ نَتِيجَةٍ",
+        "recent_average": "مُتَوَسِّطُ ٱلْأَخِيرِ (١٠)",
+        "all_time_average": "مُتَوَسِّطُ كُلِّ ٱلْوَقْتِ",
+        "accuracy": "مُتَوَسِّطُ ٱلدِّقَّةِ",
+        "wpm": "كَلِمَة/د"
+      },
+      "widget_labels": {
+        "total_coded": "إجمالي البرمجة",
+        "daily_average": "المتوسط اليومي",
+        "best_day": "أفضل يوم",
+        "tracking_range": "مدة التتبع",
+        "all_time_contributions": "كل المساهمات",
+        "year_contributions": "مساهمات {year}",
+        "last_30_days": "آخر ٣٠ يومًا",
+        "most_active_day": "أنشط يوم",
+        "less": "أقل",
+        "more": "أكثر",
+        "merged_prs": "طلبات الدمج المقبولة",
+        "issues_opened": "المشكلات المفتوحة",
+        "solved": "المحلولة",
+        "easy": "سهلة",
+        "medium": "متوسطة",
+        "hard": "صعبة",
+        "acceptance": "نسبة القبول",
+        "hours": "ساعة",
+        "minutes": "دقيقة",
+        "repo": "مستودع",
+        "repos": "مستودعات"
       },
       "footer_html": "إِذَا أَرَدْتَ بَيَانَاتٍ أُخْرَىٰ، فَيُمْكِنُكَ مُرَاسَلَتِي. ٱلْبَرِيدُ مَفْتُوحٌ."
     },
@@ -316,6 +451,16 @@
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
+        "reading_stats": {
+          "title": "سال بہ سال مطالعہ",
+          "headline_total": "{count} کتابیں۔",
+          "headline_bangla": "{count} بنگلہ میں۔",
+          "headline_year": "صرف {year} میں {count}۔",
+          "bangla_label": "بنگلہ",
+          "english_label": "انگریزی",
+          "other_label": "اردو اور عربی",
+          "chart_aria_label": "2012 سے ہر سال پڑھی گئی کتابیں، زبان کے لحاظ سے"
+        },
         "goodreads": {
           "title": "یہ کتابیں حال ہی میں پڑھی گئی ہیں",
           "index_title": "حالیہ پسندیدہ کتابیں",
@@ -338,6 +483,41 @@
           "repos_aria_label": "سب سے زیادہ ستارے والی GitHub ریپوزیٹریز",
           "language_aria_label": "GitHub ریپوزیٹریز میں پروگرامنگ زبانوں کی تقسیم"
         }
+      },
+      "typing": {
+        "title": "ٹائپنگ کی رفتار",
+        "tracked_on": "اس کا ریکارڈ",
+        "site_name": "منکی ٹائپ",
+        "summary": "پر موجود ہے: ساٹھ سیکنڈ کے انگریزی ٹیسٹ، رموزِ اوقاف کے ساتھ۔",
+        "recorded": "ٹیسٹ محفوظ ہیں۔",
+        "personal_best": "ذاتی بہترین",
+        "recent_average": "حالیہ اوسط (۱۰)",
+        "all_time_average": "مجموعی اوسط",
+        "accuracy": "اوسط درستگی",
+        "wpm": "لفظ/منٹ"
+      },
+      "widget_labels": {
+        "total_coded": "کل کوڈنگ",
+        "daily_average": "روزانہ اوسط",
+        "best_day": "بہترین دن",
+        "tracking_range": "ٹریکنگ کا عرصہ",
+        "all_time_contributions": "کل کنٹریبیوشنز",
+        "year_contributions": "{year} کی کنٹریبیوشنز",
+        "last_30_days": "پچھلے ۳۰ دن",
+        "most_active_day": "سب سے مصروف دن",
+        "less": "کم",
+        "more": "زیادہ",
+        "merged_prs": "مرج شدہ PRs",
+        "issues_opened": "کھولے گئے ایشوز",
+        "solved": "حل شدہ",
+        "easy": "آسان",
+        "medium": "درمیانے",
+        "hard": "مشکل",
+        "acceptance": "قبولیت",
+        "hours": "گھنٹے",
+        "minutes": "منٹ",
+        "repo": "ریپو",
+        "repos": "ریپوز"
       },
       "footer_html": "اور کوئی ڈیٹا چاہیے ہو تو دستک دے سکتے ہیں۔ ای میل کھلا ہے۔"
     }

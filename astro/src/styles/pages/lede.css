@@ -1,25 +1,11 @@
-/* The lede and page intros. These rules share elements and override each other in turn:
-   keep their order. */
+/* The lede: the home intro set a size up. */
 
 @layer pages {
-  /* page intros */
-  .page-intro p,
-  .stats-report-intro p {
-    font-size: 1.2rem;
-    font-style: italic;
-  }
-
   /* intro reads as the lede */
   .summary-card p {
     font-size: 1.32rem;
     line-height: 1.5;
     color: var(--text);
-  }
-
-  /* stylelint-disable-next-line no-duplicate-selectors -- must follow .summary-card p */
-  .page-intro p,
-  .stats-report-intro p {
-    color: var(--soft);
   }
 
   .summary-card p:last-child {

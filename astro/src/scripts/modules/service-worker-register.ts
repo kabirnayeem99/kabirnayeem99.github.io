@@ -15,10 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const expectedHostname = readExpectedSiteHostname();
-  const shouldRegisterServiceWorker = isProductionHostMatch(
-    expectedHostname,
-    window.location.hostname,
-  );
+  const shouldRegisterServiceWorker = isProductionHostMatch(expectedHostname, window.location.hostname);
 
   if (!shouldRegisterServiceWorker) {
     void unregisterAll();
@@ -31,9 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const swPathAttribute = document.body.getAttribute("data-sw-path") ?? null;
   const swPath =
-    typeof swPathAttribute === "string" && swPathAttribute.length > 0
-      ? swPathAttribute
-      : "service-worker.js";
+    typeof swPathAttribute === "string" && swPathAttribute.length > 0 ? swPathAttribute : "service-worker.js";
 
   window.addEventListener("load", () => {
     navigator.serviceWorker

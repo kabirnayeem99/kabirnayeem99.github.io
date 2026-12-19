@@ -1,0 +1,174 @@
+---
+// "Where the books take place": a pencil map of the places favourite books are set in, Bengal
+// enlarged in an inset, and the same places as a list (the list is what assistive technology
+// and phones use; the map's links are a shortcut to it on wider screens).
+import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
+import { BANGLADESH_WASH, BENGAL_LAND, COUNTRY_WASH, WORLD_LAND } from "../../lib/atlas-land";
+import { ATLAS_HEIGHT, ATLAS_INSET, ATLAS_WIDTH, buildAtlas, outlineLength, type ReadIn } from "../../lib/book-atlas";
+import { displayTitle } from "../../lib/book-title";
+import type { Lang } from "../../lib/locale-config";
+import type { AtlasText } from "../../lib/reading-content";
+import { assetHref } from "../../lib/work-project-content";
+
+interface Props {
+  readonly lang: Lang;
+  readonly route: string;
+  readonly text: AtlasText;
+}
+
+const { lang, route, text } = Astro.props;
+const atlas = buildAtlas(goodreadsSnapshot.books, lang);
+// The coasts are drawn on as the map arrives, each with a dash as long as itself (reading.css).
+const coastLengths = `--world:${outlineLength(WORLD_LAND)};--bengal:${outlineLength(BENGAL_LAND)}`;
+const routes = atlas.places.flatMap((place) => (place.route === undefined ? [] : [{ ...place, route: place.route }]));
+
+const percent = (value: number, of: number): string => `${((value / of) * 100).toFixed(2)}%`;
+const at = (x: number, y: number): string => `left:${percent(x, ATLAS_WIDTH)};top:${percent(y, ATLAS_HEIGHT)}`;
+// The preview opens away from the nearest edges of the map.
+const side = (x: number): string => {
+  if (x < ATLAS_WIDTH * 0.25) return "start";
+  return x > ATLAS_WIDTH * 0.75 ? "end" : "middle";
+};
+const KEY: readonly { readonly readIn: ReadIn; readonly label: string }[] = [
+  { readIn: "bn", label: text.key.bn },
+  { readIn: "en", label: text.key.en },
+  { readIn: "ur-ar", label: text.key.urAr },
+];
+const coverOf = (imageLocal: string): string => assetHref(route, imageLocal.replace(/^\/+/, ""));
+const insetLabelAt = at(ATLAS_INSET.x, ATLAS_INSET.y);
+const homeLabelAt = at(ATLAS_INSET.x, ATLAS_INSET.y + ATLAS_INSET.height);
+// Where a phone opens the sliding sheet: the middle of the Bengal inset (atlas-slide.ts).
+const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(3);
+---
+
+<section class="reading-atlas frame-wide" aria-labelledby="atlas-title">
+  <div class="chapter-head">
+    <h2 class="chapter-title" id="atlas-title">{text.title}</h2>
+  </div>
+  {text.intro === undefined ? null : <p class="atlas-intro">{text.intro}</p>}
+
+  {/* on a phone the sheet is wider than the screen and slides sideways, opening on Bengal */}
+  <div class="atlas" dir="ltr" data-atlas-opens-at={opensAt}>
+    <div class="atlas-sheet">
+    <svg class="atlas-map" viewBox={`0 0 ${ATLAS_WIDTH} ${ATLAS_HEIGHT}`} aria-hidden="true" focusable="false" data-draw style={coastLengths}>
+      <defs>
+        <pattern id="atlas-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <path d="M0 0v4" />
+        </pattern>
+        <clipPath id="atlas-inset-clip">
+          <rect x={ATLAS_INSET.x} y={ATLAS_INSET.y} width={ATLAS_INSET.width} height={ATLAS_INSET.height} />
+        </clipPath>
+        <path id="atlas-world" d={WORLD_LAND} />
+        <path id="atlas-bengal" d={BENGAL_LAND} />
+        {/* the journeys are dashed or dotted, so a solid copy of each, drawn on, uncovers them */}
+        <mask id="atlas-route-ink" maskUnits="userSpaceOnUse">
+          {routes.map((place) => <path class="atlas-route-ink" d={place.route} />)}
+        </mask>
+      </defs>
+      <use href="#atlas-world" class="atlas-coast" />
+      <use href="#atlas-world" class="atlas-land" />
+      <g class="atlas-wash">{COUNTRY_WASH.map((d, index) => <path class={`atlas-wash-${index + 1}`} d={d} />)}</g>
+      <use href="#atlas-world" class="atlas-outline" />
+      <rect
+        class="atlas-inset-sea"
+        x={ATLAS_INSET.x}
+        y={ATLAS_INSET.y}
+        width={ATLAS_INSET.width}
+        height={ATLAS_INSET.height}
+      />
+      <g clip-path="url(#atlas-inset-clip)">
+        <use href="#atlas-bengal" class="atlas-coast" />
+        <use href="#atlas-bengal" class="atlas-land" />
+        <path class="atlas-wash-home" d={BANGLADESH_WASH} />
+        <use href="#atlas-bengal" class="atlas-outline" />
+      </g>
+      <rect
+        class="atlas-frame"
+        x={ATLAS_INSET.x}
+        y={ATLAS_INSET.y}
+        width={ATLAS_INSET.width}
+        height={ATLAS_INSET.height}
+      />
+      <rect class="atlas-frame" x=".5" y=".5" width={ATLAS_WIDTH - 1} height={ATLAS_HEIGHT - 1} />
+      <g mask="url(#atlas-route-ink)">
+        {routes.map((place) => <path class={`atlas-route atlas-line--${place.readIn}`} d={place.route} />)}
+      </g>
+      {atlas.places.map((place, index) => (
+        <use href="#map-stop" class={`atlas-stop atlas-line--${place.readIn}`} x={place.x - 6} y={place.y - 6} width="12" height="12" style={`--i:${index}`} />
+      ))}
+      <use href="#map-pin" class="atlas-home" x={atlas.home.x - 5} y={atlas.home.y - 15} width="10" height="15" />
+      <use href="#map-compass" class="atlas-compass" x="24" y={ATLAS_HEIGHT - 76} width="52" height="52" />
+    </svg>
+    <span class="map-label atlas-inset-label" style={insetLabelAt}>{text.insetLabel}</span>
+    <span class="map-label atlas-home-label" style={homeLabelAt}>
+      <svg class="map-mark" aria-hidden="true" focusable="false"><use href="#map-pin" /></svg>
+      {text.homeLabel}
+    </span>
+    {/* each place carries its books as small cover stamps (the shelf's own cover files),
+        set down a little crooked; the place and titles open beside it on hover or focus */}
+    <div class="atlas-marks">
+      {atlas.places.map((place, index) => (
+        <a
+          class={`atlas-dot atlas-dot--${side(place.x)}`}
+          href={`#atlas-${place.id}`}
+          style={`${at(place.x, place.y)};--i:${index};--r:${((index * 7) % 11) - 5}deg`}
+          aria-label={`${place.name}: ${place.books.map(({ book }) => displayTitle(book.title)).join(", ")}`}
+          data-cursor-plain
+        >
+          <span class="atlas-stamp" aria-hidden="true">
+            {place.books.map(({ book }) => (
+              <img src={coverOf(book.imageLocal)} alt="" loading="lazy" decoding="async" />
+            ))}
+          </span>
+          <span class="atlas-pop" aria-hidden="true">
+            <span class="map-label atlas-pop-place">{place.name}</span>
+            {place.books.map(({ book, lang: bookLang }) => (
+              <span class="atlas-pop-title" lang={bookLang} dir="auto">{displayTitle(book.title)}</span>
+            ))}
+          </span>
+        </a>
+      ))}
+    </div>
+    </div>
+  </div>
+  <p class="map-label atlas-slide" aria-hidden="true">
+    <span>←</span> {text.slideHint} <span>→</span>
+  </p>
+
+  <div class="atlas-key">
+    <span class="map-label">{text.key.title}</span>
+    <ul>
+      {KEY.map((entry) => (
+        <li>
+          <svg class="map-mark atlas-key-line" viewBox="0 0 36 8" aria-hidden="true" focusable="false">
+            <path class={`atlas-line--${entry.readIn}`} d="M2 4.5c10-1.5 21-1.2 32-.4" />
+          </svg>
+          {entry.label}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <details class="atlas-places">
+  <summary class="atlas-list-title">{text.listTitle}</summary>
+  <ol class="atlas-list">
+    {atlas.places.map((place) => (
+      <li id={`atlas-${place.id}`}>
+        <svg class={`map-mark atlas-list-ring atlas-line--${place.readIn}`} aria-hidden="true" focusable="false">
+          <use href="#map-stop" />
+        </svg>
+        <span class="map-label">{place.name}</span>
+        <ul>
+          {place.books.map(({ book, lang: bookLang }) => (
+            <li>
+              <a href={book.href} target="_blank" rel="nofollow noreferrer" lang={bookLang} dir="auto" data-umami-track-book="true">
+                {displayTitle(book.title)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  </details>
+</section>

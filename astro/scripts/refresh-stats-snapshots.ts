@@ -34,8 +34,11 @@ const STATS_PAGE_FILE = fileURLToPath(new URL("../src/data/site-content/pages/st
 // Written first, then renamed over the snapshot, so the file is never half-written.
 const TEMPORARY_FILE = `${SNAPSHOT_FILE}.tmp`;
 
-// The heatmap shows 53 weeks; older days are left out to keep the bundle small.
+// The heatmap shows 53 weeks; older days, and days with no contributions (the page reads a
+// missing day as none), are left out to keep the bundle small.
 const HEATMAP_DAYS = 53 * 7;
+// The page charts at most 14 languages; the long tail of tiny ones is left out.
+const TOP_LANGUAGES = 30;
 const TOP_REPOS = 6;
 
 /** The "wakatime", "github_commits", … sections of pages/stats.json, which hold the URLs. */
@@ -48,8 +51,7 @@ function check(condition: boolean, what: string): asserts condition {
   }
 }
 
-const isCount = (value: unknown): value is number =>
-  typeof value === "number" && Number.isInteger(value) && value >= 0;
+const isCount = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= 0;
 
 function isNonEmptyArray(value: unknown): value is readonly unknown[] {
   return Array.isArray(value) && value.length > 0;
@@ -95,11 +97,18 @@ async function wakatime(sections: Sections): Promise<object> {
   );
   return {
     languagePayload: {
-      data: items.map((item) => {
-        const { name, percent, color } = toRecord(item);
-        check(typeof name === "string" && Number.isFinite(percent), "WakaTime language");
-        return { name, percent, color: color ?? "" };
-      }),
+      data: items
+        .map((item) => {
+          const { name, percent, color } = toRecord(item);
+          check(
+            typeof name === "string" && typeof percent === "number" && Number.isFinite(percent),
+            "WakaTime language",
+          );
+          return { name, percent, color: color ?? "" };
+        })
+        .filter((item) => item.percent > 0)
+        .sort((a, b) => b.percent - a.percent)
+        .slice(0, TOP_LANGUAGES),
     },
     summaryPayload: { data: { best_day: bestDay, grand_total: total, range } },
   };
@@ -116,10 +125,7 @@ function isContributionDay(day: Record<string, unknown>): day is ContributionDay
 
 async function githubCommits(sections: Sections): Promise<object> {
   const { total, contributions } = toRecord(await fetchJson(endpoint(sections, "github_commits", "contrib_url")));
-  check(
-    isRecord(total) && Object.keys(total).length > 0 && Object.values(total).every(isCount),
-    "contribution totals",
-  );
+  check(isRecord(total) && Object.keys(total).length > 0 && Object.values(total).every(isCount), "contribution totals");
   check(isNonEmptyArray(contributions), "contributions");
   const today = new Date().toISOString().slice(0, 10);
   const cutoff = new Date(Date.now() - HEATMAP_DAYS * 86_400_000).toISOString().slice(0, 10);
@@ -135,8 +141,8 @@ async function githubCommits(sections: Sections): Promise<object> {
   return {
     total,
     contributions: past
-      .filter((day) => day.date >= cutoff || day === best)
-      .map(({ date, count, level }) => ({ date, count, level })),
+      .filter((day) => day.count > 0 && (day.date >= cutoff || day === best))
+      .map(({ date, count }) => ({ date, count })),
   };
 }
 
@@ -180,10 +186,7 @@ async function leetcode(sections: Sections): Promise<object> {
   // The API sleeps when idle and can take most of a minute to wake.
   const solved = toRecord(await fetchJson(`${endpoint(sections, "leetcode", "api_url")}/solved`, 60_000));
   const counts = ["solvedProblem", "easySolved", "mediumSolved", "hardSolved"];
-  check(
-    counts.every((key) => isCount(solved[key])) && Number(solved["solvedProblem"]) > 0,
-    "LeetCode solved",
-  );
+  check(counts.every((key) => isCount(solved[key])) && Number(solved["solvedProblem"]) > 0, "LeetCode solved");
   const { totalSubmissionNum, acSubmissionNum } = solved;
   check(Array.isArray(totalSubmissionNum) && Array.isArray(acSubmissionNum), "LeetCode submissions");
   return {
@@ -238,10 +241,7 @@ async function refresh(): Promise<number> {
       const fresh = { generatedAt: new Date().toISOString(), ...(await SOURCES[name](sections)) };
       // Checked as it will be read back: JSON drops undefined fields.
       const result = schemas[name].safeParse(JSON.parse(JSON.stringify(fresh)));
-      check(
-        result.success,
-        result.error?.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ") ?? "schema",
-      );
+      check(result.success, result.error?.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ") ?? "schema");
       return { name, fresh };
     }),
   );

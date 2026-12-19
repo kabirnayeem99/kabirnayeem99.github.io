@@ -1,9 +1,11 @@
 /**
  * Offline-first service worker. Auto-versioned at build time.
  *
- * Strategy:
- * - Online: network-first for same-origin GET requests (fresh data first).
- * - Offline: serve from cache; navigate requests fall back to /offline.html.
+ * Strategy (same-origin GET only):
+ * - Pages and data: network-first (fresh first); offline, the cached copy or /offline.html.
+ * - /_astro/ (content-hashed): cache-first, they never change under a name.
+ * - /assets/ (stylesheets, fonts, drawings, pictures): stale-while-revalidate, answered from
+ *   the cache at once and refreshed behind it; each build's new worker precaches afresh.
  *
  * Served at /service-worker.js by src/pages/service-worker.js.ts, which compiles this file
  * and declares CACHE_VERSION ahead of it. Type-checked against the worker globals by the
@@ -23,6 +25,7 @@ const PRECACHE_URLS = [
   "/work.html",
   "/project.html",
   "/blog.html",
+  "/reading.html",
   "/ar.html",
   "/ar/stats.html",
   "/ar/work.html",
@@ -39,6 +42,43 @@ const PRECACHE_URLS = [
   "/ur/project.html",
   "/ur/blog.html",
   "/assets/css/styles.css",
+  "/assets/css/home.css",
+  "/assets/css/project.css",
+  "/assets/css/reading.css",
+  "/assets/css/stats.css",
+  "/assets/css/work.css",
+  "/assets/css/blog.css",
+  "/assets/css/not-found.css",
+  // what every page's first screen draws: the two Latin faces, cursors, legend and marks
+  "/assets/fonts/newsreader_latin_normal_200-800.woff2",
+  "/assets/fonts/newsreader_latin_italic_200-800.woff2",
+  "/assets/icons/cursor/arrow.svg",
+  "/assets/icons/cursor/hand.svg",
+  "/assets/icons/skills.svg",
+  "/assets/images/legend.svg",
+  "/assets/images/hand-rule.svg",
+  "/assets/images/flourish.svg",
+  "/assets/images/watermark/index.svg",
+  "/assets/images/watermark/reading.svg",
+  "/assets/images/watermark/work.svg",
+  "/assets/images/watermark/project.svg",
+  "/assets/images/watermark/blog.svg",
+  "/assets/images/watermark/stats.svg",
+  "/assets/images/desk/binder-clip.svg",
+  "/assets/images/desk/books.svg",
+  "/assets/images/desk/compass.svg",
+  "/assets/images/desk/eraser.svg",
+  "/assets/images/desk/fountain-pen.svg",
+  "/assets/images/desk/paper.svg",
+  "/assets/images/desk/pencil.svg",
+  "/assets/images/desk/phone.svg",
+  "/assets/images/desk/reading-glasses.svg",
+  "/assets/images/desk/tea-cup.svg",
+  "/assets/images/desk/typewriter.svg",
+  "/assets/data/book-notes-en.json",
+  "/assets/data/book-notes-bn.json",
+  "/assets/data/book-notes-ar.json",
+  "/assets/data/book-notes-ur.json",
   "/assets/icons/android-chrome-192x192.png",
   "/assets/icons/android-chrome-512x512.png",
   "/assets/icons/apple-touch-icon.png",
@@ -105,14 +145,32 @@ async function networkFirst(request: Request): Promise<Response> {
   }
 }
 
-// Fetch: network-first, same-origin GET only.
+async function cacheFirst(request: Request): Promise<Response> {
+  const cached = await caches.match(request);
+  return cached ?? networkFirst(request);
+}
+
+async function staleWhileRevalidate(request: Request, event: FetchEvent): Promise<Response> {
+  const cached = await caches.match(request);
+  if (!cached) return networkFirst(request);
+  // refresh behind the answer; offline, the cached copy simply stays
+  event.waitUntil(networkFirst(request).then(() => undefined));
+  return cached;
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(networkFirst(request));
+  if (url.pathname.startsWith("/_astro/")) {
+    event.respondWith(cacheFirst(request));
+  } else if (url.pathname.startsWith("/assets/") && !url.pathname.startsWith("/assets/data/")) {
+    event.respondWith(staleWhileRevalidate(request, event));
+  } else {
+    event.respondWith(networkFirst(request));
+  }
 });
 
 export {};

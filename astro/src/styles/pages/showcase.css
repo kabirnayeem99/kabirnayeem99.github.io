@@ -1,14 +1,22 @@
-/* Home "work": one spread of website windows and phones, laid out like a contact sheet.
-   Row one: the wide window with the two phones overlapping beside it, every item standing
-   on one baseline so the captions line up. Row two: two shorter windows, staggered. */
+/* Home "work": one website window is the spread's main picture; beside it two smaller
+   windows lie one over the other, and the two phones stand small in front of its corner.
+   No picture is shown larger than two thirds of its own pixels (960 and 360 wide), so they
+   stay sharp on high-density screens. One grid; items overlap by sharing cells. */
 
 @layer pages {
+  .index-section:has(> .work-showcase) {
+    max-inline-size: 1000px;
+  }
+
+  .index-section:has(> .work-showcase) > p {
+    max-inline-size: var(--measure);
+  }
+
   .work-showcase {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: 40px 28px;
-    margin-block: 44px 36px;
+    grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+    align-items: start;
+    margin-block: 36px 32px;
   }
 
   .showcase-item {
@@ -16,36 +24,36 @@
     margin: 0;
   }
 
-  .showcase-item--window {
-    grid-column: span 6;
-  }
-
   .showcase-item:first-child {
-    grid-column: span 8;
-  }
-
-  /* the two phones share the last four columns and lean into each other */
-  .showcase-item--phone {
-    grid-column: span 2;
-  }
-
-  .showcase-item--phone:nth-child(2) {
-    z-index: 1;
-    margin-inline-end: -22%;
-  }
-
-  .showcase-item--phone:nth-child(3) {
-    margin-inline-start: -22%;
-    margin-block-end: 28px;
+    grid-area: 1 / 1 / 3 / 2;
   }
 
   .showcase-item--window:nth-child(4) {
-    align-self: start;
+    grid-area: 1 / 2;
+    inline-size: min(100% - 36px, 300px);
+    margin-inline-start: 36px;
   }
 
   .showcase-item--window:nth-child(5) {
-    align-self: start;
-    margin-block-start: 56px;
+    z-index: 1;
+    grid-area: 1 / 2;
+    inline-size: min(100% - 100px, 270px);
+    margin-block-start: 118px;
+    margin-inline-start: 100px;
+  }
+
+  .showcase-item--phone {
+    z-index: 2;
+    grid-area: 2 / 2;
+    inline-size: 112px;
+    margin-block-start: -34px;
+    margin-inline-start: -56px;
+  }
+
+  .showcase-item--phone:nth-child(3) {
+    inline-size: 104px;
+    margin-block-start: 6px;
+    margin-inline-start: 74px;
   }
 
   .showcase-window {
@@ -58,22 +66,22 @@
       0 22px 40px -28px color-mix(in srgb, var(--text) 50%, transparent);
   }
 
-  .showcase-bar {
-    display: flex;
-    gap: 5px;
-    padding: 7px 10px;
+  /* the browser's title bar and its three dots, drawn, not marked up */
+  .showcase-window::before {
+    content: "";
+    display: block;
+    block-size: 20px;
     border-block-end: 1px solid var(--hair);
-    background: var(--surface);
+    --dot: radial-gradient(circle, var(--hair-strong) 2.4px, transparent 3px);
+
+    background:
+      var(--dot) 9px 7px / 6px 6px no-repeat,
+      var(--dot) 20px 7px / 6px 6px no-repeat,
+      var(--dot) 31px 7px / 6px 6px no-repeat,
+      var(--surface);
   }
 
-  .showcase-bar i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--hair-strong);
-  }
-
-  .showcase-window img {
+  .work-showcase img {
     display: block;
     width: 100%;
     height: auto;
@@ -96,9 +104,6 @@
   }
 
   .showcase-phone img {
-    display: block;
-    width: 100%;
-    height: auto;
     aspect-ratio: 9 / 18;
     object-fit: cover;
     object-position: top;
@@ -143,33 +148,38 @@
   }
 
   @media (max-width: 760px) {
-    /* a window across, the two phones side by side, then the other windows */
+    /* the main window across, the phones in front of its foot, the two others below */
     .work-showcase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px 0;
     }
 
-    .showcase-item--window,
     .showcase-item:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .showcase-item--window:nth-child(5) {
-      margin-block-start: 0;
+      grid-area: 1 / 1 / 2 / 3;
     }
 
     .showcase-item--phone {
-      grid-column: span 1;
-      padding-inline: 14%;
-    }
-
-    .showcase-item--phone:nth-child(2) {
-      margin-inline-end: -10%;
+      grid-area: 2 / 2;
+      inline-size: 72px;
+      margin-block-start: -96px;
+      margin-inline-start: 8%;
     }
 
     .showcase-item--phone:nth-child(3) {
-      margin-inline-start: -10%;
-      margin-block-end: 20px;
+      inline-size: 68px;
+      margin-block-start: -70px;
+      margin-inline-start: 46%;
+    }
+
+    .showcase-item--window:nth-child(n + 4) {
+      grid-area: 3 / 1;
+      inline-size: auto;
+      margin: 28px 0 0;
+    }
+
+    .showcase-item--window:nth-child(5) {
+      grid-area: 3 / 2;
+      margin-block-start: 52px;
+      margin-inline-start: -14%;
     }
   }
 }

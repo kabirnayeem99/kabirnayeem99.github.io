@@ -1,0 +1,11 @@
+/* Page stylesheet for the home page(s), loaded after styles.css (see index.css). The layer
+ * order repeats the core's so this file also stands on its own. */
+
+@layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
+
+@import "../components/skills.css";
+@import "../components/articles.css";
+@import "../components/inline-logo.css";
+@import "../pages/home.css";
+@import "../pages/lede.css";
+@import "../pages/showcase.css";

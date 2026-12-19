@@ -1,10 +1,16 @@
 ---
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
 import BotanicalSprite from "./BotanicalSprite.astro";
 import HeadSeo from "./HeadSeo.astro";
 import HighlightCard from "./HighlightCard.astro";
+import HomeChapterHead from "./HomeChapterHead.astro";
+import HomeContour from "./HomeContour.astro";
+import IslandInset from "./IslandInset.astro";
+import MapMarks from "./MapMarks.astro";
 import Icon from "./Icon.astro";
 import PageFooter from "./PageFooter.astro";
 import SiteSidebar from "./SiteSidebar.astro";
@@ -80,7 +86,7 @@ const alternateLinks = [
 const ogLocaleAlternates = buildOgLocaleAlternates(lang);
 const menuId = `language-menu-index-${lang}`;
 const uiLabels = content.site.locale.labels;
-const pageAssets = buildPageAssetHrefs(currentRoute);
+const pageAssets = buildPageAssetHrefs(currentRoute, "home");
 const goodreadsScriptSource = (() => {
   try {
     const parsed = new URL(content.statsCompact.goodreads.scriptSrc);
@@ -217,8 +223,44 @@ const viewAllStatsAction: IndexAction = {
 };
 
 
+// The island paragraph opens the page: its sentences up to the marked island are set large,
+// the rest at reading size. Split after the first sentence end that follows </mark>.
+const LEDE_PARAGRAPH = 1;
+function splitLede(html: string): { readonly lede: string; readonly rest: string } {
+  const from = Math.max(0, html.indexOf("</mark>"));
+  const end = /[.।۔](?=\s)/.exec(html.slice(from));
+  if (end === null) return { lede: html, rest: "" };
+  const cut = from + end.index + 1;
+  return { lede: html.slice(0, cut), rest: html.slice(cut).trim() };
+}
+
 const visibleSections = content.sections.filter((section) => section.tags.length === 0);
 const [leadSection, ...remainingSections] = visibleSections;
+
+// "These days": each note with its print beside it. English labels its lines; the other
+// languages pair their paragraphs with the pictures in order.
+interface NowLine {
+  readonly label?: string;
+  readonly html: string;
+  readonly image?: (typeof visibleSections)[number]["images"][number];
+}
+const nowItems: readonly NowLine[] = (() => {
+  if (leadSection === undefined) return [];
+  if (leadSection.items.length > 0) return leadSection.items;
+  const { paragraphs, images } = leadSection;
+  if (images.length === 0 || images.length !== paragraphs.length) return [];
+  return paragraphs.map((html, index) => {
+    const image = images[index];
+    return image === undefined ? { html } : { html, image };
+  });
+})();
+
+// A window shot may have a 480-wide copy beside it (name-480.webp); the small windows, and
+// phones at low density, take that one instead of the full shot.
+function halfSizeSrc(src: string): string | undefined {
+  const half = src.replace(/\.webp$/, "-480.webp");
+  return half !== src && existsSync(resolve(process.cwd(), "public", half)) ? half : undefined;
+}
 
 /** The showcase link's name: its visible captions (for voice control), then where it goes. */
 function showcaseLabel(section: (typeof visibleSections)[number]): string {
@@ -272,6 +314,7 @@ function buildSectionClassName(
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
@@ -285,6 +328,7 @@ function buildSectionClassName(
     data-goodreads-script-src={goodreadsScriptSource}
   >
     <BotanicalSprite />
+    <MapMarks marks={["stop"]} />
     <a class={PAGE_LAYOUT.skipLinkClass} href={`#${PAGE_LAYOUT.mainContentId}`}>
       {uiLabels.skipToMain}
     </a>
@@ -297,26 +341,42 @@ function buildSectionClassName(
         isHome
       />
 
-      <main id={PAGE_LAYOUT.mainContentId}>
-        <section class="about-section intro-stage">
-          <div class="summary-card summary-card--about">
-            {content.summaryCard.map((paragraph) => <p set:html={paragraph} />)}
+      <main id={PAGE_LAYOUT.mainContentId} class="home-book">
+        <section class="chapter chapter--island frame-wide">
+          <div class="island-stage">
+            <div class="summary-card summary-card--about">
+              {content.summaryCard.map((paragraph, index) => {
+                if (index !== LEDE_PARAGRAPH) return <p set:html={paragraph} />;
+                const { lede, rest } = splitLede(paragraph);
+                return (
+                  <Fragment>
+                    <p class="intro-lede headline" set:html={lede} />
+                    {rest.length > 0 ? <p set:html={rest} /> : null}
+                  </Fragment>
+                );
+              })}
+            </div>
+            <IslandInset
+              placeName={content.islandInset.name}
+              latitude={content.islandInset.latitude}
+              longitude={content.islandInset.longitude}
+            />
           </div>
         </section>
 
         {
           leadSection ? (
+            <Fragment>
+            <HomeContour seed={3} />
             <section class={buildSectionClassName(leadSection, "lead")}>
-              <div class="section-head">
-                <h2 class="section-title">{leadSection.title}</h2>
-              </div>
-              {leadSection.items.length > 0 ? (
+              <HomeChapterHead title={leadSection.title} seed={21} />
+              {nowItems.length > 0 ? (
                 <div class="now-note">
                   <span class="margin-note" aria-hidden="true">{marginDate}</span>
                   <ul class="now-list">
-                    {leadSection.items.map((item) => (
+                    {nowItems.map((item) => (
                       <li class="now-item">
-                        <span class="now-label">{item.label}</span>
+                        {item.label === undefined ? null : <span class="now-label">{item.label}</span>}
                         <p set:html={item.html} />
                         {item.image ? (
                           <figure class="print now-thumb">
@@ -337,22 +397,6 @@ function buildSectionClassName(
               ) : (
               <div class="entry">
                 <span class="margin-note" aria-hidden="true">{marginDate}</span>
-                {leadSection.images.length > 0 ? (
-                  <div class="now-prints">
-                    {leadSection.images.map((image) => (
-                      <figure class={image.width > image.height * 1.3 ? "print now-print now-print--wide" : "print now-print"}>
-                        <img
-                          src={assetHref(currentRoute, image.src)}
-                          alt={image.alt}
-                          width={image.width}
-                          height={image.height}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </figure>
-                    ))}
-                  </div>
-                ) : null}
                 {leadSection.paragraphs.map((paragraph) => (
                   <p set:html={paragraph} />
                 ))}
@@ -383,13 +427,13 @@ function buildSectionClassName(
                 </div>
               ) : null}
             </section>
+            </Fragment>
           ) : null
         }
 
+        <HomeContour seed={8} />
         <section class="index-section index-section--books books-shelf-section" data-umami-track-view="books">
-          <div class="section-head">
-            <h2 class="section-title">{content.statsCompact.goodreads.title}</h2>
-          </div>
+          <HomeChapterHead title={content.statsCompact.goodreads.title} seed={34} />
           <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
           <div
             class="goodreads-widget"
@@ -405,7 +449,6 @@ function buildSectionClassName(
                     {lastReadShelfBook.readDate}
                   </span>
                   <a
-                    title={lastReadShelfBook.title}
                     rel="nofollow noreferrer"
                     href={lastReadShelfBook.href}
                     target="_blank"
@@ -429,7 +472,6 @@ function buildSectionClassName(
                       <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span>
                     ) : null}
                     <a
-                      title={book.title}
                       rel="nofollow noreferrer"
                       href={book.href}
                       target="_blank"
@@ -465,11 +507,11 @@ function buildSectionClassName(
         </section>
 
         {
-          remainingSections.map((section) => (
+          remainingSections.map((section, index) => (
+            <Fragment>
+            <HomeContour seed={14 + index * 5} />
             <section class={buildSectionClassName(section)}>
-              <div class="section-head">
-                <h2 class="section-title">{section.title}</h2>
-              </div>
+              <HomeChapterHead title={section.title} seed={55 + index * 7} />
               {section.paragraphs.map((paragraph) => (
                 <p set:html={paragraph} />
               ))}
@@ -481,14 +523,16 @@ function buildSectionClassName(
                   data-nav-page-id="project"
                   data-nav-source="work-showcase"
                 >
-                  {section.images.map((image) => {
+                  {section.images.map((image, imageIndex) => {
                     const isPhone = image.height > image.width;
+                    const half = isPhone ? undefined : halfSizeSrc(image.src);
                     return (
                       <figure class={isPhone ? "showcase-item showcase-item--phone" : "showcase-item showcase-item--window"}>
                         <div class={isPhone ? "showcase-phone" : "showcase-window"}>
-                          {isPhone ? null : <span class="showcase-bar" aria-hidden="true"><i /><i /><i /></span>}
                           <img
                             src={assetHref(currentRoute, image.src)}
+                            srcset={half === undefined ? undefined : `${assetHref(currentRoute, half)} 480w, ${assetHref(currentRoute, image.src)} ${image.width}w`}
+                            sizes={half === undefined ? undefined : imageIndex === 0 ? "(max-width: 760px) 100vw, 620px" : "(max-width: 760px) 50vw, 300px"}
                             alt={image.alt}
                             width={image.width}
                             height={image.height}
@@ -563,12 +607,15 @@ function buildSectionClassName(
                 </div>
               ) : null}
             </section>
+            </Fragment>
           ))
         }
 
 
         {
           lang !== "en" ? (
+            <Fragment>
+            <HomeContour seed={41} />
             <SkillStickers lang={lang} title={content.statsCompact.wakatime.title}>
               <div class="section-actions">
                 {(() => {
@@ -582,6 +629,7 @@ function buildSectionClassName(
                 })()}
               </div>
             </SkillStickers>
+            </Fragment>
           ) : null
         }
       </main>

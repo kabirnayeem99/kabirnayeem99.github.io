@@ -52,6 +52,22 @@ export interface ShelfText {
   readonly countOther: string;
 }
 
+interface ReadingReview {
+  readonly quote: string;
+  /** The book's cover file name in the Goodreads snapshot. */
+  readonly book: string;
+}
+
+export interface AtlasText {
+  readonly title: string;
+  readonly intro?: string;
+  readonly insetLabel: string;
+  readonly homeLabel: string;
+  readonly listTitle: string;
+  readonly slideHint: string;
+  readonly key: { readonly title: string; readonly bn: string; readonly en: string; readonly urAr: string };
+}
+
 export interface ReadingPageContent {
   readonly lang: Lang;
   readonly site: SiteData & { readonly locale: LocaleInfo };
@@ -64,6 +80,8 @@ export interface ReadingPageContent {
   readonly languages: { readonly title: string; readonly intro?: string; readonly items: readonly ReadingLanguage[] };
   readonly notes: { readonly title: string; readonly items: readonly ReadingNote[] };
   readonly shelf: ShelfText;
+  readonly reviews: { readonly label: string; readonly items: readonly ReadingReview[] };
+  readonly atlas: AtlasText;
   readonly footerHtml: string;
 }
 
@@ -75,7 +93,7 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
   const indexRoutes = asRecord(routes["index"], "root.routes.index");
 
   const locale = readSiteContentFile("pages/reading.json", readingPageSchema).locales.en;
-  const { meta, header, now, languages, notes, shelf } = locale;
+  const { meta, header, now, languages, notes, shelf, reviews, atlas } = locale;
 
   return {
     lang,
@@ -102,6 +120,16 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
       undatedLabel: shelf.undated_label,
       countOne: shelf.count_one,
       countOther: shelf.count_other,
+    },
+    reviews,
+    atlas: {
+      title: atlas.title,
+      ...(atlas.intro === undefined ? {} : { intro: atlas.intro }),
+      insetLabel: atlas.inset_label,
+      homeLabel: atlas.home_label,
+      listTitle: atlas.list_title,
+      slideHint: atlas.slide_hint,
+      key: { title: atlas.key.title, bn: atlas.key.bn, en: atlas.key.en, urAr: atlas.key.ur_ar },
     },
     footerHtml: locale.footer_html,
   };

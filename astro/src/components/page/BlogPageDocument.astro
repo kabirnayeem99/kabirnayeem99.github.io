@@ -46,7 +46,7 @@ const schemaGraphJson = buildSchemaGraphJson({
 const alternateLinks = buildAlternateLinks(content.site.baseUrl, content.pageRoutes);
 
 const homeHref = routeHref(content.route, content.homeRoute);
-const pageAssets = buildPageAssetHrefs(content.route);
+const pageAssets = buildPageAssetHrefs(content.route, "blog");
 const ogLocaleAlternates = buildOgLocaleAlternates(lang);
 const uiLabels = content.site.locale.labels;
 ---
@@ -71,6 +71,7 @@ const uiLabels = content.site.locale.labels;
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}

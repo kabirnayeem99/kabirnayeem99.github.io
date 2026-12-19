@@ -1,0 +1,28 @@
+/* --chart-* / --lc-*: colour only where it tells things apart (language bars and donuts,
+   LeetCode difficulty), in muted inks that sit on paper. Each theme's set passes the
+   dataviz validator in this order (3:1 on the page, neighbours CVD-safe); text labels
+   accompany every colour. Magnitude (heatmap, yearly bars) stays ink. chart-ink.ts hands
+   them out in order. */
+
+@layer tokens {
+  :root {
+    --chart-1: #5585bf;
+    --chart-2: #a47829;
+    --chart-3: #229882;
+    --chart-4: #823e21;
+    --chart-5: #9068a6;
+    --chart-6: #737923;
+    --lc-easy: var(--chart-3);
+    --lc-medium: var(--chart-2);
+    --lc-hard: var(--chart-4);
+  }
+
+  html[data-theme="dark"] {
+    --chart-1: #306da4;
+    --chart-2: #ac8637;
+    --chart-3: #41b098;
+    --chart-4: #994f42;
+    --chart-5: #a878b7;
+    --chart-6: #838d3e;
+  }
+}

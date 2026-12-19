@@ -5,7 +5,7 @@ import { navigationLabelsSchema, navigationSchema, routesSchema } from "./conten
 import { ALL_PAGE_IDS, LANGS, type AnyPageId, type Lang } from "./locale-config";
 import { routeHref } from "./work-project-content";
 
-export type PageId = AnyPageId;
+type PageId = AnyPageId;
 
 const navigation = navigationSchema.parse(navigationJson);
 const navigationLabels = navigationLabelsSchema.parse(navigationLabelsJson);

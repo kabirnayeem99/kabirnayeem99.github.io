@@ -1,3 +1,4 @@
+import { statsLabel } from "./stats-labels";
 import { isRecord, toArray, toRecord, hasText } from "./guards";
 import { personPortfolioSnapshots } from "./stats-snapshots";
 import { liveStatus, refreshFailedStatus, savedStatus, unavailableStatus, type SavedFigures } from "./stats-status";
@@ -37,7 +38,8 @@ function toSafeNumber(value: unknown): number {
   return isFinite(num) ? num : 0;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/** Draws the LeetCode figures; stats-page.ts calls it as the widget nears the screen. */
+export function mountLeetcodeStats(): void {
   const widget = document.querySelector<HTMLElement>("[data-leetcode-widget]");
   if (!(widget instanceof HTMLElement)) {
     return;
@@ -101,8 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     acceptanceRate: computeAcceptanceRate(payload.solved),
   });
 
-  const formatNumber = (n: number): string =>
-    n > 0 ? n.toLocaleString("en-US") : "n/a";
+  const formatNumber = (n: number): string => (n > 0 ? n.toLocaleString("en-US") : "n/a");
 
   const summaryCard = (label: string, value: string, modifier?: string): HTMLDivElement => {
     const card = document.createElement("div");
@@ -126,12 +127,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     summaryEl.innerHTML = "";
-    summaryEl.appendChild(summaryCard("Solved", formatNumber(stats.totalSolved)));
-    summaryEl.appendChild(summaryCard("Easy", formatNumber(stats.easySolved), "easy"));
-    summaryEl.appendChild(summaryCard("Medium", formatNumber(stats.mediumSolved), "medium"));
-    summaryEl.appendChild(summaryCard("Hard", formatNumber(stats.hardSolved), "hard"));
+    summaryEl.appendChild(summaryCard(statsLabel("solved", "Solved"), formatNumber(stats.totalSolved)));
+    summaryEl.appendChild(summaryCard(statsLabel("easy", "Easy"), formatNumber(stats.easySolved), "easy"));
+    summaryEl.appendChild(summaryCard(statsLabel("medium", "Medium"), formatNumber(stats.mediumSolved), "medium"));
+    summaryEl.appendChild(summaryCard(statsLabel("hard", "Hard"), formatNumber(stats.hardSolved), "hard"));
     if (stats.acceptanceRate > 0) {
-      summaryEl.appendChild(summaryCard("Acceptance", `${stats.acceptanceRate}%`));
+      summaryEl.appendChild(summaryCard(statsLabel("acceptance", "Acceptance"), `${stats.acceptanceRate}%`));
     }
   };
 
@@ -155,9 +156,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const segments: readonly { readonly count: number; readonly cls: string; readonly label: string }[] = [
-      { count: stats.easySolved, cls: "easy", label: "Easy" },
-      { count: stats.mediumSolved, cls: "medium", label: "Medium" },
-      { count: stats.hardSolved, cls: "hard", label: "Hard" },
+      { count: stats.easySolved, cls: "easy", label: statsLabel("easy", "Easy") },
+      { count: stats.mediumSolved, cls: "medium", label: statsLabel("medium", "Medium") },
+      { count: stats.hardSolved, cls: "hard", label: statsLabel("hard", "Hard") },
     ];
 
     segments.forEach(({ count, cls }) => {
@@ -247,10 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const writeCache = (payload: LeetCodePayload): void => {
     try {
-      window.localStorage.setItem(
-        cacheKey,
-        JSON.stringify({ cachedAt: Date.now(), payload }),
-      );
+      window.localStorage.setItem(cacheKey, JSON.stringify({ cachedAt: Date.now(), payload }));
     } catch {
       // localStorage may be unavailable or quota-limited.
     }
@@ -276,10 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderCacheEntry = (entry: LeetCodeCacheEntry): boolean => {
     try {
-      render(
-        entry.payload,
-        savedStatus("LeetCode", { kind: "cache", savedAt: entry.cachedAt }),
-      );
+      render(entry.payload, savedStatus("LeetCode", { kind: "cache", savedAt: entry.cachedAt }));
       return true;
     } catch {
       return false;
@@ -320,4 +315,4 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       setStatus(unavailableStatus("LeetCode"), true);
     });
-});
+}

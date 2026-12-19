@@ -1,59 +1,29 @@
 @layer components {
-  /* social links: icon + word */
-  .social-chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    margin-block: 24px 0;
-  }
-
+  /* the contact links (SiteSidebar.astro): a mark, and its name from tablets down */
   .social-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: color var(--dur-fast) ease;
-    color: var(--soft);
-  }
-
-  .social-chip:hover,
-  .social-chip:focus-visible {
-    color: var(--text);
-  }
-
-  .social-chip:hover {
-    color: var(--accent);
-  }
-
-  /* in this layer so they win over the chip's own box rules above */
-  /* contacts sit one step below the pages: smaller, quieter, same icon column */
-  .sidebar-links .social-chip {
-    display: inline-flex;
-    align-items: center;
     gap: 12px;
-    min-height: 30px;
-    padding: 0;
-    border: 0;
+    min-inline-size: 34px;
+    min-block-size: 30px;
     font-size: 0.9rem;
     color: var(--muted);
+    text-decoration: none;
   }
 
-  .sidebar-links .social-chip .icon {
+  .social-chip .icon {
     width: 1.05rem;
     height: 1.05rem;
-    color: var(--muted);
     opacity: 0.6;
     transition: opacity var(--dur-fast) ease;
   }
 
-  .sidebar-links .social-chip:is(:hover, :focus-visible) .icon {
-    color: inherit;
+  .social-chip:is(:hover, :focus-visible) .icon {
     opacity: 1;
   }
 
   @media (max-width: 1000px) {
-    .sidebar-links .social-chip {
+    .social-chip {
       gap: 8px;
     }
   }

@@ -1,0 +1,9 @@
+/* Page stylesheet for the project page(s), loaded after styles.css (see index.css). The layer
+ * order repeats the core's so this file also stands on its own. */
+
+@layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
+
+@import "../components/skills.css";
+@import "../components/code-slip.css";
+@import "../pages/journal.css";
+@import "../pages/project-route.css";

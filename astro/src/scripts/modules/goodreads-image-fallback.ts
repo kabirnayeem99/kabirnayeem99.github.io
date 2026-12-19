@@ -8,9 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const statusEl = document.querySelector<HTMLElement>("[data-goodreads-status]");
 
-  const hasRenderedBooks = (): boolean => (
-    widget.querySelectorAll(".gr_grid_book_container img").length > 0
-  );
+  const hasRenderedBooks = (): boolean => widget.querySelectorAll(".gr_grid_book_container img").length > 0;
 
   const setStatus = (message: string, isError: boolean): void => {
     if (!(statusEl instanceof HTMLElement)) {
@@ -72,9 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const link = image.closest("a");
     const linkTitle = link?.getAttribute("title")?.trim();
     const fallbackAlt =
-      typeof linkTitle === "string" && linkTitle.length > 0
-        ? `Book cover for ${linkTitle}`
-        : "Goodreads book cover";
+      typeof linkTitle === "string" && linkTitle.length > 0 ? `Book cover for ${linkTitle}` : "Goodreads book cover";
     image.setAttribute("alt", fallbackAlt);
   };
 
@@ -115,9 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    const queue = decodedQueue.filter(
-      (entry): entry is string => typeof entry === "string" && entry.length > 0,
-    );
+    const queue = decodedQueue.filter((entry): entry is string => typeof entry === "string" && entry.length > 0);
     if (queue.length === 0) {
       return false;
     }

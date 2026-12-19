@@ -1,49 +1,34 @@
 @layer chrome {
-  /* inner pages: close + title */
-  .page-header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .page-closebar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-  }
-
+  /* inner pages: the title, a little larger than a section title, close above the content */
   .site-title--page {
-    font-size: 2.2rem;
     font-style: italic;
   }
 
+  /* under the masthead; wide screens put it on a pencil line across the frame, like the
+     title strip of a map sheet */
   .page-heading {
-    margin-block-end: 64px;
+    margin-block-end: 18px;
   }
 
-  .page-heading .site-title--page {
-    font-size: 2.4rem;
-  }
-
-  @media (max-width: 1000px) {
+  @media (min-width: 1001px) {
     .page-heading {
-      margin-block-end: 48px;
+      margin-block-end: 24px;
+      padding-block-end: 10px;
+      background: var(--pencil-rule) left bottom / 600px 6px repeat-x;
     }
+  }
+}
 
-    .page-heading .site-title--page {
-      font-size: 1.9rem;
-    }
+/* in this layer to win over .display-l (components) */
+@layer pages {
+  .site-title--page.display-l {
+    font-size: 2.6rem;
+    line-height: 1.1;
   }
 
   @media (max-width: 760px) {
-    .site-title--page {
-      font-size: 1.8rem;
-    }
-
-    .page-heading {
-      margin-block-end: 28px;
+    .site-title--page.display-l {
+      font-size: 2.2rem;
     }
   }
 }

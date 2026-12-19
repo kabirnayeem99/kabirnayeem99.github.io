@@ -1,9 +1,19 @@
 {
-  "always": ["166997-stoner.webp", "53003404-pather-panchali-1.webp", "211108503-book.webp"],
+  "always": [
+    "211108503-book.webp",
+    "166997-stoner.webp",
+    "53003404-pather-panchali-1.webp",
+    "440516-a-child-from-the-village-middle-east-literature-in-translati.webp",
+    "14316-black-swan-green.webp",
+    "38926465-the-body.webp",
+    "36911680-the-saturday-night-ghost-club.webp"
+  ],
   "books": [
     "166997-stoner.webp",
     "29044-the-secret-history.webp",
     "14316-black-swan-green.webp",
+    "38926465-the-body.webp",
+    "36911680-the-saturday-night-ghost-club.webp",
     "18386-the-death-of-ivan-ilych.webp",
     "890-of-mice-and-men.webp",
     "5976496-the-sun-also-rises.webp",
@@ -25,11 +35,7 @@
     "17402541-book.webp",
     "6422836-book.webp",
     "14759169-book.webp",
-    "37911133-book.webp",
-    "413294-the-post-office.webp",
-    "13422478-book.webp",
     "17252241-book.webp",
-    "2381078-pather-dabi-the-right-of-way.webp",
     "4099-the-pragmatic-programmer-from-journeyman-to-master.webp"
   ]
 }

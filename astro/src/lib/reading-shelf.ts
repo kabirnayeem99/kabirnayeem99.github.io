@@ -6,7 +6,7 @@ import type { ShelfText } from "./reading-content.ts";
 // Undated books at the top of the snapshot are the ones the snapshot script has just picked
 // up without a date, so they get their own group; any other undated book goes in a last one.
 
-const NUMBER_LOCALE: Readonly<Record<Lang, string>> = {
+export const NUMBER_LOCALE: Readonly<Record<Lang, string>> = {
   en: "en-GB",
   bn: "bn-BD",
   ar: "ar-u-ca-gregory",

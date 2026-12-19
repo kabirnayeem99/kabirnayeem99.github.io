@@ -1,0 +1,38 @@
+/* HandRule.astro: a divider drawn by hand, its strokes drawing in (data-draw in motion.css).
+   Used by the work and blog pages, so it rides in their bundles, not in the core. */
+
+@layer components {
+  .hand-rule {
+    position: relative;
+    block-size: 30px;
+    color: var(--map-ink);
+    opacity: 0.8;
+  }
+
+  .hand-rule svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* the whorl keeps its shape: a small square drawing at one end, not stretched */
+  .hand-rule .hand-rule-whorl {
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-start: 18%;
+    inline-size: 24px;
+    block-size: 24px;
+    stroke-width: 0.9;
+  }
+
+  .hand-rule .hand-rule-whorl--end {
+    inset-inline-start: auto;
+    inset-inline-end: 12%;
+  }
+}

@@ -1,65 +1,58 @@
 ---
-import { hasText } from "../../scripts/modules/guards";
-import { assetHref, type CardImage, type ContentCard, type PictureCredit } from "../../lib/work-project-content";
+import { yearSpan } from "../../lib/chapter";
+import type { Lang } from "../../lib/locale-config";
+import { assetHref, type ContentCard, type PictureCredit } from "../../lib/work-project-content";
 import HandArrow from "./HandArrow.astro";
 import JournalEntry from "./JournalEntry.astro";
 
 interface Props {
+  readonly lang: Lang;
   readonly sectionTitle: string;
   readonly entries: readonly ContentCard[];
-  readonly heroImages: readonly CardImage[];
   readonly tagsLabel: string;
   readonly projectsLink: { readonly href: string; readonly label: string };
   readonly creditsTitle: string;
   readonly pictureCredits: readonly PictureCredit[];
 }
 
-const { sectionTitle, entries, heroImages, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
+const { lang, sectionTitle, entries, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
   Astro.props;
 const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
 const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
 ---
 
-<section class="page-intro work-intro">
-  <p class="work-projects-link">
-    <a class="action-chip" href={projectsLink.href} data-nav-page-id="project">
-      <span>{projectsLink.label}</span>
-      <span class="action-chip-arrow" aria-hidden="true"></span>
-    </a>
-  </p>
-  {
-    heroImages.length > 0 ? (
-      <div class="postcards">
-        {heroImages.map((image, index) => (
-          <figure class="print postcard" style={`--ar:${(image.width / image.height).toFixed(3)}`}>
-            <img
-              src={assetHref(currentRoute, image.src)}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-            />
-            {hasText(image.caption) ? <figcaption>{image.caption}</figcaption> : null}
-          </figure>
-        ))}
-      </div>
-    ) : null
-  }
-</section>
-<section>
-  <div class="section-head">
+<section class="work-journal">
+  <div class="section-head" data-reveal>
     <h2 class="section-title">{sectionTitle}</h2>
     <HandArrow variant="curl" class="hand-arrow--title" />
   </div>
-  <ol class="journal">
-    {entries.map((entry) => <JournalEntry entry={entry} tagsLabel={tagsLabel} />)}
+  <ol class="journal journal--work">
+    {
+      entries.map((entry, index) => (
+        <JournalEntry
+          entry={entry}
+          tagsLabel={tagsLabel}
+          numeral={yearSpan(entry.meta, lang) ?? entry.meta}
+          contourSeed={index > 0 ? 11 + index * 7 : undefined}
+          reveal
+        />
+      ))
+    }
   </ol>
   <p class="work-projects-link work-projects-link--after">
     <a class="action-chip" href={projectsLink.href} data-nav-page-id="project">
       <span>{projectsLink.label}</span>
       <span class="action-chip-arrow" aria-hidden="true"></span>
     </a>
+    <img
+      class="desk-thing desk-pencil"
+      src={assetHref(currentRoute, "assets/images/desk/pencil.svg")}
+      alt=""
+      width="96"
+      height="96"
+      loading="lazy"
+      decoding="async"
+    />
   </p>
 </section>
 {

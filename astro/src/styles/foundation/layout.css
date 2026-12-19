@@ -1,27 +1,63 @@
-/* Page grid: a sticky left margin (the sidebar) beside one column of content. Below
-   1000px the margin folds into a compact block on top. */
+/* The page frame, shared by every page: a frame up to --frame (1100px) wide, one column.
+ * The map legend (SiteSidebar.astro, #top) runs across its top as a one-row masthead on
+ * wide screens, the page title (.page-heading) under it, then main and the footer. Once the
+ * masthead has scrolled away it folds into a small compass button (sidebar.css).
+ * Phones and tablets (1000px and under): the reading measure, the legend a compact block.
+ *
+ * Inside main, every direct child keeps the reading measure by default, set against the
+ * start edge so the far side stays free for things placed in the margin. To go wider, add:
+ *   .frame-wide       the whole frame (up to --frame)
+ *   .frame-bleed      out to both edges of the window
+ *   .frame-bleed-end  from the start edge of the frame out to the far edge of the window
+ *                     (a plate running off the page)
+ * These work on direct children of main (or anything already as wide as the frame).
+ *
+ * Custom properties, readable anywhere inside .site:
+ *   --measure        reading measure for text (tokens.css)
+ *   --frame          the frame's widest width
+ *   --frame-gutter   the distance from the frame's edge to the window's edge; for a
+ *                    hand-made bleed: margin-inline-end: calc(-1 * var(--frame-gutter))
+ */
 
 @layer layout {
   .site {
+    --frame: 1100px;
+    --frame-gutter: max(var(--gap), (100vw - var(--frame)) / 2);
+
     position: relative;
+    box-sizing: content-box;
+    max-width: var(--frame);
     margin-inline: auto;
-    padding: 72px var(--gap) 64px;
-    --sidebar: 200px;
-    --sidebar-gap: 80px;
+    padding: 40px var(--gap) 64px;
     display: grid;
-    grid-template-columns: var(--sidebar) minmax(0, var(--measure));
-    column-gap: var(--sidebar-gap);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    max-width: calc(var(--sidebar) + var(--sidebar-gap) + var(--measure) + var(--gap) * 2);
+  }
+
+  /* while the legend is open as a popover (out of the page), this holds its place at the
+     height masthead.ts measured, so nothing below it moves */
+  .site:has(> #top:popover-open)::before {
+    content: "";
+    block-size: var(--masthead-h);
+    margin-block-end: 20px;
+  }
+
+  /* inside main, text blocks keep the measure unless they opt wider (see the top) */
+  main > * {
+    max-inline-size: var(--measure);
   }
 
   main {
     position: relative;
   }
 
+  /* home has no title: the page starts a section's space under the masthead */
+  .site-sidebar + main {
+    margin-block-start: calc(var(--space) - 20px);
+  }
+
   main > section,
   .index-section,
-  .project-group,
   .stats-report-section {
     position: relative;
     margin-block-start: var(--space);
@@ -31,20 +67,33 @@
     margin-block-start: 0;
   }
 
-  .site > * {
-    grid-column: 2;
+  .frame-wide,
+  .frame-bleed,
+  .frame-bleed-end {
+    max-inline-size: none;
   }
 
-  .site > .site-sidebar {
-    grid-column: 1;
-    grid-row: 1 / span 40;
+  .frame-bleed {
+    margin-inline: calc(-1 * var(--frame-gutter));
+  }
+
+  .frame-bleed-end {
+    margin-inline-end: calc(-1 * var(--frame-gutter));
   }
 
   @media (max-width: 1000px) {
     .site {
+      --frame-gutter: max(var(--gap), (100vw - var(--measure)) / 2);
+
       display: block;
+      box-sizing: border-box;
       max-width: calc(var(--measure) + var(--gap) * 2);
       padding-block-start: 32px;
+    }
+
+    /* here the margins meet and collapse */
+    .site-sidebar + main {
+      margin-block-start: var(--space);
     }
   }
 }

@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const guardedImages = document.querySelectorAll<HTMLImageElement>(
-    'img[data-hide-section-on-error="true"]',
-  );
+  const guardedImages = document.querySelectorAll<HTMLImageElement>('img[data-hide-section-on-error="true"]');
 
   const hideContainerSection = (image: HTMLImageElement): void => {
     const section = image.closest("section");

@@ -106,6 +106,12 @@ interface RouteTable {
   readonly reading: Readonly<Record<Lang, string>>;
 }
 
+interface IslandInsetText {
+  readonly name: string;
+  readonly latitude: string;
+  readonly longitude: string;
+}
+
 export interface IndexPageContent {
   readonly lang: Lang;
   readonly site: IndexSiteData;
@@ -114,6 +120,9 @@ export interface IndexPageContent {
   readonly navigationLabels: Readonly<Record<PageId, string>>;
   readonly meta: MetaText;
   readonly header: HeaderText;
+  readonly islandInset: IslandInsetText;
+  /** The footer's colophon line, on every page. */
+  readonly colophon: string;
   readonly summaryCard: readonly string[];
   readonly sections: readonly IndexSection[];
   readonly topActions: readonly IndexAction[];
@@ -365,6 +374,7 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
   const indexLocale = asRecord(indexLocalesRaw[lang], `root.pages.index.locales.${lang}`);
   const indexMeta = asRecord(indexLocale["meta"], `root.pages.index.locales.${lang}.meta`);
   const indexHeader = asRecord(indexLocale["header"], `root.pages.index.locales.${lang}.header`);
+  const indexIsland = asRecord(indexLocale["island_inset"], `root.pages.index.locales.${lang}.island_inset`);
 
   const statsPageRaw = asRecord(pagesRaw["stats"], "root.pages.stats");
   const statsLocalesRaw = asRecord(statsPageRaw["locales"], "root.pages.stats.locales");
@@ -433,6 +443,12 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
       siteTitle: readString(indexHeader, "site_title", `root.pages.index.locales.${lang}.header`),
       tagline: readString(indexHeader, "tagline", `root.pages.index.locales.${lang}.header`),
     },
+    islandInset: {
+      name: readString(indexIsland, "name", `root.pages.index.locales.${lang}.island_inset`),
+      latitude: readString(indexIsland, "latitude", `root.pages.index.locales.${lang}.island_inset`),
+      longitude: readString(indexIsland, "longitude", `root.pages.index.locales.${lang}.island_inset`),
+    },
+    colophon: readString(indexLocale, "colophon", `root.pages.index.locales.${lang}`),
     summaryCard: readStringArray(indexLocale, "summary_card", `root.pages.index.locales.${lang}`),
     sections: readIndexSections(indexLocale, `root.pages.index.locales.${lang}`),
     topActions: readActions(indexLocale, "top_actions", `root.pages.index.locales.${lang}`),

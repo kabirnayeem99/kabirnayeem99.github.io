@@ -1,0 +1,13 @@
+/* Page stylesheet for the stats page(s), loaded after styles.css (see index.css). The layer
+ * order repeats the core's so this file also stands on its own. */
+
+@layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
+
+@import "../widgets/chart-tokens.css";
+@import "../widgets/stats.css";
+@import "../widgets/stats-desk.css";
+@import "../widgets/language-chart.css";
+@import "../widgets/github-heatmap.css";
+@import "../widgets/github-yearly.css";
+@import "../widgets/github-repos.css";
+@import "../widgets/leetcode.css";

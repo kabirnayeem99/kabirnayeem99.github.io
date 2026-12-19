@@ -1,0 +1,117 @@
+/* Redesign base: display type, chapter heads, contour dividers and the pencil map marks
+   (MapMarks.astro holds the <symbol>s). Pages build on these; keep page specifics in their
+   own files. Nothing here moves. */
+
+@layer components {
+  .display-l {
+    margin: 0;
+    font-size: var(--display-l);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .headline {
+    margin: 0;
+    font-size: var(--headline);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* scripts with no light cut and tall marks: no negative tracking, looser lines */
+  html:not(:lang(en)) .display-l,
+  html:not(:lang(en)) .headline {
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  /* chapter head: the title set large; .chapter-numeral is for big years (work, projects) */
+  .chapter-head {
+    display: flex;
+    gap: 0.4em 20px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-block-end: 28px;
+  }
+
+  .chapter-numeral {
+    font-size: var(--display-l);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--map-ink);
+    font-variant-numeric: lining-nums;
+  }
+
+  /* the same size as .section-title, so chapters read like the site's other sections */
+  .chapter-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  html:not(:lang(en)) .chapter-title {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  /* contour divider: three uneven rings, as on a hiking map, in place of a straight rule */
+  .contour-rule {
+    display: block;
+    inline-size: 100%;
+    block-size: 22px;
+    margin-block: 28px;
+    border: 0;
+    color: var(--map-ink);
+    opacity: 0.6;
+  }
+
+  .map-mark {
+    display: inline-block;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--map-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .map-mark * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* small caps label beside a map mark: coordinates, place names */
+  .map-label {
+    font: 400 0.72rem/1.3 var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  html:not(:lang(en)) .map-label {
+    font-family: var(--font-site);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .map-sprite {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+  }
+
+  @media (forced-colors: active) {
+    .map-mark {
+      stroke: CanvasText;
+    }
+  }
+}

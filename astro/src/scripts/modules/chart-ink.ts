@@ -6,7 +6,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const CHART_SLOTS = 6;
 
 /**
- * The paper palette (--chart-1…6 in src/styles/foundation/tokens.css, one set per theme), handed out in
+ * The paper palette (--chart-1…6 in src/styles/widgets/chart-tokens.css, one set per theme), handed out in
  * its fixed order so neighbouring segments stay apart. API-supplied colours are ignored.
  */
 export function chartColor(index: number): string {
@@ -49,9 +49,17 @@ export function decorateDonut(svg: SVGSVGElement, title: string, value: string):
   svg.appendChild(svgEl("circle", { class: "chart-donut-hole", cx: "100", cy: "100", r: "50" }));
   svg.appendChild(svgEl("circle", { class: "chart-donut-ring", cx: "100", cy: "100", r: "90" }));
   svg.appendChild(
-    svgEl("ellipse", { class: "chart-donut-ring chart-donut-ring--echo", cx: "100.8", cy: "99.4", rx: "91.5", ry: "90.4" }),
+    svgEl("ellipse", {
+      class: "chart-donut-ring chart-donut-ring--echo",
+      cx: "100.8",
+      cy: "99.4",
+      rx: "91.5",
+      ry: "90.4",
+    }),
   );
-  svg.appendChild(svgEl("circle", { class: "chart-donut-ring chart-donut-ring--inner", cx: "100", cy: "100", r: "50" }));
+  svg.appendChild(
+    svgEl("circle", { class: "chart-donut-ring chart-donut-ring--inner", cx: "100", cy: "100", r: "50" }),
+  );
 
   const titleText = svgEl("text", { class: "chart-donut-title", x: "100", y: "96", "text-anchor": "middle" });
   titleText.textContent = title;

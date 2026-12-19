@@ -1,59 +1,65 @@
-/* One huge Urdu word behind each page, in Nastaliq (Gulzar), barely there and cut off by the
-   bottom-left corner of the screen, under the empty end of the sidebar (the word's own rtl
-   direction puts its inline end on the left, on every page). It stays put while the page
-   scrolls over it. The empty alt text keeps it out of screen readers: texture, not content. */
+/* One huge Urdu word behind each page, in Nastaliq, barely there and cut off by the
+   bottom-left corner of the screen, under the empty end of the sidebar. It stays put while
+   the page scrolls over it. Texture, not content: drawn by CSS, so screen readers skip it.
 
-/* Gulzar cut down to the six words below, so a page does not fetch the whole face for one of
-   them. After changing a word, run this from public/assets/fonts:
-   uvx --with brotli --from fonttools pyftsubset gulzar_arabic_normal_400.woff2 --flavor=woff2
-     --output-file=gulzar-watermark_arabic_normal_400.woff2 --text="سلام مطالعہ روزگار تخلیقات قلم حساب" */
-@font-face {
-  font-family: "Gulzar Watermark";
-  src: url("../fonts/gulzar-watermark_arabic_normal_400.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+   Each word is Gulzar's outline, shaped and saved as an SVG path in images/watermark/ (a
+   couple of kB, where the font cut down to these words was 75 kB, and nothing to swap in
+   once loaded, so nothing shifts). The sizes are the word's box in em, from the same run:
+   scripts/fonts/watermark_svgs.py */
 
 @layer pages {
   body[data-page-id]::before {
+    content: "";
     position: fixed;
     z-index: -1;
-    inset-block-end: -0.32em;
-    inset-inline-end: -0.06em;
-    font-family: "Gulzar Watermark", var(--serif);
+    left: -0.064em;
     font-size: clamp(9rem, 30vw, 30rem);
-    line-height: 1;
-    color: var(--text);
+    background: var(--text);
     opacity: 0.045;
-    white-space: nowrap;
-    direction: rtl;
+    mask: var(--wm) center / 100% 100% no-repeat;
     pointer-events: none;
-    user-select: none;
   }
 
   body[data-page-id="index"]::before {
-    content: "سلام" / "";
+    --wm: url("../images/watermark/index.svg");
+    inline-size: 1.474em;
+    block-size: 1.27em;
+    bottom: -0.56em;
   }
 
   body[data-page-id="reading"]::before {
-    content: "مطالعہ" / "";
+    --wm: url("../images/watermark/reading.svg");
+    inline-size: 1.685em;
+    block-size: 0.819em;
+    bottom: -0.039em;
   }
 
   body[data-page-id="work"]::before {
-    content: "روزگار" / "";
+    --wm: url("../images/watermark/work.svg");
+    inline-size: 1.841em;
+    block-size: 0.976em;
+    bottom: 0.011em;
   }
 
   body[data-page-id="project"]::before {
-    content: "تخلیقات" / "";
+    --wm: url("../images/watermark/project.svg");
+    inline-size: 2.504em;
+    block-size: 1.482em;
+    bottom: -0.131em;
   }
 
   body[data-page-id="blog"]::before {
-    content: "قلم" / "";
+    --wm: url("../images/watermark/blog.svg");
+    inline-size: 0.899em;
+    block-size: 1.93em;
+    bottom: -0.56em;
   }
 
   body[data-page-id="stats"]::before {
-    content: "حساب" / "";
+    --wm: url("../images/watermark/stats.svg");
+    inline-size: 2.118em;
+    block-size: 1.064em;
+    bottom: -0.32em;
   }
 
   @media print, (forced-colors: active) {

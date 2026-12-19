@@ -1,36 +1,36 @@
 ---
-import type { IconName } from "../../lib/icons";
-import type { MainNavItem, PageId } from "../../lib/main-nav";
-import Icon from "./Icon.astro";
+import { handLoop } from "../../lib/hand-line";
+import type { MainNavItem } from "../../lib/main-nav";
 
 interface Props {
   readonly items: readonly MainNavItem[];
+  /** The pencil map legend (public/assets/images/legend.svg), relative to this page. */
+  readonly legendHref: string;
   readonly ariaLabel?: string;
 }
 
-const { items, ariaLabel = "Primary" } = Astro.props;
+const { items, legendHref, ariaLabel = "Primary" } = Astro.props;
 
-const NAV_ICONS: Record<PageId, IconName> = {
-  index: "home",
-  reading: "menu_book",
-  work: "work",
-  project: "folder",
-  blog: "edit",
-  stats: "bar_chart",
-};
+// The current page is ringed in pencil, a little differently on each page, drawn on arrival.
+const ring = (seed: number): string => handLoop(50, 16, 46, 12.5, seed, 0.06);
 ---
 
 <nav class="page-nav" aria-label={ariaLabel}>
   <div class="page-nav-track">
     {
-      items.map((item) => (
-        <a
-          class="page-nav-link"
-          href={item.href}
-          aria-current={item.isCurrent ? "page" : undefined}
-        >
-          <Icon name={NAV_ICONS[item.pageId]} class="page-nav-icon" />
-          <span class="page-nav-label">{item.label}</span>
+      items.map((item, index) => (
+        <a class="page-nav-link" href={item.href} aria-current={item.isCurrent ? "page" : undefined}>
+          <svg class="icon page-nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <use href={`${legendHref}#${item.pageId === "index" ? "home" : item.pageId}`} />
+          </svg>
+          <span class="page-nav-label">
+            {item.label}
+            {item.isCurrent ? (
+              <svg class="page-nav-ring" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d={ring(17 + index * 5)} pathLength="1" />
+              </svg>
+            ) : null}
+          </span>
         </a>
       ))
     }

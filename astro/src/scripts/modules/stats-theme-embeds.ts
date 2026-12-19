@@ -3,14 +3,10 @@ import { toRecord } from "./guards";
 type Theme = "light" | "dark";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const currentTheme = (): Theme => (
-    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
-  );
+  const currentTheme = (): Theme => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
   const applyThemeToEmbeds = (theme: Theme): void => {
-    const images = document.querySelectorAll<HTMLImageElement>(
-      "img[data-theme-light-src][data-theme-dark-src]",
-    );
+    const images = document.querySelectorAll<HTMLImageElement>("img[data-theme-light-src][data-theme-dark-src]");
     const sourceKey = theme === "dark" ? "themeDarkSrc" : "themeLightSrc";
 
     images.forEach((image) => {
@@ -24,9 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const applyThemeToEmbedLinks = (theme: Theme): void => {
-    const links = document.querySelectorAll<HTMLAnchorElement>(
-      "a[data-theme-light-href][data-theme-dark-href]",
-    );
+    const links = document.querySelectorAll<HTMLAnchorElement>("a[data-theme-light-href][data-theme-dark-href]");
     const hrefKey = theme === "dark" ? "themeDarkHref" : "themeLightHref";
 
     links.forEach((link) => {

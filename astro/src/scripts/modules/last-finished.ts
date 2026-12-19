@@ -11,7 +11,12 @@ import { showLastFinished } from "./last-finished-link";
 function cachedBook(): { reviewId: string; href: string; title: string } | null {
   try {
     const entry: unknown = JSON.parse(window.localStorage.getItem(LAST_READ_CACHE_KEY) ?? "null");
-    if (isRecord(entry) && typeof entry["reviewId"] === "string" && typeof entry["href"] === "string" && typeof entry["title"] === "string") {
+    if (
+      isRecord(entry) &&
+      typeof entry["reviewId"] === "string" &&
+      typeof entry["href"] === "string" &&
+      typeof entry["title"] === "string"
+    ) {
       return { reviewId: entry["reviewId"], href: entry["href"], title: entry["title"] };
     }
   } catch {
@@ -62,7 +67,10 @@ function setup(): void {
     if (!first || !hasText(href) || !isNew(reviewId)) {
       return;
     }
-    showLastFinished(href, first.getAttribute("title") ?? first.querySelector("img")?.getAttribute("alt") ?? link.textContent);
+    showLastFinished(
+      href,
+      first.getAttribute("title") ?? first.querySelector("img")?.getAttribute("alt") ?? link.textContent,
+    );
   });
   observer.observe(widget, { childList: true, subtree: true });
 }

@@ -96,9 +96,7 @@
     .action-chip,
     .shelf-more-card,
     .theme-toggle,
-    .page-close-button,
     .page-nav a,
-    .social-chip-row a,
     .article-item > a,
     .gr_grid_book_container > a
   ) {
@@ -112,9 +110,7 @@
     .shelf-more-card,
     .back-to-top,
     .theme-toggle,
-    .page-close-button,
     .page-nav a,
-    .social-chip-row a,
     .gr_grid_book_container > a
   ):active {
     scale: 0.97;
@@ -129,6 +125,36 @@
     *::after {
       animation: none !important;
       transition: none !important;
+    }
+  }
+}
+
+/* arrivals (reveal.ts): only what starts below the fold waits, and only with motion allowed */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    /* transitions run only on the way in: going to waiting is instant, so a delayed one can
+       never leave a thing showing that should wait */
+    .motion [data-reveal]:not(.is-waiting) {
+      transition:
+        opacity 700ms var(--ease),
+        translate 700ms var(--ease);
+    }
+
+    .motion [data-reveal].is-waiting {
+      opacity: 0;
+      translate: 0 16px;
+    }
+
+    .motion [data-draw] :is(path, line, polyline, circle, ellipse, rect) {
+      stroke-dasharray: var(--len, 0) var(--len, 0);
+    }
+
+    .motion [data-draw]:not(.is-waiting) :is(path, line, polyline, circle, ellipse, rect) {
+      transition: stroke-dashoffset var(--draw-dur, 1600ms) cubic-bezier(0.5, 0, 0.2, 1) var(--draw-delay, 0ms);
+    }
+
+    .motion [data-draw].is-waiting :is(path, line, polyline, circle, ellipse, rect) {
+      stroke-dashoffset: var(--len, 0);
     }
   }
 }

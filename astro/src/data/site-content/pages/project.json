@@ -11,6 +11,7 @@
         "site_title": "Projects",
         "tagline": "Some projects I’ve worked on, on my own, for clients, and at past jobs."
       },
+      "you_are_here": "You are here",
       "groups": [
         {
           "title": "Libraries & Tools",
@@ -52,6 +53,44 @@
         {
           "title": "Mobile Apps",
           "items": [
+            {
+              "title": "Al-Khair",
+              "meta": "2026 - Kotlin · Compose Multiplatform",
+              "paragraphs": [
+                "A Bangla-first daily companion for Muslims in Bangladesh: prayer and jamat times, Quran, hadith, duas, azkar, tasbih and Qibla, following the Hanafi madhhab. Built for Multazim Solutions, and now in beta with scholars.",
+                "It has its own Quran font, Al-Khair Nurani. Religious text comes only from published sources, and the scholars review it during the beta.",
+                "<strong>Tech stack:</strong> Kotlin Multiplatform, Compose Multiplatform"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "android",
+                  "label": "Android"
+                }
+              ]
+            },
+            {
+              "title": "Daftarly",
+              "href": "https://daftarty.multazimsolutions.com/",
+              "meta": "2026 - Kotlin · Laravel",
+              "paragraphs": [
+                "A personal finance app for Bangladeshi households: income, spending, loans, instalments and savings, in Bangla and English. Built for Multazim Solutions, as a web app and an Android app.",
+                "<strong>Tech stack:</strong> Kotlin Multiplatform, Compose Multiplatform, Laravel, React"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "android",
+                  "label": "Android"
+                }
+              ]
+            },
             {
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
@@ -347,6 +386,7 @@
         "site_title": "প্রজেক্ট",
         "tagline": "আমার কাজ করা কিছু প্রজেক্ট। এখানে কোন এম্প্লয়ারের অধীনে করা কাজগুলো রাখা হয়নি।"
       },
+      "you_are_here": "আপনি এখানে",
       "groups": [
         {
           "title": "লাইব্রেরি ও টুলস",
@@ -390,6 +430,44 @@
         {
           "title": "মোবাইল অ্যাপ",
           "items": [
+            {
+              "title": "আল-খাইর",
+              "meta": "২০২৬ - কটলিন · কম্পোজ মাল্টিপ্ল্যাটফর্ম",
+              "paragraphs": [
+                "বাংলাদেশের মুসলমানদের জন্য বাংলায় প্রতিদিনের সঙ্গী: নামাজ ও জামাতের সময়, কোরআন, হাদিস, দোয়া, জিকির, তাসবিহ আর কিবলা, হানাফি মাজহাব অনুযায়ী। মুলতাজিম সলিউশনসের জন্য বানানো, এখন আলেমদের নিয়ে বেটা চলছে।",
+                "অ্যাপটির নিজস্ব কোরআনের ফন্ট আছে, আল-খাইর নূরানী। ধর্মীয় লেখা নেওয়া হয় শুধু প্রকাশিত উৎস থেকে, আর বেটার সময় আলেমরা সেগুলো যাচাই করছেন।",
+                "<strong>টেক স্ট্যাক:</strong> কটলিন মাল্টিপ্ল্যাটফর্ম, কম্পোজ মাল্টিপ্ল্যাটফর্ম"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "কটলিন"
+                },
+                {
+                  "icon": "android",
+                  "label": "অ্যান্ড্রয়েড"
+                }
+              ]
+            },
+            {
+              "title": "দাফতারলি",
+              "href": "https://daftarty.multazimsolutions.com/",
+              "meta": "২০২৬ - কটলিন · লারাভেল",
+              "paragraphs": [
+                "বাংলাদেশি পরিবারের জন্য টাকার হিসাবের অ্যাপ: আয়, খরচ, ঋণ, কিস্তি আর সঞ্চয়, বাংলা ও ইংরেজিতে। মুলতাজিম সলিউশনসের জন্য বানানো, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ দুটোই।",
+                "<strong>টেক স্ট্যাক:</strong> কটলিন মাল্টিপ্ল্যাটফর্ম, কম্পোজ মাল্টিপ্ল্যাটফর্ম, লারাভেল, রিঅ্যাক্ট"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "কটলিন"
+                },
+                {
+                  "icon": "android",
+                  "label": "অ্যান্ড্রয়েড"
+                }
+              ]
+            },
             {
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
@@ -692,6 +770,7 @@
         "site_title": "ٱلْمَشَارِيعُ",
         "tagline": "بَعْضُ ٱلْمَشَارِيعِ ٱلَّتِي عَمِلْتُ عَلَيْهَا. أَعْمَالُ ٱلشَّرِكَاتِ أَوِ ٱلْعَمَلُ تَحْتَ أَيِّ صَاحِبِ عَمَلٍ لَيْسَتْ مَوْجُودَةً هُنَا."
       },
+      "you_are_here": "أَنْتَ هُنَا",
       "groups": [
         {
           "title": "ٱلْمَكْتَبَاتُ وَٱلْأَدَوَاتُ",
@@ -735,6 +814,44 @@
         {
           "title": "تَطْبِيقَاتُ ٱلْمُوبَايِل",
           "items": [
+            {
+              "title": "ٱلْخَيْر",
+              "meta": "2026 - كُوتْلِين · كُمْبُوز مَلْتِي بْلَاتْفُورْم",
+              "paragraphs": [
+                "رَفِيقٌ يَوْمِيٌّ لِلْمُسْلِمِينَ فِي بَنْغْلَادِيش بِٱللُّغَةِ ٱلْبَنْغَالِيَّةِ أَوَّلًا: أَوْقَاتُ ٱلصَّلَاةِ وَٱلْجَمَاعَةِ، وَٱلْقُرْآنُ، وَٱلْحَدِيثُ، وَٱلْأَدْعِيَةُ، وَٱلْأَذْكَارُ، وَٱلتَّسْبِيحُ، وَٱلْقِبْلَةُ، عَلَى ٱلْمَذْهَبِ ٱلْحَنَفِيِّ. صُنِعَ لِـ Multazim Solutions، وَهُوَ ٱلْآنَ فِي مَرْحَلَةٍ تَجْرِيبِيَّةٍ مَعَ ٱلْعُلَمَاءِ.",
+                "لَهُ خَطٌّ قُرْآنِيٌّ خَاصٌّ بِهِ ٱسْمُهُ «ٱلْخَيْر نُورَانِي». لَا تُؤْخَذُ ٱلنُّصُوصُ ٱلدِّينِيَّةُ إِلَّا مِنْ مَصَادِرَ مَنْشُورَةٍ، وَيُرَاجِعُهَا ٱلْعُلَمَاءُ أَثْنَاءَ ٱلتَّجْرِبَةِ.",
+                "<strong>ٱلتِّقْنِيَّاتُ:</strong> Kotlin Multiplatform, Compose Multiplatform"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "كُوتْلِن"
+                },
+                {
+                  "icon": "android",
+                  "label": "أَنْدْرُوِيد"
+                }
+              ]
+            },
+            {
+              "title": "دَفْتَرْلِي",
+              "href": "https://daftarty.multazimsolutions.com/",
+              "meta": "2026 - كُوتْلِين · لَارَافِيل",
+              "paragraphs": [
+                "تَطْبِيقٌ لِإِدَارَةِ ٱلْمَالِ لِلْأُسَرِ ٱلْبَنْغْلَادِيشِيَّةِ: ٱلدَّخْلُ، وَٱلْمَصْرُوفَاتُ، وَٱلدُّيُونُ، وَٱلْأَقْسَاطُ، وَٱلْمُدَّخَرَاتُ، بِٱلْبَنْغَالِيَّةِ وَٱلْإِنْجْلِيزِيَّةِ. صُنِعَ لِـ Multazim Solutions تَطْبِيقَ وِيبٍ وَتَطْبِيقَ أَنْدْرُويد.",
+                "<strong>ٱلتِّقْنِيَّاتُ:</strong> Kotlin Multiplatform, Compose Multiplatform, Laravel, React"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "كُوتْلِن"
+                },
+                {
+                  "icon": "android",
+                  "label": "أَنْدْرُوِيد"
+                }
+              ]
+            },
             {
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
@@ -1037,6 +1154,7 @@
         "site_title": "پراجیکٹس",
         "tagline": "کچھ پراجیکٹس جن پر میں نے کام کیا۔ یہاں کسی ایمپلائر کے تحت کیے گئے کام شامل نہیں ہیں۔"
       },
+      "you_are_here": "آپ یہاں ہیں",
       "groups": [
         {
           "title": "لائبریریاں اور ٹولز",
@@ -1080,6 +1198,44 @@
         {
           "title": "موبائل ایپس",
           "items": [
+            {
+              "title": "الخیر",
+              "meta": "2026 - کاٹلِن · کمپوز ملٹی پلیٹ فارم",
+              "paragraphs": [
+                "بنگلہ دیش کے مسلمانوں کے لیے بنگلہ زبان میں روزمرہ کا ساتھی: نماز اور جماعت کے اوقات، قرآن، حدیث، دعائیں، اذکار، تسبیح اور قبلہ، حنفی مسلک کے مطابق۔ ملتزم سلوشنز کے لیے بنائی گئی، اور اب علماء کے ساتھ اس کا بیٹا چل رہا ہے۔",
+                "اس کا اپنا قرآنی فونٹ ہے، الخیر نورانی۔ دینی متن صرف شائع شدہ مآخذ سے لیا جاتا ہے، اور بیٹا کے دوران علماء اس کی جانچ کرتے ہیں۔",
+                "<strong>ٹیک اسٹیک:</strong> Kotlin Multiplatform, Compose Multiplatform"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "کوٹلِن"
+                },
+                {
+                  "icon": "android",
+                  "label": "اَینڈرائِڈ"
+                }
+              ]
+            },
+            {
+              "title": "دفترلی",
+              "href": "https://daftarty.multazimsolutions.com/",
+              "meta": "2026 - کاٹلِن · لاراویل",
+              "paragraphs": [
+                "بنگلہ دیشی گھرانوں کے لیے پیسوں کے حساب کی ایپ: آمدنی، خرچ، قرض، قسطیں اور بچت، بنگلہ اور انگریزی میں۔ ملتزم سلوشنز کے لیے بنائی گئی، ویب ایپ بھی اور اینڈرائیڈ ایپ بھی۔",
+                "<strong>ٹیک اسٹیک:</strong> Kotlin Multiplatform, Compose Multiplatform, Laravel, React"
+              ],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "کوٹلِن"
+                },
+                {
+                  "icon": "android",
+                  "label": "اَینڈرائِڈ"
+                }
+              ]
+            },
             {
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",

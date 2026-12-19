@@ -1,0 +1,7 @@
+/* Page stylesheet for the blog page(s), loaded after styles.css (see index.css). The layer
+ * order repeats the core's so this file also stands on its own. */
+
+@layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
+
+@import "../components/hand-rule.css";
+@import "../pages/blog.css";

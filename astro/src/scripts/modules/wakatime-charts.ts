@@ -1,3 +1,4 @@
+import { localUnits, statsLabel } from "./stats-labels";
 import { chartColor, createMeter, decorateDonut } from "./chart-ink";
 import { formatDate, formatDuration, formatPercent, isolate, parseDateOnly, toSafeNumber } from "./stats-utils";
 import { isRecord, toArray, toRecord, hasText } from "./guards";
@@ -239,11 +240,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((item, index): LanguageItem => ({ ...item, color: chartColor(index) }));
   };
 
-interface DonutSegmentUi {
-  readonly path: SVGPathElement;
-  readonly offsetX: number;
-  readonly offsetY: number;
-}
+  interface DonutSegmentUi {
+    readonly path: SVGPathElement;
+    readonly offsetX: number;
+    readonly offsetY: number;
+  }
 
   const toRadians = (degrees: number): number => (degrees * Math.PI) / 180;
 
@@ -365,10 +366,7 @@ interface DonutSegmentUi {
     return row;
   };
 
-  const renderLanguageCharts = (
-    languages: readonly LanguageItem[],
-    summaryPayload: WakatimeSummaryPayload,
-  ): void => {
+  const renderLanguageCharts = (languages: readonly LanguageItem[], summaryPayload: WakatimeSummaryPayload): void => {
     if (!(barsEl instanceof HTMLOListElement)) {
       return;
     }
@@ -409,9 +407,7 @@ interface DonutSegmentUi {
     });
 
     if (languageDonutEl instanceof HTMLElement) {
-      const segmentsLabel = chartSegments
-        .map((item) => `${item.name}: ${formatPercent(item.percent)}`)
-        .join(", ");
+      const segmentsLabel = chartSegments.map((item) => `${item.name}: ${formatPercent(item.percent)}`).join(", ");
       languageDonutEl.setAttribute("role", "img");
       languageDonutEl.setAttribute("aria-label", `Language share pie chart: ${segmentsLabel}`);
       languageDonutEl.setAttribute("title", `Top language share: ${segmentsLabel}`);
@@ -512,19 +508,19 @@ interface DonutSegmentUi {
     summaryEl.innerHTML = "";
     summaryEl.appendChild(
       summaryItem(
-        "Total coded",
-        isolate(
-          displayText(total["human_readable_total_including_other_language"] ?? total["human_readable_total"]),
-        ),
+        statsLabel("total_coded", "Total coded"),
+        isolate(localUnits(displayText(total["human_readable_total_including_other_language"] ?? total["human_readable_total"]))),
       ),
     );
 
     summaryEl.appendChild(
       summaryItem(
-        "Daily average",
+        statsLabel("daily_average", "Daily average"),
         isolate(
-          displayText(
-            total["human_readable_daily_average_including_other_language"] ?? total["human_readable_daily_average"],
+          localUnits(
+            displayText(
+              total["human_readable_daily_average_including_other_language"] ?? total["human_readable_daily_average"],
+            ),
           ),
         ),
       ),
@@ -532,14 +528,14 @@ interface DonutSegmentUi {
 
     summaryEl.appendChild(
       summaryItem(
-        "Best day",
-        `${isolate(displayText(best["text"]))}${hasBestDate ? ` · ${isolate(formatIsoDay(best["date"]))}` : ""}`,
+        statsLabel("best_day", "Best day"),
+        `${isolate(localUnits(displayText(best["text"])))}${hasBestDate ? ` · ${isolate(formatIsoDay(best["date"]))}` : ""}`,
       ),
     );
 
     summaryEl.appendChild(
       summaryItem(
-        "Tracking range",
+        statsLabel("tracking_range", "Tracking range"),
         `${isolate(formatIsoDay(range["start"]))}${hasRangeEnd ? ` – ${isolate(formatIsoDay(range["end"]))}` : ""}`,
       ),
     );
@@ -582,11 +578,7 @@ interface DonutSegmentUi {
     }
 
     try {
-      renderFromPayloads(
-        snapshot.languagePayload,
-        snapshot.summaryPayload,
-        savedStatus("WakaTime", snapshotFigures),
-      );
+      renderFromPayloads(snapshot.languagePayload, snapshot.summaryPayload, savedStatus("WakaTime", snapshotFigures));
       return true;
     } catch {
       return false;

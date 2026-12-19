@@ -90,6 +90,43 @@
         "count_one": "{count} book",
         "count_other": "{count} books"
       },
+      "reviews": {
+        "label": "From my reviews",
+        "items": [
+          { "quote": "Certainly a book to remember for lifetime.", "book": "166997-stoner.webp" },
+          {
+            "quote": "Its defining identity is that it is a Sufi novel: its central narrative is tasawwuf and tazkiyah.",
+            "book": "211108503-book.webp"
+          },
+          { "quote": "One of the best coming of age novella I’ve read.", "book": "38926465-the-body.webp" },
+          {
+            "quote": "Anyone who mistook it for a horror made a big mistake. An amazing coming of age story.",
+            "book": "36911680-the-saturday-night-ghost-club.webp"
+          },
+          {
+            "quote": "Rather proudly, a member of that much smaller group of people who once had the audacity to dream of becoming a poet.",
+            "book": "14316-black-swan-green.webp"
+          },
+          {
+            "quote": "Their kuttab and our maktab; their shaykh and our huzur; their effendi and our officer.",
+            "book": "440516-a-child-from-the-village-middle-east-literature-in-translati.webp"
+          }
+        ]
+      },
+      "atlas": {
+        "title": "Where the books take place",
+        "intro": "Each ring is a place a favourite book is set in; its line says what language I read it in.",
+        "inset_label": "Bengal, enlarged",
+        "home_label": "Sandwip, where I grew up",
+        "list_title": "Every place on the map",
+        "slide_hint": "Slide the map sideways",
+        "key": {
+          "title": "Read in",
+          "bn": "Bangla",
+          "en": "English",
+          "ur_ar": "Urdu & Arabic"
+        }
+      },
       "footer_html": "&copy; <span id=\"year\">2025</span> Naimul Kabir. Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>."
     }
   }

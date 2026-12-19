@@ -2,6 +2,8 @@
 import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
 import { displayTitle } from "../../lib/book-title";
+import { parseReadDate } from "../../lib/read-date";
+import { NUMBER_LOCALE } from "../../lib/reading-shelf";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
 import PageFooter from "./PageFooter.astro";
@@ -31,6 +33,8 @@ interface Props {
   readonly lang: Lang;
 }
 
+/** Covers shown on the stats page shelf (bn/ar/ur): four rows of six. */
+const RECENT_SHELF = 24;
 const { lang } = Astro.props;
 const content = loadStatsPageContent(lang);
 const buildTimestamp = computeLegacyBuildTimestamp(lang);
@@ -52,7 +56,7 @@ const schemaGraphJson = buildSchemaGraphJson({
 const alternateLinks = buildAlternateLinks(content.site.baseUrl, content.pageRoutes);
 
 const homeHref = routeHref(content.route, content.homeRoute);
-const pageAssets = buildPageAssetHrefs(content.route);
+const pageAssets = buildPageAssetHrefs(content.route, "stats");
 const ogLocaleAlternates = buildOgLocaleAlternates(lang);
 const uiLabels = content.site.locale.labels;
 const goodreadsScriptSource = (() => {
@@ -91,49 +95,89 @@ const typingStats = (() => {
   };
 })();
 
-const typingCopy =
-  lang === "ar"
-    ? {
-        title: "سُرْعَةُ ٱلطِّبَاعَةِ",
-        trackedOn: "يَتِمُّ تَتَبُّعُهَا عَلَىٰ",
-        summary: "ٱخْتِبَارَاتٌ لِمُدَّةِ سِتِّينَ ثَانِيَةً بِٱلْإِنْجِلِيزِيَّةِ مَعَ عَلامَاتِ ٱلتَّرْقِيمِ.",
-        recorded: "ٱخْتِبَارًا مُسَجَّلًا.",
-        personalBest: "أَفْضَلُ نَتِيجَةٍ",
-        recentAverage: "مُتَوَسِّطُ ٱلْأَخِيرِ (١٠)",
-        allTimeAverage: "مُتَوَسِّطُ كُلِّ ٱلْوَقْتِ",
-        accuracy: "مُتَوَسِّطُ ٱلدِّقَّةِ",
-        wpm: "كَلِمَة/د",
-      }
-    : lang === "ur"
-      ? {
-          title: "ٹائپنگ کی رفتار",
-          trackedOn: "اس کا ریکارڈ",
-          summary: "پر موجود ہے: ساٹھ سیکنڈ کے انگریزی ٹیسٹ، رموزِ اوقاف کے ساتھ۔",
-          recorded: "ٹیسٹ محفوظ ہیں۔",
-          personalBest: "ذاتی بہترین",
-          recentAverage: "حالیہ اوسط (۱۰)",
-          allTimeAverage: "مجموعی اوسط",
-          accuracy: "اوسط درستگی",
-          wpm: "لفظ/منٹ",
-        }
-      : {
-          title: "Typing Speed",
-          trackedOn: "Tracked on",
-          summary: "60-second tests, English with punctuation.",
-          recorded: "tests recorded.",
-          personalBest: "Personal Best",
-          recentAverage: "Recent Avg (10)",
-          allTimeAverage: "All-Time Avg",
-          accuracy: "Avg Accuracy",
-          wpm: "WPM",
-        };
+const typingCopy = content.typing;
 
-const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
+const goodreadsBooks = goodreadsSnapshot.books.slice(0, RECENT_SHELF).map((book) => ({
   ...book,
   title: transliterateLocalizedText(displayTitle(book.title), lang),
   alt: transliterateLocalizedText(book.alt, lang),
   readDate: formatReadDate(book.dateRead ?? undefined, lang),
 }));
+
+// Reading by year: every logged book, its language guessed from the title's script.
+type BookScript = "bn" | "en" | "other";
+const bookScript = (title: string): BookScript => {
+  const script = scriptLang(title);
+  return script === "bn" ? "bn" : script === undefined ? "en" : "other";
+};
+const readingTotals: Record<BookScript, number> = { bn: 0, en: 0, other: 0 };
+const readingByYear = new Map<number, Record<BookScript, number>>();
+for (const book of goodreadsSnapshot.books) {
+  const script = bookScript(book.title);
+  readingTotals[script] += 1;
+  const year = parseReadDate(book.dateRead)?.getUTCFullYear();
+  if (year !== undefined) {
+    const counts = readingByYear.get(year) ?? { bn: 0, en: 0, other: 0 };
+    counts[script] += 1;
+    readingByYear.set(year, counts);
+  }
+}
+const readingYearKeys = [...readingByYear.keys()];
+const firstReadingYear = Math.min(...readingYearKeys);
+const lastReadingYear = Math.max(...readingYearKeys);
+const readingYears = Array.from({ length: lastReadingYear - firstReadingYear + 1 }, (_, i) => {
+  const year = firstReadingYear + i;
+  const counts = readingByYear.get(year) ?? { bn: 0, en: 0, other: 0 };
+  return { year, counts, total: counts.bn + counts.en + counts.other };
+});
+const busiestYear = readingYears.reduce((best, entry) => (entry.total > best.total ? entry : best));
+const readingNumber = new Intl.NumberFormat(NUMBER_LOCALE[lang]);
+const readingYearName = new Intl.NumberFormat(NUMBER_LOCALE[lang], { useGrouping: false });
+const barShare = (count: number): string => `${((count / busiestYear.total) * 100).toFixed(2)}%`;
+const readingYearSplit = (counts: Record<BookScript, number>): string =>
+  [
+    `${content.sections.readingStats.banglaLabel} ${readingNumber.format(counts.bn)}`,
+    `${content.sections.readingStats.englishLabel} ${readingNumber.format(counts.en)}`,
+    `${content.sections.readingStats.otherLabel} ${readingNumber.format(counts.other)}`,
+  ].join(", ");
+
+// The opening sentence: one clause per figure, {count} set large, {year} at reading size.
+// "This year" is the latest year with a dated read.
+interface HeadlinePart {
+  readonly text: string;
+  readonly big: boolean;
+}
+// The loader spells Latin letters in Arabic script on the ar/ur pages, placeholders included.
+const countSlot = transliterateLocalizedText("{count}", lang);
+const yearSlot = transliterateLocalizedText("{year}", lang);
+const fillHeadline = (template: string, count: number, year?: number): readonly HeadlinePart[] =>
+  template
+    .split(countSlot)
+    .flatMap((piece, index) => (index === 0 ? [piece] : [countSlot, piece]))
+    .flatMap((piece) => piece.split(yearSlot).flatMap((part, index) => (index === 0 ? [part] : [yearSlot, part])))
+    .filter((piece) => piece.length > 0)
+    .map((piece) =>
+      piece === countSlot
+        ? { text: readingNumber.format(count), big: true }
+        : piece === yearSlot && year !== undefined
+          ? { text: readingYearName.format(year), big: false }
+          : { text: piece, big: false },
+    );
+const latestYearCount = readingByYear.get(lastReadingYear);
+const headlineClauses: readonly (readonly HeadlinePart[])[] = [
+  fillHeadline(content.sections.readingStats.headlineTotal, goodreadsSnapshot.books.length),
+  fillHeadline(content.sections.readingStats.headlineBangla, readingTotals.bn),
+  ...(latestYearCount === undefined
+    ? []
+    : [
+        fillHeadline(
+          content.sections.readingStats.headlineYear,
+          latestYearCount.bn + latestYearCount.en + latestYearCount.other,
+          lastReadingYear,
+        ),
+      ]),
+];
+// Chapter five in the sidebar's order: reading, work, projects, writing, stats.
 ---
 
 <!DOCTYPE html>
@@ -163,6 +207,7 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
@@ -186,11 +231,58 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
         title={content.header.siteTitle}
       />
       <main id={PAGE_LAYOUT.mainContentId} class="stats-report">
+        {/* the widgets' words in this language (stats-labels.ts); English is their default */}
+        {lang === "en" ? null : (
+          <script type="application/json" id="stats-labels" is:inline set:html={JSON.stringify(content.widgetLabels)} />
+        )}
+        <p class="stats-headline">
+          {headlineClauses.map((clause) => (
+            <span class="stats-headline__clause">
+              {clause.map((part) => (part.big ? <strong class="stats-headline__number">{part.text}</strong> : part.text))}
+            </span>
+          ))}
+        </p>
         {content.intro.length > 0 ? (
           <section class="stats-report-intro">
             {content.intro.map((paragraph) => <p>{paragraph}</p>)}
           </section>
         ) : null}
+        <section class="stats-report-section stats-report-section--reading" data-umami-track-view="reading-stats">
+          <div class="summary-card stats-card">
+            <h2 class="section-title">{content.sections.readingStats.title}</h2>
+            <figure class="reading-years">
+              <ol class="reading-years__bars" aria-label={content.sections.readingStats.chartAriaLabel}>
+                {readingYears.map((entry) => (
+                  <li class:list={["reading-years__year", { "is-busiest": entry.year === busiestYear.year }]}>
+                    <span class="reading-years__bar">
+                      {entry.total > 0 ? (
+                        <span class="reading-years__stack" style={`block-size:${barShare(entry.total)}`}>
+                          <span class="reading-years__count">{readingNumber.format(entry.total)}</span>
+                          {entry.counts.other > 0 ? (
+                            <span class="reading-years__seg reading-years__seg--other" style={`flex-grow:${entry.counts.other}`}></span>
+                          ) : null}
+                          {entry.counts.en > 0 ? (
+                            <span class="reading-years__seg reading-years__seg--en" style={`flex-grow:${entry.counts.en}`}></span>
+                          ) : null}
+                          {entry.counts.bn > 0 ? (
+                            <span class="reading-years__seg reading-years__seg--bn" style={`flex-grow:${entry.counts.bn}`}></span>
+                          ) : null}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span class="reading-years__label">{readingYearName.format(entry.year)}</span>
+                    {entry.total > 0 ? <span class="visually-hidden">: {readingYearSplit(entry.counts)}</span> : null}
+                  </li>
+                ))}
+              </ol>
+              <figcaption class="reading-years__legend">
+                <span><i class="reading-years__swatch reading-years__seg--bn"></i>{content.sections.readingStats.banglaLabel} <b>{readingNumber.format(readingTotals.bn)}</b></span>
+                <span><i class="reading-years__swatch reading-years__seg--en"></i>{content.sections.readingStats.englishLabel} <b>{readingNumber.format(readingTotals.en)}</b></span>
+                <span><i class="reading-years__swatch reading-years__seg--other"></i>{content.sections.readingStats.otherLabel} <b>{readingNumber.format(readingTotals.other)}</b></span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
         <section class="stats-report-section stats-report-section--wakatime">
           <div class="summary-card stats-card">
             <h2 class="section-title">{content.sections.wakatime.title}</h2>
@@ -330,7 +422,7 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
             <p>
               {typingCopy.trackedOn}{" "}
               <a href="https://monkeytype.com/profile/kabirnayeem99" target="_blank" rel="noreferrer">
-                {lang === "ar" ? "مَنْكِي تَايْب" : lang === "ur" ? "منکی ٹائپ" : "Monkeytype"}
+                {typingCopy.siteName}
               </a>{" "}
               {typingCopy.summary}{typingStats ? ` ${typingStats.total} ${typingCopy.recorded}` : ""}
             </p>
@@ -338,7 +430,7 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
               <div class="leetcode-summary">
                 <div class="leetcode-card">
                   <div class="leetcode-card-label">{typingCopy.personalBest}</div>
-                  <div class="leetcode-card-value">{typingStats.pbWpm} {typingCopy.wpm}</div>
+                  <div class="leetcode-card-value">{typingStats.pbWpm} <span class="stats-unit">{typingCopy.wpm}</span></div>
                 </div>
                 <div class="leetcode-card">
                   <div class="leetcode-card-label">{typingCopy.recentAverage}</div>
@@ -356,7 +448,8 @@ const goodreadsBooks = goodreadsSnapshot.books.slice(0, 300).map((book) => ({
             )}
           </div>
         </section>
-        {/* English: the book wall moved to the reading page. */}
+        {/* English: the book wall moved to the reading page. Elsewhere: the most recent books, then
+            the full shelf on Goodreads (all 342 covers ran to some 27,000px). */}
         {lang !== "en" ? (
         <section class="stats-report-section stats-report-section--books" data-umami-track-view="books-full">
           <div class="summary-card stats-card stats-bookshelf">

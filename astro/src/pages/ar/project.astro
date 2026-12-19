@@ -2,6 +2,7 @@
 import BackToTopButton from "../../components/page/BackToTopButton.astro";
 import ClosePageHeader from "../../components/page/ClosePageHeader.astro";
 import HeadSeo from "../../components/page/HeadSeo.astro";
+import MapMarks from "../../components/page/MapMarks.astro";
 import PageFooter from "../../components/page/PageFooter.astro";
 import ProjectGroupsSection from "../../components/page/ProjectGroupsSection.astro";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
@@ -45,7 +46,7 @@ const alternateLinks = buildAlternateLinks(
 );
 const ogLocaleAlternates = buildOgLocaleAlternates(lang);
 const homeHref = routeHref(content.route, content.homeRoute);
-const pageAssets = buildPageAssetHrefs(content.route);
+const pageAssets = buildPageAssetHrefs(content.route, "project");
 const uiLabels = content.site.locale.labels;
 ---
 
@@ -69,6 +70,7 @@ const uiLabels = content.site.locale.labels;
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
     faviconIcoHref={pageAssets.faviconIcoHref}
@@ -76,6 +78,7 @@ const uiLabels = content.site.locale.labels;
     manifestHref={pageAssets.manifestHref}
   />
   <body data-page-id="project" data-sw-path={pageAssets.swPath}>
+    <MapMarks marks={["pin"]} />
     <a class={PAGE_LAYOUT.skipLinkClass} href={`#${PAGE_LAYOUT.mainContentId}`}>
       {uiLabels.skipToMain}
     </a>
@@ -87,7 +90,7 @@ const uiLabels = content.site.locale.labels;
         title={content.header.siteTitle}
       />
       <main id={PAGE_LAYOUT.mainContentId}>
-        <ProjectGroupsSection groups={content.groups} />
+        <ProjectGroupsSection groups={content.groups} lang={content.lang} youAreHere={content.youAreHere} />
       </main>
       <PageFooter
         signature={content.site.locale.author}

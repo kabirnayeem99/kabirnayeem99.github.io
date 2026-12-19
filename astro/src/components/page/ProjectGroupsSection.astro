@@ -1,32 +1,126 @@
 ---
-import type { ProjectGroup } from "../../lib/work-project-content";
+import { hasText } from "../../scripts/modules/guards";
+import { projectRoute, ROUTE_LINE_WIDTH, routeLine, routePlate } from "../../lib/project-order";
+import { NUMBER_LOCALE } from "../../lib/reading-shelf";
+import type { Lang } from "../../lib/site-types";
+import { assetHref, type CardImage, type ProjectGroup } from "../../lib/work-project-content";
 import HighlightCard from "./HighlightCard.astro";
 import JournalEntry from "./JournalEntry.astro";
 
 interface Props {
   readonly groups: readonly ProjectGroup[];
+  readonly lang: Lang;
+  /** Label beside the pin on the newest stop. */
+  readonly youAreHere: string;
 }
 
-const { groups } = Astro.props;
+const { groups, lang, youAreHere } = Astro.props;
+const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
+const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
+
+// The projects as a route, in the order they were built: one stop per year, the year as a
+// large numeral, a ring by it, a dotted footpath in the margin wandering on to the next stop,
+// and a pin on the newest. The footpath is one line drawn once; each stop shows its own
+// stretch of it, some mirrored, so no two look alike.
+// Each stop is a spread: the year's pictures gathered into one plate (a large hero, the rest
+// small tilted prints around it) on one side, the projects' text on the other, the sides
+// swapping from year to year. The cards themselves are shown without their pictures.
+const stops = projectRoute(groups).map((stop) => ({
+  ...stop,
+  plate: routePlate(stop.shelves.flatMap((shelf) => shelf.items)),
+  shelves: stop.shelves.map((shelf) => ({ ...shelf, items: shelf.items.map((item) => ({ ...item, images: [] })) })),
+}));
+const LINE_LENGTH = 3600;
+const line = routeLine(LINE_LENGTH, 11);
+const stretch = (index: number): string =>
+  index % 2 === 0
+    ? `translate(0 ${-((index * 370) % 1000)})`
+    : `translate(${ROUTE_LINE_WIDTH} ${-((index * 370) % 1000)}) scale(-1 1)`;
+const yearName = new Intl.NumberFormat(NUMBER_LOCALE[lang], { useGrouping: false });
+const lastIndex = stops.length - 1;
+const shape = (image: CardImage): string => (image.width > image.height ? "wide" : "phone");
+const ratio = (image: CardImage): string => `--ar:${(image.width / image.height).toFixed(3)}`;
 ---
 
-{
-  groups.map((group) => (
-    <section class={group.layout === "compact" ? "project-group project-group--compact" : "project-group"}>
-      <h2 class="section-title">{group.title}</h2>
-      {group.layout === "compact" ? (
-        <div class="highlight-list">
-          {group.items.map((item) => (
-            <HighlightCard card={item} />
-          ))}
+<ol class="project-route frame-bleed-end">
+  {
+    stops.map((stop, index) => (
+      <li
+        class:list={["route-stop", { "route-stop--here": index === lastIndex }]}
+        data-plate={stop.plate === undefined ? undefined : index % 2 === 0 ? "end" : "start"}
+      >
+        {index === lastIndex ? (
+          <svg class="map-mark route-stop-mark" aria-hidden="true" focusable="false" data-reveal>
+            <use href="#map-pin" />
+          </svg>
+        ) : (
+          <svg class="route-line" aria-hidden="true" focusable="false">
+            {index === 0 ? <path id="route-line" d={line} /> : <use href="#route-line" transform={stretch(index)} />}
+          </svg>
+        )}
+        <div class="route-head">
+          <h2 class="chapter-numeral route-year" id={`route-${stop.year}`}>
+            {stop.year > 0 ? yearName.format(stop.year) : "·"}
+          </h2>
+          {index === lastIndex ? <p class="map-label route-here">{youAreHere}</p> : null}
         </div>
-      ) : (
-        <ol class="journal">
-          {group.items.map((item) => (
-            <JournalEntry entry={item} />
-          ))}
-        </ol>
-      )}
-    </section>
-  ))
-}
+        {stop.plate === undefined ? null : (
+          <div
+            class="route-plate"
+            data-hero={shape(stop.plate.hero)}
+            style={`--hero-max:${Math.round(stop.plate.hero.width / 1.5)}px`}
+            data-reveal
+          >
+            <figure class="print route-hero" style={ratio(stop.plate.hero)}>
+              <img
+                src={assetHref(currentRoute, stop.plate.hero.src)}
+                alt={stop.plate.hero.alt}
+                width={stop.plate.hero.width}
+                height={stop.plate.hero.height}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <figcaption class="map-label">
+                {hasText(stop.plate.hero.caption) ? stop.plate.hero.caption : stop.plate.heroOf.title}
+              </figcaption>
+            </figure>
+            {stop.plate.thumbs.length === 0 ? null : (
+              <div class="route-thumbs" role="group" aria-labelledby={`route-${stop.year}`} tabindex="0">
+                {stop.plate.thumbs.map((image) => (
+                  <figure class="print route-thumb" data-shape={shape(image)} style={ratio(image)}>
+                    <img
+                      src={assetHref(currentRoute, image.src)}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <div class="route-notes">
+          {stop.shelves.map((shelf) => [
+            <p class="map-label route-shelf-title">{shelf.title}</p>,
+            shelf.layout === "compact" ? (
+              <div class="highlight-list">
+                {shelf.items.map((item) => (
+                  <HighlightCard card={item} />
+                ))}
+              </div>
+            ) : (
+              <ol class="journal">
+                {shelf.items.map((item) => (
+                  <JournalEntry entry={item} />
+                ))}
+              </ol>
+            ),
+          ])}
+        </div>
+      </li>
+    ))
+  }
+</ol>

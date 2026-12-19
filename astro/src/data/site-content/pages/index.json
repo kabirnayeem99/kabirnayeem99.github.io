@@ -11,9 +11,15 @@
         "site_title": "Naimul Kabir",
         "tagline": "Muslim · Reader · Software Engineer"
       },
+      "island_inset": {
+        "name": "Sandwip",
+        "latitude": "22°29′N",
+        "longitude": "91°26′E"
+      },
+      "colophon": "Set in Newsreader, Tiro Bangla and Gulzar. Written in Chattogram. Desk drawings adapted from SVG Repo and Google Noto Emoji.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "Nayeem here, from Bangladesh. Love <mark class=\"mark--line\">nature</mark>, <mark>solitude</mark> and <mark class=\"mark--line\">poetry</mark>. Once wanted to be a writer, gave up on that pretty early. Still read a lot, though: murder mysteries one week, classics the next. Grew up on Humayun Ahmed and never really left.",
+        "Nayeem here. Grew up on <mark>an isolated island in Bangladesh</mark>, dreaming of becoming a writer someday. Never became one, but I still carry the love of reading. These days it is almost my only entertainment.",
         "I write software for a living. Currently at <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>Syarah</a>, building their internal tools. Also, trying to build a business with <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>Multazim Solutions</a>."
       ],
       "sections": [
@@ -41,13 +47,13 @@
               }
             },
             {
-              "label": "Revisiting",
-              "html": "The <mark>CS fundamentals</mark>, starting with <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\"><strong>operating systems</strong></a>. Another framework matters less to me now than knowing the basics well.",
+              "label": "Building",
+              "html": "<strong>Rasikh</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>), a small app for myself to learn the words of the surahs I have memorised, and new Urdu words from what I read. And <strong>Al-Khair</strong>, a Bangla-first daily app for Muslims: prayer times, Quran, hadith, duas and Qibla, now in beta with scholars.",
               "image": {
-                "src": "assets/images/now/neso-operating-system.webp",
-                "alt": "Screenshot of Neso Academy's Operating System course playlist on YouTube",
-                "width": 640,
-                "height": 412
+                "src": "assets/images/now/al-khair.webp",
+                "alt": "The Al-Khair app icon, a sapling under a drop of oil",
+                "width": 400,
+                "height": 400
               }
             }
           ]
@@ -153,25 +159,31 @@
         "site_title": "নাঈমুল কবির",
         "tagline": "মুসলিম · বইপোকা · জিজ্ঞাসু · সফটওয়্যার ইঞ্জিনিয়ার"
       },
+      "island_inset": {
+        "name": "সন্দ্বীপ",
+        "latitude": "২২°২৯′ উ",
+        "longitude": "৯১°২৬′ পূ"
+      },
+      "colophon": "নিউজরিডার, তিরো বাংলা আর গুলজার হরফে ছাপা। লেখা চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
       "summary_card": [
         "আসসালামু আলাইকুম। আমি নাঈমুল। এটা ইন্টারনেটে আমার নিজের একটা কোণ: <mark>কী পড়ছি, কী শিখছি, কী নিয়ে ভাবছি</mark>।",
-        "অবসরের বেশিরভাগ সময় যায় বইয়ে: রহস্য আর থ্রিলার, কিছু সাহিত্য, আর দর্শন, ইসলামি আকিদা ও ইতিহাসের নন-ফিকশন। বড় হয়েছি হুমায়ূন আহমেদ পড়ে, তাঁকে আর কখনো ছাড়া হয়নি। পাশাপাশি ধীরে ধীরে <mark>উর্দু পড়া শিখছি</mark>।",
+        "বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। লেখক হওয়া হয়নি, তবে পড়ার ভালোবাসাটা রয়ে গেছে। এখন বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
         "পেশায় সফটওয়্যার লিখি, এখন <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">সাইয়ারাহ</a>-তে ইন্টার্নাল টুল বানাচ্ছি। বিস্তারিত আছে <a href=\"/bn/work.html\">কাজের পাতায়</a>।"
       ],
       "sections": [
         {
           "title": "বর্তমানে",
           "paragraphs": [
-            "<strong>উর্দু পড়তে শিখছি</strong>, যদিও এখনো একদম প্রাথমিক পর্যায়ে। ধীরে ধীরে মান্টোর <em>আতিশ পারে</em> (<span lang=\"ur\" dir=\"rtl\">آتش پارے</span>) পড়ছি।",
-            "সম্প্রতি <strong><last-finished/></strong> পড়ে শেষ করেছি। এখন পড়ছি <mark><em lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</em></mark>।",
-            "<mark>কম্পিউটার সায়েন্সের বেসিকে</mark> ফিরে যাচ্ছি। এআই-এর যুগে আরেকটা নতুন ভাষা বা ফ্রেমওয়ার্ক শেখা অর্থহীন লাগে, তাই এখন <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\">অপারেটিং সিস্টেমের মৌলিক বিষয়গুলো</a> পড়ছি।"
+            "<strong>উর্দু পড়তে শিখছি</strong>। মান্টোর <em>আতিশ পারে</em> (<span lang=\"ur\" dir=\"rtl\">آتش پارے</span>) দুটো আফসানা পড়ে রেখে দিয়েছি, এখন পড়ছি <span lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</span>।",
+            "সম্প্রতি <strong><last-finished/></strong> পড়ে শেষ করেছি। এখন পড়ছি <mark><em lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</em></mark>, আর স্পষ্ট করে বলার অনুশীলনে <span lang=\"bn\">সন্দ্বীপিডিয়া</span> জোরে জোরে পড়ছি।",
+            "নিজের জন্য একটা ছোট অ্যাপ বানাচ্ছি, <mark>রাসিখ</mark> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>): মুখস্থ সুরাগুলোর শব্দ আর পড়তে গিয়ে পাওয়া নতুন উর্দু শব্দ শেখার জন্য। আর বানাচ্ছি <mark>আল-খাইর</mark>, মুসলমানদের জন্য বাংলায় প্রতিদিনের অ্যাপ: নামাজের সময়, কোরআন, হাদিস, দোয়া আর কিবলা। এখন আলেমদের নিয়ে বেটা চলছে।"
           ],
           "images": [
             {
-              "src": "assets/images/now/atish-pare.webp",
-              "alt": "সাদাত হাসান মান্টোর আতিশ পারে বইয়ের প্রচ্ছদ",
+              "src": "assets/images/now/hijaz-ki-aandhi.webp",
+              "alt": "ইনায়েতুল্লাহর হিজায কি আঁধি বইয়ের প্রচ্ছদ",
               "width": 400,
-              "height": 561
+              "height": 635
             },
             {
               "src": "assets/images/now/tahafutul-malahida.webp",
@@ -180,10 +192,28 @@
               "height": 396
             },
             {
-              "src": "assets/images/now/neso-operating-system.webp",
-              "alt": "ইউটিউবে নেসো একাডেমির অপারেটিং সিস্টেম কোর্সের প্লেলিস্টের স্ক্রিনশট",
-              "width": 640,
-              "height": 412
+              "src": "assets/images/now/al-khair.webp",
+              "alt": "আল-খাইর অ্যাপের আইকন, তেলের ফোঁটার নিচে একটা চারাগাছ",
+              "width": 400,
+              "height": 400
+            }
+          ]
+        },
+        {
+          "title": "কাজ",
+          "paragraphs": [
+            "সফটওয়্যার বানাই শুরু থেকে শেষ পর্যন্ত: ব্যাকএন্ড, ওয়েব অ্যাপ, ইন্টার্নাল টুল, আর মোবাইল অ্যাপ, যেখানে কাজের বেশিরভাগ বছর কেটেছে। সাইয়ারাহ-তে গাড়ির ছবি আর ভিআইএন স্ক্যানের জন্য অন-ডিভাইস কম্পিউটার ভিশন টুল বানিয়েছি। তার আগে বাংলাদেশের সবচেয়ে বেশি ডাউনলোড হওয়া ইসলামি অ্যাপগুলোর একটি, আল-হাদিস, নতুন করে গড়ার কাজে ছিলাম।"
+          ],
+          "actions": [
+            {
+              "label": "প্রজেক্ট দেখুন",
+              "page_id": "project",
+              "variant": "secondary"
+            },
+            {
+              "label": "কর্মজীবন",
+              "page_id": "work",
+              "variant": "secondary"
             }
           ]
         },
@@ -206,24 +236,6 @@
             {
               "label": "সব লেখা দেখুন",
               "page_id": "blog",
-              "variant": "secondary"
-            }
-          ]
-        },
-        {
-          "title": "কাজ",
-          "paragraphs": [
-            "সফটওয়্যার বানাই শুরু থেকে শেষ পর্যন্ত: ব্যাকএন্ড, ওয়েব অ্যাপ, ইন্টার্নাল টুল, আর মোবাইল অ্যাপ, যেখানে কাজের বেশিরভাগ বছর কেটেছে। সাইয়ারাহ-তে গাড়ির ছবি আর ভিআইএন স্ক্যানের জন্য অন-ডিভাইস কম্পিউটার ভিশন টুল বানিয়েছি। তার আগে বাংলাদেশের সবচেয়ে বেশি ডাউনলোড হওয়া ইসলামি অ্যাপগুলোর একটি, আল-হাদিস, নতুন করে গড়ার কাজে ছিলাম।"
-          ],
-          "actions": [
-            {
-              "label": "প্রজেক্ট দেখুন",
-              "page_id": "project",
-              "variant": "secondary"
-            },
-            {
-              "label": "কর্মজীবন",
-              "page_id": "work",
               "variant": "secondary"
             }
           ]
@@ -251,25 +263,31 @@
         "site_title": "نَعِيمُولُ كَبِير",
         "tagline": "مُسْلِم · مُحِبُّ ٱلْقِرَاءَةِ · شَغُوفٌ بِٱلْمَعْرِفَةِ · مُهَنْدِسُ بَرْمَجِيَّاتٍ"
       },
+      "island_inset": {
+        "name": "سَنْدْوِيب",
+        "latitude": "٢٢°٢٩′ ش",
+        "longitude": "٩١°٢٦′ ق"
+      },
+      "colophon": "ٱلْخُطُوطُ: نْيُوزْرِيدَر وَتِيرُو بَانْغْلَا وَغُلْزَار. كُتِبَ فِي شِيتَاغُونْغ. رُسُومُ ٱلْمَكْتَبِ مُقْتَبَسَةٌ مِنْ SVG Repo وَمِنْ Google Noto Emoji.",
       "summary_card": [
         "ٱلسَّلَامُ عَلَيْكُمْ. أَنَا نَعِيمُول، وَهٰذَا رُكْنِي ٱلْخَاصُّ عَلَى ٱلْإِنْتَرْنِت: <mark>مَا أَقْرَأُهُ، وَمَا أَتَعَلَّمُهُ، وَمَا أُفَكِّرُ فِيهِ</mark>.",
-        "يَذْهَبُ مُعْظَمُ وَقْتِ فَرَاغِي إِلَى ٱلْكُتُبِ: رِوَايَاتُ ٱلْغُمُوضِ وَٱلْإِثَارَةِ، وَشَيْءٌ مِنَ ٱلْأَدَبِ، وَكُتُبٌ فِي ٱلْفَلْسَفَةِ وَٱلْعَقِيدَةِ ٱلْإِسْلَامِيَّةِ وَٱلتَّارِيخِ. نَشَأْتُ عَلَىٰ كُتُبِ هُمَايُون أَحْمَد، وَلَمْ أُفَارِقْهَا حَقًّا. وَأَتَعَلَّمُ أَيْضًا، عَلَىٰ مَهْلٍ، <mark>قِرَاءَةَ ٱلْأُرْدِيَّةِ</mark>.",
+        "نَشَأْتُ فِي <mark>جَزِيرَةٍ مَعْزُولَةٍ فِي بَنْغْلَادِيش</mark>، وَكُنْتُ أَحْلُمُ أَنْ أَصِيرَ كَاتِبًا يَوْمًا مَا. لَمْ أَصِرْ كَاتِبًا، لَكِنَّ حُبَّ ٱلْقِرَاءَةِ بَقِيَ مَعِي، وَهِيَ ٱلْيَوْمَ تَكَادُ تَكُونُ تَسْلِيَتِي ٱلْوَحِيدَةَ.",
         "أَكْسِبُ رِزْقِي مِنْ كِتَابَةِ ٱلْبَرْمَجِيَّاتِ، وَأَبْنِي حَالِيًّا أَدَوَاتٍ دَاخِلِيَّةً فِي <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سَيَّارَة</a>. ٱلتَّفَاصِيلُ فِي <a href=\"/ar/work.html\">صَفْحَةِ ٱلْعَمَلِ</a>."
       ],
       "sections": [
         {
           "title": "حَالِيًّا",
           "paragraphs": [
-            "<strong>أَتَعَلَّمُ قِرَاءَةَ ٱلْأُرْدِيَّةِ</strong>، وَلَا أَزَالُ فِي مُسْتَوًى مُبْتَدِئٍ جِدًّا. أَقْرَأُ بِبُطْءٍ «آتش پارے» لِمَنْتُو.",
-            "فَرَغْتُ مُؤَخَّرًا مِنْ قِرَاءَةِ «<strong><last-finished/></strong>». أَقْرَأُ حَالِيًّا <mark>«<span lang=\"ur\">تہافت الملاحدہ</span>»</mark>.",
-            "أَعُودُ إِلَىٰ <mark>أَسَاسِيَّاتِ عِلْمِ ٱلْحَاسُوبِ</mark>. تَعَلُّمُ لُغَةٍ أَوْ إِطَارِ عَمَلٍ جَدِيدٍ آخَرَ يَبْدُو بِلَا جَدْوَىٰ فِي عَصْرِ ٱلذَّكَاءِ ٱلِٱصْطِنَاعِيِّ، لِذَا أَدْرُسُ ٱلْآنَ <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\">أَسَاسِيَّاتِ أَنْظِمَةِ ٱلتَّشْغِيلِ</a>."
+            "<strong>أَتَعَلَّمُ قِرَاءَةَ ٱلْأُرْدِيَّةِ</strong>. جَرَّبْتُ «<span lang=\"ur\">آتش پارے</span>» لِمَنْتُو وَتَوَقَّفْتُ بَعْدَ قِصَّتَيْنِ، وَأَقْرَأُ ٱلْآنَ «<span lang=\"ur\">حجاز کی آندھی</span>».",
+            "فَرَغْتُ مُؤَخَّرًا مِنْ قِرَاءَةِ «<strong><last-finished/></strong>». أَقْرَأُ حَالِيًّا <mark>«<span lang=\"ur\">تہافت الملاحدہ</span>»</mark>، وَأَقْرَأُ «<span lang=\"bn\">সন্দ্বীপিডিয়া</span>» بِصَوْتٍ عَالٍ لِأَتَدَرَّبَ عَلَى ٱلنُّطْقِ ٱلْوَاضِحِ.",
+            "أَبْنِي لِنَفْسِي تَطْبِيقًا صَغِيرًا ٱسْمُهُ <mark>«رَاسِخ»</mark>، أَتَعَلَّمُ بِهِ كَلِمَاتِ ٱلسُّوَرِ ٱلَّتِي حَفِظْتُهَا، وَٱلْكَلِمَاتِ ٱلْأُرْدِيَّةَ ٱلْجَدِيدَةَ ٱلَّتِي أَمُرُّ بِهَا فِي قِرَاءَتِي. وَأَبْنِي كَذٰلِكَ <mark>«ٱلْخَيْر»</mark>، تَطْبِيقًا يَوْمِيًّا لِلْمُسْلِمِينَ بِٱلْبَنْغَالِيَّةِ: أَوْقَاتُ ٱلصَّلَاةِ، وَٱلْقُرْآنُ، وَٱلْحَدِيثُ، وَٱلْأَدْعِيَةُ، وَٱلْقِبْلَةُ، وَهُوَ ٱلْآنَ فِي مَرْحَلَةٍ تَجْرِيبِيَّةٍ مَعَ ٱلْعُلَمَاءِ."
           ],
           "images": [
             {
-              "src": "assets/images/now/atish-pare.webp",
-              "alt": "غِلَافُ كِتَابِ «آتش پارے» لِسَعَادَت حَسَن مَنْتُو",
+              "src": "assets/images/now/hijaz-ki-aandhi.webp",
+              "alt": "غِلَافُ كِتَابِ «حجاز کی آندھی» لِعِنَايَةِ ٱللّٰه",
               "width": 400,
-              "height": 561
+              "height": 635
             },
             {
               "src": "assets/images/now/tahafutul-malahida.webp",
@@ -278,10 +296,28 @@
               "height": 396
             },
             {
-              "src": "assets/images/now/neso-operating-system.webp",
-              "alt": "لَقْطَةُ شَاشَةٍ لِقَائِمَةِ دَوْرَةِ أَنْظِمَةِ ٱلتَّشْغِيلِ مِنْ نِيسُو أَكَادِيمِي عَلَىٰ يُوتْيُوب",
-              "width": 640,
-              "height": 412
+              "src": "assets/images/now/al-khair.webp",
+              "alt": "أَيْقُونَةُ تَطْبِيقِ «ٱلْخَيْر»، غِرْسَةٌ تَحْتَ قَطْرَةِ زَيْتٍ",
+              "width": 400,
+              "height": 400
+            }
+          ]
+        },
+        {
+          "title": "ٱلْعَمَلُ",
+          "paragraphs": [
+            "أَبْنِي ٱلْبَرْمَجِيَّاتِ مِنَ ٱلْبِدَايَةِ إِلَى ٱلنِّهَايَةِ: ٱلْخَوَادِمَ، وَتَطْبِيقَاتِ ٱلْوِيبِ، وَٱلْأَدَوَاتِ ٱلدَّاخِلِيَّةَ، وَتَطْبِيقَاتِ ٱلْهَاتِفِ ٱلَّتِي قَضَيْتُ فِيهَا أَكْثَرَ سَنَوَاتِي. فِي سَيَّارَة بَنَيْتُ أَدَوَاتِ رُؤْيَةٍ حَاسُوبِيَّةٍ تَعْمَلُ عَلَى ٱلْجِهَازِ لِصُوَرِ ٱلسَّيَّارَاتِ وَمَسْحِ أَرْقَامِ ٱلْهَيْكَلِ، وَقَبْلَ ذٰلِكَ شَارَكْتُ فِي إِعَادَةِ بِنَاءِ تَطْبِيقِ ٱلْحَدِيثِ، مِنْ أَكْثَرِ ٱلتَّطْبِيقَاتِ ٱلْإِسْلَامِيَّةِ تَنْزِيلًا فِي بَنْغْلَادِيش."
+          ],
+          "actions": [
+            {
+              "label": "ٱلْمَشَارِيعُ",
+              "page_id": "project",
+              "variant": "secondary"
+            },
+            {
+              "label": "ٱلْخِبْرَةُ ٱلْمِهَنِيَّةُ",
+              "page_id": "work",
+              "variant": "secondary"
             }
           ]
         },
@@ -304,24 +340,6 @@
             {
               "label": "عَرْضُ كُلِّ ٱلْكِتَابَاتِ",
               "page_id": "blog",
-              "variant": "secondary"
-            }
-          ]
-        },
-        {
-          "title": "ٱلْعَمَلُ",
-          "paragraphs": [
-            "أَبْنِي ٱلْبَرْمَجِيَّاتِ مِنَ ٱلْبِدَايَةِ إِلَى ٱلنِّهَايَةِ: ٱلْخَوَادِمَ، وَتَطْبِيقَاتِ ٱلْوِيبِ، وَٱلْأَدَوَاتِ ٱلدَّاخِلِيَّةَ، وَتَطْبِيقَاتِ ٱلْهَاتِفِ ٱلَّتِي قَضَيْتُ فِيهَا أَكْثَرَ سَنَوَاتِي. فِي سَيَّارَة بَنَيْتُ أَدَوَاتِ رُؤْيَةٍ حَاسُوبِيَّةٍ تَعْمَلُ عَلَى ٱلْجِهَازِ لِصُوَرِ ٱلسَّيَّارَاتِ وَمَسْحِ أَرْقَامِ ٱلْهَيْكَلِ، وَقَبْلَ ذٰلِكَ شَارَكْتُ فِي إِعَادَةِ بِنَاءِ تَطْبِيقِ ٱلْحَدِيثِ، مِنْ أَكْثَرِ ٱلتَّطْبِيقَاتِ ٱلْإِسْلَامِيَّةِ تَنْزِيلًا فِي بَنْغْلَادِيش."
-          ],
-          "actions": [
-            {
-              "label": "ٱلْمَشَارِيعُ",
-              "page_id": "project",
-              "variant": "secondary"
-            },
-            {
-              "label": "ٱلْخِبْرَةُ ٱلْمِهَنِيَّةُ",
-              "page_id": "work",
               "variant": "secondary"
             }
           ]
@@ -349,25 +367,31 @@
         "site_title": "نعیم الکبیر",
         "tagline": "مسلمان · کتاب دوست · جستجو کرنے والا · سافٹ ویئر انجینئر"
       },
+      "island_inset": {
+        "name": "سندیپ",
+        "latitude": "۲۲°۲۹′ ش",
+        "longitude": "۹۱°۲۶′ م"
+      },
+      "colophon": "نیوز ریڈر، تیرو بنگلہ اور گلزار کے حروف میں چھپا۔ چٹاگانگ میں لکھا گیا۔ میز کی تصویریں SVG Repo اور Google Noto Emoji سے لے کر ڈھالی گئی ہیں۔",
       "summary_card": [
         "السلام علیکم۔ میں نعیم ہوں۔ یہ انٹرنیٹ پر میرا اپنا گوشہ ہے: <mark>میں کیا پڑھ رہا ہوں، کیا سیکھ رہا ہوں، اور کن باتوں پر سوچتا ہوں</mark>۔",
-        "فرصت کا زیادہ تر وقت کتابوں میں گزرتا ہے: جاسوسی اور سنسنی خیز ناول، کچھ ادبی فکشن، اور فلسفہ، اسلامی عقائد اور تاریخ پر غیر افسانوی کتابیں۔ ہمایوں احمد کو پڑھ کر بڑا ہوا، اور ان کا ساتھ کبھی چھوٹا نہیں۔ ساتھ ساتھ آہستہ آہستہ <mark>اردو پڑھنا سیکھ رہا ہوں</mark>۔",
+        "<mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، خواب تھا کہ ایک دن ادیب بنوں گا۔ ادیب تو نہ بن سکا، مگر پڑھنے کا شوق ساتھ رہا۔ اب یہی تقریباً میری واحد تفریح ہے۔",
         "روزی کے لیے سافٹ ویئر لکھتا ہوں، آج کل <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سیارہ</a> میں اندرونی ٹولز بنا رہا ہوں۔ تفصیل <a href=\"/ur/work.html\">کام کے صفحے</a> پر ہے۔"
       ],
       "sections": [
         {
           "title": "فی الحال",
           "paragraphs": [
-            "<strong>اردو پڑھنا سیکھ رہا ہوں</strong>، ابھی بالکل ابتدائی سطح پر۔ آہستہ آہستہ منٹو کی «آتش پارے» پڑھ رہا ہوں۔",
-            "حال ہی میں «<strong><last-finished/></strong>» پڑھ کر ختم کی ہے۔ آج کل <mark>«تہافت الملاحدہ»</mark> پڑھ رہا ہوں۔",
-            "<mark>کمپیوٹر سائنس کی بنیادوں</mark> کی طرف واپس جا رہا ہوں۔ اے آئی کے دور میں ایک اور نئی زبان یا فریم ورک سیکھنا بےسود لگتا ہے، اس لیے آج کل <a href=\"https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O\" target=\"_blank\" rel=\"noreferrer\">آپریٹنگ سسٹم کی بنیادی باتیں</a> پڑھ رہا ہوں۔"
+            "<strong>اردو پڑھنا سیکھ رہا ہوں</strong>۔ منٹو کی «آتش پارے» کے دو افسانے پڑھ کر چھوڑ دی، اب «حجاز کی آندھی» پڑھ رہا ہوں۔",
+            "حال ہی میں «<strong><last-finished/></strong>» پڑھ کر ختم کی ہے۔ آج کل <mark>«تہافت الملاحدہ»</mark> پڑھ رہا ہوں، اور صاف بولنے کی مشق کے لیے «<span lang=\"bn\">সন্দ্বীপিডিয়া</span>» بلند آواز سے پڑھتا ہوں۔",
+            "اپنے لیے ایک چھوٹی سی ایپ <mark>«راسخ»</mark> بنا رہا ہوں، جس سے حفظ کی ہوئی سورتوں کے الفاظ اور پڑھتے ہوئے ملنے والے نئے اردو الفاظ سیکھتا ہوں۔ ساتھ ہی <mark>«الخیر»</mark> بھی بنا رہا ہوں، مسلمانوں کے لیے بنگلہ زبان میں روزمرہ کی ایپ: نماز کے اوقات، قرآن، حدیث، دعائیں اور قبلہ۔ اب علماء کے ساتھ اس کا بیٹا چل رہا ہے۔"
           ],
           "images": [
             {
-              "src": "assets/images/now/atish-pare.webp",
-              "alt": "سعادت حسن منٹو کی کتاب «آتش پارے» کا سرورق",
+              "src": "assets/images/now/hijaz-ki-aandhi.webp",
+              "alt": "عنایت اللہ کی کتاب «حجاز کی آندھی» کا سرورق",
               "width": 400,
-              "height": 561
+              "height": 635
             },
             {
               "src": "assets/images/now/tahafutul-malahida.webp",
@@ -376,10 +400,28 @@
               "height": 396
             },
             {
-              "src": "assets/images/now/neso-operating-system.webp",
-              "alt": "یوٹیوب پر نیسو اکیڈمی کے آپریٹنگ سسٹم کورس کی پلے لسٹ کا اسکرین شاٹ",
-              "width": 640,
-              "height": 412
+              "src": "assets/images/now/al-khair.webp",
+              "alt": "ایپ «الخیر» کا آئیکن، تیل کے قطرے کے نیچے ایک ننھا پودا",
+              "width": 400,
+              "height": 400
+            }
+          ]
+        },
+        {
+          "title": "کام",
+          "paragraphs": [
+            "سافٹ ویئر شروع سے آخر تک بناتا ہوں: بیک اینڈ، ویب ایپس، اندرونی ٹولز، اور موبائل ایپس، جن پر میرے زیادہ تر سال گزرے ہیں۔ سیارہ میں گاڑیوں کی تصاویر اور VIN اسکیننگ کے لیے آن ڈیوائس کمپیوٹر وژن ٹولز بنائے۔ اس سے پہلے بنگلہ دیش کی سب سے زیادہ ڈاؤن لوڈ ہونے والی اسلامی ایپس میں سے ایک، الحدیث، کو نئے سرے سے بنانے میں ہاتھ بٹایا۔"
+          ],
+          "actions": [
+            {
+              "label": "پراجیکٹس",
+              "page_id": "project",
+              "variant": "secondary"
+            },
+            {
+              "label": "تجربۂ کار",
+              "page_id": "work",
+              "variant": "secondary"
             }
           ]
         },
@@ -404,24 +446,6 @@
             {
               "label": "تمام تحریریں دیکھیں",
               "page_id": "blog",
-              "variant": "secondary"
-            }
-          ]
-        },
-        {
-          "title": "کام",
-          "paragraphs": [
-            "سافٹ ویئر شروع سے آخر تک بناتا ہوں: بیک اینڈ، ویب ایپس، اندرونی ٹولز، اور موبائل ایپس، جن پر میرے زیادہ تر سال گزرے ہیں۔ سیارہ میں گاڑیوں کی تصاویر اور VIN اسکیننگ کے لیے آن ڈیوائس کمپیوٹر وژن ٹولز بنائے۔ اس سے پہلے بنگلہ دیش کی سب سے زیادہ ڈاؤن لوڈ ہونے والی اسلامی ایپس میں سے ایک، الحدیث، کو نئے سرے سے بنانے میں ہاتھ بٹایا۔"
-          ],
-          "actions": [
-            {
-              "label": "پراجیکٹس",
-              "page_id": "project",
-              "variant": "secondary"
-            },
-            {
-              "label": "تجربۂ کار",
-              "page_id": "work",
               "variant": "secondary"
             }
           ]

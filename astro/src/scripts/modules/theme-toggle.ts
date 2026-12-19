@@ -6,10 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-
-  const currentTheme = (): Theme => (
-    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
-  );
+  const currentTheme = (): Theme => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
   const showTheme = (theme: Theme): void => {
     const isDark = theme === "dark";
@@ -20,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-label", nextLabel);
       button.title = nextLabel;
     }
-
   };
 
   showTheme(currentTheme());

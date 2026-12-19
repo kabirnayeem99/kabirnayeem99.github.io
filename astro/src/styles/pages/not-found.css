@@ -1,13 +1,140 @@
 @layer pages {
-  /* 404 */
+  /* 404, "Off the map": a blank sea chart, its water hatched in pencil, a compass in the corner */
   .not-found {
+    position: relative;
+    grid-column: 1 / -1;
     display: grid;
-    gap: 16px;
+    gap: 28px;
     justify-items: start;
-    padding-block: 20vh;
+    align-content: end;
+    min-block-size: min(70vh, 640px);
+    padding: 40px;
   }
 
-  .not-found-note {
-    color: var(--muted);
+  /* the chart and its route fill the whole of main, not the reading measure of main's children */
+  .sea-chart {
+    position: absolute;
+    inset: 0;
+    max-inline-size: none;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: -1;
+    color: var(--map-ink);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--map-stroke);
+    stroke-linecap: round;
+  }
+
+  /* the neatline round the chart (and the water's clip) */
+  .sea-chart-line {
+    opacity: 0.7;
+    x: 6px;
+    y: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+  }
+
+  /* the water thins out towards the words, as a coast would be left blank */
+  .sea-chart-water {
+    stroke: none;
+    opacity: 0.3;
+    mask-image: radial-gradient(ellipse at 20% 85%, transparent 25%, #000 70%);
+  }
+
+  /* a dotted route across the sea to nowhere, drawn in by a solid copy of itself in a mask */
+  .sea-route {
+    position: absolute;
+    inset: 6px;
+    max-inline-size: none;
+    inline-size: calc(100% - 12px);
+    block-size: calc(100% - 12px);
+    z-index: -1;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sea-route-path {
+    stroke: var(--map-ink);
+    stroke-width: 2.2;
+    stroke-dasharray: 0.5 9;
+  }
+
+  .sea-route mask path {
+    stroke: #fff;
+    stroke-width: 14;
+    stroke-dasharray: 1 1;
+  }
+
+  .not-found-compass svg {
+    overflow: visible;
+  }
+
+  .not-found-needle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* on arrival: the sea drifts in once, the route is walked, the needle turns and settles on
+     north, once, with no swing back; nothing keeps moving after */
+  @media (prefers-reduced-motion: no-preference) {
+    .sea-chart-water rect {
+      animation: sea-drift 1.6s var(--ease) backwards;
+    }
+
+    .sea-route mask path {
+      animation: route-walk 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.3s backwards;
+    }
+
+    .not-found-needle {
+      animation: needle-settle 1.4s var(--ease) 0.2s backwards;
+    }
+  }
+
+  @keyframes sea-drift {
+    from {
+      translate: 26px -12px;
+    }
+  }
+
+  @keyframes route-walk {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes needle-settle {
+    from {
+      rotate: -48deg;
+    }
+  }
+
+  .not-found-compass {
+    position: absolute;
+    inset-block-start: 36px;
+    inset-inline-end: 36px;
+    inline-size: 64px;
+    block-size: 80px;
+    color: var(--map-ink);
+  }
+
+  .not-found-compass text {
+    fill: currentColor;
+    stroke: none;
+    font: 400 11px var(--mono);
+    text-anchor: middle;
+  }
+
+  @media (max-width: 760px) {
+    .not-found {
+      padding: 24px;
+      min-block-size: 60vh;
+    }
+
+    .not-found-compass {
+      inset-block-start: 22px;
+      inset-inline-end: 22px;
+    }
   }
 }

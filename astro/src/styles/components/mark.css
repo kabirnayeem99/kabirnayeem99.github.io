@@ -23,11 +23,4 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-
-  /* a lighter mark: a hand-drawn marker stroke underneath instead of a loop */
-  mark.mark--line {
-    padding: 0 0 2px;
-    margin-inline: 0;
-    background: var(--pencil-mark) left bottom / 100% 0.42em no-repeat;
-  }
 }

@@ -37,8 +37,22 @@
     letter-spacing: -0.01em;
   }
 
+  /* hover: the hairline gives way to a pencil stroke sketched in under the title */
   .journal-entry h3 a {
     text-decoration-color: var(--hair-strong);
+    background: var(--pencil-mark) left bottom / 0 0.32em no-repeat;
+    transition:
+      text-decoration-color var(--dur-fast) ease,
+      background-size 600ms var(--ease);
+  }
+
+  [dir="rtl"] .journal-entry h3 a {
+    background-position: right bottom;
+  }
+
+  .journal-entry h3 a:is(:hover, :focus-visible) {
+    text-decoration-color: transparent;
+    background-size: 100% 0.32em;
   }
 
   /* inside a journal entry the "highlight" text block is not its own row */
@@ -150,49 +164,6 @@
     background: var(--bg);
     color: var(--text);
     font-size: 0.82rem;
-  }
-
-  /* work intro */
-  .work-intro {
-    display: grid;
-    gap: 32px;
-  }
-
-  .postcards {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .postcard {
-    flex: var(--ar) 1 0;
-    min-width: 0;
-  }
-
-  /* picture credits */
-  .picture-credits h2 {
-    margin: 0 0 6px;
-    font: 400 0.72rem/1.4 var(--mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-
-  .picture-credits ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.78rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .picture-credits li {
-    display: inline;
-  }
-
-  .picture-credits li + li::before {
-    content: " · ";
   }
 
   .journal-entry-paper,

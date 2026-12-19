@@ -1,36 +1,148 @@
 /* Stats page, shared by the widgets: plain sections on the page; no panels, cards or shadows. */
 
 @layer pages {
-  /* widgets fill in from script just after first paint: reserve roughly their height
-     so the sections below don't jump */
+  /* widgets fill in from script just after first paint: reserve roughly their filled
+     height (lead figure included) so the sections below don't jump */
   [data-wakatime-widget] {
-    min-height: 300px;
+    min-height: 450px;
   }
 
   [data-github-commits-widget] {
-    min-height: 420px;
+    min-height: 660px;
   }
 
   [data-github-profile-widget] {
-    min-height: 560px;
+    min-height: 840px;
   }
 
   [data-leetcode-widget] {
-    min-height: 180px;
+    min-height: 310px;
   }
 
   .stats-card .meta a {
     color: inherit;
+  }
+
+  /* measured filled heights, a little under, December 2026 (phone: charts stack) */
+  @media (max-width: 760px) {
+    [data-wakatime-widget] {
+      min-height: 780px;
+    }
+
+    [data-github-commits-widget] {
+      min-height: 750px;
+    }
+
+    [data-github-profile-widget] {
+      min-height: 1600px;
+    }
+
+    [data-leetcode-widget] {
+      min-height: 370px;
+    }
+  }
+
+  /* the opening figures, set like spot heights on a map: a small triangle, the figure, and
+     its words under it. Wide screens stand them down the margin beside the reading chart;
+     narrower ones set them in a row above it. */
+  .stats-headline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin: 0 0 32px;
+    max-width: none;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--soft);
+  }
+
+  .stats-headline__clause {
+    position: relative;
+    max-inline-size: 11rem;
+    padding-inline-start: 16px;
+  }
+
+  .stats-headline__clause::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-start: 0;
+    inline-size: 9px;
+    block-size: 8px;
+    background: var(--map-ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  /* a box, so the width stats-headline.ts holds while the digits climb applies */
+  .stats-headline__number {
+    display: inline-block;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* English puts every figure first, so its words can go under it; elsewhere the words
+     wrap round the figure as the sentence has them */
+  html:lang(en) .stats-headline__clause {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+  }
+
+  html:lang(en) .stats-headline__number {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  html:not(:lang(en)) .stats-headline__number {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  html:is(:lang(ar), :lang(ur)) .stats-headline {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 1000px) {
+    .stats-headline {
+      flex-wrap: nowrap;
+    }
+
+    .stats-headline__clause {
+      flex: 1 1 0;
+    }
+
+    .stats-headline__number {
+      font-size: 2rem;
+    }
+  }
+
+  @media (min-width: 1001px) {
+    .stats-headline {
+      position: absolute;
+      inset-block-start: 8px;
+      inset-inline-end: 0;
+      flex-direction: column;
+      gap: 30px;
+      inline-size: 200px;
+    }
+
+    .stats-headline::before {
+      content: "";
+      position: absolute;
+      inset-block: 14px 24px;
+      inset-inline-start: 4px;
+      border-inline-start: 1px dashed var(--hair-strong);
+    }
   }
 }
 
 @layer widgets {
   .stats-card {
     position: relative;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
   }
 
   /* stats panels also carry .summary-card: keep their copy at body size, not lede size */
@@ -40,15 +152,20 @@
     line-height: 1.6;
   }
 
-  .stats-card .meta {
-    margin: 16px 0 0;
+  .stats-card > p {
+    color: var(--soft);
   }
 
-  .wakatime-status,
-  .github-commits-status,
-  .github-profile-status,
-  .leetcode-status,
-  .goodreads-status {
+  .stats-card .meta {
+    margin: 16px 0 0;
+    font-size: 0.75rem;
+  }
+
+  .stats-card .meta a {
+    color: inherit;
+  }
+
+  [data-role="status"] {
     font-size: 0.9rem;
     color: var(--muted);
   }
@@ -57,27 +174,20 @@
     color: var(--text);
   }
 
-  /* headline numbers: tiles stretch to fill the row, so a short row leaves no empty block */
-  /* headline numbers: open tiles, each under its own hairline; no box, so a part-filled
-     last row simply ends */
-  .wakatime-summary,
-  .github-commits-summary,
-  .github-profile-summary,
-  .leetcode-summary {
+  /* figures: open tiles, each under its own hairline; the first leads, on its own line and
+     large ("136" solved, "7,691" contributions), the rest sit quieter under it */
+  [class$="-summary"] {
     display: grid;
     margin-block: 16px 24px;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0 24px;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    overflow: visible;
   }
 
-  .wakatime-card-label,
-  .github-commits-card-label,
-  .github-profile-card-label,
-  .leetcode-card-label {
+  [class$="-summary"] > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  [class$="-card-label"] {
     font-size: 0.75rem;
     color: var(--muted);
     white-space: nowrap;
@@ -85,55 +195,185 @@
     text-overflow: ellipsis;
   }
 
-  .wakatime-card-value,
-  .github-commits-card-value,
-  .github-profile-card-value,
-  .leetcode-card-value {
+  [class$="-card-value"] {
     margin-block-start: 2px;
-    font-weight: 500;
+    font-size: 1.15rem;
     line-height: 1.3;
-    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
-    font-size: 1.5rem;
   }
 
-  .stats-card > p {
-    color: var(--soft);
-  }
-
-  .stats-card p.meta {
-    font-size: 0.75rem;
-  }
-
-  .stats-card p.goodreads-profile-link {
-    font-size: 1rem;
-  }
-
-  .wakatime-card,
-  .github-commits-card,
-  .github-profile-card,
-  .leetcode-card {
+  [class$="-summary"] > * {
     padding: 12px 0 14px;
   }
 
-  /* the first figure of each grid leads, on its own line; the rest sit quieter under it */
-  :is(.wakatime-summary, .github-commits-summary, .github-profile-summary, .leetcode-summary) > :first-child {
-    grid-column: 1 / -1;
+  [class$="-summary"] > :first-child > [class$="-value"] {
+    margin-block-start: 6px;
+    font-size: var(--display-l);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums;
   }
 
-  :is(.wakatime-card, .github-commits-card, .github-profile-card, .leetcode-card) > [class$="-value"] {
-    font-size: 1.15rem;
+  /* the unit beside a lead figure stays at reading size */
+  .stats-unit {
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  html:not(:lang(en)) [class$="-summary"] > :first-child > [class$="-value"] {
     font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.1;
+  }
+}
+
+/* Reading by year: stacked columns, one per year, Bangla at the base. */
+@layer widgets {
+  /* the stats page reads as one report: sections follow closely */
+  .stats-report-section {
+    margin-block-start: 56px;
   }
 
-  :is(.wakatime-card, .github-commits-card, .github-profile-card, .leetcode-card):first-child > [class$="-value"] {
-    font-size: 2.2rem;
+  .reading-years {
+    position: relative;
+    margin: 12px 0 0;
+  }
+
+  .reading-years__bars {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 10px;
+    align-items: end;
+    block-size: 150px;
+    margin: 0;
+    position: relative;
+    padding: 0;
+    background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--hair) calc(25% - 1px) 25%);
+    list-style: none;
+  }
+
+  .reading-years__year {
+    position: relative;
+    display: flex;
+    block-size: 100%;
+  }
+
+  .reading-years__bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    inline-size: 100%;
+    padding-block-start: 22px;
+  }
+
+  .reading-years__stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-block-size: 3px;
+    overflow: visible;
+  }
+
+  .reading-years__count {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline: 0;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--faint);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .is-busiest .reading-years__count {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* a stroke key in place of colour: solid = Bangla, dashed = English, dotted = Urdu and
+     Arabic. Pencil ink on paper, so it reads the same to every eye and in print. */
+  .reading-years__seg {
+    flex-basis: 0;
+    min-block-size: 6px; /* one or two books still show their stroke; the counts are printed */
+    border: 1.5px solid var(--muted);
+    border-radius: 2px;
+    background: var(--bg);
+  }
+
+  .reading-years__seg--bn {
+    background: color-mix(in srgb, var(--muted) 28%, var(--bg));
+  }
+
+  .reading-years__seg--en {
+    border-style: dashed;
+  }
+
+  .reading-years__seg--other {
+    border-style: dotted;
+  }
+
+  .reading-years__year:hover .reading-years__seg {
+    border-color: var(--text);
+  }
+
+  .reading-years__year:hover .reading-years__count {
+    color: var(--text);
+  }
+
+  /* year labels sit under the axis, outside the grid rows */
+  .reading-years__label {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline: -4px;
+    font-size: 0.72rem;
+    color: var(--faint);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reading-years__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-block-start: 32px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .reading-years__swatch {
+    display: inline-block;
+    inline-size: 18px;
+    block-size: 11px;
+    margin-inline-end: 8px;
+    vertical-align: -1px;
+  }
+
+  .reading-years__legend b {
     font-weight: 500;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 760px) {
-    .stats-card {
-      padding: 0;
+  @media (max-width: 560px) {
+    .reading-years__bars {
+      gap: 4px;
+      block-size: 130px;
+    }
+
+    .reading-years__count {
+      font-size: 0.58rem;
+    }
+
+    /* every other year, so the labels don't collide */
+    .reading-years__label {
+      font-size: 0.6rem;
+    }
+
+    .reading-years__year:nth-child(even) .reading-years__label {
+      visibility: hidden;
     }
   }
 }

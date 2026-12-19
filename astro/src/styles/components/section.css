@@ -37,21 +37,35 @@
   }
 }
 
-@layer pages {
-  .project-group .section-title {
-    margin-block-end: 20px;
-  }
-}
-
 @layer ornaments {
-  /* section titles get a scribbled underline */
+  /* section titles get a scribbled underline, drawn after the section lands when it settles
+     in (data-reveal): it grows from its start, by scale alone */
   .section-title {
     padding-block-end: 14px;
-    background: var(--pencil-scribble) left bottom / 132px 12px no-repeat;
   }
 
-  [dir="rtl"] .section-title {
-    background-position: right bottom;
+  .section-title::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 132px;
+    block-size: 12px;
+    background: var(--pencil-scribble) 0 0 / 100% 100% no-repeat;
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  [dir="rtl"] .section-title::after {
+    transform-origin: right;
+  }
+
+  .motion .section-title::after {
+    transition: scale 900ms var(--ease) 300ms;
+  }
+
+  .motion .is-waiting .section-title::after {
+    scale: 0 1;
   }
 
   .section-actions {

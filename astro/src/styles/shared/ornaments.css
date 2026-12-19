@@ -82,21 +82,13 @@
     height: 32px;
   }
 
-  .hand-arrow--to-contact {
-    margin-block: 18px -12px;
-    margin-inline-start: 4px;
-    scale: -1 1;
-    width: 40px;
-    height: 28px;
-  }
-
-  [dir="rtl"] .hand-arrow--to-contact {
-    scale: 1 1;
-  }
-
+  /* small, peeking from behind the shoulder on the outer side, clear of the face */
   .sidebar-avatar .sleeve-flower {
-    inset-inline-end: -6px;
-    inset-block-start: -10px;
+    z-index: 0;
+    inset-inline: -18px auto;
+    inset-block: auto -4px;
+    width: 30px;
+    height: 30px;
   }
 
   @media (max-width: 1000px) {

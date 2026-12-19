@@ -18,23 +18,19 @@
     overflow: hidden;
     font-size: 0;
     color: transparent;
-    background: color-mix(in srgb, var(--text) var(--a, 50%), transparent);
     transform-origin: left center;
   }
 
   /* LeetCode difficulty */
   .leetcode-difficulty-segment--easy {
-    --a: 25%;
     background: var(--lc-easy);
   }
 
   .leetcode-difficulty-segment--medium {
-    --a: 55%;
     background: var(--lc-medium);
   }
 
   .leetcode-difficulty-segment--hard {
-    --a: 90%;
     background: var(--lc-hard);
   }
 

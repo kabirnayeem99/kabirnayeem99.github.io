@@ -1,7 +1,9 @@
 ---
 import { hasText } from "../../scripts/modules/guards";
+import { handLoop } from "../../lib/hand-line";
 import { clippingMast } from "../../lib/notebook";
-import Icon from "./Icon.astro";
+import { assetHref } from "../../lib/work-project-content";
+import HandRule from "./HandRule.astro";
 
 interface BlogArticle {
   readonly title: string;
@@ -15,32 +17,49 @@ interface Props {
 }
 
 const { articles } = Astro.props;
+const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
+const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
+// A blot where the pen was set down, and two drops beside it.
+const blot = handLoop(24, 22, 13, 10, 41, 0.22);
 ---
 
-<section>
-  <ul class="article-list">
+{/* Field notes: each post a headline under a small pencilled label, contour lines between. */}
+<section class="field-notes-desk">
+  {/* a fountain pen set down beside the list, and the blot it left (wide screens only) */}
+  <div class="desk-pen" aria-hidden="true">
+    <img
+      src={assetHref(currentRoute, "assets/images/desk/fountain-pen.svg")}
+      alt=""
+      width="132"
+      height="132"
+      decoding="async"
+    />
+    <svg viewBox="0 0 54 54" focusable="false">
+      <path d={blot} />
+      <circle cx="45" cy="12" r="2.2" />
+      <circle cx="8" cy="41" r="1.4" />
+    </svg>
+  </div>
+  <ol class="field-notes">
     {
-      articles.map((article) => {
+      articles.map((article, index) => {
         const mast = clippingMast(article.href, article.meta);
         return (
-          <li class="article-item">
-            <a
-              href={article.href}
-              target="_blank"
-              rel="noreferrer"
-              data-umami-track-article="true"
-            >
-              <Icon name="article" class="article-icon" />
-              <span class="clipping-mast" aria-hidden="true">
-                <b>{mast.publication}</b>
-                {hasText(mast.topic) ? <span>{mast.topic}</span> : null}
-              </span>
-              <h2>{article.title}</h2>
-              <p>{article.summary}</p>
-            </a>
+          <li class="field-note" data-reveal>
+            {index > 0 ? <HandRule seed={5 + index * 13} /> : null}
+            <p class="map-label field-note-label">
+              {mast.publication}
+              {hasText(mast.topic) ? <span> · {mast.topic}</span> : null}
+            </p>
+            <h2 class="headline">
+              <a href={article.href} target="_blank" rel="noreferrer" data-umami-track-article="true">
+                {article.title}
+              </a>
+            </h2>
+            <p class="field-note-summary">{article.summary}</p>
           </li>
         );
       })
     }
-  </ul>
+  </ol>
 </section>

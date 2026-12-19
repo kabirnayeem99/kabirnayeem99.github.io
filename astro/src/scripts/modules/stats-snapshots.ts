@@ -3,13 +3,3 @@
 import snapshots from "../../data/stats-snapshots.json";
 
 export const personPortfolioSnapshots = Object.freeze(snapshots);
-
-declare global {
-  interface Window {
-    personPortfolioSnapshots?: Readonly<typeof snapshots>;
-  }
-
-  var personPortfolioSnapshots: Window["personPortfolioSnapshots"];
-}
-
-globalThis.personPortfolioSnapshots = personPortfolioSnapshots;

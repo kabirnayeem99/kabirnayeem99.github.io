@@ -1,3 +1,4 @@
+import { statsLabel } from "./stats-labels";
 import {
   addUtcDays,
   dateKey,
@@ -48,7 +49,8 @@ function asElement<T extends Element>(value: T | null): T | null {
   return value instanceof Element ? value : null;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/** Draws the commits chart and heatmap; stats-page.ts calls it as the widget nears the screen. */
+export function mountGithubCommits(): void {
   const widget = document.querySelector<HTMLElement>("[data-github-commits-widget]");
   if (!(widget instanceof HTMLElement)) {
     return;
@@ -139,10 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const normalizeContributions = (
-    payload: GitHubContributionPayload,
-    todayUtc: Date,
-  ): NormalizedContribution[] => {
+  const normalizeContributions = (payload: GitHubContributionPayload, todayUtc: Date): NormalizedContribution[] => {
     const normalized: NormalizedContribution[] = [];
 
     toArray(payload.contributions).forEach((raw) => {
@@ -260,12 +259,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const best = mostActiveDay(items);
 
     summaryEl.innerHTML = "";
-    summaryEl.appendChild(summaryItem("All-time contributions", formatNumber(allTimeTotal)));
-    summaryEl.appendChild(summaryItem(`${currentYear} contributions`, formatNumber(currentYearTotal)));
-    summaryEl.appendChild(summaryItem("Last 30 days", formatNumber(last30Days)));
+    summaryEl.appendChild(summaryItem(statsLabel("all_time_contributions", "All-time contributions"), formatNumber(allTimeTotal)));
+    summaryEl.appendChild(summaryItem(statsLabel("year_contributions", "{year} contributions").replace("{year}", currentYear), formatNumber(currentYearTotal)));
+    summaryEl.appendChild(summaryItem(statsLabel("last_30_days", "Last 30 days"), formatNumber(last30Days)));
     summaryEl.appendChild(
       summaryItem(
-        "Most active day",
+        statsLabel("most_active_day", "Most active day"),
         best ? `${isolate(formatNumber(best.count))} · ${isolate(formatDate(best.date))}` : "n/a",
       ),
     );
@@ -280,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const less = document.createElement("span");
     less.className = "github-heatmap-legend-label";
-    less.textContent = "Less";
+    less.textContent = statsLabel("less", "Less");
     legendEl.appendChild(less);
 
     HEATMAP_SCALE.forEach((color, level) => {
@@ -293,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const more = document.createElement("span");
     more.className = "github-heatmap-legend-label";
-    more.textContent = "More";
+    more.textContent = statsLabel("more", "More");
     legendEl.appendChild(more);
   };
 
@@ -303,8 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     heatmapEl.innerHTML = "";
-    const weekCount =
-      days.reduce((max, day) => Math.max(max, day.week), 0) + 1;
+    const weekCount = days.reduce((max, day) => Math.max(max, day.week), 0) + 1;
     heatmapEl.setAttribute("data-week-count", String(Math.max(1, weekCount)));
 
     const maxCount = days.reduce((max, day) => (day.isFuture ? max : Math.max(max, day.count)), 0);
@@ -393,10 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const weekCount = Math.max(
-      1,
-      Math.round(toSafeNumber(heatmapEl.getAttribute("data-week-count"))),
-    );
+    const weekCount = Math.max(1, Math.round(toSafeNumber(heatmapEl.getAttribute("data-week-count"))));
     const gapPx = 3;
     const totalGap = (weekCount - 1) * gapPx;
     const computedCell = Math.floor((availableWidth - totalGap) / weekCount);
@@ -511,7 +506,13 @@ document.addEventListener("DOMContentLoaded", () => {
         patternTransform: "rotate(38)",
       });
       hatch.appendChild(
-        svgNode("line", { x1: "0", y1: "0", x2: "0", y2: "5", class: `github-yearly-hatch github-yearly-hatch--${tone}` }),
+        svgNode("line", {
+          x1: "0",
+          y1: "0",
+          x2: "0",
+          y2: "5",
+          class: `github-yearly-hatch github-yearly-hatch--${tone}`,
+        }),
       );
       defs.appendChild(hatch);
     }
@@ -536,7 +537,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const bar = svgNode("g", { class: "github-yearly-bar" });
       bar.appendChild(svgNode("path", { d: `${d} Z`, class: "github-yearly-wash" }));
-      bar.appendChild(svgNode("path", { d: `${d} Z`, class: "github-yearly-hatchfill", fill: `url(#gh-yearly-hatch-${entry.year === currentYear ? "ox" : "sage"})` }));
+      bar.appendChild(
+        svgNode("path", {
+          d: `${d} Z`,
+          class: "github-yearly-hatchfill",
+          fill: `url(#gh-yearly-hatch-${entry.year === currentYear ? "ox" : "sage"})`,
+        }),
+      );
       bar.appendChild(svgNode("path", { d, class: "github-yearly-outline" }));
       col.appendChild(bar);
 
@@ -578,7 +585,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Ruled baseline, drawn freehand.
     const wobble = [0, 0.25, 0.5, 0.75, 1]
-      .map((t, i) => `${i === 0 ? "M" : "L"} ${(t * width).toFixed(1)} ${(baseY + 0.5 + jitter(i + 40, 0.9)).toFixed(2)}`)
+      .map(
+        (t, i) => `${i === 0 ? "M" : "L"} ${(t * width).toFixed(1)} ${(baseY + 0.5 + jitter(i + 40, 0.9)).toFixed(2)}`,
+      )
       .join(" ");
     svg.appendChild(svgNode("path", { d: wobble, class: "github-yearly-baseline" }));
 
@@ -677,4 +686,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setStatus(unavailableStatus("GitHub"), true);
     });
-});
+}

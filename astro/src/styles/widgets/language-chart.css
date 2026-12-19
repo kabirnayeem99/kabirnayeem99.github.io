@@ -58,14 +58,6 @@
   .wakatime-legend,
   .github-profile-lang-legend {
     list-style: none;
-    display: grid;
-    gap: 0;
-    width: 100%;
-  }
-
-  .wakatime-legend-item,
-  .github-profile-lang-item {
-    display: block;
   }
 
   .wakatime-language-chip,

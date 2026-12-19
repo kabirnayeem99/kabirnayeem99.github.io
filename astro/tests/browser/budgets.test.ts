@@ -11,7 +11,8 @@ type Metric = (typeof METRICS)[number];
 /** Kilobytes (1 kB = 1000 bytes), except `nodes`, a count of elements. */
 type Figures = Readonly<Record<Metric, number>>;
 
-// Every page loads the one stylesheet; `total` also counts fonts and icons.
+// Every page loads the core stylesheet plus at most one of its own (src/styles/bundles), and
+// the two together must fit; `total` also counts fonts and icons.
 const CSS = 61;
 
 // Limits sit about 15% above the largest page of each kind in November 2026. Pages whose data
@@ -91,8 +92,13 @@ async function measure(path: string): Promise<Figures> {
   });
 
   await visit(page, site.origin, path, "light");
-  const closedYears = await page.locator("details.shelf-year:not([open]):not([hidden])").count();
-  assert.equal(closedYears, 0, `${path}: ${closedYears} shelf years are closed, so their covers go unweighed`);
+  // The reading page folds older shelf years; open them all, so every cover is weighed (the
+  // worst case: a reader who opens every year).
+  await page.evaluate(() => {
+    for (const year of document.querySelectorAll("details.shelf-year:not([hidden])")) {
+      if (year instanceof HTMLDetailsElement) year.open = true;
+    }
+  });
   const nodes = await page.evaluate(async () => {
     await Promise.all(
       [...document.images].map(async (image) => {

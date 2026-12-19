@@ -1,3 +1,4 @@
+import { statsLabel } from "./stats-labels";
 import starSvg from "@material-symbols/svg-400/rounded/star.svg?raw";
 import { chartColor, createMeter, decorateDonut } from "./chart-ink";
 import { isRecord, toArray, toRecord, hasText } from "./guards";
@@ -66,7 +67,11 @@ function toProfilePayload(source: Record<string, unknown>): GitHubProfilePayload
   };
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/** Draws the repositories and their languages; stats-page.ts calls it as the widget nears the screen. */
+const repoCount = (count: number): string =>
+  `${formatNumber(count)} ${count === 1 ? statsLabel("repo", "repo") : statsLabel("repos", "repos")}`;
+
+export function mountGithubProfile(): void {
   const widget = document.querySelector<HTMLElement>("[data-github-profile-widget]");
   if (!(widget instanceof HTMLElement)) {
     return;
@@ -133,8 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
           name,
           description: safeString(item["description"]),
           stars: Math.max(0, Math.round(toSafeNumber(item["stargazers_count"]))),
-          language:
-            typeof item["language"] === "string" && item["language"].length > 0 ? item["language"] : null,
+          language: typeof item["language"] === "string" && item["language"].length > 0 ? item["language"] : null,
           htmlUrl: safeString(item["html_url"]),
         };
       })
@@ -187,10 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const writeCache = (payload: GitHubProfilePayload): void => {
     try {
-      window.localStorage.setItem(
-        cacheKey,
-        JSON.stringify({ cachedAt: Date.now(), payload }),
-      );
+      window.localStorage.setItem(cacheKey, JSON.stringify({ cachedAt: Date.now(), payload }));
     } catch {
       // localStorage may be unavailable or quota-limited.
     }
@@ -208,13 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
     y: cy + r * Math.sin(toRadians(angleDeg)),
   });
 
-  const describeArcPath = (
-    cx: number,
-    cy: number,
-    r: number,
-    startAngle: number,
-    endAngle: number,
-  ): string => {
+  const describeArcPath = (cx: number, cy: number, r: number, startAngle: number, endAngle: number): string => {
     const start = polarToCartesian(cx, cy, r, startAngle);
     const end = polarToCartesian(cx, cy, r, endAngle);
     const largeArc = endAngle - startAngle > 180 ? 1 : 0;
@@ -279,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     svg.appendChild(group);
     const top = segments[0];
     if (top) {
-      decorateDonut(svg, top.name, `${top.count} repo${top.count !== 1 ? "s" : ""}`);
+      decorateDonut(svg, top.name, repoCount(top.count));
     }
     donutEl.innerHTML = "";
     donutEl.appendChild(svg);
@@ -296,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const count = document.createElement("span");
       count.className = "github-profile-lang-count";
-      count.textContent = `${seg.count} repo${seg.count !== 1 ? "s" : ""}`;
+      count.textContent = repoCount(seg.count);
 
       li.appendChild(name);
       li.appendChild(createMeter(seg.color, maxCount > 0 ? seg.count / maxCount : 0, index));
@@ -327,8 +322,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     statsEl.innerHTML = "";
-    statsEl.appendChild(profileCard("Merged PRs", formatNumber(payload.mergedPrs)));
-    statsEl.appendChild(profileCard("Issues opened", formatNumber(payload.issuesOpened)));
+    statsEl.appendChild(profileCard(statsLabel("merged_prs", "Merged PRs"), formatNumber(payload.mergedPrs)));
+    statsEl.appendChild(profileCard(statsLabel("issues_opened", "Issues opened"), formatNumber(payload.issuesOpened)));
   };
 
   const createStarIcon = (): Element => {
@@ -431,10 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderCacheEntry = (entry: GitHubProfileCacheEntry): boolean => {
     try {
-      render(
-        entry.payload,
-        savedStatus("GitHub", { kind: "cache", savedAt: entry.cachedAt }),
-      );
+      render(entry.payload, savedStatus("GitHub", { kind: "cache", savedAt: entry.cachedAt }));
       return true;
     } catch {
       return false;
@@ -464,14 +456,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const allRepos = normalizeAllRepos(reposRaw);
       const topRepos = allRepos.slice(0, 6);
       const languages = aggregateLanguages(allRepos);
-      const mergedPrs = Math.max(
-        0,
-        Math.round(toSafeNumber(isRecord(prsRaw) ? prsRaw["total_count"] : 0)),
-      );
-      const issuesOpened = Math.max(
-        0,
-        Math.round(toSafeNumber(isRecord(issuesRaw) ? issuesRaw["total_count"] : 0)),
-      );
+      const mergedPrs = Math.max(0, Math.round(toSafeNumber(isRecord(prsRaw) ? prsRaw["total_count"] : 0)));
+      const issuesOpened = Math.max(0, Math.round(toSafeNumber(isRecord(issuesRaw) ? issuesRaw["total_count"] : 0)));
       const payload: GitHubProfilePayload = {
         repos: topRepos,
         mergedPrs,
@@ -498,4 +484,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setStatus(unavailableStatus("GitHub"), true);
     });
-});
+}

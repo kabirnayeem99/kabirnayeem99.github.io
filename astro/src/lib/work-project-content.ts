@@ -164,7 +164,6 @@ interface CommonPageContent {
 export interface WorkPageContent extends CommonPageContent {
   readonly sectionTitle: string;
   readonly entries: readonly ContentCard[];
-  readonly heroImages: readonly CardImage[];
   readonly tagsLabel: string;
   readonly projectsLink: { readonly href: string; readonly label: string };
   readonly creditsTitle: string;
@@ -173,6 +172,8 @@ export interface WorkPageContent extends CommonPageContent {
 
 export interface ProjectPageContent extends CommonPageContent {
   readonly groups: readonly ProjectGroup[];
+  /** Label beside the pin on the newest stop of the route. */
+  readonly youAreHere: string;
 }
 
 function readContentCards(
@@ -348,7 +349,6 @@ export function loadWorkPageContent(lang: Lang): WorkPageContent {
     ...common,
     sectionTitle: readString(localePage, "section_title", path),
     entries: readContentCards(localePage, "entries", path),
-    heroImages: readCardImages(localePage, "hero_images", path),
     tagsLabel: readString(localePage, "tags_label", path),
     projectsLink: {
       href: routeHref(
@@ -367,6 +367,7 @@ export function loadProjectPageContent(lang: Lang): ProjectPageContent {
   return {
     ...common,
     groups: readProjectGroups(localePage, `root.pages.project.locales.${lang}`),
+    youAreHere: readString(localePage, "you_are_here", `root.pages.project.locales.${lang}`),
   };
 }
 

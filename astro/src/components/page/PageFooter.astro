@@ -3,7 +3,7 @@ import { hasText } from "../../scripts/modules/guards";
 import { buildContactLinks } from "../../lib/contact-links";
 import { loadIndexPageContent } from "../../lib/index-content";
 import { isLang, type Lang } from "../../lib/locale-config";
-import { formatMarginDate } from "../../lib/notebook";
+import { READ_DATE_LOCALE } from "../../lib/notebook";
 
 interface Props {
   readonly footerHtml: string;
@@ -20,7 +20,28 @@ const { footerHtml, lastUpdatedLabel, timestampIso, timestampDisplay, signature 
 const firstSegment = Astro.url.pathname.split("/").find((part) => part.length > 0) ?? "";
 const pathLang = firstSegment.replace(/\.html$/, "");
 const lang: Lang = isLang(pathLang) ? pathLang : "en";
-const shortDate = formatMarginDate(timestampIso, lang);
+// when the site was last built, in Bangladesh time, with the hour: "18 Dec 2026, 9:01 pm".
+// Intl leaves Bangla and Urdu with a Latin "AM"/"PM"; those pages get their own words.
+const DAY_PERIOD: Readonly<Partial<Record<Lang, Readonly<Record<"am" | "pm", string>>>>> = {
+  bn: { am: "পূর্বাহ্ণ", pm: "অপরাহ্ণ" },
+  ur: { am: "قبل دوپہر", pm: "بعد دوپہر" },
+};
+const shortDate = new Intl.DateTimeFormat(READ_DATE_LOCALE[lang], {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Dhaka",
+})
+  .formatToParts(new Date(timestampIso))
+  .map((part) => {
+    const words = DAY_PERIOD[lang];
+    if (part.type !== "dayPeriod" || words === undefined) return part.value;
+    return /^a/i.test(part.value) ? words.am : words.pm;
+  })
+  .join("");
 const index = loadIndexPageContent(lang);
 const contacts = buildContactLinks(index);
 ---
@@ -31,9 +52,6 @@ const contacts = buildContactLinks(index);
       hasText(signature) ? (
         <p class="footer-signature">
           <span>{signature}</span>
-          <svg class="footer-flourish" viewBox="0 0 300 40" aria-hidden="true" focusable="false">
-            <path d="M6 26C40 30 70 12 104 18s52 16 88 6 60-18 82-6c10 6 4 14-6 12" />
-          </svg>
         </p>
       ) : null
     }
@@ -43,6 +61,11 @@ const contacts = buildContactLinks(index);
     </p>
   </div>
   <p class="footer-copy" set:html={footerHtml} />
+  {/* The colophon, as at the back of a book, with a small pencil compass that turns to north as it arrives. */}
+  <div class="footer-colophon" data-reveal>
+    <p>{index.colophon}</p>
+    <span class="footer-compass" aria-hidden="true"></span>
+  </div>
   {/* Phones only (the sidebar shows these on wider screens). */}
   <ul class="footer-contacts" aria-label={index.socialRowLabel}>
     {

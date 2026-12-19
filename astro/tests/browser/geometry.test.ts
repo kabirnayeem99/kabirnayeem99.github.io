@@ -42,28 +42,24 @@ async function misalignments(page: Page, viewport: Viewport["name"]): Promise<st
     };
 
     if (view === "desktop") {
+      // the masthead: one row, so its parts share a middle, and each list sits level
       const links = shown(".sidebar-links a");
       const navLinks = shown(".page-nav-link");
       if (links.length === 0 || navLinks.length === 0) problems.push("the sidebar links or page list are missing");
-      same("contact link icons: start edges", boxes(".sidebar-links a svg").map(start));
-      same("contact link labels: start edges", boxes(".sidebar-links a span").map(start));
-      same("page list icons: start edges", boxes(".page-nav-link svg").map(start));
-      same("page list labels: start edges", boxes(".page-nav-label").map(start));
-      same("page list and contact icons: start edges", [
-        ...boxes(".page-nav-link svg").slice(0, 1).map(start),
-        ...boxes(".sidebar-links a svg").slice(0, 1).map(start),
-      ]);
+      same("page list links: middles", navLinks.map((link) => middle(link.getBoundingClientRect())));
+      same("contact links: middles", links.map((link) => middle(link.getBoundingClientRect())));
       same("contact link rows: heights", links.map((link) => link.getBoundingClientRect().height));
-      const tops = links.map((link) => link.getBoundingClientRect().top);
-      same("contact link rows: spacing", tops.slice(1).map((top, index) => top - (tops[index] ?? top)));
-      iconsLevel("contact link", ".sidebar-links a", "span");
+      same(
+        "masthead identity, page list and contacts: middles",
+        [".sidebar-identity", ".page-nav", ".sidebar-links"].flatMap((selector) => boxes(selector).map(middle)),
+        3,
+      );
       iconsLevel("page list", ".page-nav-link", ".page-nav-label");
 
       const [sidebar] = boxes(".site-sidebar");
       const [main] = boxes("main");
-      if (sidebar !== undefined && main !== undefined) {
-        const gap = rtl ? sidebar.left - main.right : main.left - sidebar.right;
-        if (gap < 0) problems.push(`the sidebar overlaps the content by ${(-gap).toFixed(1)}px`);
+      if (sidebar !== undefined && main !== undefined && main.top < sidebar.bottom) {
+        problems.push(`the masthead overlaps the content by ${(sidebar.bottom - main.top).toFixed(1)}px`);
       }
     } else {
       const footer = boxes(".footer-contacts a");
@@ -107,6 +103,20 @@ async function misalignments(page: Page, viewport: Viewport["name"]): Promise<st
   }, viewport);
 }
 
+/** The stats widgets further down load only as they near the screen (near-view.ts): bring each
+ * into view so the grid checks find them filled, then go back to the top. */
+async function showLazyWidgets(page: Page): Promise<void> {
+  for (const selector of ["[data-github-profile-widget]", "[data-leetcode-widget]", "[data-github-commits-widget]"]) {
+    const widget = page.locator(selector);
+    if ((await widget.count()) === 0) continue;
+    await widget.first().scrollIntoViewIfNeeded();
+  }
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+}
+
 let site: Site | undefined;
 let browser: Browser | undefined;
 
@@ -129,6 +139,7 @@ void describe("parts line up", { concurrency: true }, () => {
       const problems: string[] = [];
       for (const path of PAGES) {
         await visit(page, site.origin, path, "light");
+        await showLazyWidgets(page);
         problems.push(...(await misalignments(page, viewport.name)).map((problem) => `${path}: ${problem}`));
       }
       await context.close();

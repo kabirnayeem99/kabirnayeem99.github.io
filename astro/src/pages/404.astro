@@ -1,6 +1,7 @@
 ---
 // GitHub Pages serves 404.html with a proper 404 HTTP status for any missing URL.
 import { siteUrl } from "../config/site";
+import { handLoop, wander } from "../lib/hand-line";
 import { UMAMI_WEBSITE_ID } from "../lib/page-shared";
 import {
   resolveCanonicalHostname,
@@ -13,6 +14,21 @@ const shouldLoadUmami = shouldLoadUmamiScript(
   UMAMI_WEBSITE_ID,
   canonicalHostname,
 );
+
+// A dotted route that sets out across the blank sea, wanders, and ends in a small loop, going
+// nowhere. Drawn on a 1000 × 620 chart that is cropped, not squeezed, on narrow screens.
+const routeEnd = [792, 268] as const;
+const route = `${wander(
+  [
+    [96, 392],
+    [300, 262],
+    [520, 338],
+    [700, 196],
+    routeEnd,
+  ],
+  404,
+  0.28,
+)}${handLoop(routeEnd[0] + 14, routeEnd[1] + 4, 16, 12, 7, 0.12).replace(/^M/, "L")}`;
 ---
 
 <!doctype html>
@@ -23,6 +39,7 @@ const shouldLoadUmami = shouldLoadUmamiScript(
     <title>Page Not Found — Naimul Kabir</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/assets/css/not-found.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
     {
@@ -40,8 +57,40 @@ const shouldLoadUmami = shouldLoadUmamiScript(
   <body>
     <div class="site">
       <main id="main-content" class="not-found">
-        <h1 class="site-title">Page Not Found</h1>
-        <p class="not-found-note">This page doesn't exist or has been moved.</p>
+        {/* A blank sea chart: hatched water drifting inside a neatline, a route to nowhere, a compass. */}
+        <svg class="sea-chart" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="sea-clip"><rect class="sea-chart-line" /></clipPath>
+            <pattern id="sea-hatch" width="18" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+              <path d="M0 4.5c5-.7 11 .6 18-.2" />
+            </pattern>
+          </defs>
+          <g class="sea-chart-water" clip-path="url(#sea-clip)">
+            <rect x="-60" y="-60" width="120%" height="140%" fill="url(#sea-hatch)" />
+          </g>
+          <rect class="sea-chart-line" />
+        </svg>
+        <svg class="sea-route" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="sea-route-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="620">
+              <path d={route} pathLength="1" />
+            </mask>
+          </defs>
+          <path class="sea-route-path" d={route} mask="url(#sea-route-pen)" />
+        </svg>
+        <svg class="map-mark not-found-compass" viewBox="0 0 64 80" aria-hidden="true" focusable="false">
+          <text x="32" y="9">N</text>
+          <svg y="16" width="64" height="64" viewBox="0 0 64 64">
+            <path d="M32 5.5c14.8-.3 26.6 11.6 26.4 26.7-.2 14.6-12 26.3-26.6 26.2C17.2 58.3 5.4 46.5 5.6 31.7 5.8 17.2 17.5 5.8 32 5.5z" stroke-opacity=".55" />
+            <path d="M32 10.5c11.9-.1 21.4 9.5 21.3 21.6-.1 11.7-9.7 21.2-21.4 21.1-11.9 0-21.3-9.6-21.2-21.4.1-11.8 9.5-21.2 21.3-21.3z" stroke-opacity=".35" />
+            <path d="M3 32 28 28 32 32 28 36zM61 32 36 36 32 32 36 28z" stroke-opacity=".55" />
+            <g class="not-found-needle">
+              <path d="M32 3 36 28 32 32 28 28z" />
+              <path d="M32 61 28 36 32 32 36 36z" stroke-opacity=".55" />
+            </g>
+          </svg>
+        </svg>
+        <h1 class="display-l">Off the map.</h1>
         <a href="/" class="action-chip action-chip--primary">
           <span>Go back home</span>
           <span class="action-chip-arrow" aria-hidden="true"></span>

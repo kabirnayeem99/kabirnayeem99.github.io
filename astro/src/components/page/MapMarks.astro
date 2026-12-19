@@ -1,0 +1,37 @@
+---
+// Pencil map marks shared by the redesign, used with <svg class="map-mark"><use href="#map-…" /></svg>.
+// Strokes take currentColor; size them with CSS. Place <MapMarks /> once per page, after <body>.
+//   #map-stop     a route stop, 16×16: a small ring
+//   #map-pin      "you are here", 16×24
+//   #map-compass  a compass rose, 64×64, north arm up (label the arm in markup)
+// Pass `marks` to render only the ones the page uses: every symbol costs DOM nodes.
+interface Props {
+  readonly marks?: readonly ("stop" | "pin" | "compass")[];
+}
+const { marks = ["stop", "pin", "compass"] } = Astro.props;
+const has = new Set(marks);
+---
+
+<svg class="map-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  {has.has("stop") ? (
+  <symbol id="map-stop" viewBox="0 0 16 16">
+    <path d="M8 2.2c3.4-.1 5.9 2.5 5.8 5.9-.1 3.2-2.7 5.7-5.9 5.7S2.1 11.3 2.2 8 4.8 2.3 8 2.2z" />
+    <path d="M7.4 7.2c.6-.4 1.4 0 1.3.8-.1.6-.9.9-1.3.4" />
+  </symbol>
+  ) : null}
+  {has.has("pin") ? (
+  <symbol id="map-pin" viewBox="0 0 16 24">
+    <path d="M8 22.5C5.6 17.6 2 13.4 2.1 8.4 2.2 4.6 4.8 1.9 8.1 1.9s5.9 2.8 5.8 6.3c-.1 5-3.6 9.3-5.9 14.3z" />
+    <path d="M8 6c1.3 0 2.2.9 2.2 2.1S9.2 10.2 8 10.2 5.9 9.3 5.9 8.1 6.8 6 8 6z" />
+  </symbol>
+  ) : null}
+  {has.has("compass") ? (
+  <symbol id="map-compass" viewBox="0 0 64 64">
+    <path d="M32 5.5c14.8-.3 26.6 11.6 26.4 26.7-.2 14.6-12 26.3-26.6 26.2C17.2 58.3 5.4 46.5 5.6 31.7 5.8 17.2 17.5 5.8 32 5.5z" stroke-opacity=".55" />
+    <path d="M32 10.5c11.9-.1 21.4 9.5 21.3 21.6-.1 11.7-9.7 21.2-21.4 21.1-11.9 0-21.3-9.6-21.2-21.4.1-11.8 9.5-21.2 21.3-21.3z" stroke-opacity=".35" />
+    <path d="M32 3 36 28 32 32 28 28z" />
+    <path d="M32 61 28 36 32 32 36 36z" stroke-opacity=".55" />
+    <path d="M3 32 28 28 32 32 28 36zM61 32 36 36 32 32 36 28z" stroke-opacity=".55" />
+  </symbol>
+  ) : null}
+</svg>

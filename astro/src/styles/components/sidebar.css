@@ -1,69 +1,52 @@
-/* The margin column every page shares (SiteSidebar.astro). On phones: a small avatar
-   and name beside the controls. */
+/* The map legend every page shares (SiteSidebar.astro, #top), the same on every page.
+   Wide screens: one row across the frame (identity, the key, the contacts and controls)
+   over a pencil rule; once scrolled away it folds into a compass that opens it as a boxed
+   panel (a popover). Tablets and phones: a compact block on top. */
 
 @layer chrome {
-  header#top {
-    position: relative;
-    margin-block-end: 72px;
-  }
-
-  /* masthead (index) */
-  .masthead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px;
-    align-items: start;
-  }
-
   .site-title {
     margin: 0;
     font-family: var(--font-site);
     font-weight: 400;
-    font-size: 2.6rem;
     line-height: 1.15;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
 
-  .tagline {
-    margin: 8px 0 0;
-    max-width: none;
-    font-size: 1.12rem;
-    font-style: italic;
-    color: var(--muted);
-  }
-
-  /* #top: outranks the older header#top rules (position/margins) */
+  /* #top outranks the popover's own UA rules: closed, it stays in the page */
   #top.site-sidebar {
-    position: sticky;
-    inset-block-start: 58px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    max-height: calc(100vh - 118px);
-    overflow-y: auto;
-    scrollbar-width: none;
-    /* the scroll box clips: give hover rings, focus outlines and the avatar's flower room
-       to spill past the column edge, then take the space back so nothing moves */
-    padding: 14px;
-    margin: -14px;
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px clamp(12px, 4vw - 28px, 32px);
+    box-sizing: border-box;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0 0 20px;
+    padding: 0 0 12px;
+    overflow: visible;
+    border: 0;
+    background: var(--pencil-rule) left bottom / 600px 6px repeat-x;
+    color: inherit;
   }
 
   .sidebar-identity {
     display: grid;
-    gap: 18px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
   }
 
   .sidebar-avatar {
     position: relative;
     display: block;
-    width: 150px;
-    margin-inline-start: -10px;
+    width: 72px;
   }
 
   .sidebar-name .site-title {
-    font-size: 1.7rem;
-    line-height: 1.15;
+    font-size: 1.4rem;
   }
 
   html:not(:lang(en)) .site-title {
@@ -75,65 +58,141 @@
     text-decoration: none;
   }
 
-  .sidebar-name .tagline {
-    margin-block-start: 8px;
-    font-size: 0.95rem;
-    line-height: 1.5;
+  .tagline {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--muted);
   }
 
-  /* pages sit with the name above them; contacts and the theme button follow, set off by
-     a pencil stroke rather than pushed to the bottom of the screen */
+  /* contacts as their marks alone (the names stay for screen readers), then the controls */
   .sidebar-foot {
-    display: grid;
-    justify-items: start;
-    gap: 10px;
-    margin-block-start: -16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .sidebar-links {
-    display: grid;
+    display: flex;
     gap: 2px;
     margin: 0;
-    padding: 22px 0 0;
-    background: var(--pencil-scribble) left top / 56px 8px no-repeat;
+    padding: 0;
     list-style: none;
   }
 
-  [dir="rtl"] .sidebar-links {
-    background-position: right top;
+  @media (min-width: 1001px) {
+    .sidebar-links .social-chip span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
+  /* the compass that opens the legend once it has scrolled away (wide screens only) */
+  .legend-toggle {
+    position: fixed;
+    z-index: 300;
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    inline-size: 48px;
+    block-size: 48px;
+    padding: 0;
+    border: 1px solid var(--hair-strong);
+    border-radius: 50%;
+    background: var(--bg) url("../images/desk/compass.svg") center / 34px no-repeat;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) ease;
+  }
+
+  .legend-toggle:is(:hover, :focus-visible) {
+    border-color: var(--muted);
+  }
+
+  /* shown only once the masthead is out of sight; where scroll-driven animation is missing
+     it simply stays in the corner. A scroll-linked fade, not motion, so it outranks the
+     reduced-motion reset (motion.css): !important in an earlier layer wins. */
+  @supports (animation-timeline: scroll()) {
+    .legend-toggle {
+      animation-name: legend-toggle-in !important;
+      animation-duration: auto !important;
+      animation-timing-function: linear !important;
+      animation-fill-mode: both !important;
+      animation-timeline: scroll(root) !important;
+      animation-range: 5rem 9rem !important;
+    }
+  }
+
+  @keyframes legend-toggle-in {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  /* open: the legend as a boxed panel under the compass, double-ruled like a map's key */
+  #top.site-sidebar:popover-open {
+    position: fixed;
+    inset: 76px auto auto 16px;
+    grid-template-columns: none;
+    align-content: start;
+    inline-size: 292px;
+    max-block-size: calc(100vh - 96px);
+    margin: 0;
+    padding: 16px 18px 14px;
+    overflow-y: auto;
+    border: 1px solid var(--hair-strong);
+    outline: 1px solid var(--hair);
+    outline-offset: 3px;
+    background: var(--bg);
+    box-shadow: 0 12px 32px rgb(40 32 20 / 12%);
+  }
+
+  [dir="rtl"] #top.site-sidebar:popover-open {
+    inset: 76px 16px auto auto;
+  }
+
+  #top.site-sidebar:popover-open .sidebar-foot {
+    justify-content: space-between;
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--hair);
+  }
+
+  #top.site-sidebar::backdrop {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #top.site-sidebar:popover-open {
+      transition:
+        opacity 260ms var(--ease),
+        translate 260ms var(--ease);
+    }
+
+    @starting-style {
+      #top.site-sidebar:popover-open {
+        opacity: 0;
+        translate: 0 -8px;
+      }
+    }
+  }
+
+  /* tablets and phones: identity beside the controls, the key and the contacts below */
   @media (max-width: 1000px) {
+    .legend-toggle {
+      display: none;
+    }
+
     #top.site-sidebar {
-      position: static;
-      padding: 0;
-      margin: 0;
-      display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 22px 16px;
-      max-height: none;
-      overflow: visible;
-      margin-block-end: 56px;
-    }
-
-    .sidebar-identity {
-      grid-template-columns: 64px minmax(0, 1fr);
-      align-items: center;
-      gap: 16px;
-    }
-
-    .sidebar-avatar {
-      width: 72px;
-      margin-inline-start: -6px;
+      gap: 18px 16px;
     }
 
     .sidebar-name .site-title {
       font-size: 1.5rem;
-    }
-
-    .sidebar-name .tagline {
-      margin-block-start: 2px;
-      font-size: 0.85rem;
     }
 
     .sidebar-foot {
@@ -142,27 +201,15 @@
 
     .sidebar-links {
       grid-column: 1 / -1;
-      display: flex;
       flex-wrap: wrap;
       gap: 6px 20px;
-      padding: 0;
-      background: none;
     }
   }
 
   @media (max-width: 760px) {
-    .site-title {
-      font-size: 2.1rem;
-    }
-
-    header#top {
-      margin-block-end: 56px;
-    }
-
     #top.site-sidebar {
       gap: 10px 8px;
-      margin-block-end: 32px;
-      border-block-end: 1px solid var(--hair);
+      padding-block-end: 4px;
     }
 
     .sidebar-identity {
@@ -179,13 +226,13 @@
       font-size: 1.2rem;
     }
 
-    .sidebar-name .tagline {
+    .tagline {
       margin: 0;
       font-size: 0.78rem;
       line-height: 1.35;
     }
 
-    html:lang(ur) .sidebar-name .tagline {
+    html:lang(ur) .tagline {
       line-height: 1.9;
     }
 
@@ -196,18 +243,13 @@
 }
 
 @layer components {
-  /* hero logo */
-  .hero-avatar,
+  /* the avatar (logo-avatar.png) carries a solid white square. Blend it against its own
+     page-coloured backing: inside an animating (isolated) layer there is nothing behind
+     it, and the white shows. */
   .hero-avatar-card {
     display: block;
-  }
-
-  /* logo.svg carries a solid white square. Blend it against its own page-coloured backing:
-     inside an animating (isolated) layer there is nothing behind it, and the white shows. */
-  .hero-avatar-card {
     isolation: isolate;
     background: var(--bg);
-    transition: background-color var(--dur-fast) ease;
   }
 
   .hero-illustration {
@@ -227,7 +269,7 @@
 }
 
 @layer pages {
-  /* logo.svg is a square with the drawing in its middle band: show just the drawing */
+  /* the avatar is a square with the drawing in its middle band: show just the drawing */
   .sidebar-avatar .hero-avatar-card {
     aspect-ratio: 1024 / 720;
     overflow: hidden;

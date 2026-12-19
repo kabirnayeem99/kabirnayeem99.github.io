@@ -81,6 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const isIndexPage = document.body.getAttribute("data-page-id") === "index";
+  // Home and the stats pages show only the newest books, so a fuller response can't say which
+  // books are new: they never merge one in (see the layers below).
+  const isTrimmed = isIndexPage || document.body.getAttribute("data-page-id") === "stats";
   const statsBooksHref = widget.dataset["statsBooksHref"] ?? null;
   const INDEX_BOOK_LIMIT = 14;
 
@@ -173,7 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (book.querySelector(".book-strip--title") === null) {
         const title = displayTitle(link.getAttribute("title") ?? link.querySelector("img")?.getAttribute("alt") ?? "");
         if (title.length > 0) {
-          link.title = title;
           const strip = document.createElement("span");
           strip.className = "book-strip book-strip--title";
           strip.dir = "auto";
@@ -182,6 +184,8 @@ document.addEventListener("DOMContentLoaded", () => {
           link.after(strip);
         }
       }
+      // the shelf's own hover card shows the book; a native tooltip would cover it
+      link.removeAttribute("title");
     }
     return book;
   };
@@ -221,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (count) {
       const total = grid.querySelectorAll(BOOK_SELECTOR).length;
       const { lang } = document.documentElement;
-    const locale = lang === "" ? "en" : lang;
+      const locale = lang === "" ? "en" : lang;
       const template =
         new Intl.PluralRules(locale).select(total) === "one" ? count.dataset["countOne"] : count.dataset["countOther"];
       count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale).format(total));
@@ -239,10 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return sourceGrid && targetGrid ? reconcileBookOrder(targetGrid, sourceGrid) : false;
   };
 
-  const reconcileBookOrder = (
-    targetGrid: HTMLElement,
-    sourceGrid: HTMLElement,
-  ): boolean => {
+  const reconcileBookOrder = (targetGrid: HTMLElement, sourceGrid: HTMLElement): boolean => {
     const currentOrder = readBookOrder(targetGrid);
     const existingByKey = keyedBooks(targetGrid);
     const sourceByKey = keyedBooks(sourceGrid);
@@ -297,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // server-rendered top slice (already the correct, snapshot-dated order) is left alone;
   // only the untrimmed stats-page widget - where the full known set actually is on
   // screen - gets to accept new books from a fresher response.
-  if (hasMatchingCache && !isIndexPage) {
+  if (hasMatchingCache && !isTrimmed) {
     const parsed = document.createElement("div");
     parsed.innerHTML = cached.html;
     const changed = mergeBooks(parsed);
@@ -315,9 +316,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // `innerHTML` to whatever it finds. We redirect that single lookup to a detached
   // element so the script's response can be diffed and merged in on our terms,
   // instead of Goodreads blowing away the visible widget the instant it loads.
-  const hasInjectedWidgetScript = (): boolean => (
-    document.querySelector('script[data-goodreads-widget="true"]') !== null
-  );
+  const hasInjectedWidgetScript = (): boolean =>
+    document.querySelector('script[data-goodreads-widget="true"]') !== null;
 
   if (hasInjectedWidgetScript()) {
     return;
@@ -331,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // See the matching guard on the cache layer above: the trimmed index widget can't
     // tell a genuinely new book apart from one merely absent due to the trim, so it
     // never accepts reordering/additions from the live response.
-    const changed = !isIndexPage && mergeBooks(detached);
+    const changed = !isTrimmed && mergeBooks(detached);
 
     // Refresh the cache regardless (Goodreads may have swapped a cover edition even
     // when order didn't change), but only touch the placeholder tile when something
@@ -356,9 +356,8 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById = originalGetElementById;
     };
 
-    document.getElementById = ((id: string): HTMLElement | null => (
-      id === widgetId ? detachedTarget : originalGetElementById(id)
-    ));
+    document.getElementById = (id: string): HTMLElement | null =>
+      id === widgetId ? detachedTarget : originalGetElementById(id);
 
     const script = document.createElement("script");
     script.async = true;

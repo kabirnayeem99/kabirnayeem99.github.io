@@ -1,90 +1,8 @@
 @layer pages {
-  /* the avatar moved to the sidebar: the home intro is a single column now */
-  .intro-stage {
-    grid-template-columns: minmax(0, 1fr) 120px;
-    gap: 48px;
-    align-items: start;
-    display: block;
-  }
-
-  .intro-stage-figure {
-    position: relative;
-    padding-block-start: 6px;
-  }
-
-  .entry {
-    position: relative;
-    display: flow-root;
-  }
-
-  .now-prints {
-    float: inline-end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: 180px;
-    margin-block: 4px 12px;
-    margin-inline: 28px 0;
-  }
-
-  .now-print {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .now-print--wide {
-    flex-basis: 100%;
-  }
-
   .margin-note {
     display: block;
     margin-block-end: 8px;
-    font: 400 0.75rem/1.5 var(--mono);
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  /* "right now": plain text, dated like the rest */
-  .index-section--lead .entry,
-  [dir="rtl"] .index-section--lead .entry {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-  }
-
-  /* "these days": a short dated list, each line with its picture stuck beside it */
-  .now-note .margin-note {
-    display: block;
-    margin-block-end: 18px;
-  }
-
-  .now-list {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .now-item {
-    display: grid;
-    grid-template-columns: 124px minmax(0, 1fr) 84px;
-    column-gap: 24px;
-    align-items: start;
-    padding-block: 22px;
-    border-block-start: 1px solid var(--hair);
-  }
-
-  .now-item:last-child {
-    border-block-end: 1px solid var(--hair);
-  }
-
-  .now-label {
-    padding-block-start: 0.35em;
-    font: 400 0.72rem/1.5 var(--mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 500 0.75rem/1.5 var(--mono);
     color: var(--accent);
   }
 
@@ -92,60 +10,817 @@
     margin: 0;
   }
 
-  .index-section--lead .entry p:last-child {
-    margin-block-end: 0;
-  }
-
-  .now-thumb {
-    justify-self: end;
-    width: 72px;
-    rotate: -4deg;
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 12%, transparent);
-  }
-
-  .now-item:nth-child(even) .now-thumb {
-    rotate: 5deg;
-  }
-
-  .now-thumb img {
-    max-height: 96px;
-    object-fit: cover;
-  }
-
   /* keep a title in another script whole rather than split across lines */
   .now-item [lang] {
     white-space: nowrap;
   }
 
-  @media (max-width: 760px) {
-    .intro-stage {
-      grid-template-columns: minmax(0, 1fr) 72px;
-      gap: 20px;
-    }
+  .now-label {
+    font: 400 0.72rem/1.5 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
 
-    .now-prints {
-      width: 128px;
-      margin-inline-start: 18px;
+  .now-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* "These days": the pictures are photo prints dropped on the desk, the first one large and
+     held by the binder clip, the others smaller, tilted and lying over it; each note beside
+     its print. A print hangs below its row (negative end margin), so the notes keep their
+     own rhythm and the prints pile up. */
+  .now-thumb {
+    position: relative;
+    padding: 7px 7px 18px;
+    background: var(--paper);
+    box-shadow:
+      var(--edge),
+      0 14px 24px -16px color-mix(in srgb, var(--text) 55%, transparent);
+  }
+
+  .now-item:first-child .now-thumb::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -30px;
+    inset-inline-start: calc(50% - 30px);
+    z-index: 1;
+    inline-size: 60px;
+    block-size: 60px;
+    background: url("../images/desk/binder-clip.svg") center / contain no-repeat;
+    rotate: 8deg;
+  }
+
+  @media (min-width: 761px) {
+    .index-section--lead {
+      max-inline-size: none;
     }
 
     .now-item {
-      grid-template-columns: minmax(0, 1fr) 64px;
-      row-gap: 6px;
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 27rem) minmax(0, 1fr);
+      column-gap: 28px;
+      align-items: start;
+      padding-block: 20px;
+    }
+
+    .now-item:not(:has(.now-label)) {
+      grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
     }
 
     .now-label {
-      grid-column: 1;
-      padding: 0;
+      padding-block-start: 0.3em;
     }
 
-    .now-item p {
-      grid-column: 1;
+    .now-item > p {
+      padding-block-end: 20px;
+      border-block-end: 1px solid var(--hair);
+    }
+
+    .now-item:last-child > p {
+      border: 0;
     }
 
     .now-thumb {
-      grid-column: 2;
+      grid-column: -2;
       grid-row: 1 / span 2;
-      width: 56px;
+      position: relative;
+      inline-size: 150px;
+      margin-block-end: -460px;
+      rotate: 4deg;
     }
+
+    .now-item:first-child .now-thumb {
+      z-index: 0;
+      inline-size: 256px;
+      margin-block-start: 8px;
+      margin-inline-start: 6px;
+      rotate: -3deg;
+    }
+
+    .now-item:nth-child(2) .now-thumb {
+      z-index: 1;
+      inline-size: 168px;
+      margin-block-start: 70px;
+      margin-inline-start: 168px;
+      rotate: 6deg;
+    }
+
+    .now-item:nth-child(3) .now-thumb {
+      z-index: 2;
+      inline-size: 128px;
+      margin-block-start: 110px;
+      margin-inline-start: 40px;
+      rotate: -7deg;
+    }
+
+    /* the last print keeps its height in its row, so the next chapter starts below the pile */
+    .now-item:last-child .now-thumb {
+      margin-block-end: 0;
+    }
+  }
+
+  /* phones: a stack of cards to swipe through sideways, each print on its card */
+  @media (max-width: 760px) {
+    .now-list {
+      display: flex;
+      gap: 14px;
+      margin-inline: calc(-1 * var(--gap));
+      padding: 26px var(--gap) 22px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gap);
+      scrollbar-width: none;
+    }
+
+    .now-item {
+      display: grid;
+      flex: 0 0 78%;
+      align-content: start;
+      gap: 10px;
+      padding: 16px 16px 20px;
+      scroll-snap-align: start;
+      background: var(--paper);
+      box-shadow:
+        var(--edge),
+        0 12px 22px -18px color-mix(in srgb, var(--text) 60%, transparent);
+    }
+
+    .now-thumb {
+      grid-row: 1;
+      justify-self: center;
+      inline-size: 46%;
+      margin-block: -34px 4px;
+      rotate: 4deg;
+    }
+
+    .now-item:first-child .now-thumb {
+      inline-size: 54%;
+      rotate: -3deg;
+    }
+
+    .now-thumb img {
+      max-block-size: 190px;
+      object-fit: cover;
+    }
+  }
+}
+
+/* The home page as the novel he never wrote: a title page, then chapters joined by a
+   dotted route in the margin, contour lines between them. */
+@layer pages {
+  .home-book {
+    --stop-y: calc(var(--display-l) * 0.45);
+    --chapter-gap: 32px;
+    --paper: color-mix(in srgb, var(--bg) 55%, #fff);
+    --edge: 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent);
+  }
+
+  /* dark: paper a shade above the page, not mid-grey, so the text on it keeps its contrast */
+  html[data-theme="dark"] .home-book {
+    --paper: color-mix(in srgb, var(--bg) 90%, #fff);
+  }
+
+  .home-book > section {
+    margin-block-start: 0;
+  }
+
+  /* the opening line: the island paragraph's first sentences, set large */
+  .summary-card .intro-lede {
+    margin-block-end: 0.6em;
+    font-size: 1.35rem;
+    line-height: 1.35;
+  }
+
+  html:not(:lang(en)) .summary-card .intro-lede {
+    line-height: 1.45;
+  }
+
+  /* Chapter 1: the intro, and beside it (below it on narrow screens) the whole country in
+     pencil with Sandwip drawn larger in the bay (IslandInset.astro). The drawing has a fixed
+     largest size and its own aspect ratio, and keeps under the first screen's height. */
+  .island-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    gap: 24px 56px;
+    align-items: start;
+  }
+
+  .island-inset {
+    position: relative;
+    inline-size: min(100%, 460px, (100svh - 260px) * 312 / 264);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .island-map {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 312 / 264;
+    color: var(--map-ink);
+  }
+
+  .island-map .island-leader {
+    stroke-dasharray: 1 4;
+  }
+
+  .island-map .island-grid {
+    stroke-dasharray: 2 5;
+    stroke-opacity: 0.4;
+  }
+
+  .island-map .island-water {
+    stroke-opacity: 0.45;
+  }
+
+  /* the name and coordinates over the drawn-out island; the map is never mirrored, so this
+     keeps to its right whatever the page's direction */
+  .island-caption {
+    position: absolute;
+    inset-block-start: 22%;
+    right: 0;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+  }
+
+  .island-name {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  @media (max-width: 1000px) {
+    .island-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .island-inset {
+      inline-size: min(100%, 420px);
+      justify-self: center;
+    }
+  }
+
+  /* contour lines between chapters */
+  .contour-rule {
+    display: block;
+    margin-block: var(--chapter-gap);
+    --draw-dur: 1500ms;
+  }
+
+  /* the route: a stop at each chapter head in the free margin, and a footpath (a dotted
+     pencil line, HomeChapterHead.astro) wandering down to the next one */
+  .chapter-stop,
+  .home-trail {
+    display: none;
+  }
+
+  /* some chapters run wider than the text; the heads, and so the route, keep to its measure */
+  .chapter-head {
+    max-inline-size: var(--measure);
+  }
+
+  /* the route keeps to the margin beyond the frame (main is the frame's width), so it never
+     crosses a wide chapter; only where that margin is wide enough */
+  @media (min-width: 1320px) {
+    .home-book > section:has(> .chapter-head),
+    .home-book > section > .chapter-head {
+      position: relative;
+    }
+
+    .chapter-stop {
+      position: absolute;
+      inset-inline-start: calc(100vw - 2 * var(--frame-gutter) + 30px);
+      inset-block-start: calc(var(--stop-y) - 8px);
+      display: block;
+      inline-size: 16px;
+      block-size: 16px;
+      color: var(--map-ink);
+    }
+
+    /* from this chapter's stop down to the next one's, across the contour lines */
+    .home-book > section:has(~ section > .chapter-head) > .home-trail {
+      position: absolute;
+      inset-inline-start: calc(100vw - 2 * var(--frame-gutter) + 8px);
+      inset-block-start: calc(var(--stop-y) + 10px);
+      display: block;
+      inline-size: 60px;
+      block-size: calc(100% + var(--chapter-gap) * 2 + 4px);
+      color: var(--map-ink);
+      pointer-events: none;
+    }
+
+    .home-trail path {
+      stroke-dasharray: 1 6;
+      stroke-opacity: 0.75;
+    }
+  }
+
+  /* contour lines draw in one after another */
+  /* scaled strokes, so a drawn-in dash spans the stretched line (the width makes up for the
+     squash from 28 to 22 high) */
+  .contour-rule path {
+    vector-effect: none;
+    stroke-width: calc(var(--map-stroke) * 1.27);
+  }
+
+  .contour-rule path:nth-child(2) {
+    --draw-delay: 220ms;
+  }
+
+  .contour-rule path:nth-child(3) {
+    --draw-delay: 480ms;
+  }
+
+  /* left on the desk: a cup of tea by the writing */
+  @media (min-width: 1180px) {
+    .index-section--editorial > .chapter-head::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -14px;
+      inset-block-start: -40px;
+      z-index: -1;
+      inline-size: 84px;
+      block-size: 84px;
+      background: url("../images/desk/tea-cup.svg") center / contain no-repeat;
+      rotate: 5deg;
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .home-book {
+      --chapter-gap: 22px;
+    }
+  }
+}
+
+/* On arrival: the island draws itself (coast, leader, then Sandwip), its water drifts, the
+   marked phrase is circled; the footpath draws down as you scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  @layer pages {
+    /* pathLength="1" draws these in; Chrome ignores pathLength on a non-scaling stroke (the
+       dashes would come out 1px long and the coast stay broken), so these strokes scale with
+       the drawing: 0.8 units is about 1.2px at the map's usual 400–460px width */
+    .island-map :is(.island-land, .island-dot, .island-ring, .island-big) {
+      vector-effect: none;
+      stroke-width: 0.8;
+      stroke-dasharray: 1 2;
+      animation: ink-draw 1.6s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+    }
+
+    .island-map .island-dot {
+      animation-duration: 0.4s;
+      animation-delay: 1.3s;
+    }
+
+    .island-map .island-ring {
+      animation-duration: 0.6s;
+      animation-delay: 1.5s;
+    }
+
+    .island-map .island-leader {
+      animation: ink-fade 0.6s ease 1.9s both;
+    }
+
+    .island-map .island-big {
+      animation-duration: 1.2s;
+      animation-delay: 2.1s;
+    }
+
+    .island-map .island-water {
+      animation:
+        ink-fade 1.2s ease 2.6s both,
+        water-drift 11s ease-in-out 3.8s infinite alternate;
+    }
+
+    .island-caption {
+      animation: settle 0.9s var(--ease) 2.4s both;
+    }
+
+    .intro-lede mark {
+      animation: circle-in 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both;
+    }
+
+    @supports (animation-timeline: view()) {
+      .home-trail {
+        animation: trail-draw linear both;
+        animation-timeline: view();
+        animation-range: entry-crossing 14vh entry-crossing calc(100% + 14vh);
+      }
+    }
+  }
+
+  @keyframes ink-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes ink-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes water-drift {
+    to {
+      translate: 3px 1px;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes circle-in {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+
+  @keyframes trail-draw {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* the circle round the marked phrase is drawn from where the line starts */
+@layer ornaments {
+  .intro-lede mark {
+    background-position: left center;
+  }
+
+  [dir="rtl"] .intro-lede mark {
+    background-position: right center;
+  }
+}
+
+@layer pages {
+  /* Book notes (book-notes.ts fills them): an index card taped beside the cover on hover or
+     keyboard focus, set straight so it reads easily. It grows out of the cover's edge and its lines follow
+     one after another; it leaves faster than it came. Out of flow and deaf to pointers, so
+     it never shifts the shelf or blocks a tap. --side 1: beside the cover's inline end, -1:
+     beside its start, 0: dropped over it (phones). */
+  .bn {
+    --side: 1;
+    --dir: 1;
+    --dy: 0px;
+
+    position: absolute;
+    z-index: 5;
+    inset-block-start: 10px;
+    inset-inline-start: calc(100% + 10px);
+    display: grid;
+    gap: 5px;
+    width: min(228px, calc(100vw - 40px));
+    padding: 14px 14px 12px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--bg) 62%, #f2e4c2);
+    box-shadow:
+      var(--edge),
+      0 2px 3px -1px color-mix(in srgb, var(--text) 12%, transparent),
+      0 16px 28px -14px color-mix(in srgb, var(--text) 38%, transparent);
+    color: var(--soft);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: start;
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: calc(50% - 50% * var(--side) * var(--dir)) 0;
+    scale: 0.96;
+    translate: calc(-6px * var(--side) * var(--dir)) var(--dy);
+    pointer-events: none;
+    transition:
+      opacity 120ms ease-in,
+      scale 120ms ease-in,
+      translate 120ms ease-in,
+      visibility 0s linear 120ms;
+  }
+
+  [dir="rtl"] .bn {
+    --dir: -1;
+  }
+
+  /* no room on the cover's far side (book-notes.ts measures): the card opens on the near one */
+  [data-flip] > .bn {
+    --side: -1;
+
+    inset-inline: auto calc(100% + 10px);
+  }
+
+  /* a strip of tape holding it on */
+  .bn::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -7px;
+    inset-inline-start: 22px;
+    width: 42px;
+    height: 13px;
+    background: color-mix(in srgb, #e6d9b4 75%, transparent);
+    box-shadow: 0 1px 1px color-mix(in srgb, var(--text) 8%, transparent);
+    rotate: -5deg;
+  }
+
+  .bn > * {
+    opacity: 0;
+    translate: 0 3px;
+    transition:
+      opacity 100ms ease-in,
+      translate 100ms ease-in;
+  }
+
+  .bn b {
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  /* why read it: smaller and quieter, under a short pencil rule */
+  .bn i {
+    --d: 110ms;
+
+    font-size: 0.74rem;
+    line-height: 1.45;
+    font-style: normal;
+    color: var(--muted);
+  }
+
+  html:lang(en) .bn i {
+    font-style: italic;
+  }
+
+  /* Nastaliq and Arabic marks need taller lines */
+  html:is(:lang(ur), :lang(ar)) .bn :is(span, i) {
+    line-height: 1.75;
+  }
+
+  html:lang(ur) .bn :is(span, i) {
+    line-height: 2;
+  }
+
+  .bn i::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin-block: 2px 6px;
+    background: url("../images/hand-rule.svg") 0 0 / 100% 100% no-repeat;
+  }
+
+  [dir="rtl"] .bn i::before {
+    scale: -1 1;
+  }
+
+  /* shown: on keyboard focus, or under a pointer that can hover (the card follows the link) */
+  :hover > .bn,
+  :focus-visible ~ .bn {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      opacity 220ms ease-out,
+      scale 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s;
+  }
+
+  :hover > .bn > *,
+  :focus-visible ~ .bn > * {
+    opacity: 1;
+    translate: none;
+    transition:
+      opacity 200ms ease-out var(--d, 40ms),
+      translate 200ms ease-out var(--d, 40ms);
+  }
+
+  .bn span {
+    --d: 75ms;
+  }
+
+  /* a tap leaves a sticky hover behind; only focus opens the card there */
+  @media not (hover: hover) {
+    :hover > a:not(:focus-visible) ~ .bn {
+      visibility: hidden;
+    }
+  }
+
+  /* the cover lifts a little off the shelf (the image, not the hovered box) */
+  @media (hover: hover) and (pointer: fine) {
+    [data-shelf-pick] img {
+      transition:
+        opacity var(--dur-fast) ease,
+        scale 600ms var(--ease),
+        box-shadow 600ms var(--ease);
+    }
+
+    [data-shelf-pick]:hover > a:has(~ .bn) img {
+      scale: 1.025;
+      box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--text) 45%, transparent);
+    }
+  }
+
+  /* reduced motion: shown finished (motion.css already stops the transitions) */
+  @media (prefers-reduced-motion: reduce) {
+    .bn,
+    .bn > * {
+      scale: none;
+      translate: none;
+    }
+  }
+
+  /* phones: no room beside the cover, so the card drops over it from its start edge, or
+     from its end edge when that keeps it on the screen */
+  @media (max-width: 760px) {
+    .bn {
+      --side: 0;
+      --dy: 6px;
+
+      inset-block-start: 40%;
+      inset-inline: 0 auto;
+    }
+
+    [data-flip] > .bn {
+      inset-inline: auto 0;
+    }
+  }
+}
+
+/* Recent Favourites as a shelf across the frame: covers of one size standing on a board,
+   two rows; "Last read" is a slip standing out of the first book. Titles keep two lines and
+   dates one place, so every row's labels line up.
+   (In the widgets layer, after bookshelf.css's grid.) */
+@layer widgets {
+  .books-shelf-section {
+    max-inline-size: none;
+  }
+
+  .gr_grid_container {
+    --w: 110px;
+    --title: 0.82rem;
+    --date: 1.35rem;
+    --under: calc(10px + var(--title) * 2.7 + var(--date));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 26px 12px;
+    margin-block-start: 40px;
+  }
+
+  :is(.gr_grid_book_container, .gr_grid_book_placeholder) {
+    flex: 0 0 auto;
+    inline-size: var(--w);
+  }
+
+  .gr_grid_book_container {
+    padding-block-end: var(--date);
+  }
+
+  .gr_grid_container .book-strip--title {
+    block-size: calc(var(--title) * 2.7);
+    margin-block-start: 10px;
+    font-size: var(--title);
+  }
+
+  .gr_grid_container .book-strip--date {
+    position: absolute;
+    inset-block-start: calc(100% - var(--date) + 3px);
+    inset-inline-start: 0;
+    margin: 0;
+  }
+
+  /* the board under each cover, run on across the gap to the next */
+  .gr_grid_book_container > a::after {
+    content: "";
+    position: absolute;
+    inset-inline: -7px;
+    inset-block-end: -5px;
+    block-size: 5px;
+    border-block: 1px solid color-mix(in srgb, var(--map-ink) 55%, transparent);
+    background: color-mix(in srgb, var(--map-ink) 8%, transparent);
+    pointer-events: none;
+  }
+
+  /* "Last read": a slip standing out of the top of the book */
+  .gr_grid_container .book-strip--last-read {
+    position: absolute;
+    inset-block-end: calc(100% - 4px);
+    inset-inline-start: 10px;
+    z-index: 1;
+    margin: 0;
+    padding: 4px 8px 6px;
+    background: var(--paper);
+    box-shadow: var(--edge);
+  }
+
+  .gr_grid_book_placeholder {
+    margin-block-end: var(--under);
+  }
+
+  .shelf-more-card {
+    padding: 8px;
+  }
+
+  .shelf-more-label {
+    font-size: 0.84rem;
+  }
+
+  .shelf-more-pocket {
+    inset-block-end: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .gr_grid_container {
+      --w: calc((100% - 24px) / 3);
+
+      gap: 30px 12px;
+      margin-block-start: 36px;
+    }
+  }
+}
+
+/* Writing: the posts side by side, compact, as on the blog page's list */
+@layer pages {
+  .home-book .article-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-block: 20px 18px;
+  }
+
+  .home-book .article-item > a {
+    padding-block: 16px;
+  }
+
+  .home-book .article-item h3 {
+    font-size: 1.3rem;
+  }
+
+  .home-book .article-item p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    .home-book .article-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* side by side, each post keeps only its top rule (pencil.css draws the last one's foot) */
+@layer ornaments {
+  @media (min-width: 761px) {
+    .home-book .article-item:last-child {
+      background: var(--pencil-rule) left top / 600px 6px repeat-x;
+    }
+  }
+}
+
+/* Skills (bn, ar, ur): on wide screens the sheet runs across the frame in two columns, so the
+   last chapter stays short. The heads keep their own measure. */
+@layer pages {
+  @media (min-width: 1001px) {
+    .index-section--stats {
+      max-inline-size: none;
+    }
+
+    .index-section--stats .sticker-sheet {
+      display: block;
+      columns: 2;
+      column-gap: 56px;
+    }
+
+    .index-section--stats .sticker-group {
+      grid-template-columns: 130px minmax(0, 1fr);
+      break-inside: avoid;
+    }
+  }
+
+  /* the route runs behind the covers and prints it passes */
+  .home-trail {
+    z-index: -1;
   }
 }

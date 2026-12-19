@@ -39,7 +39,7 @@ const schemaGraphJson = buildSchemaGraphJson({
 
 const alternateLinks = buildAlternateLinks(content.site.baseUrl, content.pageRoutes);
 const ogLocaleAlternates = buildOgLocaleAlternates(content.lang);
-const pageAssets = buildPageAssetHrefs(content.route);
+const pageAssets = buildPageAssetHrefs(content.route, "work");
 const uiLabels = content.site.locale.labels;
 ---
 
@@ -63,6 +63,7 @@ const uiLabels = content.site.locale.labels;
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
@@ -81,9 +82,9 @@ const uiLabels = content.site.locale.labels;
       />
       <main id={PAGE_LAYOUT.mainContentId}>
         <WorkEntriesSection
+          lang={content.lang}
           sectionTitle={content.sectionTitle}
           entries={content.entries}
-          heroImages={content.heroImages}
           tagsLabel={content.tagsLabel}
           projectsLink={content.projectsLink}
           creditsTitle={content.creditsTitle}

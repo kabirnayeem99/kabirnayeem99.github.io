@@ -1,0 +1,32 @@
+---
+// A divider between home chapters: contour lines as on a hiking map, drawn by hand from a
+// seed so each divider differs (and stays the same on every visit). They draw in on arrival.
+import { handLine, handLoop, seeded } from "../../lib/hand-line";
+
+interface Props {
+  readonly seed: number;
+}
+
+const { seed } = Astro.props;
+const random = seeded(seed);
+const at = (from: number, to: number): number => from + random() * (to - from);
+const main = at(11, 16);
+const long = handLine([[at(0, 30), main], [at(250, 350), main + at(-3, 3)], [at(570, 600), main + at(-2, 2)]], seed, {
+  wobble: 2.4,
+  step: 60,
+  overshoot: 5,
+});
+const under = handLine([[at(30, 90), main + 6], [at(220, 320), main + at(5, 9)], [at(470, 560), main + at(4, 7)]], seed + 1, {
+  wobble: 1.8,
+  step: 70,
+});
+// the third line: a short stretch above, or a small closed ring like a hilltop
+const top =
+  seed % 2 === 0
+    ? handLoop(at(120, 480), main - 7, at(26, 40), 4, seed + 2, 0.12)
+    : handLine([[at(80, 200), main - 7], [at(320, 420), main - at(6, 9)]], seed + 2, { wobble: 1.4, step: 50 });
+---
+
+<svg class="map-mark contour-rule" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-draw>
+  <path d={long} /><path d={under} stroke-opacity=".6" /><path d={top} stroke-opacity=".4" />
+</svg>

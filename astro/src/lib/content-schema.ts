@@ -54,6 +54,7 @@ const localeInfoSchema = z.strictObject({
   labels: z.strictObject({
     skip_to_main: text,
     close_page: text,
+    open_menu: text,
     last_updated: text,
     back_to_top: text,
     theme_dark: text,
@@ -144,10 +145,11 @@ const skillsSchema = z.strictObject({
 });
 
 // A pick missing from the snapshot is skipped by the home page, so it is not an error here.
+const coverName = z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" });
 const coverList = z
-  .array(z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }))
+  .array(coverName)
   .refine((names) => new Set(names).size === names.length, { error: "lists a book twice" });
-const featuredBooksSchema = z
+export const featuredBooksSchema = z
   .strictObject({
     /** On the home shelf on every visit; the rest of `books` take turns. */
     always: coverList,
@@ -156,6 +158,31 @@ const featuredBooksSchema = z
   .refine(({ always, books }) => always.every((name) => books.includes(name)), {
     error: "`always` names a book that `books` does not list",
   });
+
+// The note shown over a home shelf cover, by cover file name. tests/unit/book-notes.test.ts
+// checks that every book in featured-books.json `books` has one.
+export const bookNotesSchema = z.strictObject({
+  books: z.record(coverName, perLang(z.strictObject({ what: text, why: text }))),
+});
+
+// Where the reading page atlas puts each book; a book missing from the snapshot is skipped.
+const mapPoint = { lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) };
+export const bookPlacesSchema = z.strictObject({
+  /** The "you are here" pin. */
+  home: z.strictObject({ ...mapPoint, names: perLang(text) }),
+  places: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z0-9-]+$/, { error: "must be lowercase letters, digits and hyphens" }),
+        ...mapPoint,
+        names: perLang(text),
+        books: coverList.min(1),
+        /** A journey, drawn as a line through these points in order. */
+        route: z.exactOptional(z.array(z.strictObject(mapPoint)).min(2)),
+      }),
+    )
+    .refine((places) => new Set(places.map(({ id }) => id)).size === places.length, { error: "repeats an id" }),
+});
 
 /* ---------- Generated files ---------- */
 
@@ -299,6 +326,9 @@ const indexSection = z.strictObject({
 const indexLocale = z.strictObject({
   meta,
   header,
+  island_inset: z.strictObject({ name: text, latitude: text, longitude: text }),
+  /** The footer's colophon line, on every page. */
+  colophon: text,
   summary_card: z.array(text),
   sections: z.array(indexSection),
   footer_html: text,
@@ -325,7 +355,6 @@ const workPageSchema = z.strictObject({
       credits_title: text,
       tags_label: text,
       projects_link: text,
-      hero_images: z.array(image),
     }),
   ),
   picture_credits: z
@@ -339,6 +368,7 @@ const projectPageSchema = z.strictObject({
     z.strictObject({
       meta,
       header,
+      you_are_here: text,
       groups: z.array(
         z.strictObject({ title: text, layout: z.literal("compact").optional(), items: z.array(card) }),
       ),
@@ -402,6 +432,19 @@ const statsSections = z.strictObject({
     status_text: text,
   }),
   learning_path: z.strictObject({ title: text, copy: text, href: webUrl, image_src: webUrl, image_alt: text }),
+  reading_stats: z.strictObject({
+    title: text,
+    // the page's opening sentence, one clause each: {count} is set large, {year} at reading size
+    headline_total: text.refine((value) => value.includes("{count}"), { error: 'must contain "{count}"' }),
+    headline_bangla: text.refine((value) => value.includes("{count}"), { error: 'must contain "{count}"' }),
+    headline_year: text.refine((value) => value.includes("{count}") && value.includes("{year}"), {
+      error: 'must contain "{count}" and "{year}"',
+    }),
+    bangla_label: text,
+    english_label: text,
+    other_label: text,
+    chart_aria_label: text,
+  }),
   goodreads: z.strictObject({
     title: text,
     index_title: text.optional(),
@@ -429,7 +472,51 @@ const statsSections = z.strictObject({
 const statsPageSchema = z.strictObject({
   og_type: ogType,
   locales: perLang(
-    z.strictObject({ meta, header, intro: z.array(text), sections: statsSections, footer_html: text }),
+    z.strictObject({
+      meta,
+      header,
+      intro: z.array(text),
+      sections: statsSections,
+      /** The typing section, built from the Monkeytype export. */
+      typing: z.strictObject({
+        title: text,
+        tracked_on: text,
+        site_name: text,
+        summary: text,
+        recorded: text,
+        personal_best: text,
+        recent_average: text,
+        all_time_average: text,
+        accuracy: text,
+        wpm: text,
+      }),
+      /** The words the widgets' scripts write in (stats-labels.ts); hours and minutes replace
+       * WakaTime's "hrs" and "mins". */
+      widget_labels: z.strictObject({
+        total_coded: text,
+        daily_average: text,
+        best_day: text,
+        tracking_range: text,
+        all_time_contributions: text,
+        year_contributions: text.refine((value) => value.includes("{year}"), { error: 'must contain "{year}"' }),
+        last_30_days: text,
+        most_active_day: text,
+        less: text,
+        more: text,
+        merged_prs: text,
+        issues_opened: text,
+        solved: text,
+        easy: text,
+        medium: text,
+        hard: text,
+        acceptance: text,
+        hours: text,
+        minutes: text,
+        repo: text,
+        repos: text,
+      }),
+      footer_html: text,
+    }),
   ),
 });
 
@@ -483,6 +570,24 @@ export const readingPageSchema = z.strictObject({
         count_one: countText,
         count_other: countText,
       }),
+      /** Lines from reviews, one shown large per visit (the first without scripts). */
+      reviews: z.strictObject({
+        label: text,
+        items: z
+          .array(z.strictObject({ quote: text, book: z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }) }))
+          .min(1),
+      }),
+      /** The map of where books take place; the places are in book-places.json. */
+      atlas: z.strictObject({
+        title: text,
+        intro: optionalText,
+        inset_label: text,
+        home_label: text,
+        list_title: text,
+        /** Phones only: the map is wider than the screen and slides sideways. */
+        slide_hint: text,
+        key: z.strictObject({ title: text, bn: text, en: text, ur_ar: text }),
+      }),
       footer_html: text,
     }),
   }),
@@ -505,6 +610,8 @@ export const CONTENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   "site-content/navigation-labels.json": navigationLabelsSchema,
   "site-content/skills.json": skillsSchema,
   "site-content/featured-books.json": featuredBooksSchema,
+  "site-content/book-notes.json": bookNotesSchema,
+  "site-content/book-places.json": bookPlacesSchema,
   "site-content/goodreads-snapshot.json": goodreadsSnapshotSchema,
   ...Object.fromEntries(ALL_PAGE_IDS.map((id) => [`site-content/pages/${id}.json`, pageSchemas[id]])),
   "stats-snapshots.json": statsSnapshotsSchema,

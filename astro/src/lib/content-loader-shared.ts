@@ -180,6 +180,7 @@ export interface MetaText {
 interface SiteLocaleUiLabels {
   readonly skipToMain: string;
   readonly closePage: string;
+  readonly openMenu: string;
   readonly lastUpdated: string;
   readonly backToTop: string;
   readonly themeDark: string;
@@ -326,6 +327,7 @@ export function readLocaleInfo(source: Record<string, unknown>, path: string): L
     labels: {
       skipToMain: readString(labels, "skip_to_main", `${path}.labels`),
       closePage: readString(labels, "close_page", `${path}.labels`),
+      openMenu: readString(labels, "open_menu", `${path}.labels`),
       lastUpdated: readString(labels, "last_updated", `${path}.labels`),
       backToTop: readString(labels, "back_to_top", `${path}.labels`),
       themeDark: readString(labels, "theme_dark", `${path}.labels`),

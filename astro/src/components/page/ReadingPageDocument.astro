@@ -2,13 +2,16 @@
 import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
+import BookAtlas from "./BookAtlas.astro";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
+import MapMarks from "./MapMarks.astro";
 import PageFooter from "./PageFooter.astro";
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
 import { formatReadDate } from "../../lib/notebook";
 import { displayTitle } from "../../lib/book-title";
+import { handLine } from "../../lib/hand-line";
 import {
   buildOgImageUrl,
   buildPageAssetHrefs,
@@ -41,7 +44,7 @@ const schemaGraphJson = buildSchemaGraphJson({
   pageDescription: content.meta.description,
   breadcrumb: buildBreadcrumb("reading", lang),
 });
-const pageAssets = buildPageAssetHrefs(content.route);
+const pageAssets = buildPageAssetHrefs(content.route, "reading");
 const uiLabels = content.site.locale.labels;
 const homeHref = routeHref(content.route, content.homeRoute);
 
@@ -70,6 +73,24 @@ const shelfBooks = goodreadsSnapshot.books.map((book) => ({
   readDate: formatReadDate(dateOf(book), lang),
 }));
 const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
+
+
+// Lines from reviews: all rendered, the first shown; review-line shows a random one instead.
+const snapshotByFile = new Map(goodreadsSnapshot.books.map((book) => [book.imageFileName, book]));
+// Under whichever line is showing, a quick pencil underline that runs out and doubles back.
+const reviewUnderline = handLine(
+  [
+    [3, 4],
+    [156, 3],
+    [24, 8],
+  ],
+  17,
+  { wobble: 1.3, step: 32, overshoot: 3 },
+);
+const reviews = content.reviews.items.flatMap((item) => {
+  const book = snapshotByFile.get(item.book);
+  return book === undefined ? [] : [{ quote: item.quote, title: displayTitle(book.title), href: book.href, lang: scriptLang(book.title) }];
+});
 ---
 
 <!DOCTYPE html>
@@ -96,6 +117,7 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
     googleSiteVerification={content.site.googleSiteVerification}
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
     faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
@@ -104,10 +126,18 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
     manifestHref={pageAssets.manifestHref}
   />
   <body data-page-id="reading" data-sw-path={pageAssets.swPath} data-goodreads-script-src={goodreadsScriptSource}>
+    <MapMarks />
     <a class={PAGE_LAYOUT.skipLinkClass} href={`#${PAGE_LAYOUT.mainContentId}`}>{uiLabels.skipToMain}</a>
     <div class={PAGE_LAYOUT.siteClass}>
-      <ClosePageHeader homeHref={homeHref} closeLabel={uiLabels.closePage} currentRoute={content.route} title={content.title} />
+      <ClosePageHeader
+        homeHref={homeHref}
+        closeLabel={uiLabels.closePage}
+        currentRoute={content.route}
+        title={content.title}
+      />
       <main id={PAGE_LAYOUT.mainContentId} class="reading-page">
+        <BookAtlas lang={lang} route={content.route} text={content.atlas} />
+
         {content.intro.length > 0 ? (
           <section class="page-intro">
             <div class="summary-card">
@@ -116,9 +146,9 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
           </section>
         ) : null}
 
-        <section class="reading-now">
-          <div class="section-head">
-            <h2 class="section-title">{content.now.title}</h2>
+        <section class="reading-now" aria-labelledby="now-title">
+          <div class="chapter-head">
+            <h2 class="chapter-title" id="now-title">{content.now.title}</h2>
           </div>
           <ul class="reading-desk">
             {content.now.items.map((item) => (
@@ -166,9 +196,30 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
           ) : null}
         </section>
 
-        <section class="reading-languages">
-          <div class="section-head">
-            <h2 class="section-title">{content.languages.title}</h2>
+        {reviews.length > 0 ? (
+          <section class="reading-reviews" aria-label={content.reviews.label}>
+            {reviews.map((review, index) => (
+              <figure class="reading-review" hidden={index > 0} data-review>
+                <blockquote class="headline">
+                  <p>“{review.quote}”</p>
+                </blockquote>
+                <figcaption>
+                  —{" "}
+                  <cite>
+                    <a href={review.href} target="_blank" rel="nofollow noreferrer" lang={review.lang} dir="auto">{review.title}</a>
+                  </cite>
+                </figcaption>
+              </figure>
+            ))}
+            <svg class="reading-review-underline" viewBox="0 0 160 12" aria-hidden="true" focusable="false" data-draw>
+              <path d={reviewUnderline} />
+            </svg>
+          </section>
+        ) : null}
+
+        <section class="reading-languages" aria-labelledby="languages-title">
+          <div class="chapter-head">
+            <h2 class="chapter-title" id="languages-title">{content.languages.title}</h2>
           </div>
           {hasText(content.languages.intro) ? <p>{content.languages.intro}</p> : null}
           <dl class="reading-langs">
@@ -185,9 +236,9 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
         </section>
 
         {content.notes.items.length > 0 ? (
-          <section class="reading-notes">
-            <div class="section-head">
-              <h2 class="section-title">{content.notes.title}</h2>
+          <section class="reading-notes" aria-labelledby="notes-title">
+            <div class="chapter-head">
+              <h2 class="chapter-title" id="notes-title">{content.notes.title}</h2>
             </div>
             {content.notes.items.map((note) => (
               <article class="reading-note">
@@ -207,20 +258,24 @@ const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
           </section>
         ) : null}
 
-        <section class="stats-report-section stats-report-section--books" id="shelf" data-umami-track-view="books-full">
+        <section class="stats-report-section stats-report-section--books frame-wide" id="shelf" data-umami-track-view="books-full">
           <div class="summary-card stats-card stats-bookshelf">
-            <h2 class="section-title">{content.shelf.title}</h2>
+            <div class="chapter-head">
+              <h2 class="chapter-title">{content.shelf.title}</h2>
+            </div>
             <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
             <div class="goodreads-widget" id={`gr_grid_widget_${goodreads.widgetId}`}>
-              {shelfGroups.map((group) => (
+              {/* the newest shelves stand open and largest; older years start folded, a row of years to open (--age) */}
+              {shelfGroups.map((group, age) => (
                 <details
                   class="shelf-year"
-                  open
+                  style={`--age:${String(Math.min(age, 6))}`}
+                  open={age < 2}
                   hidden={group.books.length === 0}
                   data-shelf-undated={group.key === "undated" ? "" : undefined}
                 >
                   <summary>
-                    <h3 class="shelf-year-name">{group.heading}</h3>
+                    <h3 class={group.key === "recent" || group.key === "undated" ? "shelf-year-name" : "shelf-year-name shelf-year-name--year"}>{group.heading}</h3>
                     <span
                       class="shelf-year-count"
                       data-count-one={content.shelf.countOne}

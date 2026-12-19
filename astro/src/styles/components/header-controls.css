@@ -6,7 +6,6 @@
     gap: 2px;
   }
 
-  .page-close-button,
   .theme-toggle,
   .language-switcher-button,
   .back-to-top {
@@ -28,11 +27,6 @@
       background-color var(--dur-fast) ease;
   }
 
-  .page-close-button {
-    margin-inline-start: -8px;
-  }
-
-  .page-close-button:hover,
   .theme-toggle:hover,
   .language-switcher-button:hover,
   .language-switcher.is-open .language-switcher-button {
@@ -103,11 +97,6 @@
     font-size: 1.02rem;
   }
 
-  /* the 34px button's 20px glyph lines up with that column */
-  .sidebar-foot .header-controls {
-    margin-inline-start: -7px;
-  }
-
   @supports selector(:popover-open) {
     .language-menu[popover] {
       position: fixed;
@@ -125,8 +114,6 @@
     .sidebar-foot .header-controls {
       grid-column: 2;
       grid-row: 1;
-      align-self: start;
-      margin: 0;
     }
   }
 

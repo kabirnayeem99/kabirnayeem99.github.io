@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (bookLink instanceof HTMLAnchorElement) {
       track("book-click", {
         title: textOrUnknown(
-          bookLink.getAttribute("title") ??
+          bookLink.parentElement?.querySelector(".book-strip--title")?.textContent ??
             bookLink.querySelector(".book-catalogue-title")?.textContent ??
             bookLink.textContent,
         ),

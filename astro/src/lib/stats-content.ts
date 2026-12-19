@@ -64,6 +64,18 @@ interface GoodreadsSection {
   readonly scriptSrc: string;
 }
 
+interface ReadingStatsSection {
+  readonly title: string;
+  /** The opening sentence, one clause each; {count} and {year} are filled in by the page. */
+  readonly headlineTotal: string;
+  readonly headlineBangla: string;
+  readonly headlineYear: string;
+  readonly banglaLabel: string;
+  readonly englishLabel: string;
+  readonly otherLabel: string;
+  readonly chartAriaLabel: string;
+}
+
 interface GitHubProfileSection {
   readonly title: string;
   readonly statusText: string;
@@ -83,10 +95,24 @@ interface StatsSections {
   readonly leetcode: LeetCodeSection;
   readonly learningPath: LearningPathSection;
   readonly goodreads: GoodreadsSection;
+  readonly readingStats: ReadingStatsSection;
 }
 
 interface StatsSiteData extends SiteData {
   readonly locale: LocaleInfo;
+}
+
+interface StatsTyping {
+  readonly title: string;
+  readonly trackedOn: string;
+  readonly siteName: string;
+  readonly summary: string;
+  readonly recorded: string;
+  readonly personalBest: string;
+  readonly recentAverage: string;
+  readonly allTimeAverage: string;
+  readonly accuracy: string;
+  readonly wpm: string;
 }
 
 export interface StatsPageContent {
@@ -96,6 +122,9 @@ export interface StatsPageContent {
   readonly header: HeaderText;
   readonly intro: readonly string[];
   readonly sections: StatsSections;
+  readonly typing: StatsTyping;
+  /** For the widgets' scripts, by the keys of widget_labels in pages/stats.json. */
+  readonly widgetLabels: Readonly<Record<string, string>>;
   readonly footerHtml: string;
   readonly homeRoute: string;
   readonly route: string;
@@ -120,6 +149,10 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
   const meta = asRecord(statsLocale["meta"], `root.pages.stats.locales.${lang}.meta`);
   const header = asRecord(statsLocale["header"], `root.pages.stats.locales.${lang}.header`);
   const sections = asRecord(statsLocale["sections"], `root.pages.stats.locales.${lang}.sections`);
+  const typingPath = `root.pages.stats.locales.${lang}.typing`;
+  const typing = asRecord(statsLocale["typing"], typingPath);
+  const labelsPath = `root.pages.stats.locales.${lang}.widget_labels`;
+  const widgetLabels = asRecord(statsLocale["widget_labels"], labelsPath);
   const wakatime = asRecord(sections["wakatime"], `root.pages.stats.locales.${lang}.sections.wakatime`);
   const githubCommits = asRecord(
     sections["github_commits"],
@@ -131,6 +164,8 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
     `root.pages.stats.locales.${lang}.sections.learning_path`,
   );
   const goodreads = asRecord(sections["goodreads"], `root.pages.stats.locales.${lang}.sections.goodreads`);
+  const readingStatsPath = `root.pages.stats.locales.${lang}.sections.reading_stats`;
+  const readingStats = asRecord(sections["reading_stats"], readingStatsPath);
   const githubProfile = asRecord(
     sections["github_profile"],
     `root.pages.stats.locales.${lang}.sections.github_profile`,
@@ -276,6 +311,16 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
           `root.pages.stats.locales.${lang}.sections.goodreads`,
         ),
       },
+      readingStats: {
+        title: readString(readingStats, "title", readingStatsPath),
+        headlineTotal: readString(readingStats, "headline_total", readingStatsPath),
+        headlineBangla: readString(readingStats, "headline_bangla", readingStatsPath),
+        headlineYear: readString(readingStats, "headline_year", readingStatsPath),
+        banglaLabel: readString(readingStats, "bangla_label", readingStatsPath),
+        englishLabel: readString(readingStats, "english_label", readingStatsPath),
+        otherLabel: readString(readingStats, "other_label", readingStatsPath),
+        chartAriaLabel: readString(readingStats, "chart_aria_label", readingStatsPath),
+      },
       githubProfile: {
         title: readString(
           githubProfile,
@@ -324,6 +369,19 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
         ),
       },
     },
+    typing: {
+      title: readString(typing, "title", typingPath),
+      trackedOn: readString(typing, "tracked_on", typingPath),
+      siteName: readString(typing, "site_name", typingPath),
+      summary: readString(typing, "summary", typingPath),
+      recorded: readString(typing, "recorded", typingPath),
+      personalBest: readString(typing, "personal_best", typingPath),
+      recentAverage: readString(typing, "recent_average", typingPath),
+      allTimeAverage: readString(typing, "all_time_average", typingPath),
+      accuracy: readString(typing, "accuracy", typingPath),
+      wpm: readString(typing, "wpm", typingPath),
+    },
+    widgetLabels: Object.fromEntries(Object.keys(widgetLabels).map((key) => [key, readString(widgetLabels, key, labelsPath)])),
     footerHtml: readString(statsLocale, "footer_html", `root.pages.stats.locales.${lang}`),
     homeRoute: routeIndex[lang],
     route: routeStats[lang],

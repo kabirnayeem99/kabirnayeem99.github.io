@@ -22,8 +22,12 @@ export function buildOgImageUrl(baseUrl: string): string {
   return `${baseUrl}/${OG_IMAGE_PATH}`;
 }
 
+/** Pages with a stylesheet of their own, built from src/styles/bundles/<name>.css. */
+export type PageStyle = "home" | "project" | "reading" | "stats" | "work" | "blog";
+
 export interface PageAssetHrefs {
   readonly stylesheetHref: string;
+  readonly pageStylesheetHref: string | undefined;
   readonly faviconSvgHref: string;
   readonly favicon32Href: string;
   readonly favicon16Href: string;
@@ -33,9 +37,10 @@ export interface PageAssetHrefs {
   readonly swPath: string;
 }
 
-export function buildPageAssetHrefs(currentRoute: string): PageAssetHrefs {
+export function buildPageAssetHrefs(currentRoute: string, pageStyle?: PageStyle): PageAssetHrefs {
   return {
     stylesheetHref: assetHref(currentRoute, STYLESHEET_PATH),
+    pageStylesheetHref: pageStyle === undefined ? undefined : assetHref(currentRoute, `assets/css/${pageStyle}.css`),
     faviconSvgHref: assetHref(currentRoute, FAVICON_SVG_PATH),
     favicon32Href: assetHref(currentRoute, FAVICON_32_PATH),
     favicon16Href: assetHref(currentRoute, FAVICON_16_PATH),

@@ -5,6 +5,11 @@
  * tracked). url() paths are copied as written, so write them relative to that output
  * file: "../fonts/...", "../icons/...".
  *
+ * Page-only styles live in bundles/*.css, each built to assets/css/<name>.css and linked
+ * after this file on its own pages only (see PAGE_STYLES in src/lib/page-shared.ts), so
+ * every page loads the core plus at most one page stylesheet. Anything only some pages
+ * show (the journal, skills, articles) goes in those pages' bundles, not here.
+ *
  * Cascade: the layer order below decides first. Within one layer, at equal specificity,
  * the later import wins, so move an @import only after checking for shared elements.
  */
@@ -30,24 +35,8 @@
 @import "./components/social-chip.css";
 @import "./components/print.css";
 @import "./components/highlight.css";
-@import "./components/skills.css";
-@import "./components/articles.css";
-@import "./components/inline-logo.css";
-@import "./components/code-slip.css";
-@import "./pages/home.css";
-@import "./pages/lede.css";
-@import "./pages/showcase.css";
-@import "./pages/journal.css";
+@import "./components/map.css";
 @import "./shared/cursor.css";
-@import "./pages/shelf-year.css";
-@import "./pages/reading.css";
-@import "./pages/not-found.css";
-@import "./widgets/stats.css";
-@import "./widgets/language-chart.css";
-@import "./widgets/github-heatmap.css";
-@import "./widgets/github-yearly.css";
-@import "./widgets/github-repos.css";
-@import "./widgets/leetcode.css";
 @import "./widgets/bookshelf.css";
 @import "./shared/ornaments.css";
 @import "./shared/watermark.css";

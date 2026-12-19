@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Bundles src/styles/index.css and its imports into public/assets/css/styles.css, which is
-// generated and not tracked. Usage: `scripts/css.ts --help`.
+// Bundles src/styles/index.css and its imports into public/assets/css/styles.css, and each
+// src/styles/bundles/<page>.css into public/assets/css/<page>.css; all generated, not tracked. Usage: `scripts/css.ts --help`.
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,8 @@ import { onStopSignal, runCli, UsageError, type CommandLine } from "./cli.ts";
 
 const HELP = `usage: css.ts [-h] [--watch | --dev [-- ASTRO_ARG ...]]
 
-Bundle src/styles/index.css and its imports into public/assets/css/styles.css
+Bundle src/styles/index.css and its imports into public/assets/css/styles.css,
+and each src/styles/bundles/<page>.css into public/assets/css/<page>.css
 (generated, not tracked). With no flag, build once.
 
 options:
@@ -27,8 +28,12 @@ const APP_DIR = fileURLToPath(new URL("../", import.meta.url));
 const ASTRO_BIN = fileURLToPath(new URL("../node_modules/astro/bin/astro.mjs", import.meta.url));
 const OPTIONS: BuildOptions = {
   absWorkingDir: APP_DIR,
-  entryPoints: ["src/styles/index.css"],
-  outfile: "public/assets/css/styles.css",
+  // the core every page loads, then one stylesheet per page that needs its own
+  entryPoints: [
+    { in: "src/styles/index.css", out: "styles" },
+    ...["home", "project", "reading", "stats", "work", "blog", "not-found"].map((name) => ({ in: `src/styles/bundles/${name}.css`, out: name })),
+  ],
+  outdir: "public/assets/css",
   bundle: true,
   minify: true,
   // url() paths are written relative to the output file: copy them through untouched.

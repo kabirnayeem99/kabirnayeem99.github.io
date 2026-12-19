@@ -110,4 +110,3 @@ declare global {
 }
 
 globalThis.personPortfolioStatsUtils = personPortfolioStatsUtils;
-

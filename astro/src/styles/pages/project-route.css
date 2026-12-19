@@ -1,0 +1,531 @@
+/* Projects: a route through the years he built things. Each year is a stop, its numeral large
+   and a hand-drawn ring beside it; a dotted footpath wanders down the start margin to the next
+   stop, looping now and then, and a pin marks the newest. As the reader scrolls, each stretch
+   of path is drawn on down to about where they are reading, and the pin drops in. On a phone
+   the route folds into a plain rule down the start edge. */
+
+@layer pages {
+  .project-route {
+    /* the margin the route runs in: narrower where the window leaves little room beside the frame */
+    --route-gutter: clamp(-4px, var(--frame-gutter, 44px) - 40px, 44px);
+    --route-x: 12px; /* the line's centre, from the list's start edge */
+    --route-mark-y: calc(var(--display-l) * 0.42); /* the numeral's middle, from the stop's top */
+    margin-block: 0;
+    padding: 0;
+    padding-inline-start: var(--route-gutter);
+    list-style: none;
+  }
+
+  .route-stop {
+    position: relative;
+    padding-block-end: 40px;
+  }
+
+  .route-stop:last-child {
+    padding-block-end: 0;
+  }
+
+  /* the year, and on the newest stop "you are here" on the same line */
+  .route-year,
+  .route-here {
+    display: inline-block;
+    margin: 0;
+  }
+
+  .route-here {
+    margin-inline-start: 20px;
+    color: var(--accent);
+  }
+
+  /* the ring by each year, drawn in one go and overlapping where it started; three hands */
+  .route-stop:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--route-mark-y) - 10px);
+    inset-inline-start: calc(var(--route-x) - var(--route-gutter) - 10px);
+    inline-size: 20px;
+    block-size: 20px;
+    background: var(--map-ink);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8.8 4Q11.8 4.6 13.3 5Q14.9 5.4 15.6 6.8Q16.3 8.2 16.4 9.7Q16.5 11.2 15.6 12.4Q14.8 13.6 13.7 14.5Q12.5 15.4 11 15.8Q9.5 16.2 8.1 15.6Q6.7 14.9 5.7 13.9Q4.8 12.8 3.9 11.5Q3.1 10.2 3.6 8.8Q4.1 7.3 5 6Q5.9 4.7 7.4 4.1Q9 3.4 10.5 3.9L12.1 4.4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .route-stop:nth-child(3n + 2)::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M13.5 15Q10.5 16.4 8.8 16.1Q7.2 15.7 5.9 14.6Q4.7 13.6 3.9 12.1Q3 10.7 3.6 9.2Q4.2 7.7 5.1 6.4Q6 5.1 7.6 4.7Q9.2 4.4 10.8 4.3Q12.4 4.2 13.5 5.3Q14.7 6.4 15.6 7.7Q16.6 8.9 16.2 10.4Q15.9 11.9 15 13.1Q14.1 14.3 12.8 15.5Q11.5 16.6 9.7 16.4L7.9 16.1'/%3E%3C/svg%3E");
+  }
+
+  .route-stop:nth-child(3n + 3)::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.2 12.4Q3.6 9.5 4 8.1Q4.5 6.6 5.6 5.3Q6.7 4.1 8.4 3.7Q10.2 3.3 11.7 4.1Q13.2 4.8 14.4 5.8Q15.6 6.9 16.3 8.3Q17 9.8 16.2 11.2Q15.5 12.6 14.5 13.8Q13.6 15 12.1 15.6Q10.6 16.3 9 15.9Q7.4 15.5 6.3 14.5Q5.2 13.5 4.1 12.2Q2.9 11 3.6 9.5L4.2 8'/%3E%3C/svg%3E");
+  }
+
+  /* the footpath, from under this stop's ring to just above the next one's; the stretch it
+     shows is set in the markup (ProjectGroupsSection.astro) */
+  .route-line {
+    position: absolute;
+    inset-block-start: calc(var(--route-mark-y) + 11px);
+    inset-inline-start: calc(var(--route-x) - var(--route-gutter) - 38px);
+    inline-size: 76px;
+    block-size: calc(100% - 22px);
+    fill: none;
+    stroke: var(--map-ink);
+    stroke-width: 1.6px;
+    stroke-linecap: round;
+    stroke-dasharray: 0.5 5.5;
+    pointer-events: none;
+  }
+
+  .route-stop-mark {
+    position: absolute;
+    color: var(--accent);
+    inset-block-start: calc(var(--route-mark-y) - 15px);
+    inset-inline-start: calc(var(--route-x) - var(--route-gutter) - 10px);
+    inline-size: 20px;
+    block-size: 30px;
+  }
+
+  /* on wide screens the route hangs in the start margin, so the text lines up with the frame */
+  @media (min-width: 1001px) {
+    .project-route {
+      margin-inline-start: calc(-1 * min(var(--route-gutter), var(--frame-gutter) - 4px));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .route-stop::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    .route-line {
+      stroke: CanvasText;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .project-route {
+      --route-gutter: 16px;
+      border-inline-start: 1px solid var(--hair-strong);
+    }
+
+    .route-stop-mark,
+    .route-line,
+    .route-stop:not(:last-child)::after {
+      display: none;
+    }
+  }
+}
+
+/* Each stop is a spread, like a page of an atlas: the year's pictures gathered into one plate
+   on one side, a large hero with the other screenshots as small prints scattered around it,
+   overlapping a little and tilted; the projects' text beside it. The plate swaps sides from
+   year to year (data-plate, set in ProjectGroupsSection.astro) and, beside the sidebar, runs
+   out over the empty margin to the window's edge. On a phone the hero fills the width and the
+   prints become a strip to swipe through. */
+@layer pages {
+  .route-stop {
+    --thumb-h: 150px; /* a phone print's height */
+    --thumb-w: 172px; /* a desktop print's width */
+  }
+
+  /* the route runs out to the window's far edge (.frame-bleed-end); only plates use that room,
+     text stops at the frame's edge */
+  html:has(> body[data-page-id="project"]) {
+    overflow-x: clip;
+  }
+
+  .route-head,
+  .route-notes {
+    padding-inline-end: var(--frame-gutter);
+  }
+
+  .route-shelf-title {
+    margin: 28px 0 0;
+  }
+
+  .route-shelf-title + * > :first-child {
+    padding-block-start: 20px;
+  }
+
+  .route-notes > .route-shelf-title:first-child {
+    margin-block-start: 20px;
+  }
+
+  /* beside a plate the text column is narrow: the date goes above each card, not beside it */
+  .route-stop[data-plate] :is(.journal-entry, .highlight) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-stop[data-plate] :is(.journal-entry-text > *, .highlight > *) {
+    grid-column: 1;
+  }
+
+  .route-stop[data-plate] .journal-entry-text > .meta {
+    grid-row: auto;
+    margin: 0 0 6px;
+  }
+
+  .route-stop[data-plate] .highlight > .meta {
+    grid-row: 1;
+    margin: 0 0 6px;
+  }
+
+  /* the plate: hero and prints float, so the prints settle into whatever room the hero leaves */
+  .route-plate {
+    display: flow-root;
+    padding-block: 18px 28px;
+  }
+
+  .route-thumbs {
+    display: contents;
+  }
+
+  .route-hero,
+  .route-thumb {
+    float: inline-start;
+  }
+
+  .route-hero {
+    inline-size: 100%;
+  }
+
+  /* a wide hero stops at its own pixels over 1.5 (--hero-max, set in the markup), so the plate
+     does too; the prints gather within it */
+  .route-plate[data-hero="wide"] {
+    max-inline-size: var(--hero-max);
+  }
+
+  .route-hero img {
+    box-shadow: 0 18px 40px -24px rgb(40 30 15 / 45%);
+  }
+
+  /* a phone leads: it stands at a phone's size, the prints gather beside it */
+  .route-plate[data-hero="phone"] .route-hero {
+    inline-size: min(100%, calc(min(480px, 62vh) * var(--ar)));
+    margin-inline-end: 28px;
+  }
+
+  /* the hero's name sits just above it, out of the way of the prints that overlap its foot */
+  .route-hero figcaption {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    margin-block-end: 6px;
+  }
+
+  /* the prints: white-bordered, tilted, one over the next */
+  .route-thumb {
+    position: relative;
+    z-index: 1;
+    margin-block-start: 14px;
+    margin-inline-end: -12px;
+    padding: 4px;
+    background: var(--bg);
+    box-shadow:
+      0 1px 2px rgb(40 30 15 / 12%),
+      0 10px 22px -12px rgb(40 30 15 / 40%);
+    rotate: var(--tilt, -2deg);
+  }
+
+  .route-thumb img {
+    border-radius: 2px;
+  }
+
+  .route-thumb[data-shape="phone"] {
+    inline-size: calc(var(--thumb-h) * var(--ar) + 8px);
+  }
+
+  .route-thumb[data-shape="wide"] {
+    inline-size: var(--thumb-w);
+  }
+
+  .route-thumb:nth-child(2n) {
+    --tilt: 3deg;
+    translate: 0 8px;
+  }
+
+  .route-thumb:nth-child(3n) {
+    --tilt: -4deg;
+  }
+
+  .route-thumb:nth-child(4n) {
+    --tilt: 1.5deg;
+    translate: 0 -6px;
+  }
+
+  .route-thumb:nth-child(5n) {
+    --tilt: 5deg;
+  }
+
+  /* under a wide hero the first prints slide over its bottom edge */
+  .route-plate[data-hero="wide"] .route-thumb {
+    margin-block-start: -34px;
+  }
+
+  .route-plate[data-hero="wide"] .route-thumb:first-child {
+    margin-inline-start: 22px;
+  }
+
+  .route-plate[data-hero="wide"] .route-thumb:nth-child(n + 4) {
+    margin-block-start: -10px;
+  }
+
+  .route-thumbs:focus-visible {
+    outline: none;
+  }
+
+  .route-plate:has(.route-thumbs:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+  }
+
+  /* the binder clip left on the first year's hero */
+  .route-stop:first-child .route-hero::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -28px;
+    inset-inline-end: 14%;
+    inline-size: 54px;
+    block-size: 54px;
+    rotate: -8deg;
+    background: url("/assets/images/desk/binder-clip.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  /* a year with no pictures: its code slips, side by side, tilted a touch */
+  .route-stop:not([data-plate]) .journal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    column-gap: 40px;
+  }
+
+  .route-stop:not([data-plate]) .journal-entry {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-block-start: 20px;
+  }
+
+  .route-stop:not([data-plate]) :is(.journal-entry-text > *, .journal-entry > .journal-prints) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .route-stop:not([data-plate]) .journal-entry-text > .meta {
+    margin: 0 0 6px;
+  }
+
+  /* Nastaliq titles reach high: give the date above them more room */
+  html:is(:lang(ar), :lang(ur)) .route-stop :is(.journal-entry-text, .highlight) > .meta {
+    margin-block-end: 14px;
+  }
+
+  .route-stop:not([data-plate]) .code-slip {
+    rotate: -1.2deg;
+    background: var(--bg);
+    box-shadow: 0 12px 26px -18px rgb(40 30 15 / 45%);
+  }
+
+  .route-stop:not([data-plate]) .journal-entry:nth-child(2n) .code-slip {
+    rotate: 1.4deg;
+  }
+
+  /* wide screens: the spread */
+  @media (min-width: 1001px) {
+    .route-stop[data-plate] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "head plate"
+        "notes plate";
+      column-gap: 44px;
+    }
+
+    /* a plate on the start side: the text keeps to the frame, the last track is the margin */
+    .route-stop[data-plate="start"] {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) max(0px, var(--frame-gutter) - 44px);
+      grid-template-areas:
+        "plate head ."
+        "plate notes .";
+    }
+
+    .route-stop[data-plate] > :is(.route-head, .route-notes) {
+      padding-inline-end: 0;
+    }
+
+    .route-head {
+      grid-area: head;
+    }
+
+    .route-notes {
+      grid-area: notes;
+    }
+
+    /* the plate stays in view while the year's text goes by */
+    .route-plate {
+      grid-area: plate;
+      position: sticky;
+      inset-block-start: 24px;
+      align-self: start;
+    }
+
+    /* a capped plate on the end side still runs off to the window's edge */
+    .route-stop[data-plate="end"] .route-plate {
+      justify-self: end;
+    }
+  }
+
+  /* tablets: the plate comes under the year, its caption given a line of its own above it */
+  @media (min-width: 641px) and (max-width: 1000px) {
+    .route-plate {
+      padding-block-start: 34px;
+    }
+  }
+
+  /* a phone: the hero across the whole screen, the prints a strip to swipe */
+  @media (max-width: 640px) {
+    .route-plate {
+      padding-block: 14px 8px;
+    }
+
+    .route-plate[data-hero="wide"] {
+      max-inline-size: none;
+    }
+
+    .route-hero {
+      float: none;
+    }
+
+    .route-plate[data-hero="wide"] .route-hero {
+      inline-size: auto;
+      margin-inline-start: calc(-1 * (var(--gap) + var(--route-gutter) + 1px));
+    }
+
+    .route-plate[data-hero="wide"] .route-hero img {
+      border-radius: 0;
+    }
+
+    .route-hero figcaption {
+      position: static;
+      margin-block: 8px 0;
+    }
+
+    .route-plate[data-hero="wide"] .route-hero figcaption {
+      padding-inline: calc(var(--gap) + var(--route-gutter)) var(--gap);
+    }
+
+    .route-plate[data-hero="phone"] .route-hero {
+      inline-size: calc(min(420px, 56vh) * var(--ar));
+      margin-inline: auto;
+    }
+
+    .route-stop:first-child .route-hero::after {
+      inset-block-start: -22px;
+      inline-size: 44px;
+      block-size: 44px;
+    }
+
+    .route-thumbs {
+      display: flex;
+      gap: 14px;
+      margin-inline-start: calc(-1 * (var(--gap) + var(--route-gutter) + 1px));
+      padding: 20px var(--gap) 16px calc(var(--gap) + var(--route-gutter));
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: calc(var(--gap) + var(--route-gutter));
+      scrollbar-width: none;
+    }
+
+    .route-thumb,
+    .route-plate[data-hero] .route-thumb {
+      flex: none;
+      float: none;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+
+    .route-thumb[data-shape="phone"] {
+      inline-size: calc(190px * var(--ar) + 8px);
+    }
+
+    .route-thumb[data-shape="wide"] {
+      inline-size: 240px;
+    }
+  }
+}
+
+/* the prints are dealt onto the plate as it arrives (reveal.ts), one after another */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .route-thumb:nth-child(2) {
+      --deal: 280ms;
+    }
+
+    .route-thumb:nth-child(3) {
+      --deal: 360ms;
+    }
+
+    .route-thumb:nth-child(4) {
+      --deal: 440ms;
+    }
+
+    .route-thumb:nth-child(n + 5) {
+      --deal: 520ms;
+    }
+
+    .motion .route-plate[data-reveal]:not(.is-waiting) .route-thumb {
+      transition:
+        rotate 900ms var(--ease) var(--deal, 200ms),
+        translate 900ms var(--ease) var(--deal, 200ms);
+    }
+
+    .motion .route-plate[data-reveal].is-waiting .route-thumb {
+      rotate: 0deg;
+      translate: 0 -18px;
+    }
+  }
+}
+
+/* the path draws on as the reader goes down: each stretch reaches about two thirds of the way
+   down the screen. Browsers without scroll timelines show it whole. */
+@layer pages {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .route-stop {
+        view-timeline: --route-stop block;
+        view-timeline-inset: 0 35%;
+      }
+
+      .route-line {
+        animation: route-draw linear both;
+        animation-timeline: --route-stop;
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+    }
+  }
+
+  @keyframes route-draw {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* the pin drops onto the newest stop (reveal.ts), settling without a bounce */
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .route-stop-mark[data-reveal]:not(.is-waiting) {
+      transition:
+        opacity 600ms var(--ease),
+        translate 600ms var(--ease);
+    }
+
+    .motion .route-stop-mark[data-reveal].is-waiting {
+      translate: 0 -22px;
+    }
+  }
+}

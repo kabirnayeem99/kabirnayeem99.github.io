@@ -36,6 +36,8 @@ interface Props {
   readonly googleSiteVerification: string;
   readonly umamiWebsiteId: string;
   readonly stylesheetHref?: string;
+  /** The page's own stylesheet, linked after the core one. */
+  readonly pageStylesheetHref?: string | undefined;
   readonly faviconSvgHref?: string;
   readonly favicon32Href?: string;
   readonly favicon16Href?: string;
@@ -65,6 +67,7 @@ const {
   googleSiteVerification,
   umamiWebsiteId,
   stylesheetHref = "assets/css/styles.css",
+  pageStylesheetHref,
   faviconSvgHref = "/assets/icons/favicon.svg",
   favicon32Href = "assets/icons/favicon-32x32.png",
   favicon16Href = "assets/icons/favicon-16x16.png",
@@ -94,12 +97,13 @@ const feedHref = (() => {
   }
 })();
 
-// Each page preloads only the face its own language is set in; other scripts load on demand.
-const PRIMARY_FONT_BY_LANG: Readonly<Record<Lang, string>> = {
-  en: "/assets/fonts/newsreader_latin_normal_200-800.woff2",
-  bn: "/assets/fonts/tiro-bangla_bengali_normal_400.woff2",
-  ar: "/assets/fonts/amiri_arabic_normal_400.woff2",
-  ur: "/assets/fonts/gulzar_arabic_normal_400.woff2",
+// Each page preloads only the faces its own language is set in above the fold (English: the
+// italic too, for the tagline and the page title); other scripts load on demand.
+const PRIMARY_FONTS_BY_LANG: Readonly<Record<Lang, readonly string[]>> = {
+  en: ["/assets/fonts/newsreader_latin_normal_200-800.woff2", "/assets/fonts/newsreader_latin_italic_200-800.woff2"],
+  bn: ["/assets/fonts/tiro-bangla_bengali_normal_400.woff2"],
+  ar: ["/assets/fonts/amiri_arabic_normal_400.woff2"],
+  ur: ["/assets/fonts/gulzar_arabic_normal_400.woff2"],
 };
 
 // Instant page changes, app-style, from plain static HTML (works on GitHub Pages: no headers
@@ -197,15 +201,9 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
   {DARK_THEME_ENABLED ? <script is:inline set:html={THEME_BOOTSTRAP_SCRIPT} /> : null}
   <script is:inline set:html={PAGE_ARRIVAL_SCRIPT} />
   <script is:inline type="speculationrules" set:html={SPECULATION_RULES} />
-  <link
-    rel="preload"
-    href={PRIMARY_FONT_BY_LANG[lang]}
-    as="font"
-    type="font/woff2"
-    crossorigin
-  />
-  <link rel="preload" href={stylesheetHref} as="style" />
+  {PRIMARY_FONTS_BY_LANG[lang].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   <link rel="stylesheet" href={stylesheetHref} />
+  {pageStylesheetHref === undefined ? null : <link rel="stylesheet" href={pageStylesheetHref} />}
   <link rel="icon" type="image/svg+xml" href={faviconSvgHref} />
   <link rel="icon" type="image/png" sizes="32x32" href={favicon32Href} />
   <link rel="icon" type="image/png" sizes="16x16" href={favicon16Href} />

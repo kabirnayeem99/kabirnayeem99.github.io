@@ -1,0 +1,223 @@
+{
+  "home": {
+    "lat": 22.49,
+    "lon": 91.45,
+    "names": { "en": "Sandwip", "bn": "সন্দ্বীপ", "ar": "سندويب", "ur": "سندویپ" }
+  },
+  "places": [
+    {
+      "id": "nischindipur",
+      "lat": 23.05,
+      "lon": 88.82,
+      "names": {
+        "en": "Nischindipur, near Bongaon",
+        "bn": "নিশ্চিন্দিপুর, বনগাঁর কাছে",
+        "ar": "نشتشنديبور، قرب بنغاون",
+        "ur": "نشچندی پور، بن گاؤں کے قریب"
+      },
+      "books": ["53003404-pather-panchali-1.webp"]
+    },
+    {
+      "id": "dhaka",
+      "lat": 23.81,
+      "lon": 90.41,
+      "names": { "en": "Dhaka", "bn": "ঢাকা", "ar": "دكا", "ur": "ڈھاکہ" },
+      "books": ["14759169-book.webp", "17402541-book.webp", "17564619-book.webp"]
+    },
+    {
+      "id": "bangla-village",
+      "lat": 23.25,
+      "lon": 89.85,
+      "names": {
+        "en": "A village in Bangladesh",
+        "bn": "বাংলাদেশের এক গ্রাম",
+        "ar": "قرية في بنغلاديش",
+        "ur": "بنگلہ دیش کا ایک گاؤں"
+      },
+      "books": ["15824406-book.webp"]
+    },
+    {
+      "id": "palamau",
+      "lat": 24.03,
+      "lon": 84.07,
+      "names": {
+        "en": "Palamau, Jharkhand",
+        "bn": "পালামৌ, ঝাড়খণ্ড",
+        "ar": "بالاماو، جهارخاند",
+        "ur": "پلامو، جھارکھنڈ"
+      },
+      "books": ["17252241-book.webp"]
+    },
+    {
+      "id": "kabul",
+      "lat": 34.53,
+      "lon": 69.17,
+      "names": { "en": "Kabul", "bn": "কাবুল", "ar": "كابل", "ur": "کابل" },
+      "books": ["6422836-book.webp"]
+    },
+    {
+      "id": "ghazali",
+      "lat": 33.31,
+      "lon": 44.36,
+      "names": {
+        "en": "Tus and Nishapur to Baghdad, Damascus, Jerusalem and Makkah",
+        "bn": "তূস ও নিশাপুর থেকে বাগদাদ, দামেস্ক, জেরুজালেম ও মক্কা",
+        "ar": "من طوس ونيسابور إلى بغداد ودمشق والقدس ومكة",
+        "ur": "طوس اور نیشاپور سے بغداد، دمشق، بیت المقدس اور مکہ"
+      },
+      "books": ["211108503-book.webp"],
+      "route": [
+        { "lat": 36.48, "lon": 59.51 },
+        { "lat": 36.21, "lon": 58.8 },
+        { "lat": 33.31, "lon": 44.36 },
+        { "lat": 33.51, "lon": 36.29 },
+        { "lat": 31.78, "lon": 35.23 },
+        { "lat": 21.42, "lon": 39.83 }
+      ]
+    },
+    {
+      "id": "musha",
+      "lat": 27.12,
+      "lon": 31.2,
+      "names": { "en": "Musha, Upper Egypt", "bn": "মুশা, উচ্চ মিশর", "ar": "موشا، صعيد مصر", "ur": "موشا، بالائی مصر" },
+      "books": ["440516-a-child-from-the-village-middle-east-literature-in-translati.webp"]
+    },
+    {
+      "id": "st-petersburg",
+      "lat": 59.94,
+      "lon": 30.31,
+      "names": { "en": "St Petersburg", "bn": "সেন্ট পিটার্সবার্গ", "ar": "سانت بطرسبرغ", "ur": "سینٹ پیٹرزبرگ" },
+      "books": ["18386-the-death-of-ivan-ilych.webp"]
+    },
+    {
+      "id": "prague",
+      "lat": 50.08,
+      "lon": 14.44,
+      "names": { "en": "Prague", "bn": "প্রাগ", "ar": "براغ", "ur": "پراگ" },
+      "books": ["485894-the-metamorphosis.webp"]
+    },
+    {
+      "id": "algiers",
+      "lat": 36.75,
+      "lon": 3.06,
+      "names": { "en": "Algiers", "bn": "আলজিয়ার্স", "ar": "الجزائر العاصمة", "ur": "الجزائر" },
+      "books": ["22571540-the-stranger.webp"]
+    },
+    {
+      "id": "barcelona",
+      "lat": 41.39,
+      "lon": 2.17,
+      "names": { "en": "Barcelona", "bn": "বার্সেলোনা", "ar": "برشلونة", "ur": "بارسلونا" },
+      "books": ["1232-the-shadow-of-the-wind-the-cemetery-of-forgotten-books-1.webp"]
+    },
+    {
+      "id": "paris",
+      "lat": 48.86,
+      "lon": 2.35,
+      "names": { "en": "Paris", "bn": "প্যারিস", "ar": "باريس", "ur": "پیرس" },
+      "books": ["1953-a-tale-of-two-cities.webp", "5976496-the-sun-also-rises.webp"]
+    },
+    {
+      "id": "pamplona",
+      "lat": 42.81,
+      "lon": -1.64,
+      "names": { "en": "Pamplona", "bn": "পাম্পলোনা", "ar": "بامبلونا", "ur": "پامپلونا" },
+      "books": ["5976496-the-sun-also-rises.webp"]
+    },
+    {
+      "id": "london",
+      "lat": 51.51,
+      "lon": -0.13,
+      "names": { "en": "London", "bn": "লন্ডন", "ar": "لندن", "ur": "لندن" },
+      "books": ["1953-a-tale-of-two-cities.webp"]
+    },
+    {
+      "id": "worcestershire",
+      "lat": 52.19,
+      "lon": -2.22,
+      "names": { "en": "Worcestershire", "bn": "উস্টারশায়ার", "ar": "ورسسترشاير", "ur": "ووسٹرشائر" },
+      "books": ["14316-black-swan-green.webp"]
+    },
+    {
+      "id": "castle-rock",
+      "lat": 44.0,
+      "lon": -70.6,
+      "names": { "en": "Castle Rock, Maine", "bn": "ক্যাসল রক, মেইন", "ar": "كاسل روك، مين", "ur": "کیسل راک، مین" },
+      "books": ["38926465-the-body.webp"]
+    },
+    {
+      "id": "vermont",
+      "lat": 42.88,
+      "lon": -73.2,
+      "names": { "en": "Vermont", "bn": "ভারমন্ট", "ar": "فيرمونت", "ur": "ورمونٹ" },
+      "books": ["29044-the-secret-history.webp"]
+    },
+    {
+      "id": "niagara-falls",
+      "lat": 43.09,
+      "lon": -79.08,
+      "names": {
+        "en": "Niagara Falls, Ontario",
+        "bn": "নায়াগ্রা ফলস, অন্টারিও",
+        "ar": "شلالات نياغرا، أونتاريو",
+        "ur": "نیاگرا فالز، اونٹاریو"
+      },
+      "books": ["36911680-the-saturday-night-ghost-club.webp"]
+    },
+    {
+      "id": "cojimar",
+      "lat": 23.16,
+      "lon": -82.29,
+      "names": { "en": "Cojímar, Cuba", "bn": "কোহিমার, কিউবা", "ar": "كوخيمار، كوبا", "ur": "کوخیمار، کیوبا" },
+      "books": ["2165-the-old-man-and-the-sea.webp"]
+    },
+    {
+      "id": "columbia",
+      "lat": 38.95,
+      "lon": -92.33,
+      "names": {
+        "en": "Columbia, Missouri",
+        "bn": "কলাম্বিয়া, মিজৌরি",
+        "ar": "كولومبيا، ميزوري",
+        "ur": "کولمبیا، مزوری"
+      },
+      "books": ["166997-stoner.webp"]
+    },
+    {
+      "id": "lonesome-dove",
+      "lat": 28.5,
+      "lon": -99.8,
+      "names": {
+        "en": "The Rio Grande in Texas to Montana",
+        "bn": "টেক্সাসের রিও গ্রান্দে থেকে মন্টানা",
+        "ar": "من ريو غراندي في تكساس إلى مونتانا",
+        "ur": "ٹیکساس میں ریو گرانڈے سے مونٹانا تک"
+      },
+      "books": ["256008-lonesome-dove-lonesome-dove-1.webp"],
+      "route": [
+        { "lat": 28.5, "lon": -99.8 },
+        { "lat": 41.13, "lon": -101.72 },
+        { "lat": 46.41, "lon": -105.84 }
+      ]
+    },
+    {
+      "id": "soledad",
+      "lat": 36.42,
+      "lon": -121.33,
+      "names": {
+        "en": "Soledad, California",
+        "bn": "সোলেদাদ, ক্যালিফোর্নিয়া",
+        "ar": "سوليداد، كاليفورنيا",
+        "ur": "سولیداد، کیلیفورنیا"
+      },
+      "books": ["890-of-mice-and-men.webp"]
+    },
+    {
+      "id": "yukon",
+      "lat": 64.06,
+      "lon": -139.43,
+      "names": { "en": "The Yukon", "bn": "ইউকন", "ar": "يوكون", "ur": "یوکون" },
+      "books": ["43035-white-fang.webp"]
+    }
+  ]
+}

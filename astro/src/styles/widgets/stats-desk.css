@@ -1,0 +1,183 @@
+/* Stats page only (not the reading page, which shares stats.css): things on the desk around
+   the figures, and the reading chart's arrival. */
+
+/* the typewriter, pushed to the edge of the desk beside the typing speeds */
+@layer widgets {
+  .stats-report-section--typing .stats-card::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -8px;
+    inset-inline-end: -86px;
+    inline-size: 124px;
+    block-size: 124px;
+    rotate: -9deg;
+    background: url("/assets/images/desk/typewriter.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1100px) {
+    .stats-report-section--typing .stats-card::after {
+      display: none;
+    }
+  }
+}
+
+@layer widgets {
+  /* the axis, ruled by hand */
+  .reading-years__bars::after {
+    content: "";
+    position: absolute;
+    inset: auto -4px -3px;
+    block-size: 6px;
+    background: var(--pencil-rule) left center / 600px 6px repeat-x;
+  }
+
+  /* a pencil put down by the chart */
+  .reading-years::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -34px;
+    inset-inline-end: -6px;
+    inline-size: 84px;
+    block-size: 84px;
+    rotate: -38deg;
+    background: url("/assets/images/desk/pencil.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  @media (max-width: 560px) {
+    .reading-years::after {
+      display: none;
+    }
+  }
+}
+/* as the page opens the axis is ruled, then the columns rise from it one year after another,
+   each count landing as its column arrives */
+@property --year {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer widgets {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-years__year {
+      --year: sibling-index();
+    }
+
+    .reading-years__bars::after {
+      animation: axis-rule 700ms var(--ease) both;
+    }
+
+    .reading-years__stack {
+      animation: column-rise 900ms var(--ease) both;
+      animation-delay: calc(250ms + var(--year) * 50ms);
+    }
+  }
+
+  @keyframes axis-rule {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes column-rise {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+
+    to {
+      clip-path: inset(-3em -1em 0);
+    }
+  }
+}
+
+/* The sheet: the reading chart runs wide and low beside the spot heights in the margin;
+   after it each section has one large thing in the column and its small figures in the
+   margin beside it (lead figure first). The heatmap runs the whole frame. On narrower
+   screens everything stacks in reading order. */
+@layer widgets {
+  @media (min-width: 1001px) {
+    .stats-report > .stats-report-section {
+      max-inline-size: none;
+    }
+
+    /* filled heights with the figures in the margin, a little under, December 2026 */
+    [data-wakatime-widget] {
+      min-height: 340px;
+    }
+
+    [data-github-commits-widget] {
+      min-height: 490px;
+    }
+
+    [data-github-profile-widget] {
+      min-height: 600px;
+    }
+
+    [data-leetcode-widget] {
+      min-height: 240px;
+    }
+
+    .stats-report > .stats-report-section--reading {
+      max-inline-size: calc(100% - 250px);
+      margin-block-start: 0;
+    }
+
+    :is(.wakatime-visuals, .github-commits-visuals, .github-profile-visuals):not([hidden]) {
+      grid-template-columns: minmax(0, var(--measure)) minmax(18rem, 1fr);
+      column-gap: 56px;
+      align-items: start;
+    }
+
+    :is(.wakatime-visuals, .github-commits-visuals, .github-profile-visuals) > * {
+      grid-column: 1;
+    }
+
+    :is(.wakatime-summary, .github-commits-summary, .github-profile-summary) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      margin: 0;
+    }
+
+    .wakatime-visuals {
+      display: grid;
+    }
+
+    .stats-report .wakatime-language-chart {
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .stats-report .github-commits-summary {
+      grid-row: 1;
+    }
+
+    .stats-report .github-heatmap-wrap {
+      grid-column: 1 / -1;
+    }
+
+    .stats-report .github-heatmap-scroll {
+      --github-heatmap-cell: 15px;
+      --github-heatmap-gap: 4px;
+    }
+
+    /* LeetCode and typing: the lead figure large at the start, the rest in a low row after it */
+    .stats-report .leetcode-summary {
+      grid-template-columns: max-content;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      column-gap: 40px;
+      align-items: end;
+    }
+
+    .stats-report .leetcode-summary > :first-child {
+      grid-column: auto;
+    }
+
+    /* the recent books: four rows of six, each cover no wider than its file allows */
+    .stats-report-section--books .gr_grid_container {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+}

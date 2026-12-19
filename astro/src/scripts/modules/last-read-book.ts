@@ -106,7 +106,11 @@ export function setupLastReadSlot(widget: HTMLElement): LastReadSlot | null {
       const reviewId = reviewIdOf(first?.getAttribute("href"));
       // Goodreads agrees with the snapshot, so a cached newer book is gone from the shelf:
       // put the server-rendered book back.
-      if (reviewId !== null && reviewId === serverReviewId && reviewIdOf(link.getAttribute("href")) !== serverReviewId) {
+      if (
+        reviewId !== null &&
+        reviewId === serverReviewId &&
+        reviewIdOf(link.getAttribute("href")) !== serverReviewId
+      ) {
         link.href = serverEntry.href;
         link.title = serverEntry.title;
         image.src = serverEntry.imageSrc;

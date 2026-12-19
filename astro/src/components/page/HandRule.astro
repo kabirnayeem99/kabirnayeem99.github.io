@@ -1,0 +1,55 @@
+---
+// A divider drawn by hand, like contour lines on a walking map: one firm uneven line, two
+// fainter ones that start and stop where they like, and sometimes a small whorl, as round a
+// hilltop. Every seed draws a different one, the same on every build. The strokes draw
+// themselves in when the divider scrolls into view (data-draw, reveal.ts).
+import { handLine, handLoop, seeded, swirl, type Point } from "../../lib/hand-line";
+
+interface Props {
+  readonly seed: number;
+  readonly class?: string;
+}
+
+const { seed, class: className = "" } = Astro.props;
+const random = seeded(seed);
+// The column is about 720px wide on a desktop; phones squeeze the same drawing.
+const W = 720;
+const H = 40;
+const y = 18 + random() * 4;
+const swing = (): number => (random() - 0.5) * 22;
+// a contour across part of the width, swelling and dipping as the ground does
+const across = (from: number, to: number, dy: number): Point[] => {
+  const points: Point[] = [];
+  const bends = Math.max(3, Math.round((to - from) / 80));
+  for (let i = 0; i <= bends; i++) {
+    points.push([from + ((to - from) * i) / bends, y + dy + (i === 0 || i === bends ? 0 : swing())]);
+  }
+  return points;
+};
+const lines = [
+  { d: handLine(across(0, W, 0), seed, { wobble: 1.4, step: 60, overshoot: 3 }), opacity: 1 },
+  { d: handLine(across(20 + random() * 120, W - 30 - random() * 200, 6), seed + 1, { wobble: 1.2, step: 50 }), opacity: 0.55 },
+  { d: handLine(across(110 + random() * 160, W - 140 - random() * 220, -6), seed + 2, { wobble: 1, step: 45 }), opacity: 0.32 },
+];
+// Most rules have a small hill on them (a contour ring, a ring inside it); the rest a whorl.
+const hillX = 140 + random() * (W - 280);
+const hill =
+  random() < 0.65
+    ? [handLoop(hillX, y - 1, 34 + random() * 16, 5, seed + 4, 0.1), handLoop(hillX + 3, y - 1.5, 14, 2.2, seed + 5, 0.12)]
+    : [];
+const whorl = hill.length === 0 ? { d: swirl(12, 12, 10, 2.2, seed + 3), end: random() < 0.6 } : undefined;
+---
+
+<div class={`hand-rule ${className}`.trim()} aria-hidden="true" data-draw>
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" focusable="false">
+    {lines.map((line, index) => <path d={line.d} stroke-opacity={line.opacity} style={`--draw-delay:${index * 180}ms`} />)}
+    {hill.map((d, index) => <path d={d} stroke-opacity={0.7 - index * 0.25} style={`--draw-delay:${700 + index * 250}ms;--draw-dur:1100ms`} />)}
+  </svg>
+  {
+    whorl === undefined ? null : (
+      <svg class:list={["hand-rule-whorl", { "hand-rule-whorl--end": whorl.end }]} viewBox="0 0 24 24" focusable="false">
+        <path d={whorl.d} style="--draw-delay:900ms;--draw-dur:1200ms" />
+      </svg>
+    )
+  }
+</div>

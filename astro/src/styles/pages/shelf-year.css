@@ -1,17 +1,10 @@
-/* Work page: projects, shelf by year. */
+/* Reading page: the shelf by year. */
 
 @layer utilities {
-  .work-projects-link {
-    margin: 0;
-  }
-
-  .work-intro .work-projects-link {
+  /* the reading page's shelf: its notes at body size, not lede size */
+  .stats-bookshelf p {
     font-size: 1rem;
-    font-style: normal;
-  }
-
-  .work-projects-link--after {
-    margin-block-start: 32px;
+    line-height: 1.6;
   }
 
   .shelf-year {
@@ -49,6 +42,20 @@
     font-weight: 500;
   }
 
+  /* reading page: each year set as a big numeral, a chapter of its own */
+  .reading-page .shelf-year-name--year {
+    font-size: var(--headline);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--map-ink);
+    font-variant-numeric: lining-nums;
+  }
+
+  .reading-page .shelf-year summary {
+    padding-block: 18px 12px;
+  }
+
   .shelf-year-count {
     color: var(--muted);
     font-size: 0.85rem;
@@ -56,5 +63,66 @@
 
   .shelf-year .gr_grid_container {
     margin-block: 8px 28px;
+  }
+
+  /* reading page: the newest shelf stands largest, each older year smaller and closer set,
+     like a stack going back (--age: 0 newest … 6). From two years back only the covers show;
+     the title stays on the link and the alt text. */
+  .reading-page .shelf-year .gr_grid_container {
+    --cover: max(104px, calc(140px - var(--age, 0) * 12px));
+
+    grid-template-columns: repeat(auto-fill, minmax(var(--cover), 1fr));
+    gap: max(14px, calc(24px - var(--age, 0) * 3px)) max(12px, calc(18px - var(--age, 0) * 2px));
+    margin-block: 4px 18px;
+  }
+
+  .reading-page .shelf-year:not([style*="age:0"], [style*="age:1"]) .book-strip,
+  .reading-page .shelf-year[style*="age:1"] .book-strip--date {
+    display: none;
+  }
+
+  .reading-page .shelf-year:not([style*="age:0"]) .shelf-year-name--year {
+    font-size: calc(var(--headline) - var(--age, 0) * 0.1rem);
+  }
+
+  .reading-page .shelf-year:not([style*="age:0"], [style*="age:1"]) summary {
+    min-height: 40px;
+    padding-block: 8px 4px;
+  }
+
+  @media (max-width: 760px) {
+    .reading-page .shelf-year .gr_grid_container {
+      --cover: max(76px, calc(92px - var(--age, 0) * 8px));
+    }
+
+    /* phones: titles only under the newest covers */
+    .reading-page .shelf-year:not([style*="age:0"]) .book-strip {
+      display: none;
+    }
+  }
+}
+
+/* Reading page: the open shelves take the full width; folded years sit side by side as one
+   row of year labels, so the page stops at the latest year instead of running on for every
+   year. Opening one gives it the full width again, in its place. */
+@layer pages {
+  .reading-page .goodreads-widget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 28px;
+  }
+
+  .reading-page .shelf-year {
+    flex: 1 0 100%;
+  }
+
+  .reading-page .shelf-year:not([open]) {
+    flex: 0 0 auto;
+  }
+
+  /* folded, every year is the same size */
+  .reading-page .shelf-year:not([open]) .shelf-year-name--year {
+    font-size: 1.35rem;
   }
 }
