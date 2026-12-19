@@ -740,7 +740,7 @@
     background: var(--wash-1);
     font-family: var(--mono);
     font-size: 0.72rem;
-    color: var(--soft);
+    color: var(--text);
     white-space: nowrap;
   }
 
