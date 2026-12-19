@@ -64,7 +64,7 @@ const coversOf = (list: readonly ReadBook[], random: () => number, n = 3): Cover
 /** Every chart line in one pen, like the desk drawings: a gentle waver of the hand, drawn once,
  * no overshoot. Seeded from the points, so it is the same on every build. */
 const straight = (points: readonly (readonly [number, number])[]): string =>
-  handLine(points, Math.round(points.reduce((sum, [x, y]) => sum + x * 7 + y * 13, 0)), { wobble: 0.7, step: 22, overshoot: 0 });
+  handLine(points, Math.round(points.reduce((sum, [x, y]) => sum + x * 7 + y * 13, 0)), { wobble: 0.7, step: 34, overshoot: 0 });
 /** A box in clean strokes. */
 const sketchBox = (x0: number, y0: number, x1: number, y1: number, all = false): { fill: string; edges: string } => {
   const corners: [number, number][] = [[x0, y1], [x0, y0], [x1, y0], [x1, y1], [x0, y1]];

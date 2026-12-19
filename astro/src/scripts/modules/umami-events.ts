@@ -1,182 +1,39 @@
+// Counts a few clicks in Umami: the nav to work, projects and stats, articles, social links,
+// books and a change of language. Kept to clicks, so it stays small on every page; on any
+// other host (a preview, localhost) nothing is sent.
 import { isProductionHostMatch, readExpectedSiteHostname } from "../../lib/runtime-host-gating";
-import { toRecord } from "./guards";
-
-type UmamiPayload = Record<string, string>;
-
-interface UmamiApi {
-  track: (eventName: string, eventData?: UmamiPayload) => void;
-}
 
 declare global {
   interface Window {
-    umami?: UmamiApi;
+    umami?: { track: (eventName: string, eventData?: Record<string, string>) => void };
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const expectedHostname = readExpectedSiteHostname();
-  const trackingHostAllowed = isProductionHostMatch(expectedHostname, window.location.hostname);
+const name = (value: string | null | undefined): string => {
+  const text = value?.trim() ?? "";
+  return text === "" ? "unknown" : text;
+};
 
-  const getUmami = (): UmamiApi | null => {
-    if (!window.umami || typeof window.umami.track !== "function") {
-      return null;
-    }
-
-    return window.umami;
-  };
-
-  const track = (eventName: string, payload: UmamiPayload): void => {
-    if (!trackingHostAllowed) {
-      return;
-    }
-
-    const umami = getUmami();
-    if (umami === null) {
-      return;
-    }
-
-    umami.track(eventName, payload);
-  };
-
-  const textOrUnknown = (value: string | null | undefined): string => {
-    if (typeof value !== "string") {
-      return "unknown";
-    }
-
-    const trimmed = value.trim();
-    return trimmed.length > 0 ? trimmed : "unknown";
-  };
-
-  const statsSectionName = (section: HTMLElement): string => {
-    const title = section.querySelector<HTMLElement>(".section-title");
-    return textOrUnknown(title?.textContent ?? null);
-  };
-
+if (isProductionHostMatch(readExpectedSiteHostname(), window.location.hostname)) {
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) {
-      return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+    if (link === null || typeof window.umami?.track !== "function") return;
+    const href = name(link.getAttribute("href"));
+    const { navPageId, navSource, umamiTrackArticle, umamiTrackSocial, umamiTrackBook, socialPlatform } = link.dataset;
+    let sent: [string, Record<string, string>] | null = null;
+    if (navPageId === "work" || navPageId === "project" || navPageId === "stats") {
+      sent = ["nav-click", { page: navPageId, source: navSource ?? "nav" }];
+    } else if (umamiTrackArticle === "true") {
+      sent = ["article-click", { href, title: name(link.textContent) }];
+    } else if (umamiTrackSocial === "true") {
+      sent = ["social-click", { platform: name(socialPlatform), href }];
+    } else if (umamiTrackBook === "true") {
+      const title =
+        link.parentElement?.querySelector(".book-strip--title") ?? link.querySelector(".book-catalogue-title");
+      sent = ["book-click", { title: name(title?.textContent ?? link.textContent), href }];
+    } else if (link.closest("[data-language-switcher-menu]") !== null) {
+      sent = ["language-change", { from: name(document.documentElement.lang), to: name(link.getAttribute("lang")) }];
     }
-
-    const navLink = event.target.closest<HTMLAnchorElement>("a[data-nav-page-id]");
-    if (navLink instanceof HTMLAnchorElement) {
-      const navPage = navLink.dataset["navPageId"];
-      if (navPage === "work" || navPage === "project" || navPage === "stats") {
-        track("nav-click", { page: navPage, source: navLink.dataset["navSource"] ?? "nav" });
-      }
-    }
-
-    const articleLink = event.target.closest<HTMLAnchorElement>('a[data-umami-track-article="true"]');
-    if (articleLink instanceof HTMLAnchorElement) {
-      track("article-click", {
-        href: textOrUnknown(articleLink.getAttribute("href")),
-        title: textOrUnknown(articleLink.textContent),
-      });
-    }
-
-    const socialLink = event.target.closest<HTMLAnchorElement>('a[data-umami-track-social="true"]');
-    if (socialLink instanceof HTMLAnchorElement) {
-      track("social-click", {
-        platform: textOrUnknown(socialLink.dataset["socialPlatform"]),
-        href: textOrUnknown(socialLink.getAttribute("href")),
-      });
-    }
-
-    const bookLink = event.target.closest<HTMLAnchorElement>('a[data-umami-track-book="true"]');
-    if (bookLink instanceof HTMLAnchorElement) {
-      track("book-click", {
-        title: textOrUnknown(
-          bookLink.parentElement?.querySelector(".book-strip--title")?.textContent ??
-            bookLink.querySelector(".book-catalogue-title")?.textContent ??
-            bookLink.textContent,
-        ),
-        href: textOrUnknown(bookLink.getAttribute("href")),
-      });
-    }
-
-    const languageLink = event.target.closest<HTMLAnchorElement>("[data-language-switcher-menu] a[lang]");
-    if (languageLink instanceof HTMLAnchorElement) {
-      track("language-change", {
-        from: textOrUnknown(document.documentElement.lang),
-        to: textOrUnknown(languageLink.getAttribute("lang")),
-      });
-    }
-
-    const pageId = document.body.getAttribute("data-page-id");
-    if (pageId !== "stats") {
-      return;
-    }
-
-    const interactive = event.target.closest<HTMLElement>("a, button");
-    if (!(interactive instanceof HTMLElement)) {
-      return;
-    }
-
-    const section = interactive.closest<HTMLElement>("main section");
-    if (!(section instanceof HTMLElement)) {
-      return;
-    }
-
-    const sectionName = statsSectionName(section);
-    if (sectionName === "unknown") {
-      return;
-    }
-
-    track("stats-section-click", {
-      section: sectionName,
-      target: interactive.tagName.toLowerCase(),
-    });
+    if (sent !== null) window.umami.track(...sent);
   });
-
-  document.addEventListener("site-theme-change", (event: Event) => {
-    if (!(event instanceof CustomEvent)) {
-      return;
-    }
-
-    const detail = toRecord(event.detail);
-    // Only the visitor's own toggle is worth counting, not the OS switching.
-    if (detail["source"] === "system") {
-      return;
-    }
-    const theme = detail["theme"] === "light" || detail["theme"] === "dark" ? detail["theme"] : "unknown";
-
-    track("theme-change", { to: theme });
-  });
-
-  const viewTargets = document.querySelectorAll<HTMLElement>("[data-umami-track-view]");
-  if (viewTargets.length > 0 && "IntersectionObserver" in window) {
-    const seenSections = new Set<string>();
-
-    const sectionObserver = new IntersectionObserver(
-      (entries, observer) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) {
-            continue;
-          }
-
-          const target = entry.target;
-          if (!(target instanceof HTMLElement)) {
-            continue;
-          }
-
-          const sectionName = target.dataset["umamiTrackView"];
-          if (sectionName === undefined || seenSections.has(sectionName)) {
-            continue;
-          }
-
-          seenSections.add(sectionName);
-          track("section-view", { section: sectionName });
-          observer.unobserve(target);
-
-          if (seenSections.size >= viewTargets.length) {
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.4 },
-    );
-
-    for (const target of viewTargets) {
-      sectionObserver.observe(target);
-    }
-  }
-});
+}

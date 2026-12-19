@@ -1,10 +1,11 @@
 // The lamplight under the torch cursor (styles/shared/cursor.css): one small glow that follows
 // the pointer by transform alone, at most once a frame, so the page itself is never restyled or
-// repainted as the mouse moves. It opens wider over a link. Mouse only.
+// repainted as the mouse moves. It opens wider over a link. Mouse only. common-page.ts loads
+// this on the first mouse move, so a page that is only read by touch never fetches it.
 
 const LINKS = "a[href], button, summary, label[for], select, [role='button']";
 
-if (window.matchMedia("(pointer: fine)").matches) {
+export function lightLamp(): void {
   const lamp = document.createElement("div");
   lamp.className = "lamplight";
   lamp.setAttribute("aria-hidden", "true");

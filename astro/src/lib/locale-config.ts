@@ -5,7 +5,7 @@ export type Lang = (typeof LANGS)[number];
 // the language-switcher icon/menu (routes for other languages still exist,
 // they're just not surfaced in the header).
 // eslint-disable-next-line @typescript-eslint/no-inferrable-types -- a switch: typed as the literal, the checks of it would count as dead code
-export const LOCALIZATION_ENABLED: boolean = false;
+export const LOCALIZATION_ENABLED: boolean = true;
 
 // Languages offered in the switcher. Arabic pages still build and stay reachable by URL
 // (and in hreflang/sitemap), but are not offered in the menu.

@@ -247,7 +247,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
             {content.intro.map((paragraph) => <p>{paragraph}</p>)}
           </section>
         ) : null}
-        <section class="stats-report-section stats-report-section--reading" data-umami-track-view="reading-stats">
+        <section class="stats-report-section stats-report-section--reading">
           <div class="summary-card stats-card">
             <h2 class="section-title">{content.sections.readingStats.title}</h2>
             <figure class="reading-years">
@@ -451,7 +451,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
         {/* English: the book wall moved to the reading page. Elsewhere: the most recent books, then
             the full shelf on Goodreads (all 342 covers ran to some 27,000px). */}
         {lang !== "en" ? (
-        <section class="stats-report-section stats-report-section--books" data-umami-track-view="books-full">
+        <section class="stats-report-section stats-report-section--books">
           <div class="summary-card stats-card stats-bookshelf">
             <h2 class="section-title">{content.sections.goodreads.title}</h2>
             <div class="goodreads-widget" id={`gr_grid_widget_${content.sections.goodreads.widgetId}`}>

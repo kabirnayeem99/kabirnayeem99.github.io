@@ -233,3 +233,5 @@ for (const { route, stops } of ROADS) {
   const element = document.querySelector<HTMLElement>(route);
   if (element !== null) lay(element, stops);
 }
+
+export {};
