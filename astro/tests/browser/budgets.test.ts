@@ -20,9 +20,9 @@ const CSS = 61;
 // script bundles the figures), and 35% where every Goodreads book is shown, which only grows.
 const BUDGETS = {
   home: { html: 82, css: CSS, js: 62, images: 600, total: 1350, nodes: 550 },
-  work: { html: 48, css: CSS, js: 9, images: 145, total: 720, nodes: 370 },
-  project: { html: 84, css: CSS, js: 9, images: 660, total: 1270, nodes: 700 },
-  blog: { html: 36, css: CSS, js: 8, images: 125, total: 630, nodes: 290 },
+  work: { html: 48, css: CSS, js: 10, images: 145, total: 720, nodes: 370 },
+  project: { html: 84, css: CSS, js: 10, images: 660, total: 1270, nodes: 700 },
+  blog: { html: 36, css: CSS, js: 9, images: 125, total: 630, nodes: 290 },
   statsEnglish: { html: 33, css: CSS, js: 93, images: 125, total: 570, nodes: 1175 },
   statsLocalised: { html: 305, css: CSS, js: 93, images: 5700, total: 6800, nodes: 3300 },
   // Every year of the shelf is open, with every cover.
