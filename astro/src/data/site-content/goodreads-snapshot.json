@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-11-26T07:12:37.164239Z",
+  "generatedAt": "2026-12-19T09:30:36.218609Z",
   "books": [
+    {
+      "title": "The Daughter of Time (Inspector Alan Grant, #5)",
+      "href": "https://www.goodreads.com/review/show/9130661364?utm_medium=api&utm_source=grid_widget",
+      "alt": "The Daughter of Time",
+      "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1394326949l/77661.jpg",
+      "imageLocal": "/assets/images/goodreads/77661-the-daughter-of-time-inspector-alan-grant-5.webp",
+      "imageFileName": "77661-the-daughter-of-time-inspector-alan-grant-5.webp",
+      "dateRead": null
+    },
     {
       "title": "The Warrior Ethos",
       "href": "https://www.goodreads.com/review/show/9130653177?utm_medium=api&utm_source=grid_widget",

@@ -102,27 +102,3 @@
   }
 }
 
-/* Reading page: the open shelves take the full width; folded years sit side by side as one
-   row of year labels, so the page stops at the latest year instead of running on for every
-   year. Opening one gives it the full width again, in its place. */
-@layer pages {
-  .reading-page .goodreads-widget {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 28px;
-  }
-
-  .reading-page .shelf-year {
-    flex: 1 0 100%;
-  }
-
-  .reading-page .shelf-year:not([open]) {
-    flex: 0 0 auto;
-  }
-
-  /* folded, every year is the same size */
-  .reading-page .shelf-year:not([open]) .shelf-year-name--year {
-    font-size: 1.35rem;
-  }
-}

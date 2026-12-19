@@ -265,12 +265,12 @@ const reviews = content.reviews.items.flatMap((item) => {
             </div>
             <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
             <div class="goodreads-widget" id={`gr_grid_widget_${goodreads.widgetId}`}>
-              {/* the newest shelves stand open and largest; older years start folded, a row of years to open (--age) */}
+              {/* the newest shelf stands largest; each older year is set a little smaller (--age) */}
               {shelfGroups.map((group, age) => (
                 <details
                   class="shelf-year"
                   style={`--age:${String(Math.min(age, 6))}`}
-                  open={age < 2}
+                  open
                   hidden={group.books.length === 0}
                   data-shelf-undated={group.key === "undated" ? "" : undefined}
                 >
