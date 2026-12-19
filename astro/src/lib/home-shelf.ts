@@ -29,7 +29,12 @@ export function selectShelfPicks<T extends SnapshotBook>(
 /** `count` items chosen at random, in their original order. */
 export function pickAtRandom<T>(items: readonly T[], count: number, random: () => number = Math.random): readonly T[] {
   const draws = items.map((_, index): [number, number] => [random(), index]);
-  const chosen = new Set(draws.sort(([a], [b]) => a - b).slice(0, Math.max(0, count)).map(([, index]) => index));
+  const chosen = new Set(
+    draws
+      .sort(([a], [b]) => a - b)
+      .slice(0, Math.max(0, count))
+      .map(([, index]) => index),
+  );
   return items.filter((_, index) => chosen.has(index));
 }
 

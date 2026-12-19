@@ -209,6 +209,25 @@ const goodreadsSnapshotSchema = z.strictObject({
     .min(1),
 });
 
+// scripts/goodreads_snapshot/update_book_facts.py writes this file: public facts about each
+// book in the snapshot, keyed by Goodreads book id, for the reading page's charts.
+export const bookFactsSchema = z.strictObject({
+  generatedAt: timestamp,
+  books: z.record(
+    z.string().regex(/^\d+$/, { error: "must be a Goodreads book id" }),
+    z.strictObject({
+      title: z.string(),
+      author: z.string(),
+      pages: z.int().positive().nullable(),
+      published: z.int().max(2100).nullable(),
+      language: z.string(),
+      genres: z.array(z.string()),
+      averageRating: z.number().min(0).max(5).nullable(),
+      ratingsCount: z.int().nonnegative(),
+    }),
+  ),
+});
+
 // scripts/refresh-stats-snapshots.ts writes this file, and keeps a source's previous figures
 // when the new ones do not match these. Objects passed through from an API are loose: the
 // service may add fields at any time.
@@ -314,9 +333,7 @@ const indexSection = z.strictObject({
   paragraphs: z.array(text).optional(),
   images: z.array(image).optional(),
   items: z.array(z.strictObject({ label: text, html: text, image: image.optional() })).optional(),
-  highlights: z
-    .array(card.pick({ title: true, href: true, meta: true, paragraphs: true, bullets: true }))
-    .optional(),
+  highlights: z.array(card.pick({ title: true, href: true, meta: true, paragraphs: true, bullets: true })).optional(),
   tags: z.array(text).optional(),
   articles: z.array(article).optional(),
   actions: z.array(action).optional(),
@@ -369,9 +386,7 @@ const projectPageSchema = z.strictObject({
       meta,
       header,
       you_are_here: text,
-      groups: z.array(
-        z.strictObject({ title: text, layout: z.literal("compact").optional(), items: z.array(card) }),
-      ),
+      groups: z.array(z.strictObject({ title: text, layout: z.literal("compact").optional(), items: z.array(card) })),
       footer_html: text,
     }),
   ),
@@ -532,20 +547,6 @@ export const readingPageSchema = z.strictObject({
       meta,
       header: z.strictObject({ site_title: text }),
       intro: z.array(text),
-      now: z.strictObject({
-        title: text,
-        last_read_label: text,
-        items: z.array(
-          z.strictObject({
-            title: text,
-            subtitle: optionalText,
-            author: optionalText,
-            lang: z.exactOptional(languageTag),
-            note: text,
-            image: z.exactOptional(z.strictObject({ src: assetPath, alt: text, width: dimension, height: dimension })),
-          }),
-        ),
-      }),
       languages: z.strictObject({
         title: text,
         intro: optionalText,
@@ -574,7 +575,12 @@ export const readingPageSchema = z.strictObject({
       reviews: z.strictObject({
         label: text,
         items: z
-          .array(z.strictObject({ quote: text, book: z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }) }))
+          .array(
+            z.strictObject({
+              quote: text,
+              book: z.string().regex(/^[^/\s]+\.webp$/, { error: "must be a .webp file name" }),
+            }),
+          )
           .min(1),
       }),
       /** The map of where books take place; the places are in book-places.json. */
@@ -587,6 +593,41 @@ export const readingPageSchema = z.strictObject({
         /** Phones only: the map is wider than the screen and slides sideways. */
         slide_hint: text,
         key: z.strictObject({ title: text, bn: text, en: text, ur_ar: text }),
+      }),
+      /** Charts of the whole shelf, from book-facts.json; "{count}" stands for a number. */
+      charts: z.strictObject({
+        title: text,
+        intro: optionalText,
+        pages_title: text,
+        pages_longest: text,
+        lengths_title: text,
+        lengths_median: countText,
+        genres_title: text,
+        /** The radar's genre shelves (reading-charts.ts SHELVES). */
+        genres: z.strictObject({
+          thrillers: text,
+          classics: text,
+          literary: text,
+          horror: text,
+          history: text,
+          speculative: text,
+          humour: text,
+          ideas: text,
+        }),
+        /** After a shelf's count: "books". */
+        genres_unit: text,
+        written_title: text,
+        /** The axis label for the column of books written before 1850. */
+        written_earlier: text,
+        ratings_title: text,
+        /** Under the gauge's needle: the average of every book's Goodreads average. */
+        ratings_average: text,
+        authors_title: text,
+        languages_title: text,
+        language_names: z.record(z.string(), text),
+        language_other: text,
+        pages_count: countText,
+        source: text,
       }),
       footer_html: text,
     }),
@@ -615,6 +656,7 @@ export const CONTENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   "site-content/goodreads-snapshot.json": goodreadsSnapshotSchema,
   ...Object.fromEntries(ALL_PAGE_IDS.map((id) => [`site-content/pages/${id}.json`, pageSchemas[id]])),
   "stats-snapshots.json": statsSnapshotsSchema,
+  "book-facts.json": bookFactsSchema,
 };
 
 /** The language a JSON path belongs to: its first segment that names one. */

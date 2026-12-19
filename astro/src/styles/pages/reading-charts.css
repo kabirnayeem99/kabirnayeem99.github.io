@@ -1,0 +1,951 @@
+/* The shelf in figures (ReadingCharts.astro): pencil and ink on the page, like the rest of
+   the site. Marks are ink tones; the site's green picks out one thing per chart (the busiest
+   era, the commonest rating, the biggest genre shelf). */
+@layer pages {
+  /* the atlas's washes (reading.css), so the figures are coloured like the map above them;
+     on the dark page they sink into the paper the same way */
+  .reading-charts {
+    --wash-1: color-mix(in srgb, #e2c29a 85%, var(--bg));
+    --wash-2: color-mix(in srgb, #c3d2ad 85%, var(--bg));
+    --wash-3: color-mix(in srgb, #dfb4a3 85%, var(--bg));
+    --wash-4: color-mix(in srgb, #b9ccd6 85%, var(--bg));
+    --wash-5: color-mix(in srgb, #dccf9e 85%, var(--bg));
+    --wash-6: color-mix(in srgb, #cfbdd2 85%, var(--bg));
+    --wash-7: color-mix(in srgb, #c9c0ab 85%, var(--bg));
+    --wash-home: color-mix(in srgb, #9cc2a0 85%, var(--bg));
+  }
+
+  html[data-theme="dark"] .reading-charts {
+    --wash-1: color-mix(in srgb, #e2c29a 45%, var(--bg));
+    --wash-2: color-mix(in srgb, #c3d2ad 45%, var(--bg));
+    --wash-3: color-mix(in srgb, #dfb4a3 45%, var(--bg));
+    --wash-4: color-mix(in srgb, #b9ccd6 45%, var(--bg));
+    --wash-5: color-mix(in srgb, #dccf9e 45%, var(--bg));
+    --wash-6: color-mix(in srgb, #cfbdd2 45%, var(--bg));
+    --wash-7: color-mix(in srgb, #c9c0ab 45%, var(--bg));
+    --wash-home: color-mix(in srgb, #9cc2a0 45%, var(--bg));
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
+  }
+
+  .reading-charts > .chapter-head,
+  .chart {
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .chart--wide {
+    grid-column: 1 / -1;
+  }
+
+  .chart figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-block-end: 10px;
+  }
+
+  .chart-title {
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .chart-title--sub {
+    margin: 22px 0 8px;
+  }
+
+  .chart-note {
+    margin: 6px 0 0;
+  }
+
+  .charts-source {
+    margin: 24px 0 0;
+    color: var(--faint);
+  }
+
+  .chart-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+  }
+
+  .chart svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .chart .axis {
+    fill: none;
+    stroke: var(--map-ink);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart .median {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5px;
+    stroke-dasharray: 5 4;
+    stroke-linecap: round;
+  }
+
+  .chart text {
+    font-family: var(--mono);
+    font-size: 12px;
+    fill: var(--faint);
+  }
+
+  .chart text.value,
+  .chart text.label {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    fill: var(--muted);
+  }
+
+  /* covers fanned out like a hand of cards, pivoting on one point below the hand; they swing
+     open from a closed stack when the loop or arc is pointed at or focused */
+  .fan {
+    position: absolute;
+    inset-block-start: calc(100% + 14px);
+    inset-inline-start: 50%;
+    z-index: 3;
+    display: none;
+    inline-size: 0;
+    block-size: 130px;
+    pointer-events: none;
+  }
+
+  .fan img {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: -40px;
+    inline-size: 80px;
+    max-inline-size: none;
+    block-size: 120px;
+    border-radius: 3px;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent),
+      0 10px 18px -8px color-mix(in srgb, var(--text) 60%, transparent);
+    transform-origin: 50% 160%;
+    rotate: calc((var(--i) - (var(--n) - 1) / 2) * 17deg + var(--turn));
+    transition: rotate 0.45s var(--ease);
+  }
+
+  /* the gauge's fan opens in the empty middle of the dial, wherever its arc is
+     (cqi is a hundredth of the gauge's width; its height is two thirds of that) */
+  .g-spot .fan {
+    inset-block-start: calc(50% + (46 - var(--yn)) * 2cqi / 3);
+    inset-inline-start: calc(50% + (50 - var(--xn)) * 1cqi);
+  }
+
+  /* Pages each year: pencil columns, hatched, the busiest year darker; a green line runs
+     through their tops. Each year is a strip that opens a slip and fans out its covers. */
+  .years,
+  .stacks {
+    position: relative;
+  }
+
+  .chart .hatch-line {
+    stroke: var(--soft);
+    stroke-width: 1.3px;
+  }
+
+  .chart .hatch-line--green {
+    stroke: var(--accent);
+    stroke-width: 1px;
+    opacity: 0.5;
+  }
+
+  .chart .yr-bar {
+    fill: var(--wash-2);
+  }
+
+  /* the books on the shelf, each a different binding, with a paper label */
+  .chart .spine-label {
+    fill: var(--bg);
+  }
+
+  .chart .spine-shade {
+    fill: var(--map-ink);
+    opacity: 0.14;
+  }
+
+  .chart .spine--0 {
+    fill: var(--wash-1);
+  }
+
+  .chart .spine--1 {
+    fill: var(--wash-4);
+  }
+
+  .chart .spine--2 {
+    fill: var(--wash-3);
+  }
+
+  .chart .spine--3 {
+    fill: var(--wash-5);
+  }
+
+  /* pencil strokes over the fills, each edge its own line running past the corners */
+  .chart .pencil {
+    fill: none;
+    stroke: var(--map-ink);
+    stroke-width: 1.1px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart .yr-bar.is-peak {
+    fill: var(--wash-home);
+  }
+
+  .chart .yr-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart .yr-dot {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.6px;
+  }
+
+  .spots {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .yr-spot,
+  .len-spot {
+    position: absolute;
+    inset-block: 0 24px;
+    inset-inline-start: var(--x);
+    inline-size: var(--w);
+    border-radius: 4px;
+    translate: -50% 0;
+    cursor: default;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .yr-spot:is(:hover, :focus-visible),
+  .len-spot:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .slip {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    display: none;
+    gap: 2px;
+    inline-size: 230px;
+    padding: 8px 12px;
+    background: var(--bg);
+    box-shadow:
+      0 0 0 1px var(--hair-strong),
+      0 10px 22px -14px color-mix(in srgb, var(--text) 50%, transparent);
+    translate: -50% 0;
+    rotate: -0.6deg;
+    font-size: 0.85rem;
+    color: var(--soft);
+  }
+
+  .slip b {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .slip small {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--faint);
+  }
+
+  /* the first and last years open their slip inwards, so it stays on the page */
+  .yr-spot--start .slip {
+    inset-inline-start: 0;
+    translate: 0 0;
+  }
+
+  .yr-spot--end .slip {
+    inset-inline: auto 0;
+    translate: 0 0;
+  }
+
+  .yr-spot:is(:hover, :focus-visible) .slip {
+    display: grid;
+  }
+
+  /* the covers open inside the chart: under the year's slip, or over the stacks */
+  /* a year's covers sit inside its slip, under the figures */
+  .yr-spot .fan {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    block-size: 140px;
+    margin-block-start: 10px;
+  }
+
+  .yr-spot .fan img {
+    inset-inline-start: calc(50% - 40px);
+  }
+
+  .len-spot .fan {
+    inset-block-start: 0;
+  }
+
+  /* How long: a stack of spines for each range */
+  .chart text.stack-count {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    fill: var(--muted);
+  }
+
+  .longest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+
+  .longest li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 300px;
+  }
+
+  /* one line each; a long title ends in an ellipsis (the whole of it is its tooltip) */
+  .longest-title {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .longest-cover {
+    inline-size: 32px;
+    block-size: auto;
+    box-shadow: 0 4px 8px -4px color-mix(in srgb, var(--text) 60%, transparent);
+  }
+
+  .longest-pages {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* Authors and languages: pencil pies. The biggest slice is green, the rest ink tones from
+     dark to light; a name under the pointer lifts its slice and fans out its covers. */
+  .pie {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+
+  .chart .pie-slice {
+    transition: translate 0.45s var(--spring, ease);
+  }
+
+  .chart .pie-slice .pencil {
+    stroke-width: 1px;
+  }
+
+  .pie-slice--0 {
+    fill: var(--wash-home);
+  }
+
+  .pie-slice--1 {
+    fill: var(--wash-1);
+  }
+
+  .pie-slice--2 {
+    fill: var(--wash-4);
+  }
+
+  .pie-slice--3 {
+    fill: var(--wash-3);
+  }
+
+  .pie-slice--4 {
+    fill: var(--wash-5);
+  }
+
+  .pie-slice--5 {
+    fill: var(--wash-6);
+  }
+
+  .pie-slice--6 {
+    fill: var(--wash-7);
+  }
+
+  .pie-keys {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pie-key {
+    position: relative;
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: baseline;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    cursor: default;
+  }
+
+  .pie-key:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+
+  /* an author's portrait, a small grayscale circle; a plain figure when there is none */
+  .pie-key:has(.avatar) {
+    grid-template-columns: 12px 30px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .avatar {
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--hair-strong);
+  }
+
+  .avatar--blank {
+    background: var(--bg)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='%23a39d93'%3E%3Ccircle cx='15' cy='11.5' r='5.5'/%3E%3Cpath d='M5 29c0-6 4.5-10 10-10s10 4 10 10z'/%3E%3C/svg%3E")
+      center / cover no-repeat;
+  }
+
+  .pie-swatch {
+    inline-size: 12px;
+    block-size: 12px;
+    border-radius: 50% 40% 55% 45%;
+    box-shadow: inset 0 0 0 1px var(--hair-strong);
+  }
+
+  .pie-key .fan {
+    inset-block-start: calc(100% + 8px);
+  }
+
+  .pie-key--0 .pie-swatch {
+    background: var(--wash-home);
+  }
+
+  .pie:has(.pie-key--0:is(:hover, :focus-visible)) .pie-slice--0 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--1 .pie-swatch {
+    background: var(--wash-1);
+  }
+
+  .pie:has(.pie-key--1:is(:hover, :focus-visible)) .pie-slice--1 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--2 .pie-swatch {
+    background: var(--wash-4);
+  }
+
+  .pie:has(.pie-key--2:is(:hover, :focus-visible)) .pie-slice--2 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--3 .pie-swatch {
+    background: var(--wash-3);
+  }
+
+  .pie:has(.pie-key--3:is(:hover, :focus-visible)) .pie-slice--3 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--4 .pie-swatch {
+    background: var(--wash-5);
+  }
+
+  .pie:has(.pie-key--4:is(:hover, :focus-visible)) .pie-slice--4 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--5 .pie-swatch {
+    background: var(--wash-6);
+  }
+
+  .pie:has(.pie-key--5:is(:hover, :focus-visible)) .pie-slice--5 {
+    translate: var(--lx) var(--ly);
+  }
+
+  .pie-key--6 .pie-swatch {
+    background: var(--wash-7);
+  }
+
+  .pie:has(.pie-key--6:is(:hover, :focus-visible)) .pie-slice--6 {
+    translate: var(--lx) var(--ly);
+  }
+
+  /* What I read: a radar drawn in pencil, a spoke per genre shelf. Under the pointer (or
+     focus) a corner's spoke and point turn green and its covers fan out like a hand of cards. */
+  .radar {
+    position: relative;
+    inline-size: min(100%, 620px);
+    margin: 0 auto;
+  }
+
+  .chart .rd-ring,
+  .chart .rd-axis {
+    fill: none;
+    stroke: var(--map-ink);
+    stroke-width: 1px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart .rd-ring {
+    opacity: 0.55;
+  }
+
+  .chart .rd-axis {
+    transition:
+      stroke 0.2s var(--ease),
+      stroke-width 0.2s var(--ease);
+  }
+
+  .chart .rd-shape {
+    fill: var(--wash-2);
+    fill-opacity: 0.75;
+    stroke: var(--accent);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* the outline gone over a second time, looser, as a pencil does */
+  .chart .rd-shape-again {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1px;
+    stroke-linecap: round;
+    opacity: 0.55;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart .rd-dot {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.6px;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale 0.3s var(--spring, ease);
+  }
+
+  .radar:has(.shelf--thrillers:is(:hover, :focus-visible)) .rd-axis--thrillers {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--thrillers:is(:hover, :focus-visible)) .rd-dot--thrillers {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--classics:is(:hover, :focus-visible)) .rd-axis--classics {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--classics:is(:hover, :focus-visible)) .rd-dot--classics {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--literary:is(:hover, :focus-visible)) .rd-axis--literary {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--literary:is(:hover, :focus-visible)) .rd-dot--literary {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--horror:is(:hover, :focus-visible)) .rd-axis--horror {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--horror:is(:hover, :focus-visible)) .rd-dot--horror {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--history:is(:hover, :focus-visible)) .rd-axis--history {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--history:is(:hover, :focus-visible)) .rd-dot--history {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--speculative:is(:hover, :focus-visible)) .rd-axis--speculative {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--speculative:is(:hover, :focus-visible)) .rd-dot--speculative {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--humour:is(:hover, :focus-visible)) .rd-axis--humour {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--humour:is(:hover, :focus-visible)) .rd-dot--humour {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .radar:has(.shelf--ideas:is(:hover, :focus-visible)) .rd-axis--ideas {
+    stroke: var(--accent);
+    stroke-width: 2.4px;
+  }
+
+  .radar:has(.shelf--ideas:is(:hover, :focus-visible)) .rd-dot--ideas {
+    scale: 1.6;
+    fill: var(--accent);
+  }
+
+  .rd-sides {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rd-side {
+    position: absolute;
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+    display: grid;
+    justify-items: center;
+    padding: 4px 8px;
+    border-radius: 6px;
+    translate: -50% -50%;
+    text-align: center;
+    cursor: default;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  [dir="rtl"] .rd-side {
+    translate: 50% -50%;
+  }
+
+  .rd-share {
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .rd-share small {
+    font-size: 0.5em;
+    color: var(--muted);
+  }
+
+  .rd-name {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .rd-side:hover,
+  .rd-side:focus-visible {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+
+  /* When written: a row of desk calendars, one per era. Each has a coloured header strip
+     with two binding rings, the count large on its sheet, and under it the block of sheets
+     still to tear off, as thick as the books it holds. The busiest era's header is green. */
+  .calendars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 26px 18px;
+    align-items: start;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cal {
+    position: relative;
+    display: grid;
+    margin-block-end: calc(var(--depth) * 26px + 4px);
+    translate: 0 var(--lift);
+    background: var(--bg);
+    box-shadow:
+      0 0 0 1px var(--map-ink),
+      0 8px 16px -12px color-mix(in srgb, var(--text) 55%, transparent);
+    text-align: center;
+    cursor: default;
+    transition: translate 0.4s var(--spring, ease);
+  }
+
+  /* the sheets underneath, edge on: hairlines down a block as deep as the era is busy */
+  .cal::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 3px;
+    block-size: calc(var(--depth) * 26px + 4px);
+    border: 1px solid var(--map-ink);
+    border-block-start: 0;
+    background: repeating-linear-gradient(var(--bg) 0 2px, var(--hair-strong) 2px 3px);
+  }
+
+  .cal-head {
+    position: relative;
+    padding: 12px 6px 5px;
+    border-block-end: 1px solid var(--map-ink);
+    background: var(--wash-1);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--soft);
+    white-space: nowrap;
+  }
+
+  /* two binding rings at the top of the header */
+  .cal-head::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline: 22%;
+    block-size: 12px;
+    background:
+      radial-gradient(circle, transparent 3px, var(--map-ink) 3px 4.4px, transparent 4.6px) left / 12px 12px no-repeat,
+      radial-gradient(circle, transparent 3px, var(--map-ink) 3px 4.4px, transparent 4.6px) right / 12px 12px no-repeat;
+  }
+
+  .cal:nth-child(4n + 2) .cal-head {
+    background: var(--wash-4);
+  }
+
+  .cal:nth-child(4n + 3) .cal-head {
+    background: var(--wash-3);
+  }
+
+  .cal:nth-child(4n + 4) .cal-head {
+    background: var(--wash-5);
+  }
+
+  .cal.is-peak .cal-head {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .cal-count {
+    padding: 10px 4px 12px;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .cal.is-peak .cal-count {
+    color: var(--accent);
+  }
+
+  .cal:is(:hover, :focus-visible) {
+    translate: 0 calc(var(--lift) - 6px);
+  }
+
+  .cal .fan {
+    inset-block-start: calc(100% + var(--depth) * 26px + 14px);
+  }
+
+  /* How other readers rated them: a gauge drawn in pencil. Arcs as thick as the books in
+     each range, the busiest in green; the needle points at the average of them all. */
+  .gauge {
+    position: relative;
+    container-type: inline-size;
+    inline-size: min(100%, 640px);
+    margin: 0 auto;
+  }
+
+  .chart .g-arc {
+    fill: none;
+    stroke: var(--wash-1);
+    stroke-linecap: butt;
+  }
+
+  .chart .g-arc:nth-of-type(3n + 1) {
+    stroke: var(--wash-4);
+  }
+
+  .chart .g-arc:nth-of-type(3n + 2) {
+    stroke: var(--wash-3);
+  }
+
+  .chart .g-arc.is-peak {
+    stroke: var(--wash-home);
+  }
+
+  .chart .g-edge {
+    fill: none;
+    stroke: var(--soft);
+    stroke-width: 1.2px;
+    stroke-linecap: round;
+  }
+
+  .chart .g-tick,
+  .chart .g-needle {
+    fill: none;
+    stroke: var(--soft);
+    stroke-width: 1.4px;
+    stroke-linecap: round;
+  }
+
+  .chart .g-needle {
+    stroke-width: 3px;
+  }
+
+  .chart .g-hub {
+    fill: var(--soft);
+  }
+
+  .chart text.g-scale {
+    font-size: 13px;
+  }
+
+  .chart text.g-count {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    fill: var(--muted);
+  }
+
+  .chart text.g-count.is-peak {
+    fill: var(--accent);
+  }
+
+  .chart text.g-mean {
+    font-family: var(--serif);
+    font-size: 54px;
+    fill: var(--text);
+  }
+
+  .chart text.g-mean-label {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    fill: var(--faint);
+  }
+
+  .g-spots {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .g-spot {
+    position: absolute;
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+    inline-size: 64px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    cursor: default;
+  }
+
+  [dir="rtl"] .g-spot {
+    translate: 50% -50%;
+  }
+
+  /* a spot under the pointer or focused opens its fan (after every placement above) */
+  :is(.g-spot, .rd-side, .spot):is(:hover, :focus-visible) .fan {
+    display: block;
+  }
+
+  /* each spot is its own layer (translate): lift the open one over its neighbours */
+  :is(.g-spot, .rd-side, .spot):is(:hover, :focus-visible) {
+    z-index: 4;
+  }
+
+  @starting-style {
+    :is(.g-spot, .rd-side, .spot):is(:hover, :focus-visible) .fan img {
+      rotate: 0deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fan img {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .charts-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* the wide charts keep a readable size and slide sideways, like the atlas */
+    .chart-slide {
+      overflow-x: auto;
+      border-radius: 2px;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+
+    .chart-slide svg,
+    .chart-slide :is(.years, .stacks) {
+      min-inline-size: 760px;
+    }
+
+    .pie {
+      grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    /* the sliding strip clips what hangs below it: make room while a loop is open */
+    :is(.years, .stacks):has(.spot:is(:hover, :focus-visible)) {
+      padding-block-end: 170px;
+    }
+
+    .rd-share {
+      font-size: 1.35rem;
+    }
+
+    .rd-name {
+      font-size: 0.85rem;
+    }
+  }
+}

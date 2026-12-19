@@ -73,7 +73,9 @@ test("a failure names the file, the JSON path and the language", () => {
 });
 
 test("every JSON file under src/data has a schema, and the reverse", () => {
-  const files = readdirSync(join(ROOT, "src/data"), { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".json"));
+  const files = readdirSync(join(ROOT, "src/data"), { recursive: true, encoding: "utf8" }).filter((name) =>
+    name.endsWith(".json"),
+  );
   assert.deepEqual(files.sort(), Object.keys(CONTENT_SCHEMAS).sort());
 });
 
@@ -83,25 +85,115 @@ const index = "site-content/pages/index.json";
 type Failure = readonly [what: string, file: string, mutate: Mutate, ...fragments: string[]];
 
 const FAILURES: readonly Failure[] = [
-  ["a missing label translation", "site-content/navigation-labels.json", (d) => delete at(d, "work")["ur"], "work.ur [ur]", "missing"],
+  [
+    "a missing label translation",
+    "site-content/navigation-labels.json",
+    (d) => delete at(d, "work")["ur"],
+    "work.ur [ur]",
+    "missing",
+  ],
   ["a missing page locale", work, (d) => delete at(d, "locales")["ar"], "locales.ar [ar]", "missing"],
-  ["a missing field", work, (d) => delete at(d, "locales", "bn")["section_title"], "locales.bn.section_title [bn]", "missing"],
-  ["an optional field left untranslated", work, (d) => delete at(d, "locales", "bn", "entries", 0)["meta"], "locales.bn.entries[0].meta [bn]", "missing translation"],
+  [
+    "a missing field",
+    work,
+    (d) => delete at(d, "locales", "bn")["section_title"],
+    "locales.bn.section_title [bn]",
+    "missing",
+  ],
+  [
+    "an optional field left untranslated",
+    work,
+    (d) => delete at(d, "locales", "bn", "entries", 0)["meta"],
+    "locales.bn.entries[0].meta [bn]",
+    "missing translation",
+  ],
   ["a missing entry", work, (d) => list(d, "locales", "ur", "entries").pop(), "locales.ur.entries [ur]", "English has"],
   ["a missing home section", index, (d) => list(d, "locales", "ar", "sections").pop(), "locales.ar.sections [ar]"],
-  ["missing home actions", index, (d) => delete at(d, "locales", "bn")["top_actions"], "locales.bn.top_actions [bn]", "missing"],
-  ["a mistyped key", work, (d) => (at(d, "locales", "en", "entries", 0)["bulets"] = []), "locales.en.entries[0].bulets [en]", "unknown key"],
-  ["an empty string", work, (d) => (at(d, "locales", "ar")["section_title"] = " "), "locales.ar.section_title [ar]", "empty"],
-  ["an unknown icon", work, (d) => (at(d, "locales", "bn", "entries", 0, "stickers", 0)["icon"] = "kotln"), "stickers[0].icon [bn]", 'unknown icon "kotln"'],
-  ["an unknown skill icon", "site-content/skills.json", (d) => (at(d, "groups", 0, "items", 0)["icon"] = "kotln"), "groups[0].items[0].icon", "unknown icon"],
-  ["a bad link", index, (d) => (at(d, "locales", "en", "top_actions", 0)["href"] = "mailto:nobody"), "top_actions[0].href [en]", "mailto:"],
-  ["a bad link inside HTML", index, (d) => (at(d, "locales", "bn")["footer_html"] = '<a href="htps://x.org">x</a>'), "locales.bn.footer_html [bn]", "htps://x.org"],
-  ["a dead in-site link", index, (d) => (at(d, "locales", "ur")["footer_html"] = '<a href="/ur/wrok.html">x</a>'), "[ur]", "/ur/wrok.html"],
-  ["a missing image", index, (d) => (at(d, "locales", "en", "sections", 1, "images", 0)["src"] = "assets/images/none.webp"), "images[0].src [en]", "no such file"],
-  ["a bad URL", "site-content/site.json", (d) => (list(d, "social_profiles")[0] = "github.com/x"), "social_profiles[0]", "http(s)"],
+  [
+    "missing home actions",
+    index,
+    (d) => delete at(d, "locales", "bn")["top_actions"],
+    "locales.bn.top_actions [bn]",
+    "missing",
+  ],
+  [
+    "a mistyped key",
+    work,
+    (d) => (at(d, "locales", "en", "entries", 0)["bulets"] = []),
+    "locales.en.entries[0].bulets [en]",
+    "unknown key",
+  ],
+  [
+    "an empty string",
+    work,
+    (d) => (at(d, "locales", "ar")["section_title"] = " "),
+    "locales.ar.section_title [ar]",
+    "empty",
+  ],
+  [
+    "an unknown icon",
+    work,
+    (d) => (at(d, "locales", "bn", "entries", 0, "stickers", 0)["icon"] = "kotln"),
+    "stickers[0].icon [bn]",
+    'unknown icon "kotln"',
+  ],
+  [
+    "an unknown skill icon",
+    "site-content/skills.json",
+    (d) => (at(d, "groups", 0, "items", 0)["icon"] = "kotln"),
+    "groups[0].items[0].icon",
+    "unknown icon",
+  ],
+  [
+    "a bad link",
+    index,
+    (d) => (at(d, "locales", "en", "top_actions", 0)["href"] = "mailto:nobody"),
+    "top_actions[0].href [en]",
+    "mailto:",
+  ],
+  [
+    "a bad link inside HTML",
+    index,
+    (d) => (at(d, "locales", "bn")["footer_html"] = '<a href="htps://x.org">x</a>'),
+    "locales.bn.footer_html [bn]",
+    "htps://x.org",
+  ],
+  [
+    "a dead in-site link",
+    index,
+    (d) => (at(d, "locales", "ur")["footer_html"] = '<a href="/ur/wrok.html">x</a>'),
+    "[ur]",
+    "/ur/wrok.html",
+  ],
+  [
+    "a missing image",
+    index,
+    (d) => (at(d, "locales", "en", "sections", 1, "images", 0)["src"] = "assets/images/none.webp"),
+    "images[0].src [en]",
+    "no such file",
+  ],
+  [
+    "a bad URL",
+    "site-content/site.json",
+    (d) => (list(d, "social_profiles")[0] = "github.com/x"),
+    "social_profiles[0]",
+    "http(s)",
+  ],
   ["a bad route", "site-content/routes.json", (d) => (at(d, "blog")["ar"] = "/ar/blog"), "blog.ar [ar]", "route"],
-  ["a bad book date", "site-content/goodreads-snapshot.json", (d) => (at(d, "books", 0)["dateRead"] = "2026-02-30T00:00:00Z"), "books[0].dateRead", "ISO 8601"],
-  ["a bad contribution date", "stats-snapshots.json", (d) => (at(d, "githubCommits", "contributions", 0)["date"] = "1/2/2026"), "contributions[0].date", "YYYY-MM-DD"],
+  [
+    "a bad book date",
+    "site-content/goodreads-snapshot.json",
+    (d) => (at(d, "books", 0)["dateRead"] = "2026-02-30T00:00:00Z"),
+    "books[0].dateRead",
+    "ISO 8601",
+  ],
+  [
+    "a bad contribution date",
+    "stats-snapshots.json",
+    (d) => (at(d, "githubCommits", "contributions", 0)["date"] = "1/2/2026"),
+    "contributions[0].date",
+    "YYYY-MM-DD",
+  ],
   ["a page dropped from the nav", "site-content/navigation.json", (d) => list(d, "bn").pop(), "bn [bn]", "missing"],
   ["a mistyped nav page", "site-content/navigation.json", (d) => (list(d, "en")[0] = "home"), "en[0] [en]"],
   ["broken JSON", work, () => ({ raw: "{" }), "work.json", "cannot be read as JSON"],

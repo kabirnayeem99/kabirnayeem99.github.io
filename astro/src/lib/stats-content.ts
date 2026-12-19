@@ -159,10 +159,7 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
     `root.pages.stats.locales.${lang}.sections.github_commits`,
   );
   const leetcode = asRecord(sections["leetcode"], `root.pages.stats.locales.${lang}.sections.leetcode`);
-  const learningPath = asRecord(
-    sections["learning_path"],
-    `root.pages.stats.locales.${lang}.sections.learning_path`,
-  );
+  const learningPath = asRecord(sections["learning_path"], `root.pages.stats.locales.${lang}.sections.learning_path`);
   const goodreads = asRecord(sections["goodreads"], `root.pages.stats.locales.${lang}.sections.goodreads`);
   const readingStatsPath = `root.pages.stats.locales.${lang}.sections.reading_stats`;
   const readingStats = asRecord(sections["reading_stats"], readingStatsPath);
@@ -194,29 +191,13 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
     sections: {
       wakatime: {
         title: readString(wakatime, "title", `root.pages.stats.locales.${lang}.sections.wakatime`),
-        statusText: readString(
-          wakatime,
-          "status_text",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
-        languagesUrl: readString(
-          wakatime,
-          "languages_url",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
-        summaryUrl: readString(
-          wakatime,
-          "summary_url",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
+        statusText: readString(wakatime, "status_text", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        languagesUrl: readString(wakatime, "languages_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        summaryUrl: readString(wakatime, "summary_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
         ariaLabel: readString(wakatime, "aria_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
       },
       githubCommits: {
-        title: readString(
-          githubCommits,
-          "title",
-          `root.pages.stats.locales.${lang}.sections.github_commits`,
-        ),
+        title: readString(githubCommits, "title", `root.pages.stats.locales.${lang}.sections.github_commits`),
         statusText: readString(
           githubCommits,
           "status_text",
@@ -263,53 +244,21 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
         statusText: readString(leetcode, "status_text", `root.pages.stats.locales.${lang}.sections.leetcode`),
       },
       learningPath: {
-        title: readString(
-          learningPath,
-          "title",
-          `root.pages.stats.locales.${lang}.sections.learning_path`,
-        ),
+        title: readString(learningPath, "title", `root.pages.stats.locales.${lang}.sections.learning_path`),
         copy: readString(learningPath, "copy", `root.pages.stats.locales.${lang}.sections.learning_path`),
         href: readString(learningPath, "href", `root.pages.stats.locales.${lang}.sections.learning_path`),
-        imageSrc: readString(
-          learningPath,
-          "image_src",
-          `root.pages.stats.locales.${lang}.sections.learning_path`,
-        ),
-        imageAlt: readString(
-          learningPath,
-          "image_alt",
-          `root.pages.stats.locales.${lang}.sections.learning_path`,
-        ),
+        imageSrc: readString(learningPath, "image_src", `root.pages.stats.locales.${lang}.sections.learning_path`),
+        imageAlt: readString(learningPath, "image_alt", `root.pages.stats.locales.${lang}.sections.learning_path`),
       },
       goodreads: {
         title: readString(goodreads, "title", `root.pages.stats.locales.${lang}.sections.goodreads`),
-        statusText: readString(
-          goodreads,
-          "status_text",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
-        widgetId: readString(
-          goodreads,
-          "widget_id",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
+        statusText: readString(goodreads, "status_text", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        widgetId: readString(goodreads, "widget_id", `root.pages.stats.locales.${lang}.sections.goodreads`),
         userId: readString(goodreads, "user_id", `root.pages.stats.locales.${lang}.sections.goodreads`),
         userName: readString(goodreads, "user_name", `root.pages.stats.locales.${lang}.sections.goodreads`),
-        profileHref: readString(
-          goodreads,
-          "profile_href",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
-        profileLabel: readString(
-          goodreads,
-          "profile_label",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
-        scriptSrc: readString(
-          goodreads,
-          "script_src",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
+        profileHref: readString(goodreads, "profile_href", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        profileLabel: readString(goodreads, "profile_label", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        scriptSrc: readString(goodreads, "script_src", `root.pages.stats.locales.${lang}.sections.goodreads`),
       },
       readingStats: {
         title: readString(readingStats, "title", readingStatsPath),
@@ -322,11 +271,7 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
         chartAriaLabel: readString(readingStats, "chart_aria_label", readingStatsPath),
       },
       githubProfile: {
-        title: readString(
-          githubProfile,
-          "title",
-          `root.pages.stats.locales.${lang}.sections.github_profile`,
-        ),
+        title: readString(githubProfile, "title", `root.pages.stats.locales.${lang}.sections.github_profile`),
         statusText: readString(
           githubProfile,
           "status_text",
@@ -337,11 +282,7 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
           "repos_api_url",
           `root.pages.stats.locales.${lang}.sections.github_profile`,
         ),
-        prsApiUrl: readString(
-          githubProfile,
-          "prs_api_url",
-          `root.pages.stats.locales.${lang}.sections.github_profile`,
-        ),
+        prsApiUrl: readString(githubProfile, "prs_api_url", `root.pages.stats.locales.${lang}.sections.github_profile`),
         issuesApiUrl: readString(
           githubProfile,
           "issues_api_url",
@@ -381,7 +322,9 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
       accuracy: readString(typing, "accuracy", typingPath),
       wpm: readString(typing, "wpm", typingPath),
     },
-    widgetLabels: Object.fromEntries(Object.keys(widgetLabels).map((key) => [key, readString(widgetLabels, key, labelsPath)])),
+    widgetLabels: Object.fromEntries(
+      Object.keys(widgetLabels).map((key) => [key, readString(widgetLabels, key, labelsPath)]),
+    ),
     footerHtml: readString(statsLocale, "footer_html", `root.pages.stats.locales.${lang}`),
     homeRoute: routeIndex[lang],
     route: routeStats[lang],

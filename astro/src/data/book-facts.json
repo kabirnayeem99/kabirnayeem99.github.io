@@ -1,0 +1,3415 @@
+{
+  "generatedAt": "2026-12-19T10:46:42Z",
+  "books": {
+    "77661": {
+      "title": "The Daughter of Time",
+      "author": "Josephine Tey",
+      "pages": 206,
+      "published": 1951,
+      "language": "English",
+      "genres": ["Mystery", "Historical Fiction", "Fiction", "Crime", "Historical", "Classics"],
+      "averageRating": 3.88,
+      "ratingsCount": 41401
+    },
+    "11441002": {
+      "title": "The Warrior Ethos",
+      "author": "Steven Pressfield",
+      "pages": 112,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Nonfiction", "Military Fiction", "Philosophy", "History", "Self Help", "Leadership"],
+      "averageRating": 4.06,
+      "ratingsCount": 5183
+    },
+    "890": {
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "pages": 107,
+      "published": 1937,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "School", "Historical Fiction", "Literature", "Read For School"],
+      "averageRating": 3.9,
+      "ratingsCount": 2994865
+    },
+    "18386": {
+      "title": "The Death of Ivan Ilych",
+      "author": "Leo Tolstoy",
+      "pages": 86,
+      "published": 1886,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Russia", "Russian Literature", "Philosophy", "Literature"],
+      "averageRating": 4.14,
+      "ratingsCount": 278845
+    },
+    "2580306": {
+      "title": "জোছনা ও জননীর গল্প",
+      "author": "Humayun Ahmed",
+      "pages": 505,
+      "published": 2014,
+      "language": "Bengali",
+      "genres": ["Historical Fiction", "Fiction", "War", "Novels", "Bangladesh", "Historical"],
+      "averageRating": 4.44,
+      "ratingsCount": 5037
+    },
+    "16143347": {
+      "title": "We Were Liars",
+      "author": "E. Lockhart",
+      "pages": 320,
+      "published": 2014,
+      "language": "English",
+      "genres": ["Young Adult", "Mystery", "Fiction", "Contemporary", "Romance", "Thriller"],
+      "averageRating": 3.66,
+      "ratingsCount": 1506224
+    },
+    "9239173": {
+      "title": "লিটু বৃত্তান্ত",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 112,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Fiction", "Adventure", "Childrens", "Young Adult", "Juvenile", "Novels"],
+      "averageRating": 3.66,
+      "ratingsCount": 1113
+    },
+    "186074": {
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss",
+      "pages": 662,
+      "published": 2007,
+      "language": "English",
+      "genres": ["Fantasy", "Fiction", "Epic Fantasy", "High Fantasy", "Audiobook", "Magic"],
+      "averageRating": 4.52,
+      "ratingsCount": 1132154
+    },
+    "49596": {
+      "title": "The Secret Adversary",
+      "author": "Agatha Christie",
+      "pages": 266,
+      "published": 1922,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Classics", "Crime", "Audiobook"],
+      "averageRating": 3.84,
+      "ratingsCount": 75944
+    },
+    "211108503": {
+      "title": "دانشمند",
+      "author": "أحمد فال الدين",
+      "pages": 636,
+      "published": 2023,
+      "language": "Arabic",
+      "genres": ["Biography", "History", "Audiobook", "Philosophy"],
+      "averageRating": 4.3,
+      "ratingsCount": 803
+    },
+    "25561888": {
+      "title": "The Decagon House Murders",
+      "author": "Yukito Ayatsuji",
+      "pages": 228,
+      "published": 1987,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Mystery Thriller", "Japan", "Thriller", "Japanese Literature"],
+      "averageRating": 3.76,
+      "ratingsCount": 26472
+    },
+    "1232": {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón",
+      "pages": 487,
+      "published": 2001,
+      "language": "English",
+      "genres": ["Fiction", "Historical Fiction", "Mystery", "Fantasy", "Book Club", "Books About Books"],
+      "averageRating": 4.31,
+      "ratingsCount": 765028
+    },
+    "19161835": {
+      "title": "Confessions",
+      "author": "Kanae Minato",
+      "pages": 234,
+      "published": 2008,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Horror", "Mystery Thriller", "Japan"],
+      "averageRating": 3.92,
+      "ratingsCount": 102222
+    },
+    "50362362": {
+      "title": "The Inugami Curse",
+      "author": "Seishi Yokomizo",
+      "pages": 321,
+      "published": 1950,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Japan", "Crime", "Japanese Literature", "Thriller"],
+      "averageRating": 3.89,
+      "ratingsCount": 11215
+    },
+    "33602102": {
+      "title": "Newcomer",
+      "author": "Keigo Higashino",
+      "pages": 352,
+      "published": 2009,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Japan", "Crime", "Thriller", "Japanese Literature"],
+      "averageRating": 4.08,
+      "ratingsCount": 18952
+    },
+    "28448571": {
+      "title": "The Eternal Challenge: A Journey Through the Miraculous Qur'an",
+      "author": "Abu Zakariya",
+      "pages": 128,
+      "published": 2015,
+      "language": "English",
+      "genres": ["Islam", "Religion", "Nonfiction"],
+      "averageRating": 4.32,
+      "ratingsCount": 213
+    },
+    "5941114": {
+      "title": "The Likeness",
+      "author": "Tana French",
+      "pages": 466,
+      "published": 2008,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Thriller", "Crime", "Mystery Thriller", "Ireland"],
+      "averageRating": 4.06,
+      "ratingsCount": 190067
+    },
+    "44654627": {
+      "title": "One of Us Is Next",
+      "author": "Karen M. McManus",
+      "pages": 377,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Mystery", "Young Adult", "Thriller", "Mystery Thriller", "Fiction", "Contemporary"],
+      "averageRating": 3.89,
+      "ratingsCount": 306497
+    },
+    "52843028": {
+      "title": "The Mysterious Affair at Styles",
+      "author": "Agatha Christie",
+      "pages": 174,
+      "published": 1920,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Classics", "Crime", "Audiobook"],
+      "averageRating": 4.0,
+      "ratingsCount": 546326
+    },
+    "5976496": {
+      "title": "The Sun Also Rises",
+      "author": "Ernest Hemingway",
+      "pages": 251,
+      "published": 1926,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Literature", "Historical Fiction", "Novels", "American"],
+      "averageRating": 3.78,
+      "ratingsCount": 517198
+    },
+    "41881472": {
+      "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+      "author": "Morgan Housel",
+      "pages": 242,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Finance", "Nonfiction", "Psychology", "Self Help", "Business", "Money"],
+      "averageRating": 4.26,
+      "ratingsCount": 379137
+    },
+    "199698485": {
+      "title": "The God of the Woods",
+      "author": "Liz    Moore",
+      "pages": 562,
+      "published": 2024,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Book Club", "Thriller", "Audiobook", "Mystery Thriller"],
+      "averageRating": 4.08,
+      "ratingsCount": 1095167
+    },
+    "43321712": {
+      "title": "Murder in the Crooked House",
+      "author": "Sōji Shimada",
+      "pages": 328,
+      "published": 1982,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Crime", "Japan", "Thriller", "Japanese Literature"],
+      "averageRating": 3.55,
+      "ratingsCount": 5496
+    },
+    "18774964": {
+      "title": "A Man Called Ove",
+      "author": "Fredrik Backman",
+      "pages": 337,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Fiction", "Book Club", "Contemporary", "Audiobook", "Humor", "Literary Fiction"],
+      "averageRating": 4.37,
+      "ratingsCount": 1306046
+    },
+    "1321926": {
+      "title": "The Tokyo Zodiac Murders",
+      "author": "Sōji Shimada",
+      "pages": 252,
+      "published": 1981,
+      "language": "Japanese",
+      "genres": ["Mystery", "Fiction", "Thriller", "Japan", "Crime", "Japanese Literature"],
+      "averageRating": 3.86,
+      "ratingsCount": 14809
+    },
+    "25365": {
+      "title": "Out",
+      "author": "Natsuo Kirino",
+      "pages": 400,
+      "published": 1997,
+      "language": "English",
+      "genres": ["Fiction", "Thriller", "Japan", "Mystery", "Horror", "Japanese Literature"],
+      "averageRating": 3.93,
+      "ratingsCount": 53119
+    },
+    "58503121": {
+      "title": "Dopamine Detox : A Short Guide to Remove Distractions and Train Your Brain to Do Hard Things",
+      "author": "Thibaut Meurisse",
+      "pages": 62,
+      "published": 2021,
+      "language": "English",
+      "genres": ["Self Help", "Nonfiction", "Productivity", "Psychology", "Personal Development", "Health"],
+      "averageRating": 3.87,
+      "ratingsCount": 30050
+    },
+    "16349": {
+      "title": "Hercule Poirot's Christmas",
+      "author": "Agatha Christie",
+      "pages": 335,
+      "published": 1938,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Christmas", "Fiction", "Crime", "Classics"],
+      "averageRating": 3.98,
+      "ratingsCount": 117009
+    },
+    "440516": {
+      "title": "A Child From the Village",
+      "author": "Sayyid Qutb",
+      "pages": 150,
+      "published": 2004,
+      "language": "English",
+      "genres": ["Biography", "Autobiography", "Islam", "Literature"],
+      "averageRating": 3.67,
+      "ratingsCount": 351
+    },
+    "32075854": {
+      "title": "Magpie Murders",
+      "author": "Anthony Horowitz",
+      "pages": 477,
+      "published": 2016,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Audiobook", "Mystery Thriller", "Crime", "Thriller"],
+      "averageRating": 3.94,
+      "ratingsCount": 184440
+    },
+    "16424": {
+      "title": "Peril at End House",
+      "author": "Agatha Christie",
+      "pages": 287,
+      "published": 1932,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Crime", "Classics", "Audiobook"],
+      "averageRating": 4.02,
+      "ratingsCount": 89880
+    },
+    "52706058": {
+      "title": "The Honjin Murders",
+      "author": "Seishi Yokomizo",
+      "pages": 189,
+      "published": 1946,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Japan", "Crime", "Japanese Literature", "Mystery Thriller"],
+      "averageRating": 3.62,
+      "ratingsCount": 30653
+    },
+    "14316": {
+      "title": "Black Swan Green",
+      "author": "David  Mitchell",
+      "pages": 296,
+      "published": 2006,
+      "language": "English",
+      "genres": ["Fiction", "Coming Of Age", "Literary Fiction", "Contemporary", "Young Adult", "Book Club"],
+      "averageRating": 3.98,
+      "ratingsCount": 44659
+    },
+    "18505792": {
+      "title": "The Ocean at the End of the Lane",
+      "author": "Neil Gaiman",
+      "pages": 195,
+      "published": 2013,
+      "language": "English",
+      "genres": ["Fantasy", "Fiction", "Magical Realism", "Horror", "Audiobook", "Book Club"],
+      "averageRating": 4.01,
+      "ratingsCount": 669973
+    },
+    "16322": {
+      "title": "The A.B.C. Murders",
+      "author": "Agatha Christie",
+      "pages": 207,
+      "published": 1936,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Classics", "Crime", "Mystery Thriller"],
+      "averageRating": 4.03,
+      "ratingsCount": 219411
+    },
+    "527744": {
+      "title": "After the Funeral",
+      "author": "Agatha Christie",
+      "pages": 256,
+      "published": 1953,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Crime", "Classics", "Audiobook"],
+      "averageRating": 3.92,
+      "ratingsCount": 53682
+    },
+    "40097951": {
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "pages": 336,
+      "published": 2019,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Book Club", "Mystery Thriller", "Audiobook"],
+      "averageRating": 4.16,
+      "ratingsCount": 3732432
+    },
+    "55473955": {
+      "title": "Tell Me When You Feel Something",
+      "author": "Vicki Grant",
+      "pages": 336,
+      "published": 2021,
+      "language": "English",
+      "genres": ["Young Adult", "Thriller", "Mystery", "Mystery Thriller", "Fiction", "Realistic Fiction"],
+      "averageRating": 3.45,
+      "ratingsCount": 728
+    },
+    "14759169": {
+      "title": "শঙ্খনীল কারাগার",
+      "author": "Humayun Ahmed",
+      "pages": 86,
+      "published": 1973,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Contemporary", "Bangladesh", "Classics"],
+      "averageRating": 4.4,
+      "ratingsCount": 5809
+    },
+    "20423680": {
+      "title": "The Last Town",
+      "author": "Blake Crouch",
+      "pages": 294,
+      "published": 2014,
+      "language": "English",
+      "genres": ["Science Fiction", "Thriller", "Fiction", "Horror", "Audiobook", "Dystopia"],
+      "averageRating": 4.09,
+      "ratingsCount": 105539
+    },
+    "17920175": {
+      "title": "Wayward",
+      "author": "Blake Crouch",
+      "pages": 298,
+      "published": 2013,
+      "language": "English",
+      "genres": ["Science Fiction", "Thriller", "Fiction", "Horror", "Mystery", "Audiobook"],
+      "averageRating": 4.15,
+      "ratingsCount": 115955
+    },
+    "15096164": {
+      "title": "Pines",
+      "author": "Blake Crouch",
+      "pages": 307,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Thriller", "Science Fiction", "Mystery", "Fiction", "Horror", "Audiobook"],
+      "averageRating": 3.91,
+      "ratingsCount": 211124
+    },
+    "17402048": {
+      "title": "অপেক্ষা",
+      "author": "Humayun Ahmed",
+      "pages": 220,
+      "published": 1997,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Classics", "Romance", "Contemporary"],
+      "averageRating": 4.27,
+      "ratingsCount": 5184
+    },
+    "14759453": {
+      "title": "দাঁড়কাকের সংসার কিংবা মাঝে মাঝে তব দেখা পাই",
+      "author": "Humayun Ahmed",
+      "pages": 88,
+      "published": 2012,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Romance", "Drama"],
+      "averageRating": 2.72,
+      "ratingsCount": 834
+    },
+    "23528051": {
+      "title": "নীল অপরাজিতা",
+      "author": "Humayun Ahmed",
+      "pages": 70,
+      "published": 1991,
+      "language": "Bengali",
+      "genres": ["Fiction", "Drama", "Novels", "Audiobook", "Bangladesh"],
+      "averageRating": 3.22,
+      "ratingsCount": 669
+    },
+    "121648": {
+      "title": "Five Little Pigs",
+      "author": "Agatha Christie",
+      "pages": 216,
+      "published": 1942,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Crime", "Classics", "Mystery Thriller"],
+      "averageRating": 4.03,
+      "ratingsCount": 101313
+    },
+    "87083814": {
+      "title": "Tumi Amay Dekechile Chutir Nimontrone",
+      "author": "Humayun Ahmed",
+      "pages": null,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Romance", "Contemporary", "Romantic", "Literary Fiction"],
+      "averageRating": 3.64,
+      "ratingsCount": 1145
+    },
+    "36337550": {
+      "title": "The 7½ Deaths of Evelyn Hardcastle",
+      "author": "Stuart Turton",
+      "pages": 432,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Thriller", "Fantasy", "Mystery Thriller", "Book Club"],
+      "averageRating": 3.77,
+      "ratingsCount": 524070
+    },
+    "16328": {
+      "title": "The Murder of Roger Ackroyd",
+      "author": "Agatha Christie",
+      "pages": 288,
+      "published": 1926,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Classics", "Crime", "Mystery Thriller"],
+      "averageRating": 4.26,
+      "ratingsCount": 385603
+    },
+    "471717": {
+      "title": "Deliverance from Error: Five Key Texts Including His Spiritual Autobiography, al-Munqidh min al-Dalal",
+      "author": "Abu Hamid al-Ghazali",
+      "pages": 334,
+      "published": 2004,
+      "language": "English",
+      "genres": ["Philosophy", "Religion", "Islam", "Biography", "History", "Nonfiction"],
+      "averageRating": 4.54,
+      "ratingsCount": 80
+    },
+    "166997": {
+      "title": "Stoner",
+      "author": "John  Williams",
+      "pages": 278,
+      "published": 1965,
+      "language": "English",
+      "genres": ["Fiction", "Classics", "Historical Fiction", "Literary Fiction", "Literature", "Book Club"],
+      "averageRating": 4.36,
+      "ratingsCount": 326801
+    },
+    "131359": {
+      "title": "Death on the Nile",
+      "author": "Agatha Christie",
+      "pages": 352,
+      "published": 1937,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Classics", "Crime", "Mystery Thriller"],
+      "averageRating": 4.12,
+      "ratingsCount": 330420
+    },
+    "24615": {
+      "title": "Enchiridion",
+      "author": "Epictetus",
+      "pages": 64,
+      "published": 125,
+      "language": "",
+      "genres": ["Philosophy", "Nonfiction", "Classics", "Self Help", "Psychology", "History"],
+      "averageRating": 4.23,
+      "ratingsCount": 39825
+    },
+    "853510": {
+      "title": "Murder on the Orient Express",
+      "author": "Agatha Christie",
+      "pages": 347,
+      "published": 1934,
+      "language": "English",
+      "genres": ["Mystery", "Classics", "Fiction", "Agatha Christie", "Crime", "Mystery Thriller"],
+      "averageRating": 4.19,
+      "ratingsCount": 787922
+    },
+    "29044": {
+      "title": "The Secret History",
+      "author": "Donna Tartt",
+      "pages": 559,
+      "published": 1992,
+      "language": "English",
+      "genres": ["Fiction", "Dark Academia", "Mystery", "Classics", "Thriller", "Contemporary"],
+      "averageRating": 4.14,
+      "ratingsCount": 1165710
+    },
+    "58371432": {
+      "title": "The Book of Cold Cases",
+      "author": "Simone St. James",
+      "pages": 344,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Mystery Thriller", "Fiction", "Horror", "Audiobook"],
+      "averageRating": 3.77,
+      "ratingsCount": 137291
+    },
+    "58340968": {
+      "title": "The Match",
+      "author": "Harlan Coben",
+      "pages": 352,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Suspense", "Crime"],
+      "averageRating": 4.17,
+      "ratingsCount": 70250
+    },
+    "51204046": {
+      "title": "The Boy from the Woods",
+      "author": "Harlan Coben",
+      "pages": 371,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Crime", "Audiobook"],
+      "averageRating": 3.95,
+      "ratingsCount": 119542
+    },
+    "30689367": {
+      "title": "I Let You Go",
+      "author": "Clare Mackintosh",
+      "pages": 400,
+      "published": 2014,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Crime", "Book Club"],
+      "averageRating": 4.02,
+      "ratingsCount": 170051
+    },
+    "35297426": {
+      "title": "Then She Was Gone",
+      "author": "Lisa Jewell",
+      "pages": 356,
+      "published": 2017,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Audiobook", "Book Club"],
+      "averageRating": 4.03,
+      "ratingsCount": 1119157
+    },
+    "20613611": {
+      "title": "Malice",
+      "author": "Keigo Higashino",
+      "pages": 288,
+      "published": 1996,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Japan", "Crime", "Thriller", "Mystery Thriller"],
+      "averageRating": 4.06,
+      "ratingsCount": 41350
+    },
+    "4069": {
+      "title": "Man's Search for Meaning",
+      "author": "Viktor E. Frankl",
+      "pages": 165,
+      "published": 1946,
+      "language": "English",
+      "genres": ["Nonfiction", "Psychology", "Philosophy", "History", "Self Help", "Memoir"],
+      "averageRating": 4.36,
+      "ratingsCount": 959485
+    },
+    "18045891": {
+      "title": "Sharp Objects",
+      "author": "Gillian Flynn",
+      "pages": 254,
+      "published": 2006,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Crime", "Audiobook"],
+      "averageRating": 4.0,
+      "ratingsCount": 1300756
+    },
+    "8686068": {
+      "title": "The Devotion of Suspect X",
+      "author": "Keigo Higashino",
+      "pages": 298,
+      "published": 2005,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Thriller", "Japan", "Crime", "Mystery Thriller"],
+      "averageRating": 4.16,
+      "ratingsCount": 89621
+    },
+    "50": {
+      "title": "Hatchet",
+      "author": "Gary Paulsen",
+      "pages": 208,
+      "published": 1987,
+      "language": "English",
+      "genres": ["Fiction", "Young Adult", "Classics", "Adventure", "Middle Grade", "Survival"],
+      "averageRating": 3.8,
+      "ratingsCount": 470995
+    },
+    "13572289": {
+      "title": "The Way of Men",
+      "author": "Jack   Donovan",
+      "pages": 170,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Philosophy", "Nonfiction", "Psychology", "Self Help", "Personal Development", "Politics"],
+      "averageRating": 3.79,
+      "ratingsCount": 7508
+    },
+    "60916172": {
+      "title": "The Kind Worth Saving",
+      "author": "Peter  Swanson",
+      "pages": 303,
+      "published": 2023,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Audiobook", "Mystery Thriller", "Fiction", "Crime"],
+      "averageRating": 3.69,
+      "ratingsCount": 56654
+    },
+    "9736930": {
+      "title": "Before I Go to Sleep",
+      "author": "S.J. Watson",
+      "pages": 359,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Thriller", "Fiction", "Mystery", "Book Club", "Mystery Thriller", "Suspense"],
+      "averageRating": 3.89,
+      "ratingsCount": 379232
+    },
+    "35522836": {
+      "title": "No Exit",
+      "author": "Taylor  Adams",
+      "pages": 287,
+      "published": 2017,
+      "language": "English",
+      "genres": ["Thriller", "Mystery Thriller", "Mystery", "Fiction", "Horror", "Suspense"],
+      "averageRating": 3.97,
+      "ratingsCount": 235069
+    },
+    "21936809": {
+      "title": "The Kind Worth Killing",
+      "author": "Peter  Swanson",
+      "pages": 320,
+      "published": 2015,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Audiobook", "Book Club"],
+      "averageRating": 3.95,
+      "ratingsCount": 261745
+    },
+    "17802356": {
+      "title": "December Park",
+      "author": "Ronald Malfi",
+      "pages": 756,
+      "published": 2014,
+      "language": "English",
+      "genres": ["Horror", "Thriller", "Coming Of Age", "Mystery", "Fiction", "Crime"],
+      "averageRating": 4.25,
+      "ratingsCount": 4442
+    },
+    "36911680": {
+      "title": "The Saturday Night Ghost Club",
+      "author": "Craig Davidson",
+      "pages": 253,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Mystery", "Coming Of Age", "Young Adult", "Book Club"],
+      "averageRating": 3.8,
+      "ratingsCount": 34524
+    },
+    "23341252": {
+      "title": "This Is Our Story",
+      "author": "Ashley Elston",
+      "pages": 320,
+      "published": 2016,
+      "language": "English",
+      "genres": ["Mystery", "Young Adult", "Thriller", "Mystery Thriller", "Contemporary", "Fiction"],
+      "averageRating": 3.98,
+      "ratingsCount": 21112
+    },
+    "35356382": {
+      "title": "The Chalk Man",
+      "author": "C.J. Tudor",
+      "pages": 280,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Horror", "Fiction", "Mystery Thriller", "Crime"],
+      "averageRating": 3.69,
+      "ratingsCount": 132323
+    },
+    "943402": {
+      "title": "Let the Right One In",
+      "author": "John Ajvide Lindqvist",
+      "pages": 513,
+      "published": 2004,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Vampires", "Fantasy", "Thriller", "Paranormal"],
+      "averageRating": 4.03,
+      "ratingsCount": 125534
+    },
+    "11279": {
+      "title": "Summer of Night",
+      "author": "Dan Simmons",
+      "pages": 600,
+      "published": 1991,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Thriller", "Fantasy", "Coming Of Age", "Mystery"],
+      "averageRating": 4.04,
+      "ratingsCount": 30966
+    },
+    "38926465": {
+      "title": "The Body",
+      "author": "Stephen  King",
+      "pages": 192,
+      "published": 1982,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Thriller", "Coming Of Age", "Audiobook", "Mystery"],
+      "averageRating": 4.02,
+      "ratingsCount": 47692
+    },
+    "5886881": {
+      "title": "Dark Places",
+      "author": "Gillian Flynn",
+      "pages": 424,
+      "published": 2009,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Crime", "Suspense"],
+      "averageRating": 3.94,
+      "ratingsCount": 878600
+    },
+    "15729539": {
+      "title": "NOS4A2",
+      "author": "Joe  Hill",
+      "pages": 704,
+      "published": 2013,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Fantasy", "Thriller", "Audiobook", "Vampires"],
+      "averageRating": 4.07,
+      "ratingsCount": 154043
+    },
+    "91781": {
+      "title": "King, Warrior, Magician, Lover: Rediscovering the Archetypes of the Mature Masculine ― A Classic Jungian Psychology Guide to Shadow Work",
+      "author": "Robert L. Moore",
+      "pages": 180,
+      "published": 1990,
+      "language": "English",
+      "genres": ["Psychology", "Nonfiction", "Philosophy", "Self Help", "Spirituality", "Mythology"],
+      "averageRating": 4.12,
+      "ratingsCount": 10836
+    },
+    "41439687": {
+      "title": "Stop People Pleasing: Be Assertive, Stop Caring What Others Think, Beat Your Guilt, & Stop Being a Pushover",
+      "author": "Patrick King",
+      "pages": 235,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Self Help", "Psychology", "Nonfiction", "Personal Development", "Communication", "Relationships"],
+      "averageRating": 3.83,
+      "ratingsCount": 1170
+    },
+    "56852407": {
+      "title": "Billy Summers",
+      "author": "Stephen  King",
+      "pages": 528,
+      "published": 2021,
+      "language": "English",
+      "genres": ["Fiction", "Thriller", "Horror", "Mystery", "Audiobook", "Crime"],
+      "averageRating": 4.17,
+      "ratingsCount": 206085
+    },
+    "36505403": {
+      "title": "Boy's Life",
+      "author": "Robert McCammon",
+      "pages": 627,
+      "published": 1991,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Fantasy", "Mystery", "Coming Of Age", "Historical Fiction"],
+      "averageRating": 4.41,
+      "ratingsCount": 45809
+    },
+    "4099": {
+      "title": "The Pragmatic Programmer: From Journeyman to Master",
+      "author": "Andy   Hunt",
+      "pages": 321,
+      "published": 1999,
+      "language": "English",
+      "genres": ["Programming", "Computer Science", "Technology", "Software", "Nonfiction", "Technical"],
+      "averageRating": 4.33,
+      "ratingsCount": 24715
+    },
+    "36002545": {
+      "title": "Jerusalem's Lot",
+      "author": "Stephen  King",
+      "pages": 54,
+      "published": 2000,
+      "language": "English",
+      "genres": ["Horror", "Short Stories", "Fiction", "Audiobook", "Fantasy", "Lovecraftian"],
+      "averageRating": 4.04,
+      "ratingsCount": 6176
+    },
+    "7766027": {
+      "title": "I Hunt Killers",
+      "author": "Barry Lyga",
+      "pages": 359,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Young Adult", "Mystery", "Thriller", "Horror", "Crime", "Fiction"],
+      "averageRating": 4.01,
+      "ratingsCount": 44218
+    },
+    "22844168": {
+      "title": "Big Driver",
+      "author": "Stephen  King",
+      "pages": 4,
+      "published": 2010,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Thriller", "Audiobook", "Short Stories", "Mystery"],
+      "averageRating": 3.96,
+      "ratingsCount": 5754
+    },
+    "22844166": {
+      "title": "1922",
+      "author": "Stephen  King",
+      "pages": 132,
+      "published": 2010,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Audiobook", "Thriller", "Historical Fiction", "Short Stories"],
+      "averageRating": 3.88,
+      "ratingsCount": 26871
+    },
+    "477362": {
+      "title": "Suspect",
+      "author": "Michael Robotham",
+      "pages": 384,
+      "published": 2004,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Crime", "Fiction", "Audiobook", "Mystery Thriller"],
+      "averageRating": 3.9,
+      "ratingsCount": 22812
+    },
+    "18453116": {
+      "title": "Lost",
+      "author": "Michael Robotham",
+      "pages": 433,
+      "published": 2005,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Crime", "Fiction", "Audiobook", "Suspense"],
+      "averageRating": 3.88,
+      "ratingsCount": 11408
+    },
+    "1225261": {
+      "title": "No Time for Goodbye",
+      "author": "Linwood Barclay",
+      "pages": 338,
+      "published": 2007,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Crime", "Mystery Thriller", "Suspense"],
+      "averageRating": 4.03,
+      "ratingsCount": 45015
+    },
+    "220223963": {
+      "title": "Not Quite Dead Yet",
+      "author": "Holly  Jackson",
+      "pages": 400,
+      "published": 2025,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Mystery Thriller", "Audiobook", "Fiction", "Book Club"],
+      "averageRating": 3.97,
+      "ratingsCount": 287794
+    },
+    "45885644": {
+      "title": "The Sun Down Motel",
+      "author": "Simone St. James",
+      "pages": 327,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Mystery", "Horror", "Thriller", "Fiction", "Mystery Thriller", "Audiobook"],
+      "averageRating": 3.99,
+      "ratingsCount": 209618
+    },
+    "28815474": {
+      "title": "The Couple Next Door",
+      "author": "Shari Lapena",
+      "pages": 308,
+      "published": 2016,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Book Club", "Suspense"],
+      "averageRating": 3.8,
+      "ratingsCount": 755769
+    },
+    "26109394": {
+      "title": "Fool Me Once",
+      "author": "Harlan Coben",
+      "pages": 387,
+      "published": 2016,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Crime", "Suspense"],
+      "averageRating": 3.97,
+      "ratingsCount": 146745
+    },
+    "51335759": {
+      "title": "Good Girl, Bad Blood",
+      "author": "Holly  Jackson",
+      "pages": 446,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Young Adult", "Mystery Thriller", "Crime", "Audiobook"],
+      "averageRating": 4.24,
+      "ratingsCount": 866875
+    },
+    "40916679": {
+      "title": "A Good Girl's Guide to Murder",
+      "author": "Holly  Jackson",
+      "pages": 433,
+      "published": 2019,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Young Adult", "Fiction", "Mystery Thriller", "Crime"],
+      "averageRating": 4.27,
+      "ratingsCount": 1975299
+    },
+    "61149872": {
+      "title": "The Inmate",
+      "author": "Freida McFadden",
+      "pages": 388,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Thriller", "Audiobook", "Mystery", "Mystery Thriller", "Fiction", "Suspense"],
+      "averageRating": 3.99,
+      "ratingsCount": 1266142
+    },
+    "16299": {
+      "title": "And Then There Were None",
+      "author": "Agatha Christie",
+      "pages": 264,
+      "published": 1939,
+      "language": "English",
+      "genres": ["Mystery", "Classics", "Fiction", "Agatha Christie", "Thriller", "Crime"],
+      "averageRating": 4.27,
+      "ratingsCount": 1749155
+    },
+    "52636419": {
+      "title": "The Wife Upstairs",
+      "author": "Freida McFadden",
+      "pages": 382,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Thriller", "Audiobook", "Mystery", "Mystery Thriller", "Fiction", "Suspense"],
+      "averageRating": 4.0,
+      "ratingsCount": 340465
+    },
+    "2429135": {
+      "title": "The Girl With the Dragon Tattoo",
+      "author": "Stieg Larsson",
+      "pages": 480,
+      "published": 2005,
+      "language": "English",
+      "genres": ["Fiction", "Mystery", "Thriller", "Crime", "Mystery Thriller", "Book Club"],
+      "averageRating": 4.18,
+      "ratingsCount": 3554019
+    },
+    "324748": {
+      "title": "The Dip: A Little Book That Teaches You When to Quit",
+      "author": "Seth Godin",
+      "pages": 80,
+      "published": 2007,
+      "language": "English",
+      "genres": ["Business", "Nonfiction", "Self Help", "Personal Development", "Psychology", "Leadership"],
+      "averageRating": 3.78,
+      "ratingsCount": 38976
+    },
+    "43933": {
+      "title": "Tell No One",
+      "author": "Harlan Coben",
+      "pages": 370,
+      "published": 2001,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Crime", "Suspense"],
+      "averageRating": 4.05,
+      "ratingsCount": 203913
+    },
+    "37642030": {
+      "title": "The Hunting Party",
+      "author": "Lucy Foley",
+      "pages": 406,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Audiobook", "Mystery Thriller", "Crime"],
+      "averageRating": 3.59,
+      "ratingsCount": 389731
+    },
+    "52656911": {
+      "title": "The Guest List",
+      "author": "Lucy Foley",
+      "pages": 319,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Audiobook", "Mystery Thriller", "Book Club"],
+      "averageRating": 3.78,
+      "ratingsCount": 1385041
+    },
+    "19288043": {
+      "title": "Gone Girl",
+      "author": "Gillian Flynn",
+      "pages": 415,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Fiction", "Mystery", "Thriller", "Book Club", "Mystery Thriller", "Crime"],
+      "averageRating": 4.15,
+      "ratingsCount": 3594456
+    },
+    "27824826": {
+      "title": "The Dry",
+      "author": "Jane Harper",
+      "pages": 336,
+      "published": 2016,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Thriller", "Crime", "Mystery Thriller", "Book Club"],
+      "averageRating": 4.06,
+      "ratingsCount": 280795
+    },
+    "61884832": {
+      "title": "All the Sinners Bleed",
+      "author": "S.A. Cosby",
+      "pages": 338,
+      "published": 2023,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Audiobook", "Mystery Thriller", "Crime"],
+      "averageRating": 4.19,
+      "ratingsCount": 157963
+    },
+    "52767515": {
+      "title": "When She Was Good",
+      "author": "Michael Robotham",
+      "pages": 352,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Crime", "Audiobook", "Mystery Thriller"],
+      "averageRating": 4.24,
+      "ratingsCount": 30177
+    },
+    "17671362": {
+      "title": "অন্যভুবন",
+      "author": "Humayun Ahmed",
+      "pages": 58,
+      "published": 1987,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Novels", "Science Fiction", "Paranormal", "Psychological"],
+      "averageRating": 3.75,
+      "ratingsCount": 2582
+    },
+    "59949599": {
+      "title": "One of Us is Lying",
+      "author": "Fiona MacKenzie",
+      "pages": null,
+      "published": 2021,
+      "language": "",
+      "genres": ["Mystery", "Thriller", "Crime", "Murder Mystery", "Romance", "Young Adult"],
+      "averageRating": 4.06,
+      "ratingsCount": 25529
+    },
+    "43320218": {
+      "title": "Good Girl, Bad Girl",
+      "author": "Michael Robotham",
+      "pages": 368,
+      "published": 2019,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Crime", "Mystery Thriller", "Audiobook"],
+      "averageRating": 4.15,
+      "ratingsCount": 45316
+    },
+    "13426200": {
+      "title": "Cannibal Reign: A Post-Apocalyptic Horror Thriller Where the Only Law Is 'Eat or Be Eaten'",
+      "author": "Thomas Koloniar",
+      "pages": 512,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Horror", "Post Apocalyptic", "Fiction", "Science Fiction", "Apocalyptic", "Zombies"],
+      "averageRating": 3.92,
+      "ratingsCount": 1135
+    },
+    "60556912": {
+      "title": "The Housemaid",
+      "author": "Freida McFadden",
+      "pages": 338,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Fiction", "Audiobook", "Mystery Thriller", "Book Club"],
+      "averageRating": 4.26,
+      "ratingsCount": 4101757
+    },
+    "58468990": {
+      "title": "The Paris Apartment",
+      "author": "Lucy Foley",
+      "pages": 360,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Audiobook", "Mystery Thriller", "Book Club"],
+      "averageRating": 3.64,
+      "ratingsCount": 774191
+    },
+    "20794875": {
+      "title": "Lost Islamic History: Reclaiming Muslim Civilisation from the Past",
+      "author": "Firas Alkhateeb",
+      "pages": 217,
+      "published": 2014,
+      "language": "English",
+      "genres": ["History", "Islam", "Nonfiction", "Religion", "Middle East", "Historical"],
+      "averageRating": 4.42,
+      "ratingsCount": 3404
+    },
+    "61313902": {
+      "title": "Five Survive",
+      "author": "Holly  Jackson",
+      "pages": 391,
+      "published": 2022,
+      "language": "English",
+      "genres": ["Thriller", "Mystery", "Young Adult", "Mystery Thriller", "Fiction", "Audiobook"],
+      "averageRating": 4.07,
+      "ratingsCount": 330153
+    },
+    "32608339": {
+      "title": "জগুমামা রহস্য সমগ্র ২",
+      "author": "Tridib Kumar Chattopadhyay",
+      "pages": 268,
+      "published": 2013,
+      "language": "",
+      "genres": [],
+      "averageRating": 3.76,
+      "ratingsCount": 23
+    },
+    "228488973": {
+      "title": "জগুমামা রহস্য সমগ্র ৫",
+      "author": "Tridib Kumar Chattopadhyay",
+      "pages": 235,
+      "published": 2024,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 2.67,
+      "ratingsCount": 3
+    },
+    "39912698": {
+      "title": "জগুমামা রহস্য সমগ্র ৪",
+      "author": "Tridib Kumar Chattopadhyay",
+      "pages": 223,
+      "published": 2017,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.56,
+      "ratingsCount": 9
+    },
+    "188055609": {
+      "title": "আফগানিস্তানের ইতিহাস",
+      "author": "Ismail Rehan",
+      "pages": 382,
+      "published": 2022,
+      "language": "",
+      "genres": [],
+      "averageRating": 5.0,
+      "ratingsCount": 2
+    },
+    "188054954": {
+      "title": "আফগানিস্তানের ইতিহাস",
+      "author": "Ismail Rehan",
+      "pages": 408,
+      "published": 2022,
+      "language": "",
+      "genres": [],
+      "averageRating": 5.0,
+      "ratingsCount": 1
+    },
+    "61190736": {
+      "title": "আফগানিস্তানের ইতিহাস",
+      "author": "Ismail Rehan",
+      "pages": 412,
+      "published": 2022,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 4.33,
+      "ratingsCount": 3
+    },
+    "239940598": {
+      "title": "Jagumama Rahasya Samagra : Volume 3",
+      "author": "Tridib Kumar Chattopadhyay",
+      "pages": 255,
+      "published": 2021,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.27,
+      "ratingsCount": 15
+    },
+    "24747127": {
+      "title": "রবীন্দ্রনাথ এখানে কখনও খেতে আসেননি",
+      "author": "Mohammad Nazim Uddin",
+      "pages": 272,
+      "published": 2015,
+      "language": "Bengali",
+      "genres": ["Thriller", "Mystery", "Fiction", "Mystery Thriller", "Detective", "Crime"],
+      "averageRating": 4.02,
+      "ratingsCount": 4327
+    },
+    "49450409": {
+      "title": "জগুমামা রহস্য সমগ্র ১",
+      "author": "Tridib Kumar Chattopadhyay",
+      "pages": 236,
+      "published": 2014,
+      "language": "Bengali",
+      "genres": ["Fiction"],
+      "averageRating": 3.34,
+      "ratingsCount": 48
+    },
+    "25926174": {
+      "title": "The Lake at the End of the World",
+      "author": "Caroline MacDonald",
+      "pages": 192,
+      "published": 1988,
+      "language": "English",
+      "genres": ["Young Adult", "Fiction", "Post Apocalyptic", "Dystopia", "Science Fiction", "Childrens"],
+      "averageRating": 3.59,
+      "ratingsCount": 300
+    },
+    "52616342": {
+      "title": "The Perfect Son",
+      "author": "Freida McFadden",
+      "pages": 373,
+      "published": 2019,
+      "language": "English",
+      "genres": ["Thriller", "Audiobook", "Mystery", "Fiction", "Mystery Thriller", "Suspense"],
+      "averageRating": 3.97,
+      "ratingsCount": 619143
+    },
+    "58679358": {
+      "title": "One of Us Is Lying",
+      "author": "Karen M. McManus",
+      "pages": 416,
+      "published": 2017,
+      "language": "English",
+      "genres": ["Mystery", "Young Adult", "Thriller", "Fiction", "Contemporary", "Mystery Thriller"],
+      "averageRating": 3.9,
+      "ratingsCount": 1128730
+    },
+    "61182207": {
+      "title": "الإمارة الإسلامية ونظامها",
+      "author": "عبد الحكيم حقاني",
+      "pages": 312,
+      "published": 2022,
+      "language": "Arabic",
+      "genres": [],
+      "averageRating": 3.17,
+      "ratingsCount": 6
+    },
+    "17670987": {
+      "title": "হিমুর একান্ত সাক্ষাৎকার ও অন্যান্য",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Fiction", "Short Stories"],
+      "averageRating": 2.92,
+      "ratingsCount": 758
+    },
+    "3258891": {
+      "title": "হিমু অমনিবাস",
+      "author": "Humayun Ahmed",
+      "pages": 758,
+      "published": 2000,
+      "language": "Bengali",
+      "genres": ["Fiction"],
+      "averageRating": 3.92,
+      "ratingsCount": 550
+    },
+    "9234374": {
+      "title": "হিমু মামা",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 2004,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Comedy", "Humor", "Philosophy", "Drama"],
+      "averageRating": 3.37,
+      "ratingsCount": 1412
+    },
+    "3922661": {
+      "title": "হলুদ হিমু কালো র‍্যাব",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Contemporary", "Drama", "Comedy", "Audiobook"],
+      "averageRating": 3.54,
+      "ratingsCount": 3146
+    },
+    "14896698": {
+      "title": "হিমু এবং একটি রাশিয়ান পরী",
+      "author": "Humayun Ahmed",
+      "pages": 94,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Fiction", "Humor", "Drama", "Audiobook", "Novels", "Romance"],
+      "averageRating": 3.39,
+      "ratingsCount": 1835
+    },
+    "3128417": {
+      "title": "এবং হিমু ...",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 1995,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Comedy", "Contemporary", "Drama", "Audiobook"],
+      "averageRating": 3.67,
+      "ratingsCount": 2563
+    },
+    "36190275": {
+      "title": "মিসির আলি সমগ্র ২",
+      "author": "Humayun Ahmed",
+      "pages": 320,
+      "published": 2013,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Paranormal"],
+      "averageRating": 4.38,
+      "ratingsCount": 355
+    },
+    "14896699": {
+      "title": "হিমু এবং হার্ভার্ড Ph.D. বল্টু ভাই",
+      "author": "Humayun Ahmed",
+      "pages": 92,
+      "published": 2012,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook", "Novels", "Humor", "Comedy", "Drama"],
+      "averageRating": 3.45,
+      "ratingsCount": 2069
+    },
+    "8547540": {
+      "title": "একজন হিমু কয়েকটি ঝিঁ ঝিঁ পোকা",
+      "author": "Humayun Ahmed",
+      "pages": 104,
+      "published": 1999,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Audiobook", "Drama", "Humor", "Contemporary"],
+      "averageRating": 3.59,
+      "ratingsCount": 2113
+    },
+    "17279557": {
+      "title": "পারাপার",
+      "author": "Humayun Ahmed",
+      "pages": 102,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Fiction", "Drama", "Novels", "Audiobook", "Contemporary", "Humor"],
+      "averageRating": 3.76,
+      "ratingsCount": 2211
+    },
+    "17668657": {
+      "title": "হিমুর রূপালী রাত্রি",
+      "author": "Humayun Ahmed",
+      "pages": 142,
+      "published": 1998,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Audiobook", "Drama", "Comedy", "Humor"],
+      "averageRating": 3.74,
+      "ratingsCount": 1897
+    },
+    "3923032": {
+      "title": "সে আসে ধীরে",
+      "author": "Humayun Ahmed",
+      "pages": 88,
+      "published": 2003,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Audiobook", "Humor", "Drama", "Comedy"],
+      "averageRating": 3.76,
+      "ratingsCount": 2113
+    },
+    "13622645": {
+      "title": "হিমুর নীল জোছনা",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 2010,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook", "Novels", "Humor", "Comedy", "Drama"],
+      "averageRating": 3.66,
+      "ratingsCount": 1754
+    },
+    "13530480": {
+      "title": "তোমাদের এই নগরে",
+      "author": "Humayun Ahmed",
+      "pages": 95,
+      "published": 2000,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Philosophy", "Audiobook", "Humor"],
+      "averageRating": 3.75,
+      "ratingsCount": 1785
+    },
+    "13512135": {
+      "title": "আঙুল কাটা জগলু",
+      "author": "Humayun Ahmed",
+      "pages": 112,
+      "published": 2005,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Humor", "Contemporary", "Philosophy"],
+      "averageRating": 3.68,
+      "ratingsCount": 2260
+    },
+    "17668668": {
+      "title": "হিমুর আছে জল",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook", "Novels", "Drama", "Humor", "Comedy"],
+      "averageRating": 3.36,
+      "ratingsCount": 1642
+    },
+    "11957643": {
+      "title": "চলে যায় বসন্তের দিন",
+      "author": "Humayun Ahmed",
+      "pages": 104,
+      "published": 2002,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Humor", "Drama", "Philosophy", "Comedy"],
+      "averageRating": 3.73,
+      "ratingsCount": 1906
+    },
+    "33558675": {
+      "title": "মিসির আলি সমগ্র ১",
+      "author": "Humayun Ahmed",
+      "pages": 1144,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Collections", "Horror", "Paranormal", "Novels"],
+      "averageRating": 4.5,
+      "ratingsCount": 866
+    },
+    "33991916": {
+      "title": "হিমু মিসির আলি যুগলবন্দি",
+      "author": "Humayun Ahmed",
+      "pages": 700,
+      "published": 2011,
+      "language": "",
+      "genres": ["Fiction"],
+      "averageRating": 4.04,
+      "ratingsCount": 152
+    },
+    "25444349": {
+      "title": "হিমু সমগ্র ১",
+      "author": "Humayun Ahmed",
+      "pages": 1170,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Collections", "Drama", "Mystery", "Humor"],
+      "averageRating": 4.17,
+      "ratingsCount": 1108
+    },
+    "16155840": {
+      "title": "মিসির আলি অমনিবাস ২",
+      "author": "Humayun Ahmed",
+      "pages": 430,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Collections"],
+      "averageRating": 4.26,
+      "ratingsCount": 647
+    },
+    "5273533": {
+      "title": "দেবী",
+      "author": "Humayun Ahmed",
+      "pages": 94,
+      "published": 1985,
+      "language": "Bengali",
+      "genres": ["Fiction", "Horror", "Mystery", "Thriller", "Novels", "Paranormal"],
+      "averageRating": 4.14,
+      "ratingsCount": 7721
+    },
+    "3922379": {
+      "title": "হরতন ইশকাপন",
+      "author": "Humayun Ahmed",
+      "pages": 84,
+      "published": 2003,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Psychological Thriller", "Thriller", "Psychological", "Audiobook"],
+      "averageRating": 3.62,
+      "ratingsCount": 1943
+    },
+    "17374304": {
+      "title": "মিসির আলি অমনিবাস ৩",
+      "author": "Humayun Ahmed",
+      "pages": 408,
+      "published": 2013,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Drama"],
+      "averageRating": 4.16,
+      "ratingsCount": 470
+    },
+    "17671414": {
+      "title": "বিপদ",
+      "author": "Humayun Ahmed",
+      "pages": 62,
+      "published": 1991,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Psychological Thriller", "Audiobook", "Thriller", "Psychological"],
+      "averageRating": 3.49,
+      "ratingsCount": 1763
+    },
+    "17570913": {
+      "title": "অনীশ",
+      "author": "Humayun Ahmed",
+      "pages": 60,
+      "published": 1992,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Psychological Thriller", "Psychological", "Paranormal", "Audiobook"],
+      "averageRating": 3.74,
+      "ratingsCount": 1842
+    },
+    "13503601": {
+      "title": "যখন নামিবে আঁধার",
+      "author": "Humayun Ahmed",
+      "pages": 72,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Psychological Thriller", "Audiobook", "Thriller", "Horror"],
+      "averageRating": 3.57,
+      "ratingsCount": 1559
+    },
+    "60580948": {
+      "title": "হিমু, মিসির আলি ও অন্যান্য...",
+      "author": "Sazal Chowdhury",
+      "pages": 75,
+      "published": 2017,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 4.2,
+      "ratingsCount": 5
+    },
+    "161997267": {
+      "title": "মিসির আলি দশ",
+      "author": "Humayun Ahmed",
+      "pages": 671,
+      "published": 2017,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 4.0,
+      "ratingsCount": 3
+    },
+    "16579569": {
+      "title": "ভয়",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 1991,
+      "language": "Bengali",
+      "genres": ["Horror", "Fiction", "Mystery", "Psychological Thriller", "Short Stories", "Thriller"],
+      "averageRating": 3.91,
+      "ratingsCount": 2130
+    },
+    "17671455": {
+      "title": "তন্দ্রাবিলাস",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Thriller", "Horror", "Psychological", "Psychological Thriller"],
+      "averageRating": 3.73,
+      "ratingsCount": 2170
+    },
+    "17406982": {
+      "title": "আমি এবং আমরা",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Psychological Thriller", "Psychological", "Horror", "Novels"],
+      "averageRating": 4.16,
+      "ratingsCount": 2134
+    },
+    "8547493": {
+      "title": "নিশীথিনী",
+      "author": "Humayun Ahmed",
+      "pages": 101,
+      "published": 1988,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Horror", "Paranormal", "Thriller", "Psychological Thriller"],
+      "averageRating": 4.02,
+      "ratingsCount": 4811
+    },
+    "15832729": {
+      "title": "বাঘবন্দি মিসির আলি",
+      "author": "Humayun Ahmed",
+      "pages": 88,
+      "published": 2001,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Thriller", "Novels", "Psychological", "Psychological Thriller"],
+      "averageRating": 3.81,
+      "ratingsCount": 2383
+    },
+    "18462095": {
+      "title": "রূপা",
+      "author": "Humayun Ahmed",
+      "pages": 128,
+      "published": 2010,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Contemporary", "Romance", "Drama", "Young Adult"],
+      "averageRating": 3.63,
+      "ratingsCount": 1865
+    },
+    "33784657": {
+      "title": "ড. জেকিল ও মি. হাইড",
+      "author": "Robert Louis Stevenson",
+      "pages": 72,
+      "published": 1886,
+      "language": "Bengali",
+      "genres": ["Classics", "Horror", "Fiction", "Gothic", "Mystery", "Science Fiction"],
+      "averageRating": 3.83,
+      "ratingsCount": 715531
+    },
+    "3922855": {
+      "title": "আজ হিমুর বিয়ে",
+      "author": "Humayun Ahmed",
+      "pages": 95,
+      "published": 2007,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Humor", "Comedy", "Audiobook", "Contemporary"],
+      "averageRating": 3.53,
+      "ratingsCount": 3581
+    },
+    "3922939": {
+      "title": "হিমু রিমান্ডে",
+      "author": "Humayun Ahmed",
+      "pages": 90,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Humor", "Drama", "Audiobook", "Comedy"],
+      "averageRating": 3.53,
+      "ratingsCount": 2584
+    },
+    "16138209": {
+      "title": "তিন গোয়েন্দা",
+      "author": "Rakib Hassan",
+      "pages": 188,
+      "published": 1985,
+      "language": "Bengali",
+      "genres": ["Detective", "Thriller", "Adventure", "Mystery", "Fiction", "Middle Grade"],
+      "averageRating": 4.46,
+      "ratingsCount": 1321
+    },
+    "61193012": {
+      "title": "ফাহমুস সালাফ : দীন বোঝার কষ্টিপাথর",
+      "author": "ইফতেখার সিফাত",
+      "pages": 160,
+      "published": 2022,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 4.82,
+      "ratingsCount": 11
+    },
+    "18398338": {
+      "title": "ঈমান সবার আগে",
+      "author": "Muhammad Abdul Malek",
+      "pages": 71,
+      "published": 2013,
+      "language": "Bengali",
+      "genres": ["Nonfiction"],
+      "averageRating": 4.63,
+      "ratingsCount": 78
+    },
+    "23279069": {
+      "title": "আমার ছেলেবেলা",
+      "author": "Humayun Ahmed",
+      "pages": 95,
+      "published": 1991,
+      "language": "Bengali",
+      "genres": ["Biography", "Nonfiction", "Autobiography", "Memoir", "Bangladesh", "Biography Memoir"],
+      "averageRating": 4.29,
+      "ratingsCount": 1382
+    },
+    "42454141": {
+      "title": "Blockchain: The Next Everything",
+      "author": "Stephen P.  Williams",
+      "pages": 1,
+      "published": 2019,
+      "language": "English",
+      "genres": ["Nonfiction", "Technology", "Business", "Economics", "Education", "Finance"],
+      "averageRating": 3.07,
+      "ratingsCount": 543
+    },
+    "12070846": {
+      "title": "Mile 81",
+      "author": "Stephen  King",
+      "pages": 80,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Short Stories", "Ebooks", "Thriller", "Fantasy"],
+      "averageRating": 3.69,
+      "ratingsCount": 31077
+    },
+    "2742176": {
+      "title": "The Revival Of The Religious Sciences",
+      "author": "Abu Hamid al-Ghazali",
+      "pages": 432,
+      "published": 1100,
+      "language": "English",
+      "genres": ["Islam", "Religion", "Philosophy", "Nonfiction", "Spirituality", "Classics"],
+      "averageRating": 4.39,
+      "ratingsCount": 3460
+    },
+    "109205": {
+      "title": "Shikwa and Jawab-i-Shikwa: Iqbal's Dialogue with Allah",
+      "author": "Muhammad Iqbal",
+      "pages": 96,
+      "published": 1991,
+      "language": "English",
+      "genres": ["Poetry", "Islam", "Religion", "Philosophy", "Pakistan", "Spirituality"],
+      "averageRating": 4.54,
+      "ratingsCount": 880
+    },
+    "9031966": {
+      "title": "The Spirit of Islam",
+      "author": "Syed Ameer Ali",
+      "pages": null,
+      "published": 1890,
+      "language": "",
+      "genres": ["Islam", "Religion", "History", "Spirituality", "Nonfiction"],
+      "averageRating": 4.05,
+      "ratingsCount": 148
+    },
+    "23692271": {
+      "title": "Sapiens: A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "pages": 512,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Nonfiction", "History", "Science", "Audiobook", "Philosophy", "Anthropology"],
+      "averageRating": 4.32,
+      "ratingsCount": 1349866
+    },
+    "22779823": {
+      "title": "Hands-On Programming with R: Write Your Own Functions and Simulations",
+      "author": "Garrett Grolemund",
+      "pages": 250,
+      "published": 2013,
+      "language": "",
+      "genres": ["Programming", "Computer Science", "Coding", "Reference", "Technical", "Science"],
+      "averageRating": 4.33,
+      "ratingsCount": 248
+    },
+    "11724436": {
+      "title": "The Linux Command Line: A Complete Introduction",
+      "author": "William E. Shotts Jr.",
+      "pages": 480,
+      "published": 2012,
+      "language": "English",
+      "genres": ["Programming", "Computer Science", "Technology", "Nonfiction", "Computers", "Reference"],
+      "averageRating": 4.38,
+      "ratingsCount": 1796
+    },
+    "617170": {
+      "title": "A Practical Guide to Linux Commands, Editors, and Shell Programming",
+      "author": "Mark G. Sobell",
+      "pages": 965,
+      "published": 2005,
+      "language": "English",
+      "genres": ["Programming", "Computers", "Reference", "Technology", "Computer Science", "Nonfiction"],
+      "averageRating": 4.02,
+      "ratingsCount": 334
+    },
+    "25135194": {
+      "title": "Prisoners of Geographys",
+      "author": "Tim  Marshall",
+      "pages": 256,
+      "published": 2015,
+      "language": "English",
+      "genres": ["Nonfiction", "History", "Politics", "Geography", "Audiobook", "Science"],
+      "averageRating": 4.18,
+      "ratingsCount": 127940
+    },
+    "23128304": {
+      "title": "The Strange Library",
+      "author": "Haruki Murakami",
+      "pages": 96,
+      "published": 2005,
+      "language": "English",
+      "genres": ["Fiction", "Fantasy", "Short Stories", "Magical Realism", "Japan", "Japanese Literature"],
+      "averageRating": 3.54,
+      "ratingsCount": 73423
+    },
+    "17331360": {
+      "title": "The Art of Communicating",
+      "author": "Thich Nhat Hanh",
+      "pages": 176,
+      "published": 2013,
+      "language": "",
+      "genres": ["Nonfiction", "Self Help", "Communication", "Buddhism", "Spirituality", "Philosophy"],
+      "averageRating": 4.11,
+      "ratingsCount": 12651
+    },
+    "15686": {
+      "title": "The Outsider",
+      "author": "Albert Camus",
+      "pages": 119,
+      "published": 1942,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Philosophy", "France", "Literature", "Novels"],
+      "averageRating": 4.03,
+      "ratingsCount": 1572488
+    },
+    "7827467": {
+      "title": "দুধভাতে উৎপাত",
+      "author": "Akhteruzzaman Elias",
+      "pages": 94,
+      "published": 1985,
+      "language": "Bengali",
+      "genres": ["Short Stories", "Classics"],
+      "averageRating": 4.25,
+      "ratingsCount": 281
+    },
+    "17728204": {
+      "title": "নিষিদ্ধ লোবান",
+      "author": "Syed Shamsul Haq",
+      "pages": 71,
+      "published": 1981,
+      "language": "Bengali",
+      "genres": ["Novels", "Fiction", "Historical Fiction", "War", "Classics", "Historical"],
+      "averageRating": 3.89,
+      "ratingsCount": 640
+    },
+    "34224946": {
+      "title": "তারাশঙ্কর বন্দ্যোপাধ্যায়ের স্বনির্বাচিত গল্প",
+      "author": "Tarashankar Bandyopadhyay",
+      "pages": 191,
+      "published": 1954,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.8,
+      "ratingsCount": 5
+    },
+    "23328886": {
+      "title": "The Bible, the Quran and Science",
+      "author": "Maurice Bucaille",
+      "pages": 272,
+      "published": 1976,
+      "language": "",
+      "genres": ["Religion", "Islam", "Nonfiction", "Science", "Philosophy", "Theology"],
+      "averageRating": 3.99,
+      "ratingsCount": 2365
+    },
+    "129327": {
+      "title": "The Case of Charles Dexter Ward",
+      "author": "H.P. Lovecraft",
+      "pages": 128,
+      "published": 1941,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Classics", "Fantasy", "Lovecraftian", "Mystery"],
+      "averageRating": 4.1,
+      "ratingsCount": 24471
+    },
+    "33804621": {
+      "title": "সুধীন্দ্রনাথ দত্তের শ্রেষ্ঠ কবিতা",
+      "author": "Sudhindranath Dutta",
+      "pages": 147,
+      "published": 1988,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 3.93,
+      "ratingsCount": 14
+    },
+    "968": {
+      "title": "The Da Vinci Code",
+      "author": "Dan    Brown",
+      "pages": 489,
+      "published": 2003,
+      "language": "English",
+      "genres": ["Fiction", "Mystery", "Thriller", "Mystery Thriller", "Historical Fiction", "Suspense"],
+      "averageRating": 3.95,
+      "ratingsCount": 2603793
+    },
+    "31209409": {
+      "title": "আধুনিক ইউরোপ",
+      "author": "Kiran Chandra Chowdhury",
+      "pages": null,
+      "published": 1995,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.32,
+      "ratingsCount": 28
+    },
+    "31307659": {
+      "title": "বিশ্ব রাজনীতির ১০০ বছর",
+      "author": "Tareque Shamsur Rahman",
+      "pages": 263,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["History", "Politics", "Nonfiction", "Collections"],
+      "averageRating": 3.85,
+      "ratingsCount": 301
+    },
+    "5024595": {
+      "title": "Tamerlane the Earth Shaker",
+      "author": "Harold Lamb",
+      "pages": 356,
+      "published": 1928,
+      "language": "English",
+      "genres": ["History", "Biography", "Nonfiction", "Audiobook", "Historical", "World History"],
+      "averageRating": 3.79,
+      "ratingsCount": 400
+    },
+    "17448353": {
+      "title": "ক্রাচের কর্নেল",
+      "author": "Shahaduz Zaman",
+      "pages": 350,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["History", "Biography", "Nonfiction", "Politics", "Historical", "War"],
+      "averageRating": 4.45,
+      "ratingsCount": 2147
+    },
+    "15778722": {
+      "title": "চাচা কাহিনী",
+      "author": "Syed Mujtaba Ali",
+      "pages": 121,
+      "published": 1952,
+      "language": "Bengali",
+      "genres": ["Fiction", "Short Stories", "Humor", "Travel", "Satire", "Classics"],
+      "averageRating": 4.46,
+      "ratingsCount": 1050
+    },
+    "2381078": {
+      "title": "Pather Dabi: The Right of Way",
+      "author": "Sarat Chandra Chattopadhyay",
+      "pages": 368,
+      "published": 1926,
+      "language": "English",
+      "genres": ["Fiction", "Classics", "Historical Fiction", "Novels", "Indian Literature", "India"],
+      "averageRating": 4.09,
+      "ratingsCount": 1665
+    },
+    "2426557": {
+      "title": "Selected poems of Nirmalendu Goon",
+      "author": "Nirmalendu Goon",
+      "pages": 152,
+      "published": 2001,
+      "language": "English",
+      "genres": [],
+      "averageRating": 3.83,
+      "ratingsCount": 6
+    },
+    "17557147": {
+      "title": "শ্রেষ্ঠ গল্প",
+      "author": "Syed Mujtaba Ali",
+      "pages": 192,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Short Stories", "Fiction"],
+      "averageRating": 4.36,
+      "ratingsCount": 193
+    },
+    "17371407": {
+      "title": "কিছু শৈশব",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2007,
+      "language": "Bengali",
+      "genres": ["Biography", "Nonfiction", "Autobiography", "Memoir", "Audiobook"],
+      "averageRating": 4.01,
+      "ratingsCount": 709
+    },
+    "38825280": {
+      "title": "Django for Beginners: Build websites with Python and Django",
+      "author": "William S. Vincent",
+      "pages": 414,
+      "published": 2018,
+      "language": "English",
+      "genres": ["Programming", "Computer Science", "Nonfiction", "Technology", "Reference", "Technical"],
+      "averageRating": 4.26,
+      "ratingsCount": 215
+    },
+    "23520850": {
+      "title": "পাশ্চাত্য দর্শনের ইতিহাস ১ : থেলিস থেকে হিউম",
+      "author": "আমিনুল ইসলাম",
+      "pages": 496,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.03,
+      "ratingsCount": 31
+    },
+    "25867763": {
+      "title": "আহমদ ছফার সাক্ষাৎকার সমগ্র",
+      "author": "Ahmed Sofa",
+      "pages": 304,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.83,
+      "ratingsCount": 36
+    },
+    "17797003": {
+      "title": "ফুড কনফারেন্স",
+      "author": "Abul Mansur Ahmed",
+      "pages": 104,
+      "published": 1944,
+      "language": "Bengali",
+      "genres": ["Satire", "Short Stories", "Humor", "Politics", "Fiction", "Classics"],
+      "averageRating": 4.35,
+      "ratingsCount": 387
+    },
+    "74783": {
+      "title": "The Eye of the Tiger",
+      "author": "Wilbur Smith",
+      "pages": 403,
+      "published": 1975,
+      "language": "English",
+      "genres": ["Fiction", "Thriller", "Adventure", "Historical Fiction", "Mystery", "Action"],
+      "averageRating": 4.02,
+      "ratingsCount": 5560
+    },
+    "25382882": {
+      "title": "তিন নায়কের কলঙ্ক",
+      "author": "Prithviraj Sen",
+      "pages": 208,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.1,
+      "ratingsCount": 10
+    },
+    "22441201": {
+      "title": "কথোপকথন",
+      "author": "Purnendu Pattrea",
+      "pages": 144,
+      "published": 2013,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 3.96,
+      "ratingsCount": 135
+    },
+    "2165": {
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway",
+      "pages": 96,
+      "published": 1952,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Literature", "Novels", "American", "School"],
+      "averageRating": 3.82,
+      "ratingsCount": 1397820
+    },
+    "23354495": {
+      "title": "The Mahabharata Quest: The Alexander Secret",
+      "author": "Christopher C. Doyle",
+      "pages": 355,
+      "published": 2014,
+      "language": "English",
+      "genres": ["Fiction", "Mythology", "Fantasy", "Historical Fiction", "Thriller", "India"],
+      "averageRating": 3.67,
+      "ratingsCount": 4640
+    },
+    "51783": {
+      "title": "The Conquest of Happiness",
+      "author": "Bertrand Russell",
+      "pages": 183,
+      "published": 1930,
+      "language": "English",
+      "genres": ["Philosophy", "Nonfiction", "Psychology", "Self Help", "Essays", "Classics"],
+      "averageRating": 4.01,
+      "ratingsCount": 17069
+    },
+    "41836": {
+      "title": "The Egyptians",
+      "author": "Isaac Asimov",
+      "pages": 256,
+      "published": 1967,
+      "language": "English",
+      "genres": ["History", "Nonfiction", "Egypt", "Historical", "Ebooks", "Ancient"],
+      "averageRating": 4.18,
+      "ratingsCount": 1369
+    },
+    "10966213": {
+      "title": "শ্রেষ্ঠ প্রবন্ধ",
+      "author": "Buddhadeva Bose",
+      "pages": 336,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 4.0,
+      "ratingsCount": 7
+    },
+    "587876": {
+      "title": "Inside the Criminal Mind",
+      "author": "Stanton E. Samenow",
+      "pages": 288,
+      "published": 1984,
+      "language": "English",
+      "genres": ["Psychology", "Nonfiction", "True Crime", "Crime", "Sociology", "Science"],
+      "averageRating": 3.77,
+      "ratingsCount": 2467
+    },
+    "294047": {
+      "title": "Amazonia",
+      "author": "James Rollins",
+      "pages": 510,
+      "published": 2002,
+      "language": "English",
+      "genres": ["Thriller", "Adventure", "Fiction", "Mystery", "Action", "Science Fiction"],
+      "averageRating": 4.15,
+      "ratingsCount": 36468
+    },
+    "78129": {
+      "title": "Killing Floor",
+      "author": "Lee Child",
+      "pages": 474,
+      "published": 1997,
+      "language": "English",
+      "genres": ["Thriller", "Fiction", "Mystery", "Crime", "Audiobook", "Mystery Thriller"],
+      "averageRating": 4.08,
+      "ratingsCount": 365760
+    },
+    "4488292": {
+      "title": "Inside RAW: The story of India's secret service",
+      "author": "Asoka Raina",
+      "pages": 114,
+      "published": 1981,
+      "language": "English",
+      "genres": ["History", "Nonfiction", "India"],
+      "averageRating": 3.73,
+      "ratingsCount": 62
+    },
+    "17235655": {
+      "title": "অসমাপ্ত আত্মজীবনী",
+      "author": "Sheikh Mujibur Rahman",
+      "pages": 328,
+      "published": 2012,
+      "language": "Bengali",
+      "genres": ["Biography", "History", "Autobiography", "Nonfiction", "Politics", "Bangladesh"],
+      "averageRating": 4.24,
+      "ratingsCount": 1344
+    },
+    "17212231": {
+      "title": "Inferno",
+      "author": "Dan    Brown",
+      "pages": 461,
+      "published": 2013,
+      "language": "English",
+      "genres": ["Fiction", "Thriller", "Mystery", "Mystery Thriller", "Historical Fiction", "Adventure"],
+      "averageRating": 3.91,
+      "ratingsCount": 615356
+    },
+    "35196464": {
+      "title": "দত্তা",
+      "author": "Sarat Chandra Chattopadhyay",
+      "pages": 219,
+      "published": 2017,
+      "language": "",
+      "genres": ["Fiction", "Romance", "Classics", "Novels", "Romantic", "Audiobook"],
+      "averageRating": 4.28,
+      "ratingsCount": 1994
+    },
+    "31131031": {
+      "title": "হাফিজের কবিতা",
+      "author": "Subhash Mukhopadhyay",
+      "pages": 186,
+      "published": 1984,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 2.8,
+      "ratingsCount": 10
+    },
+    "11588": {
+      "title": "The Shining",
+      "author": "Stephen  King",
+      "pages": 497,
+      "published": 1977,
+      "language": "English",
+      "genres": ["Horror", "Fiction", "Thriller", "Classics", "Fantasy", "Audiobook"],
+      "averageRating": 4.28,
+      "ratingsCount": 1798225
+    },
+    "17800229": {
+      "title": "বাঙালি মুসলমানের মন",
+      "author": "Ahmed Sofa",
+      "pages": 120,
+      "published": 1981,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Philosophy", "Audiobook", "History", "Bangladesh"],
+      "averageRating": 4.06,
+      "ratingsCount": 931
+    },
+    "17402541": {
+      "title": "গাভী বিত্তান্ত",
+      "author": "Ahmed Sofa",
+      "pages": 120,
+      "published": 1995,
+      "language": "Bengali",
+      "genres": ["Fiction", "Satire", "Novels", "Audiobook", "Classics", "Drama"],
+      "averageRating": 4.29,
+      "ratingsCount": 3308
+    },
+    "21858180": {
+      "title": "রবিন হুড",
+      "author": "Qazi Anwar Hussain",
+      "pages": 448,
+      "published": 1979,
+      "language": "Bengali",
+      "genres": ["Adventure", "Classics", "Fiction", "Childrens", "Thriller", "Historical Fiction"],
+      "averageRating": 4.36,
+      "ratingsCount": 311
+    },
+    "25864607": {
+      "title": "হিমু সমগ্র ২",
+      "author": "Humayun Ahmed",
+      "pages": 704,
+      "published": 2015,
+      "language": "Bengali",
+      "genres": ["Fiction", "Drama", "Novels", "Collections"],
+      "averageRating": 4.08,
+      "ratingsCount": 506
+    },
+    "485894": {
+      "title": "The Metamorphosis",
+      "author": "Franz Kafka",
+      "pages": 201,
+      "published": 1915,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Philosophy", "Fantasy", "Short Stories", "Literature"],
+      "averageRating": 3.92,
+      "ratingsCount": 1602894
+    },
+    "17371097": {
+      "title": "আধ ডজন স্কুল",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 80,
+      "published": 1996,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Memoir", "Biography Memoir", "Autobiography", "Childrens", "Biography"],
+      "averageRating": 4.14,
+      "ratingsCount": 836
+    },
+    "22503391": {
+      "title": "দূরে কোথায়",
+      "author": "Humayun Ahmed",
+      "pages": 172,
+      "published": 1987,
+      "language": "Bengali",
+      "genres": ["Fiction", "Contemporary", "Drama", "Novels", "Audiobook"],
+      "averageRating": 3.64,
+      "ratingsCount": 447
+    },
+    "22748281": {
+      "title": "চারমূর্তি",
+      "author": "Narayan Gangopadhyay",
+      "pages": 80,
+      "published": 1957,
+      "language": "Bengali",
+      "genres": ["Adventure", "Humor", "Comedy", "Fiction", "Classics", "Young Adult"],
+      "averageRating": 4.46,
+      "ratingsCount": 998
+    },
+    "23533060": {
+      "title": "অভাগীর স্বর্গ",
+      "author": "Sarat Chandra Chattopadhyay",
+      "pages": null,
+      "published": null,
+      "language": "",
+      "genres": ["Fiction", "Short Stories", "Classics", "Academic"],
+      "averageRating": 4.15,
+      "ratingsCount": 711
+    },
+    "18135911": {
+      "title": "মার্জিনে মন্তব্য",
+      "author": "Syed Shamsul Haq",
+      "pages": 312,
+      "published": 2005,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Literature"],
+      "averageRating": 4.22,
+      "ratingsCount": 122
+    },
+    "17672935": {
+      "title": "আমিই মিসির আলি",
+      "author": "Humayun Ahmed",
+      "pages": 95,
+      "published": 2000,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Thriller", "Psychological Thriller", "Psychological", "Horror"],
+      "averageRating": 3.99,
+      "ratingsCount": 2712
+    },
+    "3923059": {
+      "title": "যদিও সন্ধ্যা",
+      "author": "Humayun Ahmed",
+      "pages": 112,
+      "published": 2000,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Romance"],
+      "averageRating": 3.67,
+      "ratingsCount": 800
+    },
+    "17452210": {
+      "title": "অনিল বাগচীর একদিন",
+      "author": "Humayun Ahmed",
+      "pages": 64,
+      "published": 1992,
+      "language": "Bengali",
+      "genres": ["Fiction", "Historical Fiction", "Novels", "Historical", "Drama", "War"],
+      "averageRating": 3.75,
+      "ratingsCount": 944
+    },
+    "3258995": {
+      "title": "এই মেঘ, রৌদ্রছায়া",
+      "author": "Humayun Ahmed",
+      "pages": 123,
+      "published": 1999,
+      "language": "Bengali",
+      "genres": ["Fiction", "Drama", "Novels", "Contemporary"],
+      "averageRating": 3.4,
+      "ratingsCount": 787
+    },
+    "15832702": {
+      "title": "ছায়াবীথি",
+      "author": "Humayun Ahmed",
+      "pages": 128,
+      "published": 1990,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Audiobook"],
+      "averageRating": 3.54,
+      "ratingsCount": 895
+    },
+    "17670966": {
+      "title": "ফাউন্টেনপেন",
+      "author": "Humayun Ahmed",
+      "pages": 110,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Biography", "Nonfiction", "Autobiography", "Memoir", "Biography Memoir"],
+      "averageRating": 3.71,
+      "ratingsCount": 1022
+    },
+    "17670952": {
+      "title": "বলপয়েন্ট",
+      "author": "Humayun Ahmed",
+      "pages": 136,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Biography", "Memoir", "Autobiography", "Biography Memoir", "Audiobook"],
+      "averageRating": 3.79,
+      "ratingsCount": 1395
+    },
+    "8547520": {
+      "title": "কাঠপেন্সিল",
+      "author": "Humayun Ahmed",
+      "pages": 128,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Biography", "Nonfiction", "Memoir", "Biography Memoir", "Autobiography", "Audiobook"],
+      "averageRating": 3.67,
+      "ratingsCount": 1256
+    },
+    "15832697": {
+      "title": "আমার আছে জল",
+      "author": "Humayun Ahmed",
+      "pages": 60,
+      "published": 1985,
+      "language": "Bengali",
+      "genres": ["Fiction", "Romance", "Drama", "Novels", "Contemporary", "Audiobook"],
+      "averageRating": 3.58,
+      "ratingsCount": 2036
+    },
+    "17670978": {
+      "title": "হিমুর বাবার কথামালা",
+      "author": "Humayun Ahmed",
+      "pages": 46,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook"],
+      "averageRating": 2.76,
+      "ratingsCount": 875
+    },
+    "24851514": {
+      "title": "নলিনী বাবু B.Sc",
+      "author": "Humayun Ahmed",
+      "pages": 88,
+      "published": 2010,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook", "Novels", "Paranormal", "Science Fiction", "Mystery"],
+      "averageRating": 3.64,
+      "ratingsCount": 1053
+    },
+    "20944187": {
+      "title": "কবির মুখ",
+      "author": "Al Mahmud",
+      "pages": null,
+      "published": null,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.85,
+      "ratingsCount": 20
+    },
+    "23257571": {
+      "title": "রাক্ষস খোক্কস এবং ভোক্কস",
+      "author": "Humayun Ahmed",
+      "pages": 86,
+      "published": 2010,
+      "language": "Bengali",
+      "genres": ["Fiction"],
+      "averageRating": 3.32,
+      "ratingsCount": 258
+    },
+    "21410160": {
+      "title": "উদ্ভট গল্প",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 1999,
+      "language": "Bengali",
+      "genres": ["Short Stories", "Fiction"],
+      "averageRating": 3.69,
+      "ratingsCount": 154
+    },
+    "17669708": {
+      "title": "হোটেল গ্রেভার ইন",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 1989,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Travel", "Biography", "Autobiography", "Travelogue", "Memoir"],
+      "averageRating": 4.12,
+      "ratingsCount": 1882
+    },
+    "11995714": {
+      "title": "দরজার ওপাশে",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 1992,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Contemporary", "Humor", "Drama", "Philosophy"],
+      "averageRating": 3.79,
+      "ratingsCount": 2702
+    },
+    "18243252": {
+      "title": "ময়ুরাক্ষীর তীরে প্রথম হিমু",
+      "author": "Humayun Ahmed",
+      "pages": 28,
+      "published": null,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels"],
+      "averageRating": 3.56,
+      "ratingsCount": 531
+    },
+    "14777451": {
+      "title": "হিমুর মধ্যদুপুর",
+      "author": "Humayun Ahmed",
+      "pages": 94,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Fiction", "Audiobook", "Novels", "Humor", "Drama", "Comedy"],
+      "averageRating": 3.69,
+      "ratingsCount": 1962
+    },
+    "3922596": {
+      "title": "হিমুর হাতে কয়েকটি নীলপদ্ম",
+      "author": "Humayun Ahmed",
+      "pages": 112,
+      "published": 1996,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Romance", "Drama", "Comedy", "Audiobook"],
+      "averageRating": 3.96,
+      "ratingsCount": 4121
+    },
+    "1944500": {
+      "title": "হিমুর দ্বিতীয় প্রহর",
+      "author": "Humayun Ahmed",
+      "pages": 127,
+      "published": 1997,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Mystery", "Humor", "Drama", "Audiobook"],
+      "averageRating": 3.78,
+      "ratingsCount": 2447
+    },
+    "17672962": {
+      "title": "কহেন কবি কালিদাস",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 2005,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Horror", "Psychological Thriller", "Psychological", "Thriller"],
+      "averageRating": 3.94,
+      "ratingsCount": 2178
+    },
+    "17671426": {
+      "title": "মিসির আলির অমীমাংসিত রহস্য",
+      "author": "Humayun Ahmed",
+      "pages": 108,
+      "published": 1996,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Thriller", "Psychological Thriller", "Paranormal", "Psychological"],
+      "averageRating": 4.03,
+      "ratingsCount": 2199
+    },
+    "15832936": {
+      "title": "মিসির আলির চশমা",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Thriller", "Psychological Thriller", "Psychological", "Paranormal"],
+      "averageRating": 3.69,
+      "ratingsCount": 2310
+    },
+    "15832899": {
+      "title": "মিসির আলি Unsolved",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Thriller", "Paranormal", "Psychological Thriller", "Supernatural"],
+      "averageRating": 3.82,
+      "ratingsCount": 2464
+    },
+    "15832921": {
+      "title": "মিসির আলি! আপনি কোথায়?",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Thriller", "Psychological Thriller", "Novels", "Paranormal"],
+      "averageRating": 3.72,
+      "ratingsCount": 2122
+    },
+    "16085739": {
+      "title": "নিষাদ",
+      "author": "Humayun Ahmed",
+      "pages": 80,
+      "published": 1989,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Science Fiction", "Thriller", "Horror", "Psychological Thriller"],
+      "averageRating": 3.87,
+      "ratingsCount": 2744
+    },
+    "17671393": {
+      "title": "বৃহন্নলা",
+      "author": "Humayun Ahmed",
+      "pages": 48,
+      "published": 1989,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Horror", "Thriller", "Psychological Thriller", "Psychological"],
+      "averageRating": 4.07,
+      "ratingsCount": 3381
+    },
+    "15986607": {
+      "title": "মিসির আলি  অমনিবাস ১",
+      "author": "Humayun Ahmed",
+      "pages": 514,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Psychology", "Paranormal", "Horror", "Collections"],
+      "averageRating": 4.3,
+      "ratingsCount": 990
+    },
+    "17564619": {
+      "title": "যদ্যপি আমার গুরু",
+      "author": "Ahmed Sofa",
+      "pages": 110,
+      "published": 1998,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Biography", "Memoir", "Philosophy", "Classics", "Biography Memoir"],
+      "averageRating": 4.39,
+      "ratingsCount": 3379
+    },
+    "12359970": {
+      "title": "হিমু",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Contemporary", "Audiobook", "Humor", "Comedy"],
+      "averageRating": 3.81,
+      "ratingsCount": 2752
+    },
+    "25403": {
+      "title": "The Orange Girl",
+      "author": "Jostein Gaarder",
+      "pages": 151,
+      "published": 2003,
+      "language": "English",
+      "genres": ["Fiction", "Philosophy", "Romance", "Young Adult", "Novels", "Contemporary"],
+      "averageRating": 3.91,
+      "ratingsCount": 38112
+    },
+    "820396": {
+      "title": "The Quest",
+      "author": "Wilbur Smith",
+      "pages": 718,
+      "published": 2007,
+      "language": "English",
+      "genres": ["Historical Fiction", "Fiction", "Fantasy", "Adventure", "Historical", "Egypt"],
+      "averageRating": 3.89,
+      "ratingsCount": 12209
+    },
+    "37619": {
+      "title": "Warlock",
+      "author": "Wilbur Smith",
+      "pages": 642,
+      "published": 2001,
+      "language": "English",
+      "genres": ["Historical Fiction", "Fiction", "Historical", "Fantasy", "Egypt", "Adventure"],
+      "averageRating": 4.1,
+      "ratingsCount": 17880
+    },
+    "15990604": {
+      "title": "পুফি",
+      "author": "Humayun Ahmed",
+      "pages": 103,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Fiction", "Mystery", "Horror", "Thriller", "Paranormal", "Psychological Thriller"],
+      "averageRating": 3.6,
+      "ratingsCount": 1939
+    },
+    "48855": {
+      "title": "The Diary of a Young Girl",
+      "author": "Anne Frank",
+      "pages": 340,
+      "published": 1947,
+      "language": "English",
+      "genres": ["Classics", "Nonfiction", "History", "Biography", "Memoir", "Historical"],
+      "averageRating": 4.21,
+      "ratingsCount": 4372528
+    },
+    "9239143": {
+      "title": "প্রজেক্ট নেবুলা",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 120,
+      "published": 2001,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Bangladesh"],
+      "averageRating": 3.6,
+      "ratingsCount": 1020
+    },
+    "14591132": {
+      "title": "আসমানীরা তিন বোন",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2002,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Audiobook"],
+      "averageRating": 3.33,
+      "ratingsCount": 1004
+    },
+    "413294": {
+      "title": "The Post Office",
+      "author": "Rabindranath Tagore",
+      "pages": 74,
+      "published": 1912,
+      "language": "English",
+      "genres": ["Plays", "Classics", "Fiction", "Drama", "India", "Indian Literature"],
+      "averageRating": 4.08,
+      "ratingsCount": 2328
+    },
+    "37911133": {
+      "title": "ঘরে বাইরে",
+      "author": "Rabindranath Tagore",
+      "pages": 178,
+      "published": 1916,
+      "language": "English",
+      "genres": ["Fiction", "Classics", "India", "Indian Literature", "Historical Fiction", "Literature"],
+      "averageRating": 3.83,
+      "ratingsCount": 6343
+    },
+    "17371118": {
+      "title": "আমেরিকা",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 125,
+      "published": 1997,
+      "language": "Bengali",
+      "genres": ["Travel", "Memoir", "Nonfiction", "Travelogue", "Biography"],
+      "averageRating": 3.89,
+      "ratingsCount": 603
+    },
+    "25991089": {
+      "title": "পারুল ও তিনটি কুকুর",
+      "author": "Humayun Ahmed",
+      "pages": 120,
+      "published": 1995,
+      "language": "Bengali",
+      "genres": ["Fiction", "Horror", "Paranormal", "Psychological", "Novels", "Drama"],
+      "averageRating": 3.48,
+      "ratingsCount": 676
+    },
+    "11084145": {
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "pages": 630,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Biography", "Nonfiction", "Business", "Audiobook", "Technology", "History"],
+      "averageRating": 4.16,
+      "ratingsCount": 1403270
+    },
+    "13581499": {
+      "title": "কেপলার টুটুবি",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 144,
+      "published": 2012,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Young Adult"],
+      "averageRating": 3.64,
+      "ratingsCount": 1164
+    },
+    "21539898": {
+      "title": "কাকতাড়ুয়া",
+      "author": "Selina Hossain",
+      "pages": 50,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Fiction", "Historical Fiction", "War", "Young Adult", "Novels", "Historical"],
+      "averageRating": 3.15,
+      "ratingsCount": 706
+    },
+    "17393040": {
+      "title": "লালসালু",
+      "author": "Syed Waliullah",
+      "pages": 110,
+      "published": 1948,
+      "language": "Bengali",
+      "genres": ["Fiction", "Classics", "Novels", "Drama", "Bangladesh", "Social"],
+      "averageRating": 4.0,
+      "ratingsCount": 3611
+    },
+    "15824406": {
+      "title": "হাজার বছর ধরে",
+      "author": "জহির রায়হান",
+      "pages": 120,
+      "published": 1964,
+      "language": "Bengali",
+      "genres": ["Fiction", "Classics", "Novels", "Romance", "Drama", "Social"],
+      "averageRating": 4.37,
+      "ratingsCount": 4401
+    },
+    "28687360": {
+      "title": "তিতুনি এবং তিতুনি",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 167,
+      "published": 2016,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Childrens", "Young Adult"],
+      "averageRating": 3.33,
+      "ratingsCount": 633
+    },
+    "13502546": {
+      "title": "আমরা কেউ বাসায় নেই",
+      "author": "Humayun Ahmed",
+      "pages": 96,
+      "published": 2012,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Humor", "Drama"],
+      "averageRating": 3.12,
+      "ratingsCount": 829
+    },
+    "634583": {
+      "title": "Wings of Fire: An Autobiography",
+      "author": "A.P.J. Abdul Kalam",
+      "pages": 180,
+      "published": 1999,
+      "language": "English",
+      "genres": ["Biography", "Nonfiction", "Autobiography", "India", "Indian Literature", "Inspirational"],
+      "averageRating": 4.29,
+      "ratingsCount": 55928
+    },
+    "28382530": {
+      "title": "টাইম মেশিন",
+      "author": "H.G. Wells",
+      "pages": 71,
+      "published": 1895,
+      "language": "Bengali",
+      "genres": ["Classics", "Science Fiction", "Fiction", "Time Travel", "Fantasy", "Dystopia"],
+      "averageRating": 3.89,
+      "ratingsCount": 586659
+    },
+    "22571540": {
+      "title": "The Stranger",
+      "author": "Harlan Coben",
+      "pages": 386,
+      "published": 2015,
+      "language": "English",
+      "genres": ["Mystery", "Thriller", "Fiction", "Mystery Thriller", "Suspense", "Crime"],
+      "averageRating": 3.9,
+      "ratingsCount": 106996
+    },
+    "20798860": {
+      "title": "আঁখি এবং আমরা ক'জন",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 160,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Fiction", "Adventure", "Young Adult", "Childrens", "Juvenile", "Humor"],
+      "averageRating": 3.67,
+      "ratingsCount": 696
+    },
+    "24514161": {
+      "title": "লালু",
+      "author": "Sarat Chandra Chattopadhyay",
+      "pages": null,
+      "published": null,
+      "language": "Bengali",
+      "genres": ["Classics", "Fiction", "Short Stories", "Audiobook"],
+      "averageRating": 4.02,
+      "ratingsCount": 309
+    },
+    "22874527": {
+      "title": "নিউরনে অনুরণন",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 132,
+      "published": 2002,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "Science", "Mathematics"],
+      "averageRating": 4.25,
+      "ratingsCount": 711
+    },
+    "1953": {
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "pages": 489,
+      "published": 1859,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Historical Fiction", "Literature", "Historical", "School"],
+      "averageRating": 3.88,
+      "ratingsCount": 1042484
+    },
+    "34035539": {
+      "title": "ছেলেবেলা",
+      "author": "Rabindranath Tagore",
+      "pages": 48,
+      "published": 1947,
+      "language": "Bengali",
+      "genres": ["Biography", "Nonfiction", "Memoir", "India", "Classics", "Autobiography"],
+      "averageRating": 4.1,
+      "ratingsCount": 968
+    },
+    "15810599": {
+      "title": "জলপুত্র",
+      "author": "Harishankar Jaladas",
+      "pages": 120,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Novels", "Fiction"],
+      "averageRating": 3.78,
+      "ratingsCount": 172
+    },
+    "6672414": {
+      "title": "When Daddy Was a Little Boy",
+      "author": "Alexander Raskin",
+      "pages": 192,
+      "published": 1961,
+      "language": "English",
+      "genres": ["Russia", "Childrens", "Russian Literature", "Classics", "Literature", "Humor"],
+      "averageRating": 4.46,
+      "ratingsCount": 674
+    },
+    "16034612": {
+      "title": "লাল নীল দীপাবলি বা বাঙলা সাহিত্যের জীবনী",
+      "author": "Humayun Azad",
+      "pages": 104,
+      "published": 1976,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "History", "Literature", "Collections", "Classics", "Linguistics"],
+      "averageRating": 4.46,
+      "ratingsCount": 1259
+    },
+    "53003404": {
+      "title": "Pather Panchali (পথের পাঁচালী)",
+      "author": "Bibhutibhushan Bandyopadhyay",
+      "pages": 280,
+      "published": 1929,
+      "language": "Bengali",
+      "genres": ["Fiction", "Classics", "India", "Novels", "Indian Literature", "Drama"],
+      "averageRating": 4.62,
+      "ratingsCount": 7777
+    },
+    "39838452": {
+      "title": "শ্রেষ্ঠ গল্প",
+      "author": "Mark Twain",
+      "pages": 84,
+      "published": 1991,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.64,
+      "ratingsCount": 25
+    },
+    "17252241": {
+      "title": "পালামৌ",
+      "author": "Sanjib Chandra Chattopadhyay",
+      "pages": 38,
+      "published": 1882,
+      "language": "Bengali",
+      "genres": ["Travel", "Travelogue", "Classics", "Nonfiction", "Memoir", "Adventure"],
+      "averageRating": 3.67,
+      "ratingsCount": 624
+    },
+    "39854883": {
+      "title": "শ্রেষ্ঠ গল্প",
+      "author": "Maxim Gorky",
+      "pages": 126,
+      "published": 1990,
+      "language": "Bengali",
+      "genres": [],
+      "averageRating": 3.81,
+      "ratingsCount": 16
+    },
+    "9602495": {
+      "title": "ফেলুদা সমগ্র ১",
+      "author": "Satyajit Ray",
+      "pages": 708,
+      "published": 2005,
+      "language": "Bengali",
+      "genres": ["Mystery", "Fiction", "Detective", "Thriller", "India", "Short Stories"],
+      "averageRating": 4.56,
+      "ratingsCount": 8104
+    },
+    "34329682": {
+      "title": "লাল নীল দীপাবলি বা বাঙলা সাহিত্যের জীবনী",
+      "author": "Humayun Azad",
+      "pages": 144,
+      "published": 1976,
+      "language": "Bengali",
+      "genres": ["Nonfiction", "History", "Literature", "Collections", "Classics", "Linguistics"],
+      "averageRating": 4.46,
+      "ratingsCount": 1259
+    },
+    "40425": {
+      "title": "Tarzan of the Apes",
+      "author": "Edgar Rice Burroughs",
+      "pages": 323,
+      "published": 1912,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Adventure", "Fantasy", "Africa", "Pulp"],
+      "averageRating": 3.9,
+      "ratingsCount": 49243
+    },
+    "3917009": {
+      "title": "দেনা-পাওনা",
+      "author": "Sarat Chandra Chattopadhyay",
+      "pages": 144,
+      "published": 1923,
+      "language": "Bengali",
+      "genres": ["Fiction", "Classics", "Novels", "Romance", "Romantic", "Indian Literature"],
+      "averageRating": 4.09,
+      "ratingsCount": 944
+    },
+    "4785898": {
+      "title": "একটুখানি বিজ্ঞান",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 176,
+      "published": 2007,
+      "language": "Bengali",
+      "genres": ["Science", "Nonfiction", "Physics", "Mathematics", "Popular Science"],
+      "averageRating": 4.23,
+      "ratingsCount": 589
+    },
+    "4786005": {
+      "title": "পিশাচিনী",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 120,
+      "published": 1992,
+      "language": "Bengali",
+      "genres": ["Horror", "Fiction", "Short Stories", "Paranormal", "Childrens", "Supernatural"],
+      "averageRating": 3.74,
+      "ratingsCount": 981
+    },
+    "8546987": {
+      "title": "ইকারাস",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 142,
+      "published": 2009,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Fantasy", "Adventure"],
+      "averageRating": 3.68,
+      "ratingsCount": 1587
+    },
+    "8547548": {
+      "title": "অবনীল",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 96,
+      "published": 2004,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Childrens", "Young Adult", "Romance"],
+      "averageRating": 3.87,
+      "ratingsCount": 1582
+    },
+    "15720202": {
+      "title": "মনোজদের অদ্ভুত বাড়ি",
+      "author": "Shirshendu Mukhopadhyay",
+      "pages": 158,
+      "published": 1978,
+      "language": "Bengali",
+      "genres": ["Fiction", "Humor", "Fantasy", "Comedy", "Childrens", "Young Adult"],
+      "averageRating": 4.28,
+      "ratingsCount": 2004
+    },
+    "4785929": {
+      "title": "থিওরি অফ রিলেটিভিটি",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 93,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Science", "Nonfiction", "Physics", "Popular Science"],
+      "averageRating": 4.02,
+      "ratingsCount": 459
+    },
+    "8998388": {
+      "title": "একাত্তরের দিনগুলি",
+      "author": "Jahanara Imam",
+      "pages": 270,
+      "published": 1986,
+      "language": "Bengali",
+      "genres": ["History", "Nonfiction", "Bangladesh", "Biography", "Memoir", "War"],
+      "averageRating": 4.58,
+      "ratingsCount": 3043
+    },
+    "15805898": {
+      "title": "মেকু কাহিনী",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 104,
+      "published": 2006,
+      "language": "Bengali",
+      "genres": ["Fiction", "Humor", "Childrens", "Adventure", "Young Adult", "Juvenile"],
+      "averageRating": 3.91,
+      "ratingsCount": 1803
+    },
+    "15844413": {
+      "title": "নিতু আর তার বন্ধুরা",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 112,
+      "published": 1999,
+      "language": "Bengali",
+      "genres": ["Adventure", "Fiction", "Young Adult", "Childrens", "Novels", "Humor"],
+      "averageRating": 3.93,
+      "ratingsCount": 1579
+    },
+    "17371074": {
+      "title": "টাইট্রন একটি গ্রহের নাম",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 92,
+      "published": 1988,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Thriller", "Young Adult"],
+      "averageRating": 3.87,
+      "ratingsCount": 1544
+    },
+    "17570550": {
+      "title": "ব্ল্যাকহোলের বাচ্চা",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 124,
+      "published": 2013,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Young Adult", "Childrens", "Humor"],
+      "averageRating": 3.58,
+      "ratingsCount": 1125
+    },
+    "17607764": {
+      "title": "বনলতা সেন",
+      "author": "Jibanananda Das",
+      "pages": 40,
+      "published": 1976,
+      "language": "Bengali",
+      "genres": ["Poetry", "Classics"],
+      "averageRating": 4.52,
+      "ratingsCount": 997
+    },
+    "17664889": {
+      "title": "নাট বল্টু",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 112,
+      "published": 2008,
+      "language": "Bengali",
+      "genres": ["Fiction", "Adventure", "Science Fiction", "Childrens", "Comedy", "Young Adult"],
+      "averageRating": 3.85,
+      "ratingsCount": 1521
+    },
+    "17668082": {
+      "title": "ধূসর পাণ্ডুলিপি",
+      "author": "Jibanananda Das",
+      "pages": 101,
+      "published": 1936,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 4.53,
+      "ratingsCount": 332
+    },
+    "35910817": {
+      "title": "কপোট্রনিক সুখ দুঃখ",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 86,
+      "published": 1976,
+      "language": "",
+      "genres": ["Science Fiction", "Fiction", "Short Stories", "Young Adult"],
+      "averageRating": 4.07,
+      "ratingsCount": 1629
+    },
+    "18757203": {
+      "title": "ক্রোমিয়াম অরণ্য",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 80,
+      "published": 1995,
+      "language": "",
+      "genres": ["Science Fiction", "Fiction", "Adventure"],
+      "averageRating": 3.76,
+      "ratingsCount": 937
+    },
+    "17828618": {
+      "title": "বেলা অবেলা কালবেলা",
+      "author": "Jibanananda Das",
+      "pages": null,
+      "published": null,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 4.41,
+      "ratingsCount": 118
+    },
+    "17788977": {
+      "title": "নিঃসঙ্গ গ্রহচারী",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 80,
+      "published": 1994,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Adventure", "Romance", "Young Adult", "Childrens"],
+      "averageRating": 3.79,
+      "ratingsCount": 1145
+    },
+    "12733425": {
+      "title": "কাকাবাবু সমগ্র ১",
+      "author": "Sunil Gangopadhyay",
+      "pages": 525,
+      "published": 1993,
+      "language": "Bengali",
+      "genres": ["Adventure", "Detective", "Mystery", "Thriller", "Fiction", "Young Adult"],
+      "averageRating": 4.28,
+      "ratingsCount": 2286
+    },
+    "16276222": {
+      "title": "কালো যাদুকর",
+      "author": "Humayun Ahmed",
+      "pages": 95,
+      "published": 1998,
+      "language": "Bengali",
+      "genres": ["Fiction", "Horror", "Audiobook", "Novels", "Mystery", "Fantasy"],
+      "averageRating": 3.74,
+      "ratingsCount": 1190
+    },
+    "10412865": {
+      "title": "লা নুই বেঙ্গলী",
+      "author": "Mircea Eliade",
+      "pages": 188,
+      "published": 1933,
+      "language": "Bengali",
+      "genres": ["Classics", "Romanian Literature", "Fiction", "Romance", "School", "Romania"],
+      "averageRating": 3.75,
+      "ratingsCount": 26484
+    },
+    "9520914": {
+      "title": "ন হন্যতে",
+      "author": "Maitreyi Devi",
+      "pages": 189,
+      "published": 1974,
+      "language": "Bengali",
+      "genres": ["Romance", "Fiction", "Classics", "India", "Indian Literature", "Romantic"],
+      "averageRating": 3.98,
+      "ratingsCount": 3706
+    },
+    "108449": {
+      "title": "The 100: A Ranking of the Most Influential Persons in History",
+      "author": "Michael H. Hart",
+      "pages": 556,
+      "published": 1978,
+      "language": "English",
+      "genres": ["History", "Nonfiction", "Biography", "Religion", "Reference", "World History"],
+      "averageRating": 3.99,
+      "ratingsCount": 6865
+    },
+    "22827151": {
+      "title": "গ্রিস ও ট্রয়ের উপাখ্যান",
+      "author": "Abdar Rashid",
+      "pages": 115,
+      "published": 1978,
+      "language": "Bengali",
+      "genres": ["Mythology"],
+      "averageRating": 4.21,
+      "ratingsCount": 107
+    },
+    "11590099": {
+      "title": "টেনিদা সমগ্র",
+      "author": "Narayan Gangopadhyay",
+      "pages": 480,
+      "published": 1996,
+      "language": "Bengali",
+      "genres": ["Comedy", "Humor", "Fiction", "Classics", "Adventure", "Childrens"],
+      "averageRating": 4.55,
+      "ratingsCount": 3130
+    },
+    "14853449": {
+      "title": "বিজ্ঞানী সফদর আলীর মহা মহা আবিষ্কার",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 112,
+      "published": 1992,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Humor", "Comedy", "Young Adult", "Short Stories"],
+      "averageRating": 4.27,
+      "ratingsCount": 2401
+    },
+    "9236230": {
+      "title": "সায়রা সায়েন্টিস্ট",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 128,
+      "published": 2003,
+      "language": "Bengali",
+      "genres": ["Science Fiction", "Fiction", "Comedy", "Humor", "Childrens", "Young Adult"],
+      "averageRating": 3.74,
+      "ratingsCount": 1236
+    },
+    "15832953": {
+      "title": "মজার ভূত",
+      "author": "Humayun Ahmed",
+      "pages": 64,
+      "published": 1994,
+      "language": "Bengali",
+      "genres": ["Short Stories", "Childrens", "Horror", "Fiction"],
+      "averageRating": 3.69,
+      "ratingsCount": 381
+    },
+    "46787": {
+      "title": "Uncle Tom’s Cabin",
+      "author": "Harriet Beecher Stowe",
+      "pages": 438,
+      "published": 1852,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Historical Fiction", "Literature", "Historical", "Novels"],
+      "averageRating": 3.92,
+      "ratingsCount": 249020
+    },
+    "63833838": {
+      "title": "ন হন্যতে : লা নুই বেঙ্গলী",
+      "author": "Maitreyi Devi",
+      "pages": 367,
+      "published": 2022,
+      "language": "Bengali",
+      "genres": ["Autobiography", "Collections"],
+      "averageRating": 3.93,
+      "ratingsCount": 128
+    },
+    "18177720": {
+      "title": "সাতটি তারার তিমির",
+      "author": "Jibanananda Das",
+      "pages": 63,
+      "published": 1948,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 4.39,
+      "ratingsCount": 168
+    },
+    "12359912": {
+      "title": "ময়ূরাক্ষী",
+      "author": "Humayun Ahmed",
+      "pages": 70,
+      "published": 1990,
+      "language": "Bengali",
+      "genres": ["Fiction", "Novels", "Drama", "Humor", "Contemporary", "Comedy"],
+      "averageRating": 4.03,
+      "ratingsCount": 5815
+    },
+    "17668098": {
+      "title": "ঝরা পালক",
+      "author": "Jibanananda Das",
+      "pages": 46,
+      "published": 1927,
+      "language": "Bengali",
+      "genres": ["Poetry"],
+      "averageRating": 4.16,
+      "ratingsCount": 191
+    },
+    "10787311": {
+      "title": "জীবনানন্দ দাশের শ্রেষ্ঠ কবিতা",
+      "author": "Jibanananda Das",
+      "pages": 176,
+      "published": 1954,
+      "language": "Bengali",
+      "genres": ["Poetry", "Ebooks", "Literature"],
+      "averageRating": 4.46,
+      "ratingsCount": 795
+    },
+    "6422836": {
+      "title": "দেশে বিদেশে",
+      "author": "Syed Mujtaba Ali",
+      "pages": 208,
+      "published": 1948,
+      "language": "Bengali",
+      "genres": ["Travel", "Nonfiction", "History", "Travelogue", "Humor", "Biography"],
+      "averageRating": 4.56,
+      "ratingsCount": 2473
+    },
+    "9255439": {
+      "title": "দীপু নাম্বার টু",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 87,
+      "published": 1984,
+      "language": "Bengali",
+      "genres": ["Fiction", "Adventure", "Young Adult", "Novels", "Drama", "Childrens"],
+      "averageRating": 4.4,
+      "ratingsCount": 4801
+    },
+    "12317501": {
+      "title": "শুকনো ফুল রঙিন ফুল",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 240,
+      "published": 2011,
+      "language": "Bengali",
+      "genres": ["Childrens", "Drama", "Fiction"],
+      "averageRating": 3.47,
+      "ratingsCount": 358
+    },
+    "13422478": {
+      "title": "কাবুলিওয়ালা",
+      "author": "Rabindranath Tagore",
+      "pages": null,
+      "published": 1892,
+      "language": "Bengali",
+      "genres": ["Short Stories", "Classics", "Fiction", "India", "Indian Literature", "Drama"],
+      "averageRating": 4.34,
+      "ratingsCount": 4022
+    },
+    "18926871": {
+      "title": "রক্তাক্ত প্রান্তর",
+      "author": "Munier Choudhury",
+      "pages": 116,
+      "published": 1962,
+      "language": "Bengali",
+      "genres": ["Drama", "Historical Fiction", "Fiction", "Plays", "War", "Classics"],
+      "averageRating": 4.1,
+      "ratingsCount": 1100
+    },
+    "17564819": {
+      "title": "কবর",
+      "author": "Munier Choudhury",
+      "pages": 64,
+      "published": 1966,
+      "language": "Bengali",
+      "genres": ["Drama", "Classics", "Plays", "Historical Fiction", "Fiction", "Historical"],
+      "averageRating": 4.28,
+      "ratingsCount": 1819
+    },
+    "14876049": {
+      "title": "দুষ্টু ছেলের দল",
+      "author": "Muhammed Zafar Iqbal",
+      "pages": 120,
+      "published": 1986,
+      "language": "Bengali",
+      "genres": ["Adventure", "Fiction", "Young Adult", "Novels", "Childrens", "Juvenile"],
+      "averageRating": 4.14,
+      "ratingsCount": 1830
+    },
+    "43035": {
+      "title": "White Fang",
+      "author": "Jack London",
+      "pages": 252,
+      "published": 1906,
+      "language": "English",
+      "genres": ["Classics", "Fiction", "Adventure", "Animals", "Young Adult", "Historical Fiction"],
+      "averageRating": 4.04,
+      "ratingsCount": 214146
+    }
+  }
+}

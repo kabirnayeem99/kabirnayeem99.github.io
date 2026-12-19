@@ -5,7 +5,7 @@ const ASIDE = /\s*[([][^()[\]]*[)\]]/g;
 
 export const displayTitle = (title: string): string => {
   let short = title;
-  for (let previous = ""; previous !== short; ) {
+  for (let previous = ""; previous !== short;) {
     previous = short;
     short = short.replace(ASIDE, "");
   }

@@ -160,3 +160,45 @@ export function outlineLength(d: string): number {
   }
   return Math.ceil(total);
 }
+
+/** The corners of one outline (an M … z run of atlas-land.ts), in absolute map units. */
+function corners(d: string): [number, number][] {
+  const tokens = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g) ?? [];
+  const out: [number, number][] = [];
+  let [x, y] = [0, 0];
+  for (let i = 0; i + 1 < tokens.length; i += 2) {
+    const a = Number(tokens[i]);
+    const b = Number(tokens[i + 1]);
+    // the first pair is where the pen goes down (M); the rest are steps from there (l)
+    [x, y] = i === 0 ? [a, b] : [x + a, y + b];
+    out.push([x, y]);
+  }
+  return out;
+}
+
+function inside([px, py]: readonly [number, number], polygon: readonly [number, number][]): boolean {
+  let hit = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i] ?? [0, 0];
+    const [xj, yj] = polygon[j] ?? [0, 0];
+    if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
+/**
+ * Only the country washes a book is set in: of an atlas-land.ts wash (one M … z outline per
+ * country piece), the outlines holding one of the points, or passing within `near` map units
+ * of it (a coastal town can sit just off a coarse coastline).
+ */
+export function washesAt(d: string, points: readonly (readonly [number, number])[], near = 4): string {
+  return d
+    .split(/(?=M)/)
+    .filter((outline) => {
+      const polygon = corners(outline);
+      return points.some(
+        (point) => inside(point, polygon) || polygon.some(([x, y]) => Math.hypot(x - point[0], y - point[1]) <= near),
+      );
+    })
+    .join("");
+}

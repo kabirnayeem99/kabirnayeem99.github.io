@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { metaYear, newestFirst, projectRoute, ROUTE_LINE_WIDTH, routeLine, routePlate } from "../../src/lib/project-order.ts";
+import {
+  metaYear,
+  newestFirst,
+  projectRoute,
+  ROUTE_LINE_WIDTH,
+  routeLine,
+  routePlate,
+} from "../../src/lib/project-order.ts";
 
 test("metaYear takes the latest year named", () => {
   assert.equal(metaYear("2024 - Kotlin"), 2024);
@@ -23,14 +30,26 @@ test("metaYear gives 0 without a year, and ignores other numbers", () => {
 
 test("newestFirst sorts by year, keeps written order for ties, and puts undated last", () => {
   const cards = [{ id: "u" }, { id: "a", meta: "2021" }, { id: "b", meta: "2026" }, { id: "c", meta: "২০২১" }];
-  assert.deepEqual(newestFirst(cards).map((card) => card.id), ["b", "a", "c", "u"]);
-  assert.deepEqual(cards.map((card) => card.id), ["u", "a", "b", "c"]);
+  assert.deepEqual(
+    newestFirst(cards).map((card) => card.id),
+    ["b", "a", "c", "u"],
+  );
+  assert.deepEqual(
+    cards.map((card) => card.id),
+    ["u", "a", "b", "c"],
+  );
   assert.deepEqual(newestFirst([]), []);
 });
 
 test("projectRoute runs oldest year first and splits each group by year", () => {
   const groups = [
-    { title: "apps", items: [{ id: "a", meta: "2026" }, { id: "b", meta: "2021" }] },
+    {
+      title: "apps",
+      items: [
+        { id: "a", meta: "2026" },
+        { id: "b", meta: "2021" },
+      ],
+    },
     { title: "sites", items: [{ id: "c", meta: "২০২৬" }] },
   ];
   const route = projectRoute(groups);
@@ -38,7 +57,13 @@ test("projectRoute runs oldest year first and splits each group by year", () => 
     route.map((stop) => [stop.year, stop.shelves.map((shelf) => [shelf.title, shelf.items.map((item) => item.id)])]),
     [
       [2021, [["apps", ["b"]]]],
-      [2026, [["apps", ["a"]], ["sites", ["c"]]]],
+      [
+        2026,
+        [
+          ["apps", ["a"]],
+          ["sites", ["c"]],
+        ],
+      ],
     ],
   );
   assert.deepEqual(projectRoute([]), []);
@@ -60,7 +85,11 @@ test("routePlate leads with the first project's wide shot and keeps the rest as 
   const wide = { id: "wide", width: 960, height: 600 };
   const place = { id: "place", width: 900, height: 600, place: true };
   const later = { id: "later", width: 960, height: 492 };
-  const plate = routePlate([{ title: "none" }, { title: "app", images: [place, phone, wide] }, { title: "next", images: [later] }]);
+  const plate = routePlate([
+    { title: "none" },
+    { title: "app", images: [place, phone, wide] },
+    { title: "next", images: [later] },
+  ]);
   assert.equal(plate?.hero.id, "wide");
   assert.equal(plate.heroOf.title, "app");
   assert.deepEqual(

@@ -1,8 +1,8 @@
 ---
 // A divider drawn by hand, like contour lines on a walking map: one firm uneven line, two
 // fainter ones that start and stop where they like, and sometimes a small whorl, as round a
-// hilltop. Every seed draws a different one, the same on every build. The strokes draw
-// themselves in when the divider scrolls into view (data-draw, reveal.ts).
+// hilltop. Every seed draws a different one, the same on every build. It settles in when
+// the divider scrolls into view (data-reveal, reveal.ts).
 import { handLine, handLoop, seeded, swirl, type Point } from "../../lib/hand-line";
 
 interface Props {
@@ -40,15 +40,15 @@ const hill =
 const whorl = hill.length === 0 ? { d: swirl(12, 12, 10, 2.2, seed + 3), end: random() < 0.6 } : undefined;
 ---
 
-<div class={`hand-rule ${className}`.trim()} aria-hidden="true" data-draw>
+<div class={`hand-rule ${className}`.trim()} aria-hidden="true" data-reveal>
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" focusable="false">
-    {lines.map((line, index) => <path d={line.d} stroke-opacity={line.opacity} style={`--draw-delay:${index * 180}ms`} />)}
-    {hill.map((d, index) => <path d={d} stroke-opacity={0.7 - index * 0.25} style={`--draw-delay:${700 + index * 250}ms;--draw-dur:1100ms`} />)}
+    {lines.map((line) => <path d={line.d} stroke-opacity={line.opacity} />)}
+    {hill.map((d, index) => <path d={d} stroke-opacity={0.7 - index * 0.25} />)}
   </svg>
   {
     whorl === undefined ? null : (
       <svg class:list={["hand-rule-whorl", { "hand-rule-whorl--end": whorl.end }]} viewBox="0 0 24 24" focusable="false">
-        <path d={whorl.d} style="--draw-delay:900ms;--draw-dur:1200ms" />
+        <path d={whorl.d} />
       </svg>
     )
   }

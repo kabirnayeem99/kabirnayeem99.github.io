@@ -5,9 +5,7 @@ export type SocialPlatform = "github" | "linkedin" | "medium" | "leetcode";
 export type SocialChipIconName = "email" | SocialPlatform;
 
 /** null: Simple Icons does not carry the brand, so the link shows its name only. */
-export const SOCIAL_CHIP_ICON_BY_NAME: Readonly<
-  Record<SocialChipIconName, IconName | null>
-> = {
+export const SOCIAL_CHIP_ICON_BY_NAME: Readonly<Record<SocialChipIconName, IconName | null>> = {
   email: "mail",
   github: "github",
   linkedin: null,

@@ -40,7 +40,10 @@ test("formatMarginDate keeps 1 January in full", () => {
 });
 
 test("clippingMast takes the meta line, else the host", () => {
-  assert.deepEqual(clippingMast("https://x.org", "Medium · career · tips"), { publication: "Medium", topic: "career · tips" });
+  assert.deepEqual(clippingMast("https://x.org", "Medium · career · tips"), {
+    publication: "Medium",
+    topic: "career · tips",
+  });
   assert.deepEqual(clippingMast("https://x.org", "Medium"), { publication: "Medium", topic: undefined });
   assert.deepEqual(clippingMast("https://me.medium.com/p", "  "), { publication: "Medium", topic: undefined });
   assert.deepEqual(clippingMast("https://www.example.org/p"), { publication: "example.org", topic: undefined });

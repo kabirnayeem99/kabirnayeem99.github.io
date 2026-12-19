@@ -11,51 +11,6 @@
         "site_title": "Reading"
       },
       "intro": [],
-      "now": {
-        "title": "On the desk",
-        "last_read_label": "Last finished",
-        "items": [
-          {
-            "title": "حجاز کی آندھی",
-            "subtitle": "Hijaz ki Aandhi",
-            "author": "Inayatullah",
-            "lang": "ur",
-            "note": "For Urdu practice.",
-            "image": {
-              "src": "assets/images/now/hijaz-ki-aandhi.webp",
-              "alt": "Cover of Hijaz ki Aandhi by Inayatullah",
-              "width": 400,
-              "height": 635
-            }
-          },
-          {
-            "title": "تہافت الملاحدہ",
-            "subtitle": "Tahafutul Malahida",
-            "author": "Dr. Mufti Yasir Nadim al-Wajidi",
-            "lang": "ur",
-            "note": "A reply to atheism, in Urdu.",
-            "image": {
-              "src": "assets/images/now/tahafutul-malahida.webp",
-              "alt": "Cover of Tahafutul Malahida by Dr. Mufti Yasir Nadim al-Wajidi",
-              "width": 400,
-              "height": 396
-            }
-          },
-          {
-            "title": "সন্দ্বীপিডিয়া",
-            "lang": "bn",
-            "note": "Reading it out loud, to practise speaking clearly.",
-            "subtitle": "Sandwipedia",
-            "author": "edited by Hasan Mohammad",
-            "image": {
-              "src": "assets/images/now/sandwipedia.webp",
-              "alt": "Cover of Sandwip Samagra Sandwipedia, compiled and edited by Hasan Mohammad",
-              "width": 300,
-              "height": 450
-            }
-          }
-        ]
-      },
       "languages": {
         "title": "Languages I read in",
         "items": [
@@ -93,12 +48,18 @@
       "reviews": {
         "label": "From my reviews",
         "items": [
-          { "quote": "Certainly a book to remember for lifetime.", "book": "166997-stoner.webp" },
+          {
+            "quote": "Certainly a book to remember for lifetime.",
+            "book": "166997-stoner.webp"
+          },
           {
             "quote": "Its defining identity is that it is a Sufi novel: its central narrative is tasawwuf and tazkiyah.",
             "book": "211108503-book.webp"
           },
-          { "quote": "One of the best coming of age novella I’ve read.", "book": "38926465-the-body.webp" },
+          {
+            "quote": "One of the best coming of age novella I’ve read.",
+            "book": "38926465-the-body.webp"
+          },
           {
             "quote": "Anyone who mistook it for a horror made a big mistake. An amazing coming of age story.",
             "book": "36911680-the-saturday-night-ghost-club.webp"
@@ -126,6 +87,38 @@
           "en": "English",
           "ur_ar": "Urdu & Arabic"
         }
+      },
+      "charts": {
+        "title": "The shelf in figures",
+        "pages_title": "Pages read each year",
+        "pages_longest": "longest book that year",
+        "lengths_title": "How long the books are",
+        "lengths_median": "Half are shorter than {count} pages",
+        "genres_title": "What I read",
+        "genres": {
+          "thrillers": "Thrillers & mystery",
+          "classics": "Classics",
+          "literary": "Literary fiction",
+          "horror": "Horror",
+          "history": "History",
+          "speculative": "Sci-fi & fantasy",
+          "humour": "Humour",
+          "ideas": "Philosophy & mind"
+        },
+        "genres_unit": "books",
+        "written_title": "When they were written",
+        "written_earlier": "Before 1900",
+        "ratings_title": "How other readers rated them",
+        "authors_title": "Authors I keep going back to",
+        "languages_title": "Read in",
+        "language_names": {
+          "Bengali": "Bangla",
+          "English": "English"
+        },
+        "language_other": "Others",
+        "pages_count": "{count} pages",
+        "source": "Page counts, genres and dates from Goodreads.",
+        "ratings_average": "average of all"
       },
       "footer_html": "&copy; <span id=\"year\">2025</span> Naimul Kabir. Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>."
     }

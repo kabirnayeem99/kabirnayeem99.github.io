@@ -43,6 +43,12 @@
        (lines drawing in, blocks settling: reveal.ts). Never a loop that pulls the eye while
        reading. One curve, close to the curve iOS uses for sheets. */
     --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    /* motion with physics (motion.css, drift.ts): a spring that overshoots and settles, a
+       bounce that lands twice, a slow ease in, a quick snap out */
+    --spring: linear(0, 0.18 6%, 0.56 14%, 0.96 24%, 1.1 31%, 1.08 38%, 1 47%, 0.98 56%, 1 70%, 1);
+    --bounce: linear(0, 0.3 12%, 1 32%, 0.86 42%, 1 54%, 0.96 62%, 1 72%, 1);
+    --ease-in: cubic-bezier(0.55, 0, 0.9, 0.4);
+    --fast-out: cubic-bezier(0.1, 0.9, 0.2, 1);
     --dur-fast: 150ms;
     --dur: 250ms;
 

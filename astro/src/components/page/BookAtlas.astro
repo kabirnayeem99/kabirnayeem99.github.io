@@ -4,7 +4,7 @@
 // and phones use; the map's links are a shortcut to it on wider screens).
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { BANGLADESH_WASH, BENGAL_LAND, COUNTRY_WASH, WORLD_LAND } from "../../lib/atlas-land";
-import { ATLAS_HEIGHT, ATLAS_INSET, ATLAS_WIDTH, buildAtlas, outlineLength, type ReadIn } from "../../lib/book-atlas";
+import { ATLAS_HEIGHT, ATLAS_INSET, ATLAS_WIDTH, buildAtlas, outlineLength, washesAt, type ReadIn } from "../../lib/book-atlas";
 import { displayTitle } from "../../lib/book-title";
 import type { Lang } from "../../lib/locale-config";
 import type { AtlasText } from "../../lib/reading-content";
@@ -20,6 +20,9 @@ const { lang, route, text } = Astro.props;
 const atlas = buildAtlas(goodreadsSnapshot.books, lang);
 // The coasts are drawn on as the map arrives, each with a dash as long as itself (reading.css).
 const coastLengths = `--world:${outlineLength(WORLD_LAND)};--bengal:${outlineLength(BENGAL_LAND)}`;
+// only the countries a book is set in get a wash; the rest stay bare paper
+const placePoints = atlas.places.map((place): [number, number] => [place.x, place.y]);
+const washes = COUNTRY_WASH.map((d) => washesAt(d, placePoints));
 const routes = atlas.places.flatMap((place) => (place.route === undefined ? [] : [{ ...place, route: place.route }]));
 
 const percent = (value: number, of: number): string => `${((value / of) * 100).toFixed(2)}%`;
@@ -50,7 +53,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
   {/* on a phone the sheet is wider than the screen and slides sideways, opening on Bengal */}
   <div class="atlas" dir="ltr" data-atlas-opens-at={opensAt}>
     <div class="atlas-sheet">
-    <svg class="atlas-map" viewBox={`0 0 ${ATLAS_WIDTH} ${ATLAS_HEIGHT}`} aria-hidden="true" focusable="false" data-draw style={coastLengths}>
+    <svg class="atlas-map" viewBox={`0 0 ${ATLAS_WIDTH} ${ATLAS_HEIGHT}`} aria-hidden="true" focusable="false" data-reveal style={coastLengths}>
       <defs>
         <pattern id="atlas-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
           <path d="M0 0v4" />
@@ -67,7 +70,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
       </defs>
       <use href="#atlas-world" class="atlas-coast" />
       <use href="#atlas-world" class="atlas-land" />
-      <g class="atlas-wash">{COUNTRY_WASH.map((d, index) => <path class={`atlas-wash-${index + 1}`} d={d} />)}</g>
+      <g class="atlas-wash">{washes.map((d, index) => (d === "" ? null : <path class={`atlas-wash-${index + 1}`} d={d} />))}</g>
       <use href="#atlas-world" class="atlas-outline" />
       <rect
         class="atlas-inset-sea"

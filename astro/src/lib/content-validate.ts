@@ -216,7 +216,8 @@ export function findContentIssues(root: string): readonly ContentIssue[] {
     }
     issues.push(...translationIssues(file, result.data));
     // Generated files hold third-party text, and a data refresh must not be able to fail this.
-    if (!file.endsWith("stats-snapshots.json") && !file.endsWith("goodreads-snapshot.json")) {
+    const generated = ["stats-snapshots.json", "goodreads-snapshot.json", "book-facts.json"];
+    if (!generated.some((name) => file.endsWith(name))) {
       issues.push(...referenceIssues(root, file, result.data, routes));
     }
   }

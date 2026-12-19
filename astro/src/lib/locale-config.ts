@@ -43,4 +43,3 @@ export const OG_LOCALE_BY_LANG: Readonly<Record<Lang, string>> = {
 export function isLang(value: string): value is Lang {
   return LANGS.some((lang) => lang === value);
 }
-

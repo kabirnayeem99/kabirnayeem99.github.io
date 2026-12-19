@@ -9,22 +9,13 @@ import {
   type MetaText,
   type SiteData,
 } from "./content-loader-shared";
+import type { z } from "astro/zod";
 import { readingPageSchema } from "./content-schema.ts";
 import type { Lang } from "./locale-config";
-import type { CardImage } from "./work-project-content";
 
 // The reading page is English-only for now: every locale falls back to the English copy
 // and one route (reading.html).
 const READING_ROUTE = "reading.html";
-
-interface ReadingNowItem {
-  readonly title: string;
-  readonly subtitle?: string;
-  readonly author?: string;
-  readonly lang?: string;
-  readonly note: string;
-  readonly image?: CardImage;
-}
 
 interface ReadingLanguage {
   readonly name: string;
@@ -68,6 +59,9 @@ export interface AtlasText {
   readonly key: { readonly title: string; readonly bn: string; readonly en: string; readonly urAr: string };
 }
 
+/** The chart text, as reading.json spells it. */
+export type ChartsText = z.output<typeof readingPageSchema>["locales"]["en"]["charts"];
+
 export interface ReadingPageContent {
   readonly lang: Lang;
   readonly site: SiteData & { readonly locale: LocaleInfo };
@@ -76,12 +70,12 @@ export interface ReadingPageContent {
   readonly meta: MetaText;
   readonly title: string;
   readonly intro: readonly string[];
-  readonly now: { readonly title: string; readonly lastReadLabel: string; readonly items: readonly ReadingNowItem[] };
   readonly languages: { readonly title: string; readonly intro?: string; readonly items: readonly ReadingLanguage[] };
   readonly notes: { readonly title: string; readonly items: readonly ReadingNote[] };
   readonly shelf: ShelfText;
   readonly reviews: { readonly label: string; readonly items: readonly ReadingReview[] };
   readonly atlas: AtlasText;
+  readonly charts: ChartsText;
   readonly footerHtml: string;
 }
 
@@ -93,7 +87,7 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
   const indexRoutes = asRecord(routes["index"], "root.routes.index");
 
   const locale = readSiteContentFile("pages/reading.json", readingPageSchema).locales.en;
-  const { meta, header, now, languages, notes, shelf, reviews, atlas } = locale;
+  const { meta, header, languages, notes, shelf, reviews, atlas } = locale;
 
   return {
     lang,
@@ -111,7 +105,6 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
     meta,
     title: header.site_title,
     intro: locale.intro,
-    now: { title: now.title, lastReadLabel: now.last_read_label, items: now.items },
     languages,
     notes,
     shelf: {
@@ -131,6 +124,7 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
       slideHint: atlas.slide_hint,
       key: { title: atlas.key.title, bn: atlas.key.bn, en: atlas.key.en, urAr: atlas.key.ur_ar },
     },
+    charts: locale.charts,
     footerHtml: locale.footer_html,
   };
 }

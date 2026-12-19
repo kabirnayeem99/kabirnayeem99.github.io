@@ -1,47 +1,4 @@
 @layer pages {
-  /* books on the desk: a row of covers all one height, level with each other, each with
-     its title and note under it; on a phone one book to a row, the cover beside the words */
-  .reading-desk {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 28px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .reading-desk-item {
-    display: grid;
-    gap: 14px;
-    align-content: start;
-  }
-
-  .reading-desk-cover img {
-    inline-size: auto;
-    block-size: 160px;
-  }
-
-  .reading-desk-item p {
-    margin-block: 0 8px;
-  }
-
-  .reading-desk-title {
-    margin: 0 0 2px;
-    font-size: 1.15rem;
-    font-weight: 500;
-  }
-
-  .reading-desk-meta {
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-
-  .reading-last {
-    margin-block-start: 28px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
   /* one column per language; two per row on a phone */
   .reading-langs {
     display: grid;
@@ -88,24 +45,9 @@
     font-size: 1.1rem;
   }
 
-  /* a ring left by a glass of tea, beside the heading */
-  .reading-now {
-    position: relative;
-  }
-
-  .reading-now::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -18px;
-    inset-inline-end: -34px;
-    inline-size: 104px;
-    block-size: 104px;
-    rotate: 24deg;
-    background: #a27c52;
-    opacity: 0.22;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='1.6' d='M32.9 13.8Q34.2 20.3 33.4 23.5Q32.6 26.7 30.2 29.3Q27.9 31.9 24.3 32.6Q20.7 33.3 16.9 33.3Q13.1 33.3 10.4 30.8Q7.6 28.3 6.2 25Q4.8 21.8 5.2 18.2Q5.6 14.7 8.1 12.1Q10.5 9.4 13.8 7.7Q17 5.9 20.8 6Q24.7 6 27.8 8.1Q30.8 10.2 32.9 13.2Q34.9 16.2 34.7 19.7L34.5 23.2'/%3E%3Cpath stroke-width='.6' d='M24 31.4Q17.3 32.6 14.3 31.1Q11.2 29.6 9.3 26.8Q7.4 24.1 7.5 20.8Q7.6 17.6 8.7 14.5Q9.8 11.4 12.9 10Q16 8.6 19.3 8.1Q22.6 7.6 25.7 9Q28.7 10.4 30.6 13.2Q32.4 15.9 32.4 19.1Q32.5 22.4 31.4 25.5Q30.2 28.6 27.2 30.1Q24.1 31.6 20.8 32.1Q17.5 32.6 14.4 31.1L11.4 29.6'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    pointer-events: none;
+  .reading-note-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 
   /* a line from a review, set large between the parts; review-line picks one per visit. A
@@ -125,7 +67,6 @@
     stroke-width: 1.4px;
     stroke-linecap: round;
     stroke-opacity: 0.7;
-    --draw-dur: 900ms;
     --draw-delay: 300ms;
   }
 
@@ -189,8 +130,6 @@
   }
 
   .atlas-map {
-    --draw-dur: 2600ms;
-
     display: block;
     inline-size: 100%;
     block-size: auto;
@@ -316,7 +255,6 @@
     stroke-width: 8px;
     stroke-linecap: round;
     stroke-linejoin: round;
-    --draw-dur: 1800ms;
     --draw-delay: 1500ms;
   }
 
@@ -584,26 +522,12 @@
   }
 
   @media (max-width: 1100px) {
-    .reading-now::before,
     .reading-reviews::after {
       display: none;
     }
   }
 
   @media (max-width: 760px) {
-    .reading-desk {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .reading-desk-item {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .reading-desk-cover img {
-      block-size: 120px;
-    }
-
     /* phones: the map at a size the stamps can be told apart, sliding sideways */
     .atlas {
       overflow-x: auto;
@@ -631,57 +555,19 @@
   initial-value: 0deg;
 }
 
-/* the atlas arriving (reveal.ts draws the strokes): coasts and frames are drawn, the country
-   washes soak in, the journeys are traced, then the rings are set down one by one */
+/* the atlas arriving (reveal.ts): the map settles in, the country washes soak in quickly,
+   then the rings drop onto it one by one with a small bounce */
 @layer utilities {
   @media (prefers-reduced-motion: no-preference) {
-    /* coasts: the shapes are reused (<use>), so the dash is set where they are used */
-    .motion .atlas-map use:is(.atlas-coast, .atlas-land, .atlas-outline) {
-      stroke-dasharray: var(--world) var(--world);
-    }
-
-    .motion .atlas-map [clip-path] {
-      --world: var(--bengal);
-    }
-
-    .motion .atlas-map:not(.is-waiting) use:is(.atlas-coast, .atlas-land, .atlas-outline) {
-      transition: stroke-dashoffset var(--draw-dur) cubic-bezier(0.5, 0, 0.2, 1);
-    }
-
-    .motion .atlas-map.is-waiting use:is(.atlas-coast, .atlas-land, .atlas-outline) {
-      stroke-dashoffset: var(--world);
-    }
-
-    /* the sea's hatching is a pattern, not a stroke to draw */
-    .motion .atlas-map[data-draw] pattern path {
-      stroke-dasharray: none;
-      transition: none;
-    }
-
-    /* the journeys keep their own dashes, standing still; their mask does the drawing */
-    .motion .atlas-map[data-draw] .atlas-route.atlas-route {
-      stroke-dasharray: none;
-      stroke-dashoffset: 0;
-      transition: none;
-    }
-
-    .motion .atlas-map[data-draw] .atlas-route.atlas-line--en {
-      stroke-dasharray: 6 4;
-    }
-
-    .motion .atlas-map[data-draw] .atlas-route.atlas-line--ur-ar {
-      stroke-dasharray: 0.1 4;
-    }
-
     .motion .atlas-map:not(.is-waiting) :is(.atlas-wash, .atlas-wash-home) {
-      transition: opacity 1400ms ease 800ms;
+      transition: opacity 500ms var(--fast-out) 150ms;
     }
 
     .motion .atlas-map:not(.is-waiting) :is(.atlas-stop, .atlas-home) {
       transition:
-        opacity 600ms var(--ease),
-        scale 600ms var(--ease);
-      transition-delay: calc(1600ms + var(--i, 0) * 60ms);
+        opacity 300ms var(--fast-out),
+        scale 650ms var(--bounce);
+      transition-delay: calc(250ms + var(--i, 0) * 35ms);
     }
 
     .motion .atlas-map.is-waiting :is(.atlas-wash, .atlas-wash-home, .atlas-stop, .atlas-home) {

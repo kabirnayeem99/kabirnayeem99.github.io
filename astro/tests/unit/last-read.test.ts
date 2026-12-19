@@ -75,10 +75,19 @@ test("showLastFinished updates every mention, and ignores a blank link or title"
 
   showLastFinished("", "New");
   showLastFinished("new", "  ");
-  assert.deepEqual(links.map((link) => link.textContent), ["Old", "Old"]);
+  assert.deepEqual(
+    links.map((link) => link.textContent),
+    ["Old", "Old"],
+  );
 
   showLastFinished("new", "New (Saga, #3)");
-  assert.deepEqual(links.map((link) => [link.href, link.textContent]), [["new", "New"], ["new", "New"]]);
+  assert.deepEqual(
+    links.map((link) => [link.href, link.textContent]),
+    [
+      ["new", "New"],
+      ["new", "New"],
+    ],
+  );
 });
 
 const shelf = (id: string, dateRead: string | null = null) => ({ imageFileName: id, dateRead });

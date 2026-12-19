@@ -1,4 +1,4 @@
-/* HandRule.astro: a divider drawn by hand, its strokes drawing in (data-draw in motion.css).
+/* HandRule.astro: a divider drawn by hand, settling in as it scrolls into view (data-reveal in motion.css).
    Used by the work and blog pages, so it rides in their bundles, not in the core. */
 
 @layer components {

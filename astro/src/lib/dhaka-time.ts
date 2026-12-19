@@ -116,8 +116,7 @@ export function formatBuildTimestamp(date: Date, lang: Lang, buildTimestampText:
   const period = hour24 < NOON ? "morning" : hour24 < EVENING_STARTS ? "afternoon" : "evening";
   const dayPeriod = buildTimestampText.dayPeriod[period];
   // Urdu has no short AM/PM marker apart from these words, so it shows the word once.
-  const marker =
-    lang === "ur" ? "" : ` ${hour24 < NOON ? (lang === "ar" ? "ص" : "AM") : lang === "ar" ? "م" : "PM"}`;
+  const marker = lang === "ur" ? "" : ` ${hour24 < NOON ? (lang === "ar" ? "ص" : "AM") : lang === "ar" ? "م" : "PM"}`;
 
   return `${buildTimestampText.prefix} ${day} ${month} ${year} ${hour}:${minute}:${second}${marker} (${dayPeriod})`;
 }

@@ -1,9 +1,4 @@
-type AgentDiscoveryRelation =
-  | "api-catalog"
-  | "service-desc"
-  | "service-doc"
-  | "describedby"
-  | "alternate";
+type AgentDiscoveryRelation = "api-catalog" | "service-desc" | "service-doc" | "describedby" | "alternate";
 
 export interface AgentDiscoveryLink {
   readonly rel: AgentDiscoveryRelation;
@@ -73,9 +68,6 @@ function stripTrailingSlash(input: string): string {
   return input.endsWith("/") ? input.slice(0, -1) : input;
 }
 
-export function toAbsoluteDiscoveryHref(
-  baseUrl: string,
-  href: `/${string}`,
-): string {
+export function toAbsoluteDiscoveryHref(baseUrl: string, href: `/${string}`): string {
   return `${stripTrailingSlash(baseUrl)}${href}`;
 }

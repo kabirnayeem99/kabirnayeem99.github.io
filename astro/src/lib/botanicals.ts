@@ -19,9 +19,9 @@ function cosmosPetals(): string {
 function buildSprite(): string {
   const flower =
     cosmosPetals() +
-      `<circle r="10" fill="var(--p-ochre)" opacity=".95"/>` +
-      `<circle r="10" fill="none" stroke="var(--p-umber)" stroke-width="1.2" opacity=".6"/>` +
-      `<g fill="var(--p-umber)" opacity=".7"><circle cx="-3" cy="-2" r="1.2"/><circle cx="3" cy="1" r="1.1"/><circle cx="0" cy="4" r="1"/><circle cx="-4" cy="3" r="1"/><circle cx="4" cy="-4" r="1"/></g>`;
+    `<circle r="10" fill="var(--p-ochre)" opacity=".95"/>` +
+    `<circle r="10" fill="none" stroke="var(--p-umber)" stroke-width="1.2" opacity=".6"/>` +
+    `<g fill="var(--p-umber)" opacity=".7"><circle cx="-3" cy="-2" r="1.2"/><circle cx="3" cy="1" r="1.1"/><circle cx="0" cy="4" r="1"/><circle cx="-4" cy="3" r="1"/><circle cx="4" cy="-4" r="1"/></g>`;
 
   // Watercolour: wobbly edges plus pigment granulation.
   const filter =

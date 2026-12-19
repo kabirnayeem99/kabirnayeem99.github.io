@@ -83,10 +83,6 @@
       animation: sea-drift 1.6s var(--ease) backwards;
     }
 
-    .sea-route mask path {
-      animation: route-walk 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.3s backwards;
-    }
-
     .not-found-needle {
       animation: needle-settle 1.4s var(--ease) 0.2s backwards;
     }
@@ -95,12 +91,6 @@
   @keyframes sea-drift {
     from {
       translate: 26px -12px;
-    }
-  }
-
-  @keyframes route-walk {
-    from {
-      stroke-dashoffset: 1;
     }
   }
 

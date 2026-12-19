@@ -92,27 +92,13 @@
     }
   }
 
-  :is(
-    .action-chip,
-    .shelf-more-card,
-    .theme-toggle,
-    .page-nav a,
-    .article-item > a,
-    .gr_grid_book_container > a
-  ) {
+  :is(.action-chip, .shelf-more-card, .theme-toggle, .page-nav a, .article-item > a, .gr_grid_book_container > a) {
     transition-property: color, background-color, border-color, opacity, scale;
     transition-duration: var(--dur-fast), var(--dur-fast), var(--dur-fast), var(--dur-fast), var(--dur);
     transition-timing-function: ease, ease, ease, ease, var(--ease);
   }
 
-  :is(
-    .action-chip,
-    .shelf-more-card,
-    .back-to-top,
-    .theme-toggle,
-    .page-nav a,
-    .gr_grid_book_container > a
-  ):active {
+  :is(.action-chip, .shelf-more-card, .back-to-top, .theme-toggle, .page-nav a, .gr_grid_book_container > a):active {
     scale: 0.97;
     transition-duration: 80ms;
   }
@@ -136,25 +122,30 @@
        never leave a thing showing that should wait */
     .motion [data-reveal]:not(.is-waiting) {
       transition:
-        opacity 700ms var(--ease),
-        translate 700ms var(--ease);
+        opacity 380ms var(--fast-out),
+        translate 620ms var(--spring),
+        scale 620ms var(--spring);
     }
 
     .motion [data-reveal].is-waiting {
       opacity: 0;
-      translate: 0 16px;
+      translate: 0 22px;
+      scale: 0.985;
     }
+  }
+}
 
-    .motion [data-draw] :is(path, line, polyline, circle, ellipse, rect) {
-      stroke-dasharray: var(--len, 0) var(--len, 0);
-    }
+/* arrivals on their own (no scrolling needed): pops in on a spring, or lands with a bounce */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
 
-    .motion [data-draw]:not(.is-waiting) :is(path, line, polyline, circle, ellipse, rect) {
-      transition: stroke-dashoffset var(--draw-dur, 1600ms) cubic-bezier(0.5, 0, 0.2, 1) var(--draw-delay, 0ms);
-    }
-
-    .motion [data-draw].is-waiting :is(path, line, polyline, circle, ellipse, rect) {
-      stroke-dashoffset: var(--len, 0);
-    }
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
   }
 }

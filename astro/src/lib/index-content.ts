@@ -150,7 +150,8 @@ function readNowItems(source: Record<string, unknown>, path: string): readonly N
   return value.map((raw, index) => {
     const itemPath = `${path}.items[${index}]`;
     const item = asRecord(raw, itemPath);
-    const image = item["image"] === undefined ? undefined : readIndexImages({ image: [item["image"]] }, "image", itemPath)[0];
+    const image =
+      item["image"] === undefined ? undefined : readIndexImages({ image: [item["image"]] }, "image", itemPath)[0];
     return {
       label: readString(item, "label", itemPath),
       html: withLastFinished(readString(item, "html", itemPath)),
@@ -378,16 +379,10 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
 
   const statsPageRaw = asRecord(pagesRaw["stats"], "root.pages.stats");
   const statsLocalesRaw = asRecord(statsPageRaw["locales"], "root.pages.stats.locales");
-  const statsLocale = asRecord(
-    statsLocalesRaw[lang] ?? statsLocalesRaw["en"],
-    `root.pages.stats.locales.${lang}`,
-  );
+  const statsLocale = asRecord(statsLocalesRaw[lang] ?? statsLocalesRaw["en"], `root.pages.stats.locales.${lang}`);
   const statsSections = asRecord(statsLocale["sections"], `root.pages.stats.locales.${lang}.sections`);
   const statsWakaTime = asRecord(statsSections["wakatime"], `root.pages.stats.locales.${lang}.sections.wakatime`);
-  const statsGoodreads = asRecord(
-    statsSections["goodreads"],
-    `root.pages.stats.locales.${lang}.sections.goodreads`,
-  );
+  const statsGoodreads = asRecord(statsSections["goodreads"], `root.pages.stats.locales.${lang}.sections.goodreads`);
 
   const navigation = readPageIdArray(navigationRaw, lang, "root.navigation");
 
@@ -461,52 +456,20 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
         title:
           readOptionalString(statsWakaTime, "index_title", `root.pages.stats.locales.${lang}.sections.wakatime`) ??
           readString(statsWakaTime, "title", `root.pages.stats.locales.${lang}.sections.wakatime`),
-        statusText: readString(
-          statsWakaTime,
-          "status_text",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
-        languagesUrl: readString(
-          statsWakaTime,
-          "languages_url",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
-        summaryUrl: readString(
-          statsWakaTime,
-          "summary_url",
-          `root.pages.stats.locales.${lang}.sections.wakatime`,
-        ),
+        statusText: readString(statsWakaTime, "status_text", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        languagesUrl: readString(statsWakaTime, "languages_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        summaryUrl: readString(statsWakaTime, "summary_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
         ariaLabel: readString(statsWakaTime, "aria_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
       },
       goodreads: {
         // The home shelf shows hand-picked favourites, not the full read list, so it
         // can carry its own heading; otherwise it shares the stats page's.
         title:
-          readOptionalString(
-            statsGoodreads,
-            "index_title",
-            `root.pages.stats.locales.${lang}.sections.goodreads`,
-          ) ??
-          readString(
-            statsGoodreads,
-            "title",
-            `root.pages.stats.locales.${lang}.sections.goodreads`,
-          ),
-        statusText: readString(
-          statsGoodreads,
-          "status_text",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
-        widgetId: readString(
-          statsGoodreads,
-          "widget_id",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
-        scriptSrc: readString(
-          statsGoodreads,
-          "script_src",
-          `root.pages.stats.locales.${lang}.sections.goodreads`,
-        ),
+          readOptionalString(statsGoodreads, "index_title", `root.pages.stats.locales.${lang}.sections.goodreads`) ??
+          readString(statsGoodreads, "title", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        statusText: readString(statsGoodreads, "status_text", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        widgetId: readString(statsGoodreads, "widget_id", `root.pages.stats.locales.${lang}.sections.goodreads`),
+        scriptSrc: readString(statsGoodreads, "script_src", `root.pages.stats.locales.${lang}.sections.goodreads`),
       },
     },
     route: routes.index[lang],

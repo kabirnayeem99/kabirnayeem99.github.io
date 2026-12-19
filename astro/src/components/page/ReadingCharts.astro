@@ -1,0 +1,602 @@
+---
+// The shelf in figures: six charts of every book read, drawn at build time from the Goodreads
+// snapshot (when each was read) and book-facts.json (pages, genres, year written, author,
+// language, average rating). No script: hovering or focusing a mark opens its slip and fans
+// out its best-known covers (reading-charts.css).
+import bookFacts from "../../data/book-facts.json";
+import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
+import { bookFactsSchema } from "../../lib/content-schema.ts";
+import { displayTitle } from "../../lib/book-title";
+import { handLine, handLoop, seeded } from "../../lib/hand-line";
+import {
+  eraBands,
+  ratingBands,
+  type Band,
+  languageTally,
+  lengthBins,
+  longestBooks,
+  median,
+  niceCeiling,
+  pagesByYear,
+  genreShelves,
+  topAuthors,
+  type ReadBook,
+} from "../../lib/reading-charts";
+import type { ChartsText } from "../../lib/reading-content";
+
+interface Props {
+  readonly text: ChartsText;
+}
+
+const { text } = Astro.props;
+const facts = bookFactsSchema.parse(bookFacts).books;
+
+const numberFormat = new Intl.NumberFormat("en-GB");
+const fmt = (value: number): string => numberFormat.format(value);
+const withCount = (template: string, count: number): string => template.replace("{count}", fmt(count));
+const round1 = (value: number): number => Math.round(value * 10) / 10;
+
+// Every snapshot book with facts, keyed by the Goodreads id its cover file starts with.
+const books: ReadBook[] = goodreadsSnapshot.books.flatMap((book) => {
+  const id = /^(\d+)-/.exec(book.imageFileName)?.[1];
+  const fact = id === undefined ? undefined : facts[id];
+  if (id === undefined || fact === undefined) return [];
+  const yearRead = book.dateRead === null ? null : new Date(book.dateRead).getUTCFullYear();
+  return [{ ...fact, title: displayTitle(fact.title === "" ? book.alt : fact.title), id, yearRead, cover: book.imageLocal }];
+});
+
+const withPages = books.filter((book) => book.pages !== null);
+
+interface Cover {
+  readonly src: string;
+  readonly alt: string;
+  /** A few degrees of wobble on top of the fan. */
+  readonly turn: number;
+}
+/** The best-known books of a list as covers for a fan, each a little askew (seeded). */
+const coversOf = (list: readonly ReadBook[], random: () => number, n = 3): Cover[] =>
+  [...list]
+    .sort((x, y) => y.ratingsCount - x.ratingsCount)
+    .flatMap((book): Cover[] =>
+      book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((random() - 0.5) * 6) }],
+    )
+    .slice(0, n);
+/** A box sketched in pencil: four separate strokes that run a little past each corner. */
+const sketchBox = (x0: number, y0: number, x1: number, y1: number, seed: number, all = false): { fill: string; edges: string } => {
+  const corners: [number, number][] = [[x0, y1], [x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  const edges = (all ? [0, 1, 2, 3] : [0, 1, 2]).map((index) => handLine([corners[index] ?? [0, 0], corners[index + 1] ?? [0, 0]], seed + index, { wobble: 0.5, step: 60, overshoot: 4 }));
+  return { fill: `M${corners.slice(0, 4).map(([x, y]) => `${round1(x)} ${round1(y)}`).join("L")}z`, edges: edges.join("") };
+};
+
+// 1. Pages read each year: pencil columns, a green line through their tops for the run of
+//    years, and a slip with the year's figures and covers under the pointer.
+const yearPages = pagesByYear(books);
+const firstYear = yearPages[0]?.year ?? 0;
+const lastYear = yearPages.at(-1)?.year ?? 0;
+const yearSpan = lastYear - firstYear + 1;
+const W = 960;
+const pagesH = 250;
+const pagesTop = 34;
+const pagesBase = pagesH - 26;
+const pagesMax = niceCeiling(Math.max(1, ...yearPages.map((entry) => entry.pages)));
+const colW = W / Math.max(1, yearSpan);
+const barW = Math.min(34, colW * 0.6);
+const yearRandom = seeded(11);
+const xOfYear = (year: number): number => (year - firstYear) * colW + colW / 2;
+const yOfPages = (pages: number): number => pagesBase - (pages / pagesMax) * (pagesBase - pagesTop);
+const years = Array.from({ length: yearSpan }, (_, index) => {
+  const year = firstYear + index;
+  const entry = yearPages.find((item) => item.year === year);
+  const pages = entry?.pages ?? 0;
+  const x = round1(xOfYear(year));
+  const top = round1(yOfPages(pages));
+  const half = barW / 2 + (yearRandom() - 0.5) * 3;
+  return {
+    year,
+    pages,
+    books: entry?.books ?? 0,
+    longest: entry?.longest ?? null,
+    x,
+    top,
+    bar: pagesBase - top < 2 ? null : sketchBox(x - half, top, x + half, pagesBase, 200 + index * 3),
+    covers: coversOf(books.filter((book) => book.yearRead === year), yearRandom),
+  };
+});
+const busiest = years.reduce<(typeof years)[number] | undefined>(
+  (best, entry) => (best === undefined || entry.pages > best.pages ? entry : best),
+  undefined,
+);
+const progress = handLine(years.map((entry): [number, number] => [entry.x, entry.top - 4]), 13, { wobble: 1.4, step: 24 });
+const yearLabelStep = colW < 30 ? 2 : 1;
+
+// 2. How long the books are: a shelf with one book standing for each 100-page range, as thick
+//    as a book of that length would be, and a pencil line above it for how many there are.
+const bins = lengthBins(books);
+const LEN_W = 960;
+const LEN_H = 330;
+const lenBase = LEN_H - 30;
+const binW = LEN_W / bins.length;
+const binsMost = Math.max(1, ...bins.map((bin) => bin.count));
+const lenRandom = seeded(19);
+const countTop = 34;
+const countLow = 112;
+const binLabel = (bin: (typeof bins)[number]): string => (bin.to === null ? `${fmt(bin.from)}+` : `${fmt(bin.from)}–${fmt(bin.to - 1)}`);
+const BOOK_H = 168;
+const stacks = bins.map((bin, index) => {
+  const cx = round1(index * binW + binW / 2);
+  const pagesMid = bin.to === null ? bin.from + 150 : (bin.from + bin.to) / 2;
+  // every book the same height; the spine about a millimetre per 12 pages, at the shelf's scale
+  const w = round1(12 + pagesMid * 0.075);
+  const [x0, x1, y0] = [cx - w / 2, cx + w / 2, lenBase - BOOK_H];
+  const curve = Math.min(4, w * 0.08);
+  // the spine: straight sides, the head and tail bowed a little where the spine is rounded
+  const spine = `M${round1(x0)} ${lenBase}V${round1(y0 + curve)}Q${cx} ${round1(y0 - curve)} ${round1(x1)} ${round1(y0 + curve)}V${lenBase}z`;
+  const pencil = (points: [number, number][], seed: number): string => handLine(points, seed, { wobble: 0.45, step: 50, overshoot: 2 });
+  const band = (y: number, seed: number): string => pencil([[x0, y], [x1, y + (lenRandom() - 0.5) * 1.2]], seed);
+  const labelTop = y0 + BOOK_H * 0.22;
+  const labelBottom = y0 + BOOK_H * 0.5;
+  const label = w > 22 ? sketchBox(cx - w * 0.32, labelTop, cx + w * 0.32, labelBottom, 340 + index * 7, true) : null;
+  // the title, pencilled across the label in two or three short strokes
+  const title =
+    label === null
+      ? ""
+      : [0.3, 0.5, 0.7]
+          .slice(0, w > 40 ? 3 : 2)
+          .map((t, line) => {
+            const y = labelTop + (labelBottom - labelTop) * t;
+            const half = w * (0.2 - line * 0.04) * (0.8 + lenRandom() * 0.3);
+            return pencil([[cx - half, y], [cx + half, y]], 420 + index * 5 + line);
+          })
+          .join("");
+  const lines = [
+    pencil([[x0, lenBase], [x0, y0 + curve]], 300 + index),
+    handLine([[x0, y0 + curve], [cx, y0 - curve * 0.6], [x1, y0 + curve]], 310 + index, { wobble: 0.3, overshoot: 2 }),
+    pencil([[x1, y0 + curve], [x1, lenBase]], 320 + index),
+    band(y0 + 12, 360 + index),
+    band(y0 + 16, 370 + index),
+    band(lenBase - 16, 380 + index),
+    band(lenBase - 12, 390 + index),
+    label?.edges ?? "",
+    title,
+  ].join("");
+  const inBin = books.filter((book) => book.pages !== null && book.pages >= bin.from && (bin.to === null || book.pages < bin.to));
+  return {
+    label: binLabel(bin),
+    count: bin.count,
+    cx,
+    countY: round1(countLow - (bin.count / binsMost) * (countLow - countTop)),
+    book: spine,
+    // where the spine turns away from the light: a strip down the left of it
+    shade: `M${round1(x0)} ${lenBase}V${round1(y0 + curve)}L${round1(x0 + w * 0.2)} ${round1(y0 + curve * 0.3)}V${lenBase}z`,
+    lines,
+    labelFill: label?.fill ?? "",
+    covers: coversOf(inBin, lenRandom),
+  };
+});
+const countLine = handLine(stacks.map((stack): [number, number] => [stack.cx, stack.countY]), 23, { wobble: 1.2, step: 24 });
+const medianPages = Math.round(median(withPages.map((book) => book.pages ?? 0)));
+const medianX = round1(Math.min(bins.length, medianPages / 100) * binW);
+const medianMark = handLine([[medianX, lenBase + 4], [medianX, countLow + 14]], 17, { wobble: 0.8 });
+const longest = longestBooks(books, 3);
+const lengthsAnnounce = withCount(text.lengths_median, medianPages);
+
+// 3. Authors and languages: pencil pies, the biggest slice in green, the rest ink tones;
+//    pointing at a slice's name lifts that slice and fans out its covers.
+const PIE = 260;
+const PC = PIE / 2;
+const PR = 112;
+function pie(entries: readonly { readonly name: string; readonly count: number; readonly books: readonly ReadBook[] }[], seed: number) {
+  const random = seeded(seed);
+  const total = Math.max(1, entries.reduce((sum, entry) => sum + entry.count, 0));
+  let start = -90;
+  return entries.map((entry, index) => {
+    const sweep = (entry.count / total) * 360;
+    const end = start + sweep;
+    const steps = Math.max(2, Math.ceil(sweep / 8));
+    const rim = Array.from({ length: steps + 1 }, (_, step): [number, number] => {
+      const angle = ((start + (sweep * step) / steps) * Math.PI) / 180;
+      return [PC + PR * Math.cos(angle), PC + PR * Math.sin(angle)];
+    });
+    const middle = (((start + end) / 2) * Math.PI) / 180;
+    start = end;
+    return {
+      index,
+      name: entry.name,
+      count: entry.count,
+      share: Math.round((entry.count / total) * 100),
+      slice: `M${PC} ${PC}L${rim.map(([x, y]) => `${round1(x)} ${round1(y)}`).join("L")}z`,
+      edge: handLine([[PC, PC], ...rim, [PC, PC]], seed + index * 7, { wobble: 1.2, step: 26, overshoot: 5 }),
+      lift: { x: round1(Math.cos(middle) * 8), y: round1(Math.sin(middle) * 8) },
+      covers: coversOf(entry.books, random),
+    };
+  });
+}
+const authorPie = pie(
+  topAuthors(books, 7).map((author) => ({ ...author, books: books.filter((book) => book.author === author.name) })),
+  500,
+);
+const languageNames = Object.keys(text.language_names);
+const languagePie = pie(
+  languageTally(books, languageNames).map((language) => ({
+    name: language.name === "" ? text.language_other : (text.language_names[language.name] ?? language.name),
+    count: language.count,
+    books: books.filter((book) => (language.name === "" ? !languageNames.includes(book.language) : book.language === language.name)),
+  })),
+  600,
+);
+// Author portraits, grayscale squares named after the author (public/assets/images/authors);
+// an author without one gets a plain figure with no face.
+const portraits = new Set(
+  Object.keys(import.meta.glob("/public/assets/images/authors/*.webp")).map((path) => path.replace(/^\/public/, "")),
+);
+const portraitOf = (name: string): string | null => {
+  const src = `/assets/images/authors/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.webp`;
+  return portraits.has(src) ? src : null;
+};
+const pies = [
+  { title: text.authors_title, slices: authorPie, faces: true },
+  { title: text.languages_title, slices: languagePie, faces: false },
+];
+
+// 4. When the books were written: a desk calendar for each era, its block of sheets as thick
+//    as the books it holds; pointing at one fans out its best-known covers.
+const eraLabel = (band: Band): string => {
+  if (band.from === null) return text.written_earlier;
+  if (band.to === null) return `${band.from}s`;
+  return band.to - band.from > 10 ? `${band.from}–${String(band.to - 1).slice(2)}` : `${band.from}s`;
+};
+const ratingLabel = (band: Band): string => {
+  if (band.from === null) return `< ${(band.to ?? 0).toFixed(1)}`;
+  if (band.to === null) return `${band.from.toFixed(1)}+`;
+  return `${band.from.toFixed(2).replace(/0$/, "")}–${band.to.toFixed(2).replace(/0$/, "")}`;
+};
+const eraRandom = seeded(17);
+const eras = eraBands(books).filter((band) => band.count > 0);
+const eraMost = Math.max(1, ...eras.map((band) => band.count));
+const calendars = eras.map((band) => ({
+  label: eraLabel(band),
+  count: band.count,
+  peak: band.count === eraMost,
+  depth: round1(band.count / eraMost),
+  lift: Math.round((eraRandom() - 0.5) * 10),
+  covers: band.examples.flatMap((book): Cover[] =>
+    book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((eraRandom() - 0.5) * 6) }],
+  ),
+}));
+// 5. How other readers rated them, as a hand-drawn gauge from 3 to 5 stars: an arc for each
+//    range, as thick as the books it holds, and a needle at the average of them all.
+const G_W = 600;
+const G_H = 400;
+const GX = G_W / 2;
+const GY = 300;
+const GR = 220;
+const clampRating = (rating: number): number => Math.min(5, Math.max(3, rating));
+const gaugeAt = (rating: number, r: number): [number, number] => {
+  const angle = Math.PI * (1 - (clampRating(rating) - 3) / 2);
+  return [round1(GX + r * Math.cos(angle)), round1(GY - r * Math.sin(angle))];
+};
+const gaugeRandom = seeded(29);
+const rated = books.filter((book) => book.averageRating !== null && book.ratingsCount >= 20);
+const meanRating = rated.reduce((sum, book) => sum + (book.averageRating ?? 0), 0) / Math.max(1, rated.length);
+const gaugeBands = ratingBands(books).filter((band) => band.count > 0);
+const gaugeMost = Math.max(1, ...gaugeBands.map((band) => band.count));
+const gauge = gaugeBands.map((band, index) => {
+  const from = (band.from ?? 3) + 0.02;
+  const to = (band.to ?? 5) - 0.02;
+  const [ax, ay] = gaugeAt(from, GR);
+  const [bx, by] = gaugeAt(to, GR);
+  const width = round1(8 + 30 * (band.count / gaugeMost));
+  // a pencil line along the band's outer edge, so the solid arc reads as drawn
+  const edge = Array.from({ length: 17 }, (_, step) => gaugeAt(from + ((to - from) * step) / 16, GR + width / 2 + 3));
+  const middle = (from + to) / 2;
+  const [hx, hy] = gaugeAt(middle, GR);
+  const [cx, cy] = gaugeAt(middle, GR - 46);
+  return {
+    label: ratingLabel(band),
+    count: band.count,
+    peak: band.count === gaugeMost,
+    arc: `M${ax} ${ay}A${GR} ${GR} 0 0 1 ${bx} ${by}`,
+    edge: handLine(edge, 90 + index, { wobble: 0.7 }),
+    width,
+    hot: { x: round1((hx / G_W) * 100), y: round1((hy / G_H) * 100) },
+    countAt: { x: cx, y: cy },
+    covers: band.examples.flatMap((book): Cover[] =>
+      book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((gaugeRandom() - 0.5) * 6) }],
+    ),
+  };
+});
+const gaugeTicks = [3, 3.5, 4, 4.5, 5].map((rating) => ({
+  rating,
+  tick: handLine([gaugeAt(rating, GR + 26), gaugeAt(rating, GR + 38)], 120 + rating * 2, { wobble: 0.5 }),
+  at: gaugeAt(rating, GR + 58),
+}));
+const needle = handLine([[GX, GY], gaugeAt(meanRating, GR - 70)], 131, { wobble: 0.6 });
+
+const shelves = genreShelves(books);
+const shelfMost = Math.max(1, ...shelves.map((shelf) => shelf.count));
+// What I read, as a radar: a spoke for each genre shelf, as long as the books on it. Rings,
+// spokes and the shape are drawn by hand (seeded); each corner fans out its covers on hover.
+const RD = 560;
+const RC = RD / 2;
+const RR = 180;
+const reach = (count: number): number => 0.06 + (0.94 * count) / shelfMost;
+const spoke = (index: number, t: number): [number, number] => {
+  const angle = ((-90 + (index * 360) / shelves.length) * Math.PI) / 180;
+  return [round1(RC + RR * t * Math.cos(angle)), round1(RC + RR * t * Math.sin(angle))];
+};
+const ring = (t: number, seed: number): string =>
+  handLine(
+    Array.from({ length: shelves.length + 1 }, (_, index) => spoke(index % shelves.length, t)),
+    seed,
+    { wobble: 1.1 },
+  );
+// each ring gone over twice, the second pass a little off the first
+const radarRings = [1 / 3, 2 / 3, 1].flatMap((t, index) => [ring(t, 60 + index), ring(t * 1.015, 160 + index)]);
+const radarRandom = seeded(43);
+const radarSides = shelves.map((shelf, index) => {
+  const [x, y] = spoke(index, reach(shelf.count));
+  const [lx, ly] = spoke(index, 1.26 + (radarRandom() - 0.5) * 0.06);
+  const [px, py] = [x + (radarRandom() - 0.5) * 3, y + (radarRandom() - 0.5) * 3];
+  return {
+    key: shelf.key,
+    name: text.genres[shelf.key],
+    count: shelf.count,
+    point: [x, y] as const,
+    axis: handLine([[RC + (radarRandom() - 0.5) * 6, RC + (radarRandom() - 0.5) * 6], spoke(index, 1.02 + radarRandom() * 0.1)], 70 + index, { wobble: 1, overshoot: 6 }),
+    loop: handLoop(px, py, 6, 5.4, 90 + index),
+    label: { x: lx, y: ly },
+    covers: shelf.examples.flatMap((book): Cover[] =>
+      book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((radarRandom() - 0.5) * 6) }],
+    ),
+  };
+});
+const radarPoints = [...radarSides.map((side) => side.point), radarSides[0]?.point ?? [RC, RC]];
+const radarShape = handLine(radarPoints, 77, { wobble: 1.4 });
+const radarShapeAgain = handLine(radarPoints, 78, { wobble: 2.2, overshoot: 8 });
+---
+
+<section class="reading-charts frame-wide" aria-labelledby="charts-title">
+  <div class="chapter-head">
+    <h2 class="chapter-title" id="charts-title">{text.title}</h2>
+  </div>
+
+  <div class="charts-grid">
+    <figure class="chart chart--wide">
+      <figcaption>
+        <span class="chart-title">{text.pages_title}</span>
+        {busiest === undefined ? null : <span class="chart-key">{busiest.year}: {withCount(text.pages_count, busiest.pages)}</span>}
+      </figcaption>
+      <div class="chart-slide" tabindex="0" role="region" aria-label={text.pages_title}>
+        <div class="years">
+          <svg viewBox={`0 0 ${W} ${pagesH}`} aria-hidden="true">
+            {years.map((entry) =>
+              entry.bar === null ? null : (
+                <Fragment>
+                  <path class:list={["yr-bar", { "is-peak": entry === busiest }]} d={entry.bar.fill} />
+                  <path class="pencil" d={entry.bar.edges} />
+                </Fragment>
+              ),
+            )}
+            <path class="yr-line" d={progress} />
+            {years.map((entry) => <circle class="yr-dot" cx={entry.x} cy={round1(entry.top - 4)} r="3.5" />)}
+            <path class="axis" d={handLine([[4, pagesBase + 1], [W - 4, pagesBase]], 9, { wobble: 0.7 })} />
+            {years.map((entry, index) =>
+              index % yearLabelStep === 0 || entry.year === lastYear ? (
+                <text class="tick" x={entry.x} y={pagesH - 6} text-anchor="middle">{entry.year}</text>
+              ) : null,
+            )}
+          </svg>
+          <ol class="spots">
+            {years.map((entry, place) => (
+              <li
+                class:list={["spot", "yr-spot", { "yr-spot--start": place < 2, "yr-spot--end": place >= years.length - 2 }]}
+                style={`--x:${round1((entry.x / W) * 100)}%;--w:${round1((colW / W) * 100)}%`}
+                tabindex="0"
+                aria-label={`${entry.year}: ${withCount(text.pages_count, entry.pages)}, ${fmt(entry.books)} ${text.genres_unit}`}
+              >
+                <span class="slip" aria-hidden="true">
+                  <b>{entry.year}</b>
+                  <span>{withCount(text.pages_count, entry.pages)} · {fmt(entry.books)} {text.genres_unit}</span>
+                  {entry.longest === null ? null : <small dir="auto">{text.pages_longest}: {displayTitle(entry.longest.title)}</small>}
+                  <span class="fan" style={`--n:${entry.covers.length}`}>
+                    {entry.covers.map((cover, index) => (
+                      <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+                    ))}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="chart chart--wide">
+      <figcaption>
+        <span class="chart-title">{text.lengths_title}</span>
+        <span class="chart-key">{lengthsAnnounce}</span>
+      </figcaption>
+      <div class="chart-slide" tabindex="0" role="region" aria-label={text.lengths_title}>
+        <div class="stacks">
+          <svg viewBox={`0 0 ${LEN_W} ${LEN_H}`} aria-hidden="true">
+            <path class="median" d={medianMark} />
+            {stacks.map((stack, index) => (
+              <Fragment>
+                <path class:list={["spine", `spine--${index % 4}`]} d={stack.book} />
+                <path class="spine-shade" d={stack.shade} />
+                {stack.labelFill === "" ? null : <path class="spine-label" d={stack.labelFill} />}
+                <path class="pencil" d={stack.lines} />
+                <text class="tick" x={stack.cx} y={LEN_H - 8} text-anchor="middle">{stack.label}</text>
+              </Fragment>
+            ))}
+            <path class="yr-line" d={countLine} />
+            {stacks.map((stack) => (
+              <Fragment>
+                <circle class="yr-dot" cx={stack.cx} cy={stack.countY} r="3.5" />
+                <text class="stack-count" x={stack.cx} y={round1(stack.countY - 12)} text-anchor="middle">{fmt(stack.count)}</text>
+              </Fragment>
+            ))}
+            <path class="axis" d={handLine([[4, lenBase + 1], [LEN_W - 4, lenBase]], 21, { wobble: 0.7 })} />
+          </svg>
+          <ol class="spots">
+            {stacks.map((stack) => (
+              <li
+                class="spot len-spot"
+                style={`--x:${round1((stack.cx / LEN_W) * 100)}%;--w:${round1((binW / LEN_W) * 100)}%`}
+                tabindex="0"
+                aria-label={`${stack.label}: ${fmt(stack.count)} ${text.genres_unit}`}
+              >
+                <span class="fan" style={`--n:${stack.covers.length}`}>
+                  {stack.covers.map((cover, index) => (
+                    <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <ol class="longest">
+        {longest.map((book) => (
+          <li>
+            {book.cover === undefined ? null : <img class="longest-cover" src={book.cover} alt="" width="48" height="72" loading="lazy" decoding="async" />}
+            <span class="longest-pages">{fmt(book.pages ?? 0)}</span>
+            <span class="longest-title" dir="auto" title={book.title}>{book.title}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+
+    {pies.map((chart) => (
+      <figure class="chart">
+        <figcaption><span class="chart-title">{chart.title}</span></figcaption>
+        <div class="pie">
+          <svg viewBox={`0 0 ${PIE} ${PIE}`} aria-hidden="true">
+            {chart.slices.map((slice) => (
+              <g class:list={["pie-slice", `pie-slice--${slice.index}`]} style={`--lx:${slice.lift.x}px;--ly:${slice.lift.y}px`}>
+                <path d={slice.slice} />
+                <path class="pencil" d={slice.edge} />
+              </g>
+            ))}
+          </svg>
+          <ol class="pie-keys">
+            {chart.slices.map((slice) => (
+              <li class:list={["spot", "pie-key", `pie-key--${slice.index}`]} tabindex="0">
+                <i class="pie-swatch" aria-hidden="true"></i>
+                {chart.faces ? (
+                  (() => {
+                    const portrait = portraitOf(slice.name);
+                    return portrait === null ? (
+                      <i class="avatar avatar--blank" aria-hidden="true"></i>
+                    ) : (
+                      <img class="avatar" src={portrait} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                    );
+                  })()
+                ) : null}
+                <span dir="auto">{slice.name}</span>
+                <span class="chart-num">{fmt(slice.count)}</span>
+                <span class="fan" style={`--n:${slice.covers.length}`}>
+                  {slice.covers.map((cover, index) => (
+                    <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </figure>
+    ))}
+
+    <figure class="chart chart--wide">
+      <figcaption><span class="chart-title">{text.genres_title}</span></figcaption>
+      <div class="radar">
+        <svg viewBox={`0 0 ${RD} ${RD}`} aria-hidden="true">
+          {radarRings.map((d) => <path class="rd-ring" d={d} />)}
+          {radarSides.map((side) => <path class:list={["rd-axis", `rd-axis--${side.key}`]} d={side.axis} />)}
+          <path class="rd-shape" d={radarShape} />
+          <path class="rd-shape-again" d={radarShapeAgain} />
+          {radarSides.map((side) => <path class:list={["rd-dot", `rd-dot--${side.key}`]} d={side.loop} />)}
+        </svg>
+        <ul class="rd-sides">
+          {radarSides.map((side) => (
+            <li
+              class:list={["rd-side", `shelf--${side.key}`]}
+              aria-label={`${side.name}: ${fmt(side.count)} ${text.genres_unit}`}
+              style={`--x:${round1((side.label.x / RD) * 100)}%;--y:${round1((side.label.y / RD) * 100)}%`}
+              tabindex="0"
+            >
+              <span class="rd-share">{fmt(side.count)}</span>
+              <span class="rd-name">{side.name}</span>
+              <span class="fan" style={`--n:${side.covers.length}`}>
+                {side.covers.map((cover, index) => (
+                  <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </figure>
+
+    <figure class="chart chart--wide">
+      <figcaption><span class="chart-title">{text.written_title}</span></figcaption>
+      <ol class="calendars">
+        {calendars.map((calendar) => (
+          <li
+            class:list={["spot", "cal", { "is-peak": calendar.peak }]}
+            style={`--depth:${calendar.depth};--lift:${calendar.lift}px`}
+            tabindex="0"
+            aria-label={`${calendar.label}: ${fmt(calendar.count)} ${text.genres_unit}`}
+          >
+            <span class="cal-head" aria-hidden="true">{calendar.label}</span>
+            <span class="cal-count" aria-hidden="true">{fmt(calendar.count)}</span>
+            <span class="fan" style={`--n:${calendar.covers.length}`}>
+              {calendar.covers.map((cover, index) => (
+                <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+
+    <figure class="chart chart--wide">
+      <figcaption><span class="chart-title">{text.ratings_title}</span></figcaption>
+      <div class="gauge">
+        <svg viewBox={`0 0 ${G_W} ${G_H}`} aria-hidden="true">
+          {gauge.map((band) => (
+            <Fragment>
+              <path class:list={["g-arc", { "is-peak": band.peak }]} d={band.arc} style={`stroke-width:${band.width}px`} />
+              <path class="g-edge" d={band.edge} />
+            </Fragment>
+          ))}
+          {gaugeTicks.map((tick) => (
+            <Fragment>
+              <path class="g-tick" d={tick.tick} />
+              <text class="g-scale" x={tick.at[0]} y={tick.at[1]} text-anchor="middle">{tick.rating.toFixed(1)}</text>
+            </Fragment>
+          ))}
+          {gauge.map((band) => (
+            <text class:list={["g-count", { "is-peak": band.peak }]} x={band.countAt.x} y={band.countAt.y} text-anchor="middle">{fmt(band.count)}</text>
+          ))}
+          <path class="g-needle" d={needle} />
+          <circle class="g-hub" cx={GX} cy={GY} r="7" />
+          <text class="g-mean" x={GX} y={GY + 62} text-anchor="middle">{meanRating.toFixed(2)}</text>
+          <text class="g-mean-label" x={GX} y={GY + 88} text-anchor="middle">{text.ratings_average}</text>
+        </svg>
+        <ul class="g-spots">
+          {gauge.map((band) => (
+            <li class="g-spot" style={`--x:${band.hot.x}%;--y:${band.hot.y}%;--xn:${band.hot.x};--yn:${band.hot.y}`} tabindex="0" aria-label={`${band.label}: ${fmt(band.count)}`}>
+              <span class="fan" style={`--n:${band.covers.length}`}>
+                {band.covers.map((cover, index) => (
+                  <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </figure>
+  </div>
+  <p class="charts-source">{text.source} {fmt(books.length)} / {fmt(goodreadsSnapshot.books.length)}</p>
+</section>

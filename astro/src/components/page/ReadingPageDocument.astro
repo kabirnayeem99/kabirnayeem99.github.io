@@ -3,6 +3,7 @@ import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
 import BookAtlas from "./BookAtlas.astro";
+import ReadingCharts from "./ReadingCharts.astro";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
 import MapMarks from "./MapMarks.astro";
@@ -62,7 +63,6 @@ type SnapshotBook = (typeof goodreadsSnapshot.books)[number];
 const dateOf = (book: SnapshotBook): string | undefined => book.dateRead ?? undefined;
 
 // "Last finished": the snapshot's newest read (last-finished.ts swaps in a newer live one).
-const lastRead = goodreadsSnapshot.books[0];
 const knownReviewIds = goodreadsSnapshot.books.flatMap((book) => /\/review\/show\/(\d+)/.exec(book.href)?.[1] ?? []);
 
 
@@ -146,55 +146,6 @@ const reviews = content.reviews.items.flatMap((item) => {
           </section>
         ) : null}
 
-        <section class="reading-now" aria-labelledby="now-title">
-          <div class="chapter-head">
-            <h2 class="chapter-title" id="now-title">{content.now.title}</h2>
-          </div>
-          <ul class="reading-desk">
-            {content.now.items.map((item) => (
-              <li class="reading-desk-item">
-                {item.image ? (
-                  <figure class="print reading-desk-cover">
-                    <img
-                      src={assetHref(content.route, item.image.src)}
-                      alt={item.image.alt}
-                      width={item.image.width}
-                      height={item.image.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </figure>
-                ) : null}
-                <div>
-                  <h3 class="reading-desk-title"><span lang={item.lang} dir={hasText(item.lang) ? "auto" : undefined}>{item.title}</span></h3>
-                  {hasText(item.subtitle) || hasText(item.author) ? (
-                    <p class="reading-desk-meta">
-                      {hasText(item.subtitle) ? <em>{item.subtitle}</em> : null}
-                      {hasText(item.subtitle) && hasText(item.author) ? " · " : null}
-                      {item.author}
-                    </p>
-                  ) : null}
-                  <p set:html={item.note} />
-                </div>
-              </li>
-            ))}
-          </ul>
-          {lastRead ? (
-            <p class="reading-last">
-              {content.now.lastReadLabel}:{" "}
-              <a
-                href={lastRead.href}
-                target="_blank"
-                rel="nofollow noreferrer"
-                lang={scriptLang(lastRead.title)}
-                dir="auto"
-                data-last-finished
-              >
-                {displayTitle(lastRead.title)}
-              </a>
-            </p>
-          ) : null}
-        </section>
 
         {reviews.length > 0 ? (
           <section class="reading-reviews" aria-label={content.reviews.label}>
@@ -211,11 +162,13 @@ const reviews = content.reviews.items.flatMap((item) => {
                 </figcaption>
               </figure>
             ))}
-            <svg class="reading-review-underline" viewBox="0 0 160 12" aria-hidden="true" focusable="false" data-draw>
+            <svg class="reading-review-underline" viewBox="0 0 160 12" aria-hidden="true" focusable="false" data-reveal>
               <path d={reviewUnderline} />
             </svg>
           </section>
         ) : null}
+
+        <ReadingCharts text={content.charts} />
 
         <section class="reading-languages" aria-labelledby="languages-title">
           <div class="chapter-head">
@@ -250,7 +203,7 @@ const reviews = content.reviews.items.flatMap((item) => {
                   )}
                 </h3>
                 {hasText(note.author) || hasText(note.date) ? (
-                  <p class="reading-desk-meta">{[note.author, note.date].filter(Boolean).join(" · ")}</p>
+                  <p class="reading-note-meta">{[note.author, note.date].filter(Boolean).join(" · ")}</p>
                 ) : null}
                 {note.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
               </article>

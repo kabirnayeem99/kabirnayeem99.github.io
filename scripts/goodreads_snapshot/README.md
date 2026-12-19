@@ -83,3 +83,20 @@ snapshot rather than replacing it:
 
 `--source rss` disables the fallback; `--source widget` skips RSS. A fresh RSS key (My Books ->
 read shelf -> RSS link at the bottom) restores full data with dates for every book.
+
+## Book facts (for the reading charts)
+
+`update_book_facts.py` reads each snapshot book's public Goodreads page (no key) and writes
+page count, year first published, author, edition language, genres and the average rating to
+`astro/src/data/book-facts.json`, which the Reading page's charts are drawn from. Run it after
+the snapshot; it only fetches books it does not know yet (`--refresh` fetches all again).
+
+```bash
+scripts/goodreads_snapshot/update_book_facts.py
+```
+
+Goodreads answers many plain requests with an empty challenge page (HTTP 202). The script
+retries, but if most books still fail, save the pages with a browser as `<book id>.html` in
+a folder and pass `--pages-dir that/folder`; saved pages are read instead of fetched.
+
+Your own star ratings need a Goodreads sign-in, so they are not collected.

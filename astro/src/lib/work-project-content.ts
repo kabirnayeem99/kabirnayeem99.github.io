@@ -176,11 +176,7 @@ export interface ProjectPageContent extends CommonPageContent {
   readonly youAreHere: string;
 }
 
-function readContentCards(
-  source: Record<string, unknown>,
-  key: string,
-  path: string,
-): readonly ContentCard[] {
+function readContentCards(source: Record<string, unknown>, key: string, path: string): readonly ContentCard[] {
   const value = source[key];
   if (!Array.isArray(value)) {
     throw new Error(`Expected array at ${path}.${key}`);
@@ -314,10 +310,7 @@ function readCommonPageContent(
     asRecord(context.routes[pageId], `root.routes.${pageId}`),
     `root.routes.${pageId}`,
   );
-  const indexRoutes = readRouteMap(
-    asRecord(context.routes["index"], "root.routes.index"),
-    "root.routes.index",
-  );
+  const indexRoutes = readRouteMap(asRecord(context.routes["index"], "root.routes.index"), "root.routes.index");
 
   return {
     context,
@@ -371,10 +364,7 @@ export function loadProjectPageContent(lang: Lang): ProjectPageContent {
   };
 }
 
-export function buildAlternateLinks(
-  baseUrl: string,
-  pageRoutes: RouteMap,
-): readonly AlternateLink[] {
+export function buildAlternateLinks(baseUrl: string, pageRoutes: RouteMap): readonly AlternateLink[] {
   const links: AlternateLink[] = LANGS.map((lang) => ({
     hrefLang: lang,
     href: `${baseUrl}/${pageRoutes[lang]}`,

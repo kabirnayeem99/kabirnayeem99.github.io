@@ -271,7 +271,6 @@
   .contour-rule {
     display: block;
     margin-block: var(--chapter-gap);
-    --draw-dur: 1500ms;
   }
 
   /* the route: a stop at each chapter head in the free margin, and a footpath (a dotted
@@ -361,8 +360,8 @@
   }
 }
 
-/* On arrival: the island draws itself (coast, leader, then Sandwip), its water drifts, the
-   marked phrase is circled; the footpath draws down as you scroll. */
+/* On arrival: the island pops up on a spring (coast, then Sandwip), its water drifts, the
+   marked phrase is circled. */
 @media (prefers-reduced-motion: no-preference) {
   @layer pages {
     /* pathLength="1" draws these in; Chrome ignores pathLength on a non-scaling stroke (the
@@ -371,59 +370,39 @@
     .island-map :is(.island-land, .island-dot, .island-ring, .island-big) {
       vector-effect: none;
       stroke-width: 0.8;
-      stroke-dasharray: 1 2;
-      animation: ink-draw 1.6s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop-in 0.6s var(--spring) 0.1s both;
     }
 
     .island-map .island-dot {
-      animation-duration: 0.4s;
-      animation-delay: 1.3s;
+      animation: drop-in 0.7s var(--bounce) 0.35s both;
     }
 
     .island-map .island-ring {
-      animation-duration: 0.6s;
-      animation-delay: 1.5s;
+      animation-delay: 0.45s;
     }
 
     .island-map .island-leader {
-      animation: ink-fade 0.6s ease 1.9s both;
+      animation: ink-fade 0.3s var(--fast-out) 0.55s both;
     }
 
     .island-map .island-big {
-      animation-duration: 1.2s;
-      animation-delay: 2.1s;
+      animation-delay: 0.6s;
     }
 
     .island-map .island-water {
       animation:
-        ink-fade 1.2s ease 2.6s both,
-        water-drift 11s ease-in-out 3.8s infinite alternate;
+        ink-fade 0.5s var(--fast-out) 0.7s both,
+        water-drift 11s ease-in-out 1.2s infinite alternate;
     }
 
     .island-caption {
-      animation: settle 0.9s var(--ease) 2.4s both;
+      animation: settle 0.6s var(--spring) 0.7s both;
     }
 
     .intro-lede mark {
       animation: circle-in 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both;
-    }
-
-    @supports (animation-timeline: view()) {
-      .home-trail {
-        animation: trail-draw linear both;
-        animation-timeline: view();
-        animation-range: entry-crossing 14vh entry-crossing calc(100% + 14vh);
-      }
-    }
-  }
-
-  @keyframes ink-draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-
-    to {
-      stroke-dashoffset: 0;
     }
   }
 
@@ -449,16 +428,6 @@
   @keyframes circle-in {
     from {
       background-size: 0% 100%;
-    }
-  }
-
-  @keyframes trail-draw {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-
-    to {
-      clip-path: inset(0);
     }
   }
 }

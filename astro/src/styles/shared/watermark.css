@@ -17,6 +17,7 @@
     background: var(--text);
     opacity: 0.045;
     mask: var(--wm) center / 100% 100% no-repeat;
+    translate: 0 var(--drift, 0);
     pointer-events: none;
   }
 

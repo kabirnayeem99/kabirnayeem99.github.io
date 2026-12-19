@@ -10,7 +10,6 @@ const DIGITS_LOCALE: Readonly<Record<Lang, string>> = {
   ur: "ur-u-nu-arabext",
 };
 
-
 /** A whole number in the language's digits, never grouped: 2023 → "২০২৩". */
 function localDigits(value: number, lang: Lang): string {
   return new Intl.NumberFormat(DIGITS_LOCALE[lang], { useGrouping: false }).format(value);

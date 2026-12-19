@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 
 import { groupShelfByYear, type ShelfGroup } from "../../src/lib/reading-shelf.ts";
 
-const TEXT = { title: "", copy: "", recentLabel: "Recent", undatedLabel: "Undated", countOne: "{count} book", countOther: "{count} books" };
+const TEXT = {
+  title: "",
+  copy: "",
+  recentLabel: "Recent",
+  undatedLabel: "Undated",
+  countOne: "{count} book",
+  countOther: "{count} books",
+};
 interface Book {
   readonly id: string | number;
   readonly dateRead?: string | null | undefined;
@@ -17,7 +24,11 @@ test("groups by year, newest year first, keeping the order within a year", () =>
     TEXT,
     "en",
   );
-  assert.deepEqual(shape(groups), [["2026", ["b"]], ["2024", ["a", "c"]], ["undated", []]]);
+  assert.deepEqual(shape(groups), [
+    ["2026", ["b"]],
+    ["2024", ["a", "c"]],
+    ["undated", []],
+  ]);
 });
 
 test("undated books before the first dated one are recent; later ones are undated", () => {
@@ -26,8 +37,15 @@ test("undated books before the first dated one are recent; later ones are undate
     TEXT,
     "en",
   );
-  assert.deepEqual(shape(groups), [["recent", ["new1", "new2"]], ["2025", ["a"]], ["undated", ["old", "bad"]]]);
-  assert.deepEqual(groups.map((group) => group.heading), ["Recent", "2025", "Undated"]);
+  assert.deepEqual(shape(groups), [
+    ["recent", ["new1", "new2"]],
+    ["2025", ["a"]],
+    ["undated", ["old", "bad"]],
+  ]);
+  assert.deepEqual(
+    groups.map((group) => group.heading),
+    ["Recent", "2025", "Undated"],
+  );
 });
 
 test("with no dated book at all, everything is undated", () => {

@@ -113,7 +113,10 @@ test("OS changes apply live until a choice is made", () => {
   page.api().choose("light");
   page.setOsDark(true);
   assert.equal(page.theme(), "light");
-  assert.deepEqual(page.events, [{ theme: "dark", source: "system" }, { theme: "light", source: "toggle" }]);
+  assert.deepEqual(page.events, [
+    { theme: "dark", source: "system" },
+    { theme: "light", source: "toggle" },
+  ]);
 });
 
 test("choosing stores the theme and recolours the browser bar", () => {

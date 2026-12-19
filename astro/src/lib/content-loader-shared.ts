@@ -239,11 +239,7 @@ export function readString(source: Record<string, unknown>, key: string, path: s
   return localizeLatinScript(value, key, path);
 }
 
-export function readOptionalString(
-  source: Record<string, unknown>,
-  key: string,
-  path: string,
-): string | undefined {
+export function readOptionalString(source: Record<string, unknown>, key: string, path: string): string | undefined {
   const value = source[key];
   if (value === undefined) {
     return undefined;
@@ -262,11 +258,7 @@ function readDirection(source: Record<string, unknown>, key: string, path: strin
   return value;
 }
 
-export function readStringArray(
-  source: Record<string, unknown>,
-  key: string,
-  path: string,
-): readonly string[] {
+export function readStringArray(source: Record<string, unknown>, key: string, path: string): readonly string[] {
   const value = source[key];
   if (!Array.isArray(value)) {
     throw new Error(`Expected array at ${path}.${key}`);
@@ -282,11 +274,7 @@ export function readStringArray(
   return output;
 }
 
-export function readOptionalStringArray(
-  source: Record<string, unknown>,
-  key: string,
-  path: string,
-): readonly string[] {
+export function readOptionalStringArray(source: Record<string, unknown>, key: string, path: string): readonly string[] {
   const value = source[key];
   if (value === undefined) {
     return [];
