@@ -1,16 +1,16 @@
 import type { Lang } from "./locale-config.ts";
 
-// Years written in each language's own digits (the content's own: Bengali, Arabic-Indic,
-// Extended Arabic-Indic for Urdu), for the big year heads on the work page.
+// Years for the big year heads on the work page, in Latin digits in every language (the site
+// writes every number one way); content still written in Bengali or Arabic digits is read too.
 
 const DIGITS_LOCALE: Readonly<Record<Lang, string>> = {
   en: "en-GB",
-  bn: "bn-BD",
-  ar: "ar-u-nu-arab",
-  ur: "ur-u-nu-arabext",
+  bn: "bn-BD-u-nu-latn",
+  ar: "ar-u-nu-latn",
+  ur: "ur-u-nu-latn",
 };
 
-/** A whole number in the language's digits, never grouped: 2023 → "২০২৩". */
+/** A whole number, never grouped: 2023 → "2023". */
 function localDigits(value: number, lang: Lang): string {
   return new Intl.NumberFormat(DIGITS_LOCALE[lang], { useGrouping: false }).format(value);
 }

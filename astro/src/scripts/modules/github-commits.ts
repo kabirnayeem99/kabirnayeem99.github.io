@@ -259,8 +259,15 @@ export function mountGithubCommits(): void {
     const best = mostActiveDay(items);
 
     summaryEl.innerHTML = "";
-    summaryEl.appendChild(summaryItem(statsLabel("all_time_contributions", "All-time contributions"), formatNumber(allTimeTotal)));
-    summaryEl.appendChild(summaryItem(statsLabel("year_contributions", "{year} contributions").replace("{year}", currentYear), formatNumber(currentYearTotal)));
+    summaryEl.appendChild(
+      summaryItem(statsLabel("all_time_contributions", "All-time contributions"), formatNumber(allTimeTotal)),
+    );
+    summaryEl.appendChild(
+      summaryItem(
+        statsLabel("year_contributions", "{year} contributions").replace("{year}", currentYear),
+        formatNumber(currentYearTotal),
+      ),
+    );
     summaryEl.appendChild(summaryItem(statsLabel("last_30_days", "Last 30 days"), formatNumber(last30Days)));
     summaryEl.appendChild(
       summaryItem(

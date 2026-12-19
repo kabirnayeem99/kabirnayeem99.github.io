@@ -12,9 +12,6 @@
     --chart-4: #823e21;
     --chart-5: #9068a6;
     --chart-6: #737923;
-    --lc-easy: var(--chart-3);
-    --lc-medium: var(--chart-2);
-    --lc-hard: var(--chart-4);
   }
 
   html[data-theme="dark"] {

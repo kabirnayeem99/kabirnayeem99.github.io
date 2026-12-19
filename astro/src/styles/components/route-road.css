@@ -1,0 +1,64 @@
+/* The road through a page (route-road.ts): a dotted pencil line down the margins that crosses
+   the page only through the white space between blocks, behind everything. The stretch
+   already travelled is inked in faintly, and a small ring rides it with the reader. */
+
+@layer components {
+  .route-road {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .route-road-way {
+    stroke: var(--map-ink);
+    stroke-width: 1.5px;
+    stroke-dasharray: 1 6;
+    stroke-opacity: 0.55;
+  }
+
+  .route-road-trail {
+    stroke: var(--map-ink);
+    stroke-width: 1.2px;
+    stroke-dasharray: 0 1e6;
+    stroke-opacity: 0.35;
+  }
+
+  /* the traveller: a small ring, like the stops */
+  .route-road-traveller {
+    fill: var(--bg);
+    stroke: var(--map-ink);
+    stroke-width: 1.5px;
+    transition: opacity 200ms var(--fast-out);
+  }
+
+  @keyframes stop-pass {
+    0% {
+      scale: 1;
+    }
+
+    35% {
+      scale: 1.4;
+    }
+
+    65% {
+      scale: 0.92;
+    }
+
+    100% {
+      scale: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .route-road {
+      display: none;
+    }
+  }
+}

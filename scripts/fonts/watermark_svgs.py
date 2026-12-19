@@ -3,12 +3,13 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools>=4.50", "brotli>=1.1", "uharfbuzz>=0.39"]
 # ///
-"""Draw each page's Urdu watermark word as an SVG path, in Gulzar.
+"""Draw each page's Urdu watermark word as an SVG path, in the site's one hand.
 
-Shapes every word with HarfBuzz (Nastaliq needs real shaping), takes the glyph outlines
-from astro/public/assets/fonts/gulzar_arabic_normal_400.woff2 and writes one SVG per page
-to astro/public/assets/images/watermark/. A page then loads a couple of kB of path instead
-of a font cut down to the words, and has nothing to swap in (and shift) once loaded.
+Shapes every word with HarfBuzz (Arabic script needs real shaping), takes the glyph
+outlines from astro/public/assets/fonts/hand-arabic.woff2 (the site's hand, its Arabic
+part) and writes one SVG per page to astro/public/assets/images/watermark/. A page then
+loads a couple of kB of path instead of a font cut down to the words, and has nothing to
+swap in (and shift) once loaded.
 
 Prints the matching CSS rules for astro/src/styles/shared/watermark.css on stdout: each
 word's box in em and its offset from the baseline, so it lands where the text would.
@@ -35,7 +36,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ASTRO = REPO_ROOT / "astro"
-FONT_PATH = ASTRO / "public/assets/fonts/gulzar_arabic_normal_400.woff2"
+FONT_PATH = ASTRO / "public/assets/fonts/hand-arabic.woff2"
 OUT_DIR = ASTRO / "public/assets/images/watermark"
 
 # body[data-page-id] -> the word behind that page

@@ -91,6 +91,7 @@
       "charts": {
         "title": "The shelf in figures",
         "pages_title": "Pages read each year",
+        "slide_hint": "Slide sideways for the rest",
         "pages_longest": "longest book that year",
         "lengths_title": "How long the books are",
         "lengths_median": "Half are shorter than {count} pages",

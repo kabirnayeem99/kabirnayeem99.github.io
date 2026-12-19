@@ -84,7 +84,8 @@ function formatIsoDay(isoDate: unknown): string {
   return date ? formatDate(date) : "n/a";
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/** Draws the WakaTime widget; stats-page.ts loads this module as the widget nears the screen. */
+export function mountWakatimeCharts(): void {
   const widget = document.querySelector<HTMLElement>("[data-wakatime-widget]");
   if (!(widget instanceof HTMLElement)) {
     return;
@@ -509,7 +510,11 @@ document.addEventListener("DOMContentLoaded", () => {
     summaryEl.appendChild(
       summaryItem(
         statsLabel("total_coded", "Total coded"),
-        isolate(localUnits(displayText(total["human_readable_total_including_other_language"] ?? total["human_readable_total"]))),
+        isolate(
+          localUnits(
+            displayText(total["human_readable_total_including_other_language"] ?? total["human_readable_total"]),
+          ),
+        ),
       ),
     );
 
@@ -641,4 +646,4 @@ document.addEventListener("DOMContentLoaded", () => {
         visualsEl.hidden = true;
       }
     });
-});
+}

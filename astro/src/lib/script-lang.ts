@@ -1,7 +1,6 @@
 // Guess the language of a short mixed-script string (a book title) from its letters, so it
-// can carry a lang attribute. Fonts are already chosen per character by unicode-range; this
-// only matters for the Arabic block, which Urdu shares: Urdu gets Gulzar (Nastaleeq),
-// Arabic gets Amiri (Naskh).
+// can carry a lang attribute (for screen readers and line-breaking; one font covers every
+// script). It only matters for the Arabic block, which Urdu shares.
 
 export type ScriptLang = "ur" | "ar" | "bn";
 

@@ -1,7 +1,5 @@
 // Order of the cards within a project group.
 
-import { seeded, wander, type Point } from "./hand-line.ts";
-
 /** Latest year named in a card's meta line ("২০২৪ - …", "2025–2026"); undated cards get 0. */
 export function metaYear(meta: string | undefined): number {
   const latinDigits = (meta ?? "").replace(/[০-৯٠-٩۰-۹]/gu, (digit) => {
@@ -44,30 +42,6 @@ export function projectRoute<T extends { readonly meta?: string }, S extends Car
         .map((group) => ({ ...group, items: group.items.filter((item) => metaYear(item.meta) === year) }))
         .filter((group) => group.items.length > 0),
     }));
-}
-
-/** Width of the margin the route line wanders in, in pixels; the line keeps near its middle. */
-export const ROUTE_LINE_WIDTH = 76;
-
-/**
- * The route's pencil line down the margin, in pixels from its top: a footpath that sways,
- * drifts and every so often loops, `length` long. Each stop shows a different stretch of it.
- */
-export function routeLine(length: number, seed: number): string {
-  const random = seeded(seed);
-  const middle = ROUTE_LINE_WIDTH / 2;
-  const chunk = 900;
-  const step = 150;
-  let d = "";
-  for (let top = 0; top < length; top += chunk) {
-    const stops: Point[] = [];
-    for (let y = top; y <= top + chunk; y += step) {
-      const end = y === top || y === top + chunk;
-      stops.push([end ? middle : middle + (random() - 0.5) * 8, y]);
-    }
-    d += wander(stops, seed + top, 0.06);
-  }
-  return d;
 }
 
 interface PlateImage {

@@ -1,0 +1,18 @@
+/* The reading shelf's year grids (343 covers) are laid out and painted only as they come near
+   the screen (content-visibility: auto); until then each holds its place at its last known
+   size, so the page neither jumps nor looks any different. On a phone this takes most of the
+   page's first layout out of its opening work. Only the grids: elsewhere prints, fans and the
+   tea cup hang over their sections' edges, which this would clip. */
+
+@layer utilities {
+  .gr_grid_container {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
+  }
+
+  @media print {
+    .gr_grid_container {
+      content-visibility: visible;
+    }
+  }
+}

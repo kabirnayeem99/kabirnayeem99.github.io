@@ -8,6 +8,7 @@
   }
 
   .page-nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
@@ -15,6 +16,14 @@
     font-size: 1.05rem;
     text-decoration: none;
     transition: color var(--dur-fast) ease;
+  }
+
+  /* a much larger target than the word, nothing drawn: half the gap to each side and well
+     above and below, so a thumb or a loose click still lands */
+  .page-nav-link::after {
+    content: "";
+    position: absolute;
+    inset: -16px calc(-0.5 * clamp(8px, 4vw - 32px, 22px) - 2px);
   }
 
   .page-nav-link:hover,

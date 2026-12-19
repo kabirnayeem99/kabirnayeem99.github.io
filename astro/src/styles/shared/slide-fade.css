@@ -1,0 +1,64 @@
+/* Strips that slide sideways on a phone (the home's prints, the atlas, the wide charts, the
+   project thumbnails, the commit calendar) fade out at the edge where there is more, so it is
+   plain that they slide. The fade follows the strip's own scroll on the compositor (a
+   scroll-driven animation): no script, nothing on the main thread. Without that support it
+   simply fades on the far edge. */
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 44px;
+}
+
+@layer utilities {
+  :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+
+  [dir="rtl"] :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+
+  @supports (animation-timeline: scroll(self inline)) {
+    :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
+      animation: slide-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @keyframes slide-fade {
+    from {
+      --fade-start: 0px;
+      --fade-end: 44px;
+    }
+
+    20%,
+    80% {
+      --fade-start: 28px;
+      --fade-end: 28px;
+    }
+
+    to {
+      --fade-start: 44px;
+      --fade-end: 0px;
+    }
+  }
+}

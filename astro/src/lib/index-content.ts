@@ -110,6 +110,10 @@ interface IslandInsetText {
   readonly name: string;
   readonly latitude: string;
   readonly longitude: string;
+  /** The handwritten note beside the island. */
+  readonly note: string;
+  /** The word written first in the tagline and crossed out (the writer he meant to be). */
+  readonly struck: string;
 }
 
 export interface IndexPageContent {
@@ -442,6 +446,8 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
       name: readString(indexIsland, "name", `root.pages.index.locales.${lang}.island_inset`),
       latitude: readString(indexIsland, "latitude", `root.pages.index.locales.${lang}.island_inset`),
       longitude: readString(indexIsland, "longitude", `root.pages.index.locales.${lang}.island_inset`),
+      note: readString(indexIsland, "note", `root.pages.index.locales.${lang}.island_inset`),
+      struck: readString(indexIsland, "struck", `root.pages.index.locales.${lang}.island_inset`),
     },
     colophon: readString(indexLocale, "colophon", `root.pages.index.locales.${lang}`),
     summaryCard: readStringArray(indexLocale, "summary_card", `root.pages.index.locales.${lang}`),

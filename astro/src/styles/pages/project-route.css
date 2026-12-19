@@ -1,8 +1,8 @@
 /* Projects: a route through the years he built things. Each year is a stop, its numeral large
-   and a hand-drawn ring beside it; a dotted footpath wanders down the start margin to the next
-   stop, looping now and then, and a pin marks the newest. As the reader scrolls, each stretch
-   of path is drawn on down to about where they are reading, and the pin drops in. On a phone
-   the route folds into a plain rule down the start edge. */
+   and a hand-drawn ring beside it, and a pin marks the newest. A dotted road (route-road.ts)
+   leaves each ring, crosses the page behind the text, sometimes takes a hairpin, and swings
+   back to the next ring; a traveller rides it as the reader scrolls, inking the road behind
+   it. On a phone the route folds into a plain rule down the start edge. */
 
 @layer pages {
   .project-route {
@@ -14,6 +14,10 @@
     padding: 0;
     padding-inline-start: var(--route-gutter);
     list-style: none;
+
+    /* the road (route-road.ts) runs behind everything in the route */
+    position: relative;
+    isolation: isolate;
   }
 
   .route-stop {
@@ -46,32 +50,28 @@
     inline-size: 20px;
     block-size: 20px;
     background: var(--map-ink);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8.8 4Q11.8 4.6 13.3 5Q14.9 5.4 15.6 6.8Q16.3 8.2 16.4 9.7Q16.5 11.2 15.6 12.4Q14.8 13.6 13.7 14.5Q12.5 15.4 11 15.8Q9.5 16.2 8.1 15.6Q6.7 14.9 5.7 13.9Q4.8 12.8 3.9 11.5Q3.1 10.2 3.6 8.8Q4.1 7.3 5 6Q5.9 4.7 7.4 4.1Q9 3.4 10.5 3.9L12.1 4.4'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M8.8 4Q11.8 4.6 13.3 5Q14.9 5.4 15.6 6.8Q16.3 8.2 16.4 9.7Q16.5 11.2 15.6 12.4Q14.8 13.6 13.7 14.5Q12.5 15.4 11 15.8Q9.5 16.2 8.1 15.6Q6.7 14.9 5.7 13.9Q4.8 12.8 3.9 11.5Q3.1 10.2 3.6 8.8Q4.1 7.3 5 6Q5.9 4.7 7.4 4.1Q9 3.4 10.5 3.9L12.1 4.4'/%3E%3C/svg%3E");
+    mask: var(--ring) center / contain no-repeat;
   }
 
   .route-stop:nth-child(3n + 2)::after {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M13.5 15Q10.5 16.4 8.8 16.1Q7.2 15.7 5.9 14.6Q4.7 13.6 3.9 12.1Q3 10.7 3.6 9.2Q4.2 7.7 5.1 6.4Q6 5.1 7.6 4.7Q9.2 4.4 10.8 4.3Q12.4 4.2 13.5 5.3Q14.7 6.4 15.6 7.7Q16.6 8.9 16.2 10.4Q15.9 11.9 15 13.1Q14.1 14.3 12.8 15.5Q11.5 16.6 9.7 16.4L7.9 16.1'/%3E%3C/svg%3E");
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M13.5 15Q10.5 16.4 8.8 16.1Q7.2 15.7 5.9 14.6Q4.7 13.6 3.9 12.1Q3 10.7 3.6 9.2Q4.2 7.7 5.1 6.4Q6 5.1 7.6 4.7Q9.2 4.4 10.8 4.3Q12.4 4.2 13.5 5.3Q14.7 6.4 15.6 7.7Q16.6 8.9 16.2 10.4Q15.9 11.9 15 13.1Q14.1 14.3 12.8 15.5Q11.5 16.6 9.7 16.4L7.9 16.1'/%3E%3C/svg%3E");
   }
 
   .route-stop:nth-child(3n + 3)::after {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.2 12.4Q3.6 9.5 4 8.1Q4.5 6.6 5.6 5.3Q6.7 4.1 8.4 3.7Q10.2 3.3 11.7 4.1Q13.2 4.8 14.4 5.8Q15.6 6.9 16.3 8.3Q17 9.8 16.2 11.2Q15.5 12.6 14.5 13.8Q13.6 15 12.1 15.6Q10.6 16.3 9 15.9Q7.4 15.5 6.3 14.5Q5.2 13.5 4.1 12.2Q2.9 11 3.6 9.5L4.2 8'/%3E%3C/svg%3E");
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.2 12.4Q3.6 9.5 4 8.1Q4.5 6.6 5.6 5.3Q6.7 4.1 8.4 3.7Q10.2 3.3 11.7 4.1Q13.2 4.8 14.4 5.8Q15.6 6.9 16.3 8.3Q17 9.8 16.2 11.2Q15.5 12.6 14.5 13.8Q13.6 15 12.1 15.6Q10.6 16.3 9 15.9Q7.4 15.5 6.3 14.5Q5.2 13.5 4.1 12.2Q2.9 11 3.6 9.5L4.2 8'/%3E%3C/svg%3E");
   }
 
-  /* the footpath, from under this stop's ring to just above the next one's; the stretch it
-     shows is set in the markup (ProjectGroupsSection.astro) */
-  .route-line {
-    position: absolute;
-    inset-block-start: calc(var(--route-mark-y) + 11px);
-    inset-inline-start: calc(var(--route-x) - var(--route-gutter) - 38px);
-    inline-size: 76px;
-    block-size: calc(100% - 22px);
-    fill: none;
-    stroke: var(--map-ink);
-    stroke-width: 1.6px;
-    stroke-linecap: round;
-    stroke-dasharray: 0.5 5.5;
-    pointer-events: none;
+  /* a ring the road's traveller has reached is filled in (route-road.ts) */
+  .route-stop.is-passed::after {
+    mask-image: var(--ring), radial-gradient(circle, #000 0 4.5px, transparent 5px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .route-stop.is-passed::after,
+    .route-stop.is-passed .route-stop-mark {
+      animation: stop-pass 560ms var(--fast-out);
+    }
   }
 
   .route-stop-mark {
@@ -96,8 +96,8 @@
       background: CanvasText;
     }
 
-    .route-line {
-      stroke: CanvasText;
+    .route-road {
+      display: none;
     }
   }
 
@@ -108,7 +108,7 @@
     }
 
     .route-stop-mark,
-    .route-line,
+    .route-road,
     .route-stop:not(:last-child)::after {
       display: none;
     }
@@ -482,35 +482,6 @@
     .motion .route-plate[data-reveal].is-waiting .route-thumb {
       rotate: 0deg;
       translate: 0 -18px;
-    }
-  }
-}
-
-/* the path draws on as the reader goes down: each stretch reaches about two thirds of the way
-   down the screen. Browsers without scroll timelines show it whole. */
-@layer pages {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .route-stop {
-        view-timeline: --route-stop block;
-        view-timeline-inset: 0 35%;
-      }
-
-      .route-line {
-        animation: route-draw linear both;
-        animation-timeline: --route-stop;
-        animation-range: entry-crossing 0% entry-crossing 100%;
-      }
-    }
-  }
-
-  @keyframes route-draw {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-
-    to {
-      clip-path: inset(0);
     }
   }
 }

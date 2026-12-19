@@ -1,34 +1,7 @@
 @layer chrome {
-  /* inner pages: the title, a little larger than a section title, close above the content */
-  .site-title--page {
-    font-style: italic;
-  }
-
-  /* under the masthead; wide screens put it on a pencil line across the frame, like the
-     title strip of a map sheet */
+  /* inner pages name themselves in the top bar's key; the h1 stays for screen readers
+     and the outline (ClosePageHeader.astro), with nothing drawn */
   .page-heading {
-    margin-block-end: 18px;
-  }
-
-  @media (min-width: 1001px) {
-    .page-heading {
-      margin-block-end: 24px;
-      padding-block-end: 10px;
-      background: var(--pencil-rule) left bottom / 600px 6px repeat-x;
-    }
-  }
-}
-
-/* in this layer to win over .display-l (components) */
-@layer pages {
-  .site-title--page.display-l {
-    font-size: 2.6rem;
-    line-height: 1.1;
-  }
-
-  @media (max-width: 760px) {
-    .site-title--page.display-l {
-      font-size: 2.2rem;
-    }
+    display: contents;
   }
 }

@@ -27,10 +27,11 @@ export function mapLangs<T>(value: (lang: Lang) => T): Record<Lang, T> {
 }
 
 export const INTL_LOCALE_BY_LANG: Readonly<Record<Lang, string>> = {
+  // Latin digits in every language (-u-nu-latn): the site writes numbers one way
   en: "en-US",
-  bn: "bn-BD",
-  ar: "ar",
-  ur: "ur-PK",
+  bn: "bn-BD-u-nu-latn",
+  ar: "ar-u-nu-latn",
+  ur: "ur-PK-u-nu-latn",
 };
 
 export const OG_LOCALE_BY_LANG: Readonly<Record<Lang, string>> = {

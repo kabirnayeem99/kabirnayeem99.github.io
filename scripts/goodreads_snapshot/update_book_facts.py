@@ -38,6 +38,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TypedDict
 
+# Every number on the site is written in Latin digits, whatever the language (a Bangla or Urdu
+# title's "২" or "۲" becomes "2"), so the site's font needs no other digits.
+LATIN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹০১২৩৪৫৬৭৮৯", "0123456789" * 3)
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_PATH = REPO_ROOT / "astro/src/data/site-content/goodreads-snapshot.json"
 FACTS_PATH = REPO_ROOT / "astro/src/data/book-facts.json"
@@ -206,7 +210,7 @@ def _load_existing() -> dict[str, BookFacts]:
 
 def _write(books: dict[str, BookFacts]) -> None:
     payload = {"generatedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "books": books}
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    text = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").translate(LATIN_DIGITS)
     with tempfile.NamedTemporaryFile(
         "w", encoding="utf-8", dir=FACTS_PATH.parent, delete=False, suffix=".tmp"
     ) as handle:

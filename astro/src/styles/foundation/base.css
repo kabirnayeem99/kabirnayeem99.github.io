@@ -38,16 +38,16 @@
   a {
     color: inherit;
     text-decoration-line: underline;
-    text-decoration-color: var(--hair-strong);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--pen);
+    text-underline-offset: 0.18em;
     transition:
       text-decoration-color var(--dur-fast) ease,
       color var(--dur-fast) ease;
   }
 
   a:hover {
-    text-decoration-color: currentColor;
+    color: var(--accent);
   }
 
   :focus-visible {
@@ -70,7 +70,7 @@
   }
 
   main a:not([class]) {
-    text-decoration-color: var(--accent-soft);
+    text-decoration-color: var(--accent);
   }
 
   main a:not([class]):hover {

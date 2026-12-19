@@ -11,7 +11,9 @@
   .github-commits-card,
   .github-profile-card,
   .leetcode-card,
-  .github-repo-card {
+  .github-repo-card,
+  .reading-lang,
+  .shelf-year {
     border-block-start: 0 !important;
     background: var(--pencil-rule) left top / 600px 6px repeat-x;
   }

@@ -112,7 +112,7 @@
   .not-found-compass text {
     fill: currentColor;
     stroke: none;
-    font: 400 11px var(--mono);
+    font: 400 11px var(--serif);
     text-anchor: middle;
   }
 

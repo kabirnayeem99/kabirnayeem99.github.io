@@ -8,9 +8,9 @@ import type { ShelfText } from "./reading-content.ts";
 
 export const NUMBER_LOCALE: Readonly<Record<Lang, string>> = {
   en: "en-GB",
-  bn: "bn-BD",
-  ar: "ar-u-ca-gregory",
-  ur: "ur-PK",
+  bn: "bn-BD-u-nu-latn",
+  ar: "ar-u-ca-gregory-nu-latn",
+  ur: "ur-PK-u-nu-latn",
 };
 
 export interface ShelfGroup<T> {

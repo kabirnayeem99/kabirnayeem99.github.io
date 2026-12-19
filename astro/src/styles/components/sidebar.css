@@ -1,5 +1,5 @@
 /* The map legend every page shares (SiteSidebar.astro, #top), the same on every page.
-   Wide screens: one row across the frame (identity, the key, the contacts and controls)
+   Wide screens: one row across the frame (the key centred, the contacts and controls at the end)
    over a pencil rule; once scrolled away it folds into a compass that opens it as a boxed
    panel (a popover). Tablets and phones: a compact block on top. */
 
@@ -18,7 +18,7 @@
     position: relative;
     inset: auto;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 12px clamp(12px, 4vw - 28px, 32px);
     box-sizing: border-box;
@@ -32,43 +32,21 @@
     color: inherit;
   }
 
-  .sidebar-identity {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-  }
-
-  .sidebar-avatar {
-    position: relative;
-    display: block;
-    width: 72px;
-  }
-
-  .sidebar-name .site-title {
-    font-size: 1.4rem;
-  }
-
   html:not(:lang(en)) .site-title {
     letter-spacing: 0;
   }
 
-  .sidebar-name .site-title a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .tagline {
-    margin: 2px 0 0;
-    font-size: 0.82rem;
-    font-style: italic;
-    line-height: 1.4;
-    color: var(--muted);
+  /* wide screens: the key in the middle column, the contacts and controls at the end */
+  @media (min-width: 1001px) {
+    #top.site-sidebar:not(:popover-open) > :first-child {
+      grid-column: 2;
+    }
   }
 
   /* contacts as their marks alone (the names stay for screen readers), then the controls */
   .sidebar-foot {
     display: flex;
+    justify-self: end;
     align-items: center;
     gap: 8px;
   }
@@ -103,9 +81,18 @@
     padding: 0;
     border: 1px solid var(--hair-strong);
     border-radius: 50%;
-    background: var(--bg) url("../images/desk/compass.svg") center / 34px no-repeat;
-    cursor: pointer;
+    background: var(--bg);
+    cursor: var(--cursor-hand, pointer);
     transition: border-color var(--dur-fast) ease;
+  }
+
+  /* the compass, drawn in the text's ink and pen */
+  .legend-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    background: var(--text);
+    mask: url("../images/desk/compass.svg") center / contain no-repeat;
   }
 
   .legend-toggle:is(:hover, :focus-visible) {
@@ -180,7 +167,7 @@
     }
   }
 
-  /* tablets and phones: identity beside the controls, the key and the contacts below */
+  /* tablets and phones: the key, then the contacts and controls */
   @media (max-width: 1000px) {
     .legend-toggle {
       display: none;
@@ -189,10 +176,6 @@
     #top.site-sidebar {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 18px 16px;
-    }
-
-    .sidebar-name .site-title {
-      font-size: 1.5rem;
     }
 
     .sidebar-foot {
@@ -212,70 +195,8 @@
       padding-block-end: 4px;
     }
 
-    .sidebar-identity {
-      grid-template-columns: 48px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .sidebar-avatar {
-      width: 52px;
-      margin-inline-start: -2px;
-    }
-
-    .sidebar-name .site-title {
-      font-size: 1.2rem;
-    }
-
-    .tagline {
-      margin: 0;
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    html:lang(ur) .tagline {
-      line-height: 1.9;
-    }
-
     .sidebar-links {
       display: none;
     }
-  }
-}
-
-@layer components {
-  /* the avatar (logo-avatar.png) carries a solid white square. Blend it against its own
-     page-coloured backing: inside an animating (isolated) layer there is nothing behind
-     it, and the white shows. */
-  .hero-avatar-card {
-    display: block;
-    isolation: isolate;
-    background: var(--bg);
-  }
-
-  .hero-illustration {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-    filter: grayscale(1) contrast(1.1);
-  }
-
-  html[data-theme="dark"] .hero-illustration {
-    mix-blend-mode: screen;
-    filter: grayscale(1) invert(1) brightness(0.9);
-  }
-}
-
-@layer pages {
-  /* the avatar is a square with the drawing in its middle band: show just the drawing */
-  .sidebar-avatar .hero-avatar-card {
-    aspect-ratio: 1024 / 720;
-    overflow: hidden;
-  }
-
-  .sidebar-avatar .hero-illustration {
-    margin-block-start: -8%;
   }
 }

@@ -31,7 +31,7 @@
     transform-box: fill-box;
     transform-origin: center;
     transition: fill-opacity var(--dur-fast) ease;
-    cursor: pointer;
+    cursor: var(--cursor-hand, pointer);
     stroke: var(--bg);
   }
 
@@ -46,7 +46,7 @@
   }
 
   .chart-donut-value {
-    font: 400 16px/1 var(--mono);
+    font: 400 16px/1 var(--serif);
     fill: var(--muted);
     font-variant-numeric: tabular-nums;
   }
@@ -81,14 +81,14 @@
   .wakatime-legend-percent,
   .github-profile-lang-count {
     color: var(--muted);
-    font: 400 0.78rem/1.5 var(--mono);
+    font: 400 0.78rem/1.5 var(--serif);
     font-variant-numeric: tabular-nums;
     text-align: end;
     white-space: nowrap;
   }
 
   .wakatime-legend-item {
-    cursor: pointer;
+    cursor: var(--cursor-hand, pointer);
   }
 
   .wakatime-legend-item.is-active .wakatime-legend-name {

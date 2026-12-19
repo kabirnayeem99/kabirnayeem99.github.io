@@ -14,9 +14,11 @@
       "island_inset": {
         "name": "Sandwip",
         "latitude": "22°29′N",
-        "longitude": "91°26′E"
+        "longitude": "91°26′E",
+        "note": "grew up here",
+        "struck": "Writer"
       },
-      "colophon": "Set in Newsreader, Tiro Bangla and Gulzar. Written in Chattogram. Desk drawings adapted from SVG Repo and Google Noto Emoji.",
+      "colophon": "Written by hand in Grape Nuts, Arslan Wessam and Kobiguru. Written in Chattogram. Desk drawings adapted from SVG Repo and Google Noto Emoji.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
         "Nayeem here. Grew up on <mark>an isolated island in Bangladesh</mark>, dreaming of becoming a writer someday. Never became one, but I still carry the love of reading. These days it is almost my only entertainment.",
@@ -161,10 +163,12 @@
       },
       "island_inset": {
         "name": "সন্দ্বীপ",
-        "latitude": "২২°২৯′ উ",
-        "longitude": "৯১°২৬′ পূ"
+        "latitude": "22°29′ উ",
+        "longitude": "91°26′ পূ",
+        "note": "এখানেই বড় হয়েছি",
+        "struck": "লেখক"
       },
-      "colophon": "নিউজরিডার, তিরো বাংলা আর গুলজার হরফে ছাপা। লেখা চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
+      "colophon": "গ্রেপ নাটস, আরসালান ওয়েসাম আর কবিগুরু হরফে হাতে লেখা। লেখা চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
       "summary_card": [
         "আসসালামু আলাইকুম। আমি নাঈমুল। এটা ইন্টারনেটে আমার নিজের একটা কোণ: <mark>কী পড়ছি, কী শিখছি, কী নিয়ে ভাবছি</mark>।",
         "বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। লেখক হওয়া হয়নি, তবে পড়ার ভালোবাসাটা রয়ে গেছে। এখন বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
@@ -241,7 +245,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">২০২৫</span> নাঈমুল কবির। অ্যাস্ট্রো দিয়ে বানানো।",
+      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। অ্যাস্ট্রো দিয়ে বানানো।",
       "top_actions_title": "ইমেইল পাঠান",
       "top_actions": [
         {
@@ -265,10 +269,12 @@
       },
       "island_inset": {
         "name": "سَنْدْوِيب",
-        "latitude": "٢٢°٢٩′ ش",
-        "longitude": "٩١°٢٦′ ق"
+        "latitude": "22°29′ ش",
+        "longitude": "91°26′ ق",
+        "note": "هنا نشأتُ",
+        "struck": "كاتب"
       },
-      "colophon": "ٱلْخُطُوطُ: نْيُوزْرِيدَر وَتِيرُو بَانْغْلَا وَغُلْزَار. كُتِبَ فِي شِيتَاغُونْغ. رُسُومُ ٱلْمَكْتَبِ مُقْتَبَسَةٌ مِنْ SVG Repo وَمِنْ Google Noto Emoji.",
+      "colophon": "ٱلْخُطُوطُ: غْرِيب نَاتْس وَأَرْسَلَان وِسَام وَكُوبِيغُورُو. كُتِبَ فِي شِيتَاغُونْغ. رُسُومُ ٱلْمَكْتَبِ مُقْتَبَسَةٌ مِنْ SVG Repo وَمِنْ Google Noto Emoji.",
       "summary_card": [
         "ٱلسَّلَامُ عَلَيْكُمْ. أَنَا نَعِيمُول، وَهٰذَا رُكْنِي ٱلْخَاصُّ عَلَى ٱلْإِنْتَرْنِت: <mark>مَا أَقْرَأُهُ، وَمَا أَتَعَلَّمُهُ، وَمَا أُفَكِّرُ فِيهِ</mark>.",
         "نَشَأْتُ فِي <mark>جَزِيرَةٍ مَعْزُولَةٍ فِي بَنْغْلَادِيش</mark>، وَكُنْتُ أَحْلُمُ أَنْ أَصِيرَ كَاتِبًا يَوْمًا مَا. لَمْ أَصِرْ كَاتِبًا، لَكِنَّ حُبَّ ٱلْقِرَاءَةِ بَقِيَ مَعِي، وَهِيَ ٱلْيَوْمَ تَكَادُ تَكُونُ تَسْلِيَتِي ٱلْوَحِيدَةَ.",
@@ -345,7 +351,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">٢٠٢٥</span> نَعِيمُولُ كَبِير. مَبْنِيّ بِـ أسترو.",
+      "footer_html": "&copy; <span id=\"year\">2025</span> نَعِيمُولُ كَبِير. مَبْنِيّ بِـ أسترو.",
       "top_actions_title": "رَاسِلْنِي",
       "top_actions": [
         {
@@ -369,10 +375,12 @@
       },
       "island_inset": {
         "name": "سندیپ",
-        "latitude": "۲۲°۲۹′ ش",
-        "longitude": "۹۱°۲۶′ م"
+        "latitude": "22°29′ ش",
+        "longitude": "91°26′ م",
+        "note": "یہیں پلا بڑھا",
+        "struck": "ادیب"
       },
-      "colophon": "نیوز ریڈر، تیرو بنگلہ اور گلزار کے حروف میں چھپا۔ چٹاگانگ میں لکھا گیا۔ میز کی تصویریں SVG Repo اور Google Noto Emoji سے لے کر ڈھالی گئی ہیں۔",
+      "colophon": "گریپ نٹس، ارسلان وسام اور کوبی گرو کے حروف میں ہاتھ سے لکھا۔ چٹاگانگ میں لکھا گیا۔ میز کی تصویریں SVG Repo اور Google Noto Emoji سے لے کر ڈھالی گئی ہیں۔",
       "summary_card": [
         "السلام علیکم۔ میں نعیم ہوں۔ یہ انٹرنیٹ پر میرا اپنا گوشہ ہے: <mark>میں کیا پڑھ رہا ہوں، کیا سیکھ رہا ہوں، اور کن باتوں پر سوچتا ہوں</mark>۔",
         "<mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، خواب تھا کہ ایک دن ادیب بنوں گا۔ ادیب تو نہ بن سکا، مگر پڑھنے کا شوق ساتھ رہا۔ اب یہی تقریباً میری واحد تفریح ہے۔",

@@ -206,7 +206,7 @@ const SHELF_MORE_COUNT: Readonly<Record<Lang, (count: string) => string>> = {
   ar: (count) => `+${count} أُخْرَى`,
   ur: (count) => `مزید ${count}`,
 };
-const NUMBER_LOCALE: Readonly<Record<Lang, string>> = { en: "en-GB", bn: "bn-BD", ar: "ar-EG", ur: "ur-PK" };
+const NUMBER_LOCALE: Readonly<Record<Lang, string>> = { en: "en-GB", bn: "bn-BD-u-nu-latn", ar: "ar-EG-u-nu-latn", ur: "ur-PK-u-nu-latn" };
 // The stats page lists at most 300 books.
 const remainingBooks = Math.max(0, Math.min(goodreadsSnapshot.books.length, 300) - Math.min(goodreadsBooks.length, SHELF_PICKS));
 const shelfMoreCount = SHELF_MORE_COUNT[lang](new Intl.NumberFormat(NUMBER_LOCALE[lang]).format(remainingBooks));
@@ -338,12 +338,12 @@ function buildSectionClassName(
         lang={lang}
         languageLinks={content.routes.index}
         languageMenuId={menuId}
-        isHome
       />
 
       <main id={PAGE_LAYOUT.mainContentId} class="home-book">
         <section class="chapter chapter--island frame-wide">
           <div class="island-stage">
+            <div class="hero-text">
             <div class="summary-card summary-card--about">
               {content.summaryCard.map((paragraph, index) => {
                 if (index !== LEDE_PARAGRAPH) return <p set:html={paragraph} />;
@@ -356,11 +356,32 @@ function buildSectionClassName(
                 );
               })}
             </div>
+            </div>
             <IslandInset
               placeName={content.islandInset.name}
               latitude={content.islandInset.latitude}
               longitude={content.islandInset.longitude}
-            />
+              note={content.islandInset.note}
+              sketchHref={assetHref(currentRoute, "assets/images/avatar-sketch.svg")}
+            >
+              <hgroup class="hero-name">
+                <h1 class="site-title"><span class="hero-highlight">{content.header.siteTitle}</span></h1>
+                <p class="hero-tagline">
+                  {content.header.tagline.split(" · ").map((part, index) => (
+                    <Fragment>
+                      {index > 0 ? " · " : ""}
+                      {index === 1 ? (
+                        <span class="hero-fix">
+                          <del class="hero-struck" aria-hidden="true">{content.islandInset.struck}</del> {part}
+                        </span>
+                      ) : (
+                        part
+                      )}
+                    </Fragment>
+                  ))}
+                </p>
+              </hgroup>
+            </IslandInset>
           </div>
         </section>
 
@@ -369,7 +390,7 @@ function buildSectionClassName(
             <Fragment>
             <HomeContour seed={3} />
             <section class={buildSectionClassName(leadSection, "lead")}>
-              <HomeChapterHead title={leadSection.title} seed={21} />
+              <HomeChapterHead title={leadSection.title} />
               {nowItems.length > 0 ? (
                 <div class="now-note">
                   <span class="margin-note" aria-hidden="true">{marginDate}</span>
@@ -433,7 +454,7 @@ function buildSectionClassName(
 
         <HomeContour seed={8} />
         <section class="index-section index-section--books books-shelf-section" data-umami-track-view="books">
-          <HomeChapterHead title={content.statsCompact.goodreads.title} seed={34} />
+          <HomeChapterHead title={content.statsCompact.goodreads.title} />
           <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
           <div
             class="goodreads-widget"
@@ -511,7 +532,7 @@ function buildSectionClassName(
             <Fragment>
             <HomeContour seed={14 + index * 5} />
             <section class={buildSectionClassName(section)}>
-              <HomeChapterHead title={section.title} seed={55 + index * 7} />
+              <HomeChapterHead title={section.title} />
               {section.paragraphs.map((paragraph) => (
                 <p set:html={paragraph} />
               ))}

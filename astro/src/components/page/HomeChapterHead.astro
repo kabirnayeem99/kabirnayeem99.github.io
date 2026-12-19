@@ -1,20 +1,13 @@
 ---
-// A home chapter's head: the title, a stop on the route in the margin, and the footpath from
-// it down to the next stop (home.css stretches it to the chapter's height and hides the last).
-import { handLine } from "../../lib/hand-line";
+// A home chapter's head: its title.
 
 interface Props {
   readonly title: string;
-  readonly seed: number;
 }
 
-const { title, seed } = Astro.props;
-// 60 wide, unstretched across, so the path swings up to 20px either way of the stops
-const trail = handLine([[30, 0], [30, 100]], seed, { wobble: 20, step: 9, overshoot: 0 });
+const { title } = Astro.props;
 ---
 
 <header class="chapter-head">
   <h2 class="chapter-title">{title}</h2>
-  <svg class="map-mark chapter-stop" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#map-stop" /></svg>
 </header>
-<svg class="map-mark home-trail" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={trail} /></svg>

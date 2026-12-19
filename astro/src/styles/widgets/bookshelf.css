@@ -71,7 +71,7 @@
 
   .book-strip--date {
     order: 2;
-    font-family: var(--mono);
+    font-family: var(--serif);
     color: var(--muted);
     margin-block-start: 3px;
     font-size: 0.7rem;
@@ -85,7 +85,7 @@
     border: 0;
     border-radius: 999px;
     color: var(--accent);
-    font: 500 0.66rem/1.5 var(--mono);
+    font: 500 0.66rem/1.5 var(--serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 0;
@@ -133,7 +133,7 @@
   }
 
   .shelf-more-pocket span {
-    font: 400 0.68rem/1 var(--mono);
+    font: 400 0.68rem/1 var(--serif);
     border-radius: 999px;
     color: var(--muted);
     font-size: 0.7rem;

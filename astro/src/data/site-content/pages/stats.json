@@ -146,7 +146,7 @@
         "wakatime": {
           "title": "ওয়াকাটাইম স্ট্যাটস",
           "index_title": "দক্ষতা ও ভাষা",
-          "status_text": "ওয়াকাটাইম আমার সবরকমের কোডিং ট্র্যাক করে আসছে, সম্ভবত সে ২০২১ (নাকি ২০২৩!) থেকে।",
+          "status_text": "ওয়াকাটাইম আমার সবরকমের কোডিং ট্র্যাক করে আসছে, সম্ভবত সে 2021 (নাকি 2023!) থেকে।",
           "languages_url": "https://wakatime.com/share/@kabirnayeem99/3ee188ec-1b6b-454a-9c7d-12b1d02cf86b.json",
           "summary_url": "https://wakatime.com/share/@kabirnayeem99/c002cbf8-c46e-46ee-b225-d7b680009c55.json",
           "aria_label": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে"
@@ -157,7 +157,7 @@
           "wakatime_copy": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে (পার্সোনাল আর অফিস প্রোজেক্ট)",
           "wakatime_profile_href": "https://wakatime.com/@877bdd59-77ed-4e91-839b-edf730c4e129",
           "wakatime_badge_src": "https://wakatime.com/badge/user/877bdd59-77ed-4e91-839b-edf730c4e129.svg",
-          "wakatime_badge_alt": "ফেব্রুয়ারি ২০২১ থেকে হিশাব চলছে",
+          "wakatime_badge_alt": "ফেব্রুয়ারি 2021 থেকে হিশাব চলছে",
           "wakatime_embed_src": "https://github-readme-stats.vercel.app/api/wakatime?username=kabirnayeem99&hide=xml,groovy,html,text,css,bash,yaml,sh,toml,todo.gitignore,gradle,other,markdown,svg,ps&langs_count=5&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
           "wakatime_embed_alt": "WakaTime Language Usage - kabirnayeem99",
           "github_copy": "Most written and used Langauges hosted on GitHub (Mostly Personal)",
@@ -199,7 +199,7 @@
           "bangla_label": "বাংলা",
           "english_label": "ইংরেজি",
           "other_label": "উর্দু ও আরবি",
-          "chart_aria_label": "২০১২ থেকে প্রতি বছরে পড়া বই, ভাষা অনুযায়ী ভাগ করা"
+          "chart_aria_label": "2012 থেকে প্রতি বছরে পড়া বই, ভাষা অনুযায়ী ভাগ করা"
         },
         "goodreads": {
           "title": "এ বইগুলো সাম্প্রতিক পড়া হয়েছে",
@@ -231,7 +231,7 @@
         "summary": "— ষাট সেকেন্ডের ইংরেজি টেস্ট, যতিচিহ্নসহ।",
         "recorded": "টেস্ট রেকর্ড হয়েছে।",
         "personal_best": "ব্যক্তিগত সেরা",
-        "recent_average": "সাম্প্রতিক গড় (১০)",
+        "recent_average": "সাম্প্রতিক গড় (10)",
         "all_time_average": "সব মিলিয়ে গড়",
         "accuracy": "গড় নির্ভুলতা",
         "wpm": "শব্দ/মিনিট"
@@ -243,7 +243,7 @@
         "tracking_range": "ট্র্যাকিংয়ের সময়কাল",
         "all_time_contributions": "সব মিলিয়ে কন্ট্রিবিউশন",
         "year_contributions": "{year} সালের কন্ট্রিবিউশন",
-        "last_30_days": "গত ৩০ দিন",
+        "last_30_days": "গত 30 দিন",
         "most_active_day": "সবচেয়ে ব্যস্ত দিন",
         "less": "কম",
         "more": "বেশি",
@@ -361,7 +361,7 @@
         "summary": "ٱخْتِبَارَاتٌ لِمُدَّةِ سِتِّينَ ثَانِيَةً بِٱلْإِنْجِلِيزِيَّةِ مَعَ عَلامَاتِ ٱلتَّرْقِيمِ.",
         "recorded": "ٱخْتِبَارًا مُسَجَّلًا.",
         "personal_best": "أَفْضَلُ نَتِيجَةٍ",
-        "recent_average": "مُتَوَسِّطُ ٱلْأَخِيرِ (١٠)",
+        "recent_average": "مُتَوَسِّطُ ٱلْأَخِيرِ (10)",
         "all_time_average": "مُتَوَسِّطُ كُلِّ ٱلْوَقْتِ",
         "accuracy": "مُتَوَسِّطُ ٱلدِّقَّةِ",
         "wpm": "كَلِمَة/د"
@@ -373,7 +373,7 @@
         "tracking_range": "مدة التتبع",
         "all_time_contributions": "كل المساهمات",
         "year_contributions": "مساهمات {year}",
-        "last_30_days": "آخر ٣٠ يومًا",
+        "last_30_days": "آخر 30 يومًا",
         "most_active_day": "أنشط يوم",
         "less": "أقل",
         "more": "أكثر",
@@ -491,7 +491,7 @@
         "summary": "پر موجود ہے: ساٹھ سیکنڈ کے انگریزی ٹیسٹ، رموزِ اوقاف کے ساتھ۔",
         "recorded": "ٹیسٹ محفوظ ہیں۔",
         "personal_best": "ذاتی بہترین",
-        "recent_average": "حالیہ اوسط (۱۰)",
+        "recent_average": "حالیہ اوسط (10)",
         "all_time_average": "مجموعی اوسط",
         "accuracy": "اوسط درستگی",
         "wpm": "لفظ/منٹ"
@@ -503,7 +503,7 @@
         "tracking_range": "ٹریکنگ کا عرصہ",
         "all_time_contributions": "کل کنٹریبیوشنز",
         "year_contributions": "{year} کی کنٹریبیوشنز",
-        "last_30_days": "پچھلے ۳۰ دن",
+        "last_30_days": "پچھلے 30 دن",
         "most_active_day": "سب سے مصروف دن",
         "less": "کم",
         "more": "زیادہ",

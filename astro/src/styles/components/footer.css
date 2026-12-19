@@ -1,7 +1,7 @@
 @layer base {
   /* inline links carry the accent, so they read as links, not as emphasis */
   .footer-copy a {
-    text-decoration-color: var(--accent-soft);
+    text-decoration-color: var(--accent);
   }
 }
 
@@ -47,7 +47,8 @@
     inset-block-start: 100%;
     inline-size: 96px;
     block-size: 12px;
-    background: url("../images/flourish.svg") center / contain no-repeat;
+    background: var(--text);
+    mask: url("../images/flourish.svg") center / contain no-repeat;
   }
 
   [dir="rtl"] .footer-signature::after {
@@ -55,7 +56,7 @@
   }
 
   .footer-last-updated {
-    font-family: var(--mono);
+    font-family: var(--serif);
     font-size: 0.75rem;
     white-space: nowrap;
   }
@@ -71,7 +72,6 @@
     justify-content: space-between;
     gap: 20px;
     margin-block-start: 14px;
-    font-style: italic;
   }
 
   /* drawn in images/desk/compass.svg, so it costs no markup on every page */
@@ -79,7 +79,9 @@
     flex: none;
     inline-size: 36px;
     block-size: 36px;
-    background: url("../images/desk/compass.svg") center / contain no-repeat;
+    /* drawn in the text's ink and pen, the same in light and dark */
+    background: var(--text);
+    mask: url("../images/desk/compass.svg") center / contain no-repeat;
     transition: rotate 1.6s cubic-bezier(0.3, 0, 0.2, 1) 0.3s;
   }
 

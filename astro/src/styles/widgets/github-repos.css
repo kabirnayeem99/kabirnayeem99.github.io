@@ -36,7 +36,7 @@
 
   .github-repo-card-stars,
   .github-repo-card-lang {
-    font: 400 0.72rem/1.5 var(--mono);
+    font: 400 0.72rem/1.5 var(--serif);
     color: var(--muted);
   }
 

@@ -39,7 +39,7 @@
 
   /* hover: the hairline gives way to a pencil stroke sketched in under the title */
   .journal-entry h3 a {
-    text-decoration-color: var(--hair-strong);
+    text-decoration-color: currentColor;
     background: var(--pencil-mark) left bottom / 0 0.32em no-repeat;
     transition:
       text-decoration-color var(--dur-fast) ease,
@@ -124,7 +124,7 @@
     margin: 0;
     overflow-wrap: anywhere;
     border-radius: 4px;
-    font: 400 0.72rem/1.5 var(--mono);
+    font: 400 0.72rem/1.5 var(--serif);
     letter-spacing: 0.02em;
     color: var(--soft);
     padding: 0;

@@ -7,3 +7,4 @@ import "../modules/year";
 import "../modules/service-worker-register";
 import "../modules/reveal";
 import "../modules/drift";
+import "../modules/lamplight";

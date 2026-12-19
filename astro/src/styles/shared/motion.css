@@ -33,10 +33,6 @@
     animation-timing-function: ease;
   }
 
-  .sidebar-identity {
-    view-transition-name: sidebar-identity;
-  }
-
   .sidebar-links {
     view-transition-name: sidebar-links;
   }

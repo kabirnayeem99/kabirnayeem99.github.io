@@ -33,5 +33,5 @@ const languageLinks: Readonly<Record<Lang, string>> = routes[match?.pageId ?? "i
 />
 {/* A named region, so the title is inside a landmark (the sidebar is already the banner). */}
 <div class="page-heading" role="region" aria-labelledby="page-title">
-  <h1 id="page-title" class="site-title site-title--page display-l">{title}</h1>
+  <h1 id="page-title" class="visually-hidden">{title}</h1>
 </div>

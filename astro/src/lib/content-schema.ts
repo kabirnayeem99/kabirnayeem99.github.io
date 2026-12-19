@@ -343,7 +343,7 @@ const indexSection = z.strictObject({
 const indexLocale = z.strictObject({
   meta,
   header,
-  island_inset: z.strictObject({ name: text, latitude: text, longitude: text }),
+  island_inset: z.strictObject({ name: text, latitude: text, longitude: text, note: text, struck: text }),
   /** The footer's colophon line, on every page. */
   colophon: text,
   summary_card: z.array(text),
@@ -600,6 +600,8 @@ export const readingPageSchema = z.strictObject({
         intro: optionalText,
         pages_title: text,
         pages_longest: text,
+        /** Phones only: the wide charts slide sideways (the years open on the latest). */
+        slide_hint: text,
         lengths_title: text,
         lengths_median: countText,
         genres_title: text,

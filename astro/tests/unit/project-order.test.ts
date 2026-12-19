@@ -5,8 +5,6 @@ import {
   metaYear,
   newestFirst,
   projectRoute,
-  ROUTE_LINE_WIDTH,
-  routeLine,
   routePlate,
 } from "../../src/lib/project-order.ts";
 
@@ -67,17 +65,6 @@ test("projectRoute runs oldest year first and splits each group by year", () => 
     ],
   );
   assert.deepEqual(projectRoute([]), []);
-});
-
-test("routeLine runs the whole length, inside its margin, the same every time", () => {
-  const d = routeLine(3600, 11);
-  assert.equal(d, routeLine(3600, 11));
-  assert.notEqual(d, routeLine(3600, 12));
-  const numbers = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
-  const xs = numbers.filter((_, index) => index % 2 === 0);
-  const ys = numbers.filter((_, index) => index % 2 === 1);
-  assert.ok(Math.max(...ys) >= 3600);
-  assert.ok(Math.min(...xs) >= 0 && Math.max(...xs) <= ROUTE_LINE_WIDTH);
 });
 
 test("routePlate leads with the first project's wide shot and keeps the rest as thumbnails", () => {

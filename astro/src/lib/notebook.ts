@@ -1,12 +1,13 @@
 import type { Lang } from "./locale-config.ts";
 import { parseReadDate } from "./read-date.ts";
 
-// Gregorian calendar everywhere: the Arabic default (ar-SA) would switch to Hijri dates.
+// Gregorian calendar everywhere: the Arabic default (ar-SA) would switch to Hijri dates. Latin
+// digits everywhere too (nu-latn): the site writes every number one way.
 export const READ_DATE_LOCALE: Readonly<Record<Lang, string>> = {
   en: "en-GB",
-  bn: "bn-BD",
-  ar: "ar-u-ca-gregory",
-  ur: "ur-PK",
+  bn: "bn-BD-u-nu-latn",
+  ar: "ar-u-ca-gregory-nu-latn",
+  ur: "ur-PK-u-nu-latn",
 };
 
 /** Short, hand-writable date for the tape strip above a book cover ("6 Oct 2026", or "2024"). */

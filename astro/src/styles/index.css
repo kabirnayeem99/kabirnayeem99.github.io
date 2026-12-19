@@ -37,6 +37,8 @@
 @import "./components/highlight.css";
 @import "./components/map.css";
 @import "./shared/cursor.css";
+@import "./shared/slide-fade.css";
+@import "./shared/defer-render.css";
 @import "./widgets/bookshelf.css";
 @import "./shared/ornaments.css";
 @import "./shared/watermark.css";

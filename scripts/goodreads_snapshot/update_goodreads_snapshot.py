@@ -42,6 +42,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+# Every number on the site is written in Latin digits, whatever the language (a Bangla or Urdu
+# title's "২" or "۲" becomes "2"), so the site's font needs no other digits.
+LATIN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹০১২৩৪৫৬৭৮৯", "0123456789" * 3)
+
 try:
     from PIL import Image
 except ImportError as exc:  # pragma: no cover - environment guard
@@ -675,8 +679,9 @@ def update_snapshot(settings: Settings) -> tuple[Fetched, CoverCounts]:
         counts = _collect_covers(settings, fetched.books, new_images)
 
         new_json = Path(json_staging) / settings.snapshot_path.name
+        payload = json.dumps(_snapshot_payload(fetched.books), ensure_ascii=False, indent=2)
         new_json.write_text(
-            json.dumps(_snapshot_payload(fetched.books), ensure_ascii=False, indent=2) + "\n",
+            (payload + "\n").translate(LATIN_DIGITS),
             encoding="utf-8",
         )
 

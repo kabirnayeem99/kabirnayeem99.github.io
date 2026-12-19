@@ -1,6 +1,6 @@
 ---
 import { hasText } from "../../scripts/modules/guards";
-import { projectRoute, ROUTE_LINE_WIDTH, routeLine, routePlate } from "../../lib/project-order";
+import { projectRoute, routePlate } from "../../lib/project-order";
 import { NUMBER_LOCALE } from "../../lib/reading-shelf";
 import type { Lang } from "../../lib/site-types";
 import { assetHref, type CardImage, type ProjectGroup } from "../../lib/work-project-content";
@@ -19,9 +19,8 @@ const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
 const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
 
 // The projects as a route, in the order they were built: one stop per year, the year as a
-// large numeral, a ring by it, a dotted footpath in the margin wandering on to the next stop,
-// and a pin on the newest. The footpath is one line drawn once; each stop shows its own
-// stretch of it, some mirrored, so no two look alike.
+// large numeral, a ring by it, and a pin on the newest. The road between the rings is drawn
+// in the browser (route-road.ts), from where the rings end up.
 // Each stop is a spread: the year's pictures gathered into one plate (a large hero, the rest
 // small tilted prints around it) on one side, the projects' text on the other, the sides
 // swapping from year to year. The cards themselves are shown without their pictures.
@@ -30,12 +29,6 @@ const stops = projectRoute(groups).map((stop) => ({
   plate: routePlate(stop.shelves.flatMap((shelf) => shelf.items)),
   shelves: stop.shelves.map((shelf) => ({ ...shelf, items: shelf.items.map((item) => ({ ...item, images: [] })) })),
 }));
-const LINE_LENGTH = 3600;
-const line = routeLine(LINE_LENGTH, 11);
-const stretch = (index: number): string =>
-  index % 2 === 0
-    ? `translate(0 ${-((index * 370) % 1000)})`
-    : `translate(${ROUTE_LINE_WIDTH} ${-((index * 370) % 1000)}) scale(-1 1)`;
 const yearName = new Intl.NumberFormat(NUMBER_LOCALE[lang], { useGrouping: false });
 const lastIndex = stops.length - 1;
 const shape = (image: CardImage): string => (image.width > image.height ? "wide" : "phone");
@@ -53,11 +46,7 @@ const ratio = (image: CardImage): string => `--ar:${(image.width / image.height)
           <svg class="map-mark route-stop-mark" aria-hidden="true" focusable="false" data-reveal>
             <use href="#map-pin" />
           </svg>
-        ) : (
-          <svg class="route-line" aria-hidden="true" focusable="false">
-            {index === 0 ? <path id="route-line" d={line} /> : <use href="#route-line" transform={stretch(index)} />}
-          </svg>
-        )}
+        ) : null}
         <div class="route-head">
           <h2 class="chapter-numeral route-year" id={`route-${stop.year}`}>
             {stop.year > 0 ? yearName.format(stop.year) : "·"}

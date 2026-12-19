@@ -49,11 +49,13 @@ const PRECACHE_URLS = [
   "/assets/css/work.css",
   "/assets/css/blog.css",
   "/assets/css/not-found.css",
-  // what every page's first screen draws: the two Latin faces, cursors, legend and marks
-  "/assets/fonts/newsreader_latin_normal_200-800.woff2",
-  "/assets/fonts/newsreader_latin_italic_200-800.woff2",
-  "/assets/icons/cursor/arrow.svg",
-  "/assets/icons/cursor/hand.svg",
+  // what every page's first screen draws: the one font, cursors, legend and marks
+  "/assets/fonts/hand-latin.woff2",
+  "/assets/fonts/hand-arabic.woff2",
+  "/assets/fonts/hand-bengali.woff2",
+  "/assets/icons/cursor/torch.svg",
+  "/assets/icons/cursor/hammer.svg",
+  "/assets/icons/cursor/text.svg",
   "/assets/icons/skills.svg",
   "/assets/images/legend.svg",
   "/assets/images/hand-rule.svg",

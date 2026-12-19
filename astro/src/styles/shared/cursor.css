@@ -1,21 +1,31 @@
-/* Cursor: the ordinary arrow and hand, redrawn as a soft pencil sketch (mouse only).
+/* Cursor: a torch drawn in the site's ink and pen, as if reading by its light (mouse only).
+   Its hotspot is the end of the middle ray. Over a link it turns into a hammer, to hit it with
+   (hotspot on the striking face); over text, a marker with a swipe of the hero's yellow (hotspot
+   on the felt tip). While the page is busy the light flickers, on something disabled it is
+   switched off, on help it asks. A faint pool of lamplight follows it over the paper
+   (modules/lamplight.ts) and opens wider over a link.
    Imported before pages/shelf-year.css, whose summary cursor has to win. */
 
 @layer utilities {
   @media (pointer: fine) {
     :root {
-      --cursor-arrow: url("../icons/cursor/arrow.svg") 2 1, auto;
-      --cursor-hand: url("../icons/cursor/hand.svg") 8 1, pointer;
-    }
-
-    html[data-theme="dark"] {
-      --cursor-arrow: url("../icons/cursor/arrow-dark.svg") 2 1, auto;
-      --cursor-hand: url("../icons/cursor/hand-dark.svg") 8 1, pointer;
+      --cursor-arrow: url("../icons/cursor/torch.svg") 3 5, auto;
+      --cursor-hand: url("../icons/cursor/hammer.svg") 3 8, pointer;
+      --cursor-text: url("../icons/cursor/text.svg") 7 22, text;
+      --cursor-wait: url("../icons/cursor/torch-wait.svg") 3 5, progress;
+      --cursor-off: url("../icons/cursor/torch-off.svg") 3 5, not-allowed;
+      --cursor-help: url("../icons/cursor/torch-help.svg") 3 5, help;
     }
 
     html,
     body {
       cursor: var(--cursor-arrow);
+    }
+
+    /* text: the marker. :where, so a link inside a paragraph keeps its hammer */
+    :where(p, li, h1, h2, h3, blockquote, figcaption, textarea, [contenteditable="true"]),
+    :where(input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"])) {
+      cursor: var(--cursor-text);
     }
 
     :is(a[href], button, summary, label[for], select, [role="button"], [data-theme-toggle]) {
@@ -26,12 +36,44 @@
       cursor: inherit;
     }
 
-    :is(
-      input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"]),
-      textarea,
-      [contenteditable="true"]
-    ) {
-      cursor: text;
+    :is(abbr[title], [data-help]) {
+      cursor: var(--cursor-help);
+    }
+
+    :is([aria-busy="true"], [aria-busy="true"] *) {
+      cursor: var(--cursor-wait);
+    }
+
+    :is(:disabled, [aria-disabled="true"]) {
+      cursor: var(--cursor-off);
+    }
+
+    /* the lamplight: a warm pool on the paper under the torch, centred on the pointer and
+       moved by transform only (modules/lamplight.ts); multiplied, so the ink stays ink */
+    .lamplight {
+      position: fixed;
+      z-index: 2147483000;
+      inset-block-start: -180px;
+      inset-inline-start: -180px;
+      inline-size: 360px;
+      block-size: 360px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgb(255 214 140 / 0.22), rgb(255 214 140 / 0.08) 55%, transparent);
+      mix-blend-mode: multiply;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform;
+      transition: opacity 0.3s ease;
+    }
+
+    .lamplight.is-lit {
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .lamplight {
+      display: none;
     }
   }
 }

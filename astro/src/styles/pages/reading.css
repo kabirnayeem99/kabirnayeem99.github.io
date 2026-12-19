@@ -27,7 +27,7 @@
   }
 
   .reading-lang-level {
-    font: 400 0.75rem/1.5 var(--mono);
+    font: 400 0.75rem/1.5 var(--serif);
     color: var(--faint);
   }
 
@@ -92,7 +92,6 @@
 
   .reading-review blockquote p {
     margin: 0;
-    font-style: italic;
   }
 
   .reading-review figcaption {
@@ -480,7 +479,7 @@
   /* the gazetteer starts folded, to keep the page short; a ring's link opens it */
   .atlas-list-title {
     margin: 24px 0 0;
-    cursor: pointer;
+    cursor: var(--cursor-hand, pointer);
     font-size: 1.1rem;
     font-weight: 500;
   }

@@ -8,14 +8,14 @@ import type { Lang } from "../../src/lib/site-types.ts";
 test("formatReadDate writes a short date in each language, always Gregorian", () => {
   const iso = "2026-10-06T00:00:00Z";
   assert.equal(formatReadDate(iso, "en"), "6 Oct 2026");
-  assert.equal(formatReadDate(iso, "bn"), "৬ অক্টো, ২০২৬");
+  assert.equal(formatReadDate(iso, "bn"), "6 অক্টো, 2026");
   assert.match(formatReadDate(iso, "ar") ?? "", /أكتوبر.*2026/);
   assert.match(formatReadDate(iso, "ur") ?? "", /اکتوبر.*2026/);
 });
 
 test("1 January means the day is unknown: the year alone", () => {
   assert.equal(formatReadDate("2024-01-01T00:00:00Z", "en"), "2024");
-  assert.equal(formatReadDate("2024-01-01T23:59:59Z", "bn"), "২০২৪");
+  assert.equal(formatReadDate("2024-01-01T23:59:59Z", "bn"), "2024");
   assert.equal(formatReadDate("2024-01-02T00:00:00Z", "en"), "2 Jan 2024");
 });
 
@@ -69,7 +69,7 @@ test("the build stamp uses a twelve-hour clock, turning at midnight and noon", (
 
 test("the build stamp uses each language's digits and day marker", () => {
   const evening = "2026-03-05T13:00:00Z";
-  assert.match(stamp(evening, "bn"), /৫ মার্চ ২০২৬ ০৭:০০:০০ PM/);
+  assert.match(stamp(evening, "bn"), /5 মার্চ 2026 07:00:00 PM/);
   assert.match(stamp(evening, "ar"), /مارس .* م \(Evening\)$/);
-  assert.match(stamp(evening, "ur"), /مارچ ۲۰۲۶ [^ ]+ \(Evening\)$|مارچ 2026 [^ ]+ \(Evening\)$/);
+  assert.match(stamp(evening, "ur"), /مارچ 2026 [^ ]+ \(Evening\)$/);
 });

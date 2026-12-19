@@ -97,13 +97,13 @@ const feedHref = (() => {
   }
 })();
 
-// Each page preloads only the faces its own language is set in above the fold (English: the
-// italic too, for the tagline and the page title); other scripts load on demand.
+// Every page is set in one font, cut by script (fonts.css): preload the page's own script, and
+// Latin for the numbers and names every page has.
 const PRIMARY_FONTS_BY_LANG: Readonly<Record<Lang, readonly string[]>> = {
-  en: ["/assets/fonts/newsreader_latin_normal_200-800.woff2", "/assets/fonts/newsreader_latin_italic_200-800.woff2"],
-  bn: ["/assets/fonts/tiro-bangla_bengali_normal_400.woff2"],
-  ar: ["/assets/fonts/amiri_arabic_normal_400.woff2"],
-  ur: ["/assets/fonts/gulzar_arabic_normal_400.woff2"],
+  en: ["/assets/fonts/hand-latin.woff2"],
+  bn: ["/assets/fonts/hand-bengali.woff2", "/assets/fonts/hand-latin.woff2"],
+  ar: ["/assets/fonts/hand-arabic.woff2", "/assets/fonts/hand-latin.woff2"],
+  ur: ["/assets/fonts/hand-arabic.woff2", "/assets/fonts/hand-latin.woff2"],
 };
 
 // Instant page changes, app-style, from plain static HTML (works on GitHub Pages: no headers

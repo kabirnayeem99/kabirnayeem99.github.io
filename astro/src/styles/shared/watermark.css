@@ -1,10 +1,9 @@
-/* One huge Urdu word behind each page, in Nastaliq, barely there and cut off by the
+/* One huge Urdu word behind each page, in the site's hand, barely there and cut off by the
    bottom-left corner of the screen, under the empty end of the sidebar. It stays put while
    the page scrolls over it. Texture, not content: drawn by CSS, so screen readers skip it.
 
-   Each word is Gulzar's outline, shaped and saved as an SVG path in images/watermark/ (a
-   couple of kB, where the font cut down to these words was 75 kB, and nothing to swap in
-   once loaded, so nothing shifts). The sizes are the word's box in em, from the same run:
+   Each word is the hand's outline (hand-arabic.woff2), shaped and saved as an SVG path in
+   images/watermark/ (a couple of kB, and nothing to swap in once loaded, so nothing shifts). The sizes are the word's box in em, from the same run:
    scripts/fonts/watermark_svgs.py */
 
 @layer pages {
@@ -17,50 +16,67 @@
     background: var(--text);
     opacity: 0.045;
     mask: var(--wm) center / 100% 100% no-repeat;
-    translate: 0 var(--drift, 0);
     pointer-events: none;
   }
 
   body[data-page-id="index"]::before {
     --wm: url("../images/watermark/index.svg");
-    inline-size: 1.474em;
-    block-size: 1.27em;
-    bottom: -0.56em;
+    inline-size: 1.763em;
+    block-size: 0.855em;
+    bottom: -0.401em;
   }
 
   body[data-page-id="reading"]::before {
     --wm: url("../images/watermark/reading.svg");
-    inline-size: 1.685em;
-    block-size: 0.819em;
-    bottom: -0.039em;
+    inline-size: 2.654em;
+    block-size: 0.648em;
+    bottom: 0.036em;
   }
 
   body[data-page-id="work"]::before {
     --wm: url("../images/watermark/work.svg");
-    inline-size: 1.841em;
-    block-size: 0.976em;
-    bottom: 0.011em;
+    inline-size: 1.969em;
+    block-size: 0.995em;
+    bottom: -0.048em;
   }
 
   body[data-page-id="project"]::before {
     --wm: url("../images/watermark/project.svg");
-    inline-size: 2.504em;
-    block-size: 1.482em;
-    bottom: -0.131em;
+    inline-size: 2.964em;
+    block-size: 0.812em;
+    bottom: -0.184em;
   }
 
   body[data-page-id="blog"]::before {
     --wm: url("../images/watermark/blog.svg");
-    inline-size: 0.899em;
-    block-size: 1.93em;
-    bottom: -0.56em;
+    inline-size: 0.908em;
+    block-size: 0.932em;
+    bottom: -0.366em;
   }
 
   body[data-page-id="stats"]::before {
     --wm: url("../images/watermark/stats.svg");
-    inline-size: 2.118em;
-    block-size: 1.064em;
-    bottom: -0.32em;
+    inline-size: 2.493em;
+    block-size: 0.699em;
+    bottom: -0.184em;
+  }
+
+  /* it drifts up against the scroll, a slower layer than the page: driven by the scroll on the
+     compositor, so scrolling never waits on a script */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      body[data-page-id]::before {
+        animation: watermark-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 1330px;
+      }
+    }
+  }
+
+  @keyframes watermark-drift {
+    to {
+      translate: 0 -120px;
+    }
   }
 
   @media print, (forced-colors: active) {
