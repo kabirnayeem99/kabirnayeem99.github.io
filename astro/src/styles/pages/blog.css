@@ -133,10 +133,11 @@
       user-select: none;
     }
 
-    .desk-pen img {
+    .desk-pen-drawing {
       display: block;
       inline-size: 100%;
-      block-size: auto;
+      aspect-ratio: 1;
+      background: url("../images/desk/fountain-pen.svg") center / contain no-repeat;
       rotate: 8deg;
     }
 

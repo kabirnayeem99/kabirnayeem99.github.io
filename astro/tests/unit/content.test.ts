@@ -270,6 +270,8 @@ test("page titles and descriptions are fit for search results", () => {
       const description = String(meta["description"]);
       const length = [...new Intl.Segmenter(lang).segment(description)].length;
       assert.ok(length >= 100 && length <= 170, `${id}.${lang} description is ${String(length)} letters`);
+      const titleLength = [...new Intl.Segmenter(lang).segment(title)].length;
+      assert.ok(titleLength >= 20 && titleLength <= 65, `${id}.${lang} title is ${String(titleLength)} letters`);
       if (lang === "ar") {
         assert.ok(!harakat.test(title + description), `${id}.ar title or description has harakat`);
       }

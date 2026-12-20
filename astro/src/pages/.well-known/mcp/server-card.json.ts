@@ -8,7 +8,7 @@ export function GET(): Response {
     protocolVersion: "2025-06-18",
     serverInfo: {
       name: "kabirnayeem99-portfolio",
-      title: "Kabir Nayeem Portfolio",
+      title: "Naimul Kabir",
       version: "0.1.0",
     },
     description:

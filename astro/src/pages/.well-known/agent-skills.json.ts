@@ -5,9 +5,9 @@ export function GET(): Response {
 
   const body = {
     schema_version: "v1",
-    name: "Kabir Nayeem Portfolio",
+    name: "Naimul Kabir",
     description:
-      "Read-only skills for retrieving content from Kabir Nayeem's personal portfolio.",
+      "Read-only skills for retrieving content from Naimul Kabir's personal portfolio.",
     url: `${baseUrl}/`,
     authentication: { type: "none" },
     skills: [

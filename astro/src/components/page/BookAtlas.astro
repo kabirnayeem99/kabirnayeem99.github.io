@@ -119,7 +119,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
         >
           <span class="atlas-stamp" aria-hidden="true">
             {place.books.map(({ book }) => (
-              <img src={coverOf(book.imageLocal)} alt="" loading="lazy" decoding="async" />
+              <img src={coverOf(book.imageLocal)} alt={displayTitle(book.title)} loading="lazy" decoding="async" />
             ))}
           </span>
           <span class="atlas-pop" aria-hidden="true">

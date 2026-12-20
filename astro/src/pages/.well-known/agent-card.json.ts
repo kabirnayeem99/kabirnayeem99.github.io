@@ -4,7 +4,7 @@ export function GET(): Response {
   const { baseUrl } = buildSeoFileContext();
 
   const body = {
-    name: "Kabir Nayeem Portfolio",
+    name: "Naimul Kabir",
     description:
       "Personal portfolio of Naimul Kabir — software engineer, bibliophile. Exposes read-only content skills for retrieving work history, projects, blog posts, and developer stats.",
     url: `${baseUrl}/`,

@@ -121,6 +121,8 @@ interface IslandInsetText {
   readonly note: string;
   /** The word written first in the tagline and crossed out (the writer he meant to be). */
   readonly struck: string;
+  /** What the avatar sketch shows. */
+  readonly sketchAlt: string;
 }
 
 export interface IndexPageContent {
@@ -457,6 +459,7 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
       longitude: readString(indexIsland, "longitude", `root.pages.index.locales.${lang}.island_inset`),
       note: readString(indexIsland, "note", `root.pages.index.locales.${lang}.island_inset`),
       struck: readString(indexIsland, "struck", `root.pages.index.locales.${lang}.island_inset`),
+      sketchAlt: readString(indexIsland, "sketch_alt", `root.pages.index.locales.${lang}.island_inset`),
     },
     colophon: readString(indexLocale, "colophon", `root.pages.index.locales.${lang}`),
     summaryCard: readStringArray(indexLocale, "summary_card", `root.pages.index.locales.${lang}`),

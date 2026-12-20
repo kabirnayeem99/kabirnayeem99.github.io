@@ -44,7 +44,7 @@ export function GET(): Response {
 
   const body = {
     service: {
-      name: "Kabir Nayeem Portfolio",
+      name: "Naimul Kabir",
       homepage: `${baseUrl}/`,
       deployment: "Astro static site on GitHub Pages",
       interactionModel: "Read-only website resources",

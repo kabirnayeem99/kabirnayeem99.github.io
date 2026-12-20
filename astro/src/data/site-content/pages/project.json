@@ -3,7 +3,7 @@
   "locales": {
     "en": {
       "meta": {
-        "title": "Projects · Naimul Kabir",
+        "title": "Projects: Apps, Libraries and Websites · Naimul Kabir",
         "description": "Projects by Naimul Kabir: the Ktor2Curl and kVINInfo libraries, Android apps such as Al-Khair, Daftarly and IslamQA, and websites like Mr. Perfume.",
         "keywords": "Naimul Kabir projects, full-stack, web apps, backend, mobile apps, Kotlin Multiplatform, Ktor library"
       },
@@ -379,7 +379,7 @@
     },
     "bn": {
       "meta": {
-        "title": "প্রজেক্ট · নাঈমুল কবির",
+        "title": "প্রজেক্ট: অ্যাপ, লাইব্রেরি আর ওয়েবসাইট · নাঈমুল কবির",
         "description": "নাঈমুল কবিরের প্রজেক্ট: Ktor2Curl আর kVINInfo লাইব্রেরি, আল-খাইর, দাফতারলি আর IslamQA-র মতো অ্যান্ড্রয়েড অ্যাপ, আর Mr. Perfume-এর মতো ওয়েবসাইট।",
         "keywords": "নাঈমুল কবির প্রজেক্ট, ফুল-স্ট্যাক, ওয়েব অ্যাপ, ব্যাকএন্ড, মোবাইল অ্যাপ, কটলিন মাল্টিপ্ল্যাটফর্ম, Ktor লাইব্রেরি"
       },
@@ -755,7 +755,7 @@
     },
     "ar": {
       "meta": {
-        "title": "المشاريع · نعيم الكبير",
+        "title": "المشاريع: تطبيقات ومكتبات ومواقع · نعيم الكبير",
         "description": "مشاريع نعيم الكبير: مكتبتا كيتور تو كيرل وكي فين إنفو، وتطبيقات أندرويد مثل الخير ودفترلي وإسلام كيو إيه، ومواقع مثل مستر بيرفيوم.",
         "keywords": "مشاريع نعيم الكبير، فول ستاك، تطبيقات ويب، باك إند، تطبيقات موبايل، كوتلن مالتي بلاتفورم، مكتبة كيتور"
       },
@@ -1131,7 +1131,7 @@
     },
     "ur": {
       "meta": {
-        "title": "پراجیکٹس · نعیم الکبیر",
+        "title": "پراجیکٹس: ایپس، لائبریریاں اور ویب سائٹس · نعیم الکبیر",
         "description": "نعیم الکبیر کے پراجیکٹس: کیٹور ٹو کرل اور کے وِن انفو لائبریریاں، الخیر، دفترلی اور اسلام کیو اے جیسی اینڈرائیڈ ایپس، اور مسٹر پرفیوم جیسی ویب سائٹس۔",
         "keywords": "نعیم الکبیر پراجیکٹس، فل اسٹیک، ویب ایپس، بیک اینڈ، موبائل ایپس، کوٹلن ملٹی پلیٹ فارم، کیٹور لائبریری"
       },

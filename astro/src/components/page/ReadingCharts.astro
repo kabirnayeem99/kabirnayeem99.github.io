@@ -454,7 +454,7 @@ const radarShape = straight(radarPoints);
       <ol class="longest">
         {longest.map((book) => (
           <li>
-            {book.cover === undefined ? null : <img class="longest-cover" src={book.cover} alt="" width="48" height="72" loading="lazy" decoding="async" />}
+            {book.cover === undefined ? null : <img class="longest-cover" src={book.cover} alt={book.title} aria-hidden="true" width="48" height="72" loading="lazy" decoding="async" />}
             <span class="longest-pages">{fmt(book.pages ?? 0)}</span>
             <span class="longest-title" dir="auto" title={book.title}>{book.title}</span>
           </li>
@@ -484,7 +484,7 @@ const radarShape = straight(radarPoints);
                     return portrait === null ? (
                       <i class="avatar avatar--blank" aria-hidden="true"></i>
                     ) : (
-                      <img class="avatar" src={portrait} alt="" width="48" height="48" loading="lazy" decoding="async" />
+                      <img class="avatar" src={portrait} alt={slice.label} aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />
                     );
                   })()
                 ) : null}

@@ -368,7 +368,14 @@ const indexSection = z.strictObject({
 const indexLocale = z.strictObject({
   meta,
   header,
-  island_inset: z.strictObject({ name: text, latitude: text, longitude: text, note: text, struck: text }),
+  island_inset: z.strictObject({
+    name: text,
+    latitude: text,
+    longitude: text,
+    note: text,
+    struck: text,
+    sketch_alt: text,
+  }),
   /** The footer's colophon line, on every page. */
   colophon: text,
   summary_card: z.array(text),

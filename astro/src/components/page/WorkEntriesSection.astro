@@ -1,7 +1,7 @@
 ---
 import { yearSpan } from "../../lib/chapter";
 import type { Lang } from "../../lib/locale-config";
-import { assetHref, type ContentCard, type PictureCredit } from "../../lib/work-project-content";
+import type { ContentCard, PictureCredit } from "../../lib/work-project-content";
 import HandArrow from "./HandArrow.astro";
 import JournalEntry from "./JournalEntry.astro";
 
@@ -17,8 +17,6 @@ interface Props {
 
 const { lang, sectionTitle, entries, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
   Astro.props;
-const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
-const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
 ---
 
 <section class="work-journal">
@@ -44,15 +42,8 @@ const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
       <span>{projectsLink.label}</span>
       <span class="action-chip-arrow" aria-hidden="true"></span>
     </a>
-    <img
-      class="desk-thing desk-pencil"
-      src={assetHref(currentRoute, "assets/images/desk/pencil.svg")}
-      alt=""
-      width="96"
-      height="96"
-      loading="lazy"
-      decoding="async"
-    />
+    {/* drawn by its stylesheet: an ornament, not a picture to describe */}
+    <span class="desk-thing desk-pencil" aria-hidden="true"></span>
   </p>
 </section>
 {

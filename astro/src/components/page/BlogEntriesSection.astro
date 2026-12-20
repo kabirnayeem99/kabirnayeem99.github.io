@@ -2,7 +2,6 @@
 import { hasText } from "../../scripts/modules/guards";
 import { handLoop } from "../../lib/hand-line";
 import { clippingMast } from "../../lib/notebook";
-import { assetHref } from "../../lib/work-project-content";
 import HandRule from "./HandRule.astro";
 
 interface BlogArticle {
@@ -17,8 +16,6 @@ interface Props {
 }
 
 const { articles } = Astro.props;
-const requestedRoute = Astro.url.pathname.replace(/^\/+/, "");
-const currentRoute = requestedRoute === "" ? "index.html" : requestedRoute;
 // A blot where the pen was set down, and two drops beside it.
 const blot = handLoop(24, 22, 13, 10, 41, 0.22);
 ---
@@ -27,13 +24,7 @@ const blot = handLoop(24, 22, 13, 10, 41, 0.22);
 <section class="field-notes-desk">
   {/* a fountain pen set down beside the list, and the blot it left (wide screens only) */}
   <div class="desk-pen" aria-hidden="true">
-    <img
-      src={assetHref(currentRoute, "assets/images/desk/fountain-pen.svg")}
-      alt=""
-      width="132"
-      height="132"
-      decoding="async"
-    />
+    <span class="desk-pen-drawing"></span>
     <svg viewBox="0 0 54 54" focusable="false">
       <path d={blot} />
       <circle cx="45" cy="12" r="2.2" />
