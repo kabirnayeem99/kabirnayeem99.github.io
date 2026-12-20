@@ -392,8 +392,9 @@ function rootHref(target: string): string {
   return `/${pathPosix.normalize(target).replace(/^(\.\/|\/)+/, "")}`;
 }
 
+// The home page is linked as the site root: "/" rather than "/index.html" (which still works).
 export function routeHref(_fromRoute: string, toRoute: string): string {
-  return rootHref(toRoute);
+  return rootHref(toRoute).replace(/^\/index\.html(?=$|[#?])/, "/");
 }
 
 export function assetHref(_currentRoute: string, assetPath: string): string {
