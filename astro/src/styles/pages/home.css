@@ -548,11 +548,12 @@
       animation-delay: 0.6s;
     }
 
-    /* the whole layer drifts, not the lines in it: the compositor moves what is drawn */
+    /* the whole layer drifts, not the lines in it: the compositor moves what is drawn; it
+       rests after four swells, so an open tab stops drawing frames */
     .island-water-layer {
       animation:
         ink-fade 0.5s var(--fast-out) 0.7s both,
-        water-drift 11s ease-in-out 1.2s infinite alternate;
+        water-drift 11s ease-in-out 1.2s 4 alternate;
     }
 
     .island-caption {

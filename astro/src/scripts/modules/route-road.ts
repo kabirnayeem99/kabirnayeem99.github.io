@@ -151,6 +151,16 @@ function lay(route: HTMLElement, stopsSelector: string): void {
   let at = 0;
   let goal = 0;
   let frame = 0;
+  // Where the route starts on the page and how tall the window is, measured only when
+  // something resizes: a scroll then reads nothing from layout. (Reading the route's box on
+  // every scroll, just after a frame restyled the trail, made the browser lay the page out
+  // again for each scroll event.)
+  let routeTop = 0;
+  let viewHeight = window.innerHeight;
+  const place = (): void => {
+    routeTop = route.getBoundingClientRect().top + window.scrollY;
+    viewHeight = window.innerHeight;
+  };
 
   const draw = (): void => {
     at = instant ? goal : at + (goal - at) * 0.1;
@@ -163,7 +173,9 @@ function lay(route: HTMLElement, stopsSelector: string): void {
     trail.style.strokeDasharray = `${at.toFixed(1)} ${total.toFixed(1)}`;
     // a stop the traveller has reached fills in, with a small spring (route-road.css)
     stops.forEach((stop, index) => {
-      stop.element.classList.toggle("is-passed", at >= Math.max(stopsAlong[index] ?? total, 8));
+      const passed = at >= Math.max(stopsAlong[index] ?? total, 8);
+      // touched only when it changes, so a frame restyles nothing it need not
+      if (stop.element.classList.contains("is-passed") !== passed) stop.element.classList.toggle("is-passed", passed);
     });
     frame = at === goal ? 0 : requestAnimationFrame(draw);
   };
@@ -171,7 +183,7 @@ function lay(route: HTMLElement, stopsSelector: string): void {
   const follow = (): void => {
     if (total === 0) return;
     // the first time the road reaches the reader's depth is where the traveller should be
-    const depth = window.innerHeight * 0.55 - route.getBoundingClientRect().top;
+    const depth = viewHeight * 0.55 - (routeTop - window.scrollY);
     const index = samples.findIndex((y) => y >= depth);
     goal = Math.min(total, (index === -1 ? samples.length - 1 : index) * SAMPLE);
     if (frame === 0) frame = requestAnimationFrame(draw);
@@ -179,6 +191,7 @@ function lay(route: HTMLElement, stopsSelector: string): void {
 
   const build = (): void => {
     const origin = route.getBoundingClientRect();
+    place();
     stops = [...route.querySelectorAll(stopsSelector)]
       .map((stop) => stopOf(stop, origin))
       .filter((stop): stop is Stop => stop !== undefined);
@@ -226,6 +239,11 @@ function lay(route: HTMLElement, stopsSelector: string): void {
   };
 
   new ResizeObserver(build).observe(route);
+  // content above the route (pictures, fonts) moves it without resizing it
+  new ResizeObserver(() => {
+    place();
+    follow();
+  }).observe(document.body);
   window.addEventListener("scroll", follow, { passive: true });
 }
 

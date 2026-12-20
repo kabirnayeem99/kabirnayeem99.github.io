@@ -39,16 +39,23 @@
 }
 
 @layer ornaments {
-  /* ambient: a flower in a slow breeze, pivoting where its stem would be */
+  /* Ambient motion stops: an endless animation keeps the GPU drawing 60 frames a second for
+     as long as the tab is open, even when nothing else moves. */
   @media (prefers-reduced-motion: no-preference) {
+    /* a flower in a slow breeze for the first forty seconds or so, pivoting where its stem
+       would be, then still */
     .sleeve-flower {
       transform-origin: 30% 90%;
-      animation: flower-sway 7s ease-in-out infinite alternate;
+      animation: flower-sway 7s ease-in-out 6 alternate;
     }
 
-    /* ambient: the paper grain steps to a new spot every few seconds, like light moving */
-    body::after {
-      animation: grain-shift 24s steps(1) infinite;
+    /* the paper grain steps to a new spot as the page scrolls, like light moving: frames only
+       while the reader scrolls (where scroll-driven animation is missing, it stays put) */
+    @supports (animation-timeline: scroll()) {
+      body::after {
+        animation: grain-shift steps(1) both;
+        animation-timeline: scroll(root);
+      }
     }
   }
 

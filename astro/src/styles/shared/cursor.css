@@ -2,8 +2,8 @@
    Its hotspot is the end of the middle ray. Over a link it turns into a hammer, to hit it with
    (hotspot on the striking face); over text, a marker with a swipe of the hero's yellow (hotspot
    on the felt tip). While the page is busy the light flickers, on something disabled it is
-   switched off, on help it asks. A faint pool of lamplight follows it over the paper
-   (modules/lamplight.ts) and opens wider over a link.
+   switched off, on help it asks. (No glow follows it: the system draws a cursor for free,
+   while anything that moves with it makes the GPU redraw the page on every move.)
    Imported before pages/shelf-year.css, whose summary cursor has to win. */
 
 @layer utilities {
@@ -46,34 +46,6 @@
 
     :is(:disabled, [aria-disabled="true"]) {
       cursor: var(--cursor-off);
-    }
-
-    /* the lamplight: a warm pool on the paper under the torch, centred on the pointer and
-       moved by transform only (modules/lamplight.ts); multiplied, so the ink stays ink */
-    .lamplight {
-      position: fixed;
-      z-index: 2147483000;
-      inset-block-start: -180px;
-      inset-inline-start: -180px;
-      inline-size: 360px;
-      block-size: 360px;
-      border-radius: 50%;
-      background: radial-gradient(closest-side, rgb(255 214 140 / 0.22), rgb(255 214 140 / 0.08) 55%, transparent);
-      mix-blend-mode: multiply;
-      opacity: 0;
-      pointer-events: none;
-      will-change: transform;
-      transition: opacity 0.3s ease;
-    }
-
-    .lamplight.is-lit {
-      opacity: 1;
-    }
-  }
-
-  @media (forced-colors: active) {
-    .lamplight {
-      display: none;
     }
   }
 }
