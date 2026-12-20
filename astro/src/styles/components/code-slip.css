@@ -12,7 +12,7 @@
     padding: 16px 18px;
     overflow-x: auto;
     border-radius: var(--radius);
-    font: 400 0.78rem/1.65 var(--code);
+    font: 400 var(--type-tiny)/1.65 var(--code);
     white-space: pre;
   }
 

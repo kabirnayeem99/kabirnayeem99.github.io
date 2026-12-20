@@ -5,7 +5,13 @@ name = "person-portfolio-scripts"
 version = "0.0.0"
 requires-python = ">=3.11"
 # Mirrors the inline (PEP 723) metadata of the scripts, so ty can resolve their imports.
-dependencies = ["Pillow>=10", "fonttools>=4.50", "brotli>=1.1", "uharfbuzz>=0.39"]
+dependencies = [
+  "Pillow>=10",
+  "fonttools>=4.50",
+  "brotli>=1.1",
+  "uharfbuzz>=0.39",
+  "typing-extensions>=4.12",
+]
 
 [dependency-groups]
 dev = ["ruff==0.17.6", "ty==0.0.111", "typing-extensions>=4.12"]

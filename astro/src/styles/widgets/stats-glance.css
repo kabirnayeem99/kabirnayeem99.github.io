@@ -1,0 +1,146 @@
+@layer widgets {
+  /* Stats at a glance: every section heading wears its source's mark (GitHub, LeetCode,
+     WakaTime) or a drawing of its subject, and every figure's label an icon, all in ink.
+     Status lines step back: small and quiet, after the figures in weight. */
+  .stats-report-section .section-title::before,
+  .stats-report [class$="-card-label"]::before {
+    content: "";
+    display: inline-block;
+    background: currentcolor;
+    mask: var(--mark) center / contain no-repeat;
+  }
+
+  /* the heading's own variable: its section box's class also ends in "-card" */
+  .stats-report-section .section-title::before {
+    mask-image: var(--section-mark);
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.05em;
+  }
+
+  .stats-report-section--reading {
+    --section-mark: var(--glance-book);
+  }
+
+  .stats-report-section--wakatime {
+    --section-mark: url("/assets/images/brand/wakatime.svg");
+  }
+
+  .stats-report-section--github,
+  .stats-report-section--profile {
+    --section-mark: url("/assets/images/brand/github.svg");
+  }
+
+  .stats-report-section--leetcode {
+    --section-mark: url("/assets/images/brand/leetcode.svg");
+  }
+
+  .stats-report-section--typing {
+    --section-mark: url("/assets/images/glance/keyboard.svg");
+  }
+
+  /* figure labels: a little larger than before, each after its icon */
+  .stats-report [class$="-card-label"] {
+    font-size: var(--type-small);
+  }
+
+  .stats-report [class$="-card-label"]::before {
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.15em;
+  }
+
+  :where(.stats-report-section [class$="-card"]:not(.stats-card)) {
+    --mark: var(--glance-clock);
+  }
+
+  .wakatime-summary > :nth-child(2) {
+    --mark: url("/assets/images/glance/bars.svg");
+  }
+
+  :is(.wakatime-summary > :nth-child(3), .github-commits-summary > :nth-child(4)) {
+    --mark: url("/assets/images/glance/star.svg");
+  }
+
+  :is(.wakatime-summary > :nth-child(4), .github-commits-summary > :nth-child(2)) {
+    --mark: var(--glance-calendar);
+  }
+
+  .github-commits-summary > :first-child {
+    --mark: var(--glance-commit);
+  }
+
+  .github-commits-summary > :nth-child(3),
+  .stats-report-section--typing .leetcode-summary > :first-child {
+    --mark: url("/assets/images/glance/bolt.svg");
+  }
+
+  .github-profile-summary > :first-child {
+    --mark: url("/assets/images/glance/merge.svg");
+  }
+
+  .github-profile-summary > :nth-child(2),
+  .leetcode-summary > :last-child {
+    --mark: url("/assets/images/glance/target.svg");
+  }
+
+  .leetcode-summary > :first-child {
+    --mark: url("/assets/images/glance/tick.svg");
+  }
+
+  /* Easy, Medium and Hard carry the legend's own swatches: no icon */
+  .stats-report-section--leetcode .leetcode-summary > :is(:nth-child(2), :nth-child(3), :nth-child(4)) > ::before {
+    content: none;
+  }
+
+  .stats-report-section--typing .leetcode-summary > :nth-child(3) {
+    --mark: url("/assets/images/glance/bars.svg");
+  }
+
+  /* the status: small, quiet, after a clock */
+  .stats-report [data-role="status"] {
+    font-size: var(--type-tiny);
+    color: var(--faint);
+  }
+
+  .stats-report [data-role="status"]::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.95em;
+    block-size: 0.95em;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.15em;
+    background: currentcolor;
+    mask: var(--glance-clock) center / contain no-repeat;
+  }
+
+  /* the total coded is long ("5,727 hrs 24 mins"): a size that keeps it on one line */
+  .wakatime-summary > :first-child > .wakatime-card-value {
+    font-size: clamp(1.9rem, 2.5vw, 2.3rem);
+    white-space: nowrap;
+  }
+
+  /* room between the board with its figures and the charts under them */
+  .stats-report-section--wakatime .wakatime-visuals {
+    row-gap: var(--gap);
+  }
+}
+
+/* Stats: every chart and visual group in a soft panel (as the language board and the
+     year-by-year charts are); the headline figures stay open, on their pencil rules */
+@layer ornaments {
+  :is(.reading-years, .github-heatmap-wrap, .leetcode-difficulty) {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  }
+
+  .github-repo-card {
+    margin-block-end: 1rem;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  }
+}

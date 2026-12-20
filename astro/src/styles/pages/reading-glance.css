@@ -1,0 +1,82 @@
+@layer pages {
+  /* Reading at a glance: each chapter and each chart opens with a drawing of its subject, in ink */
+  :is(.reading-atlas, .reading-charts, .reading-languages, .reading-notes, .stats-report-section--books) .chapter-title::before,
+  [data-mark] .chart-title::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.05em;
+    background: currentcolor;
+    mask: var(--mark) center / contain no-repeat;
+  }
+
+  .reading-atlas {
+    --mark: url("/assets/images/glance/pin.svg");
+  }
+
+  .reading-charts {
+    --mark: url("/assets/images/glance/bars.svg");
+  }
+
+  .reading-languages {
+    --mark: url("/assets/images/glance/chat.svg");
+  }
+
+  .reading-notes {
+    --mark: url("/assets/images/glance/pen.svg");
+  }
+
+  .stats-report-section--books {
+    --mark: url("/assets/images/glance/book.svg");
+  }
+
+  [data-mark="pages"] {
+    --mark: url("/assets/images/glance/pages.svg");
+  }
+
+  [data-mark="ruler"] {
+    --mark: url("/assets/images/glance/ruler.svg");
+  }
+
+  [data-mark="person"] {
+    --mark: url("/assets/images/glance/person.svg");
+  }
+
+  [data-mark="chat"] {
+    --mark: url("/assets/images/glance/chat.svg");
+  }
+
+  [data-mark="tag"] {
+    --mark: url("/assets/images/glance/tag.svg");
+  }
+
+  [data-mark="calendar"] {
+    --mark: url("/assets/images/glance/calendar.svg");
+  }
+
+  [data-mark="star"] {
+    --mark: url("/assets/images/glance/star.svg");
+  }
+
+  /* a breath between the chapter's title and its first chart */
+  .reading-charts .charts-grid {
+    margin-block-start: 1.1rem;
+  }
+}
+
+/* Reading: each chart, and each language, in a soft panel */
+@layer ornaments {
+  .reading-charts .chart {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  }
+
+  .reading-lang {
+    padding: 0.9rem 1rem 1rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  }
+}

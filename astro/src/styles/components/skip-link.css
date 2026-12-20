@@ -8,7 +8,7 @@
     background: var(--text);
     color: var(--bg);
     border-radius: var(--radius);
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     text-decoration: none;
     transform: translateY(-200%);
   }

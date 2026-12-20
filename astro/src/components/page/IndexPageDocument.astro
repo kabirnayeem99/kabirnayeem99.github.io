@@ -14,13 +14,14 @@ import MapMarks from "./MapMarks.astro";
 import Icon from "./Icon.astro";
 import PageFooter from "./PageFooter.astro";
 import SiteSidebar from "./SiteSidebar.astro";
-import SkillStickers from "./SkillStickers.astro";
 import featuredBooks from "../../data/site-content/featured-books.json";
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
+import salamSvg from "../../assets/images/salam.svg?raw";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
 import {
   loadIndexPageContent,
   type IndexAction,
+  type NowMark,
   type Lang,
   type PageId,
 } from "../../lib/index-content";
@@ -210,22 +211,27 @@ const NUMBER_LOCALE: Readonly<Record<Lang, string>> = { en: "en-GB", bn: "bn-BD-
 // The stats page lists at most 300 books.
 const remainingBooks = Math.max(0, Math.min(goodreadsSnapshot.books.length, 300) - Math.min(goodreadsBooks.length, SHELF_PICKS));
 const shelfMoreCount = SHELF_MORE_COUNT[lang](new Intl.NumberFormat(NUMBER_LOCALE[lang]).format(remainingBooks));
-// English: the full shelf lives on the reading page; other locales still use the stats page.
-const statsBooksHref =
-  lang === "en"
-    ? `${routeHref(currentRoute, content.routes.reading.en)}#shelf`
-    : `${routeHref(currentRoute, routeForAction("stats"))}#gr_grid_widget_${content.statsCompact.goodreads.widgetId}`;
+// The full shelf lives on the reading page, in every language.
+const statsBooksHref = `${routeHref(currentRoute, content.routes.reading[lang])}#shelf`;
 
-const viewAllStatsAction: IndexAction = {
-  label: content.viewAllStatsLabel,
-  pageId: "stats",
-  variant: "secondary",
-};
 
 
 // The island paragraph opens the page: its sentences up to the marked island are set large,
 // the rest at reading size. Split after the first sentence end that follows </mark>.
 const LEDE_PARAGRAPH = 1;
+
+// The salam on a line of its own, in Arabic, is drawn (scripts/fonts/salam_svg.py) and inlined:
+// as text it would wait for the Arabic part of the hand, which only the Arabic-script pages
+// preload, and swap in after the first paint. The text stays in the content as its label.
+const LONE_ARABIC = /^<span lang="ar" dir="rtl">([^<]+)<\/span>$/;
+function drawnSalam(paragraph: string): string | undefined {
+  const text = LONE_ARABIC.exec(paragraph)?.[1];
+  if (text === undefined) return undefined;
+  if (!salamSvg.includes(`aria-label="${text}"`)) {
+    throw new Error(`salam.svg does not draw "${text}": run scripts/fonts/salam_svg.py`);
+  }
+  return salamSvg.trim();
+}
 function splitLede(html: string): { readonly lede: string; readonly rest: string } {
   const from = Math.max(0, html.indexOf("</mark>"));
   const end = /[.।۔](?=\s)/.exec(html.slice(from));
@@ -241,6 +247,7 @@ const [leadSection, ...remainingSections] = visibleSections;
 // languages pair their paragraphs with the pictures in order.
 interface NowLine {
   readonly label?: string;
+  readonly mark?: NowMark;
   readonly html: string;
   readonly image?: (typeof visibleSections)[number]["images"][number];
 }
@@ -315,7 +322,6 @@ function buildSectionClassName(
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
     pageStylesheetHref={pageAssets.pageStylesheetHref}
-    faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
     faviconIcoHref={pageAssets.faviconIcoHref}
@@ -346,7 +352,7 @@ function buildSectionClassName(
             <div class="hero-text">
             <div class="summary-card summary-card--about">
               {content.summaryCard.map((paragraph, index) => {
-                if (index !== LEDE_PARAGRAPH) return <p set:html={paragraph} />;
+                if (index !== LEDE_PARAGRAPH) return <p set:html={drawnSalam(paragraph) ?? paragraph} />;
                 const { lede, rest } = splitLede(paragraph);
                 return (
                   <Fragment>
@@ -397,7 +403,7 @@ function buildSectionClassName(
                   <ul class="now-list">
                     {nowItems.map((item) => (
                       <li class="now-item">
-                        {item.label === undefined ? null : <span class="now-label">{item.label}</span>}
+                        {item.label === undefined ? null : <span class="now-label" data-mark={item.mark}>{item.label}</span>}
                         <p set:html={item.html} />
                         {item.image ? (
                           <figure class="print now-thumb">
@@ -473,8 +479,7 @@ function buildSectionClassName(
                     rel="nofollow noreferrer"
                     href={lastReadShelfBook.href}
                     target="_blank"
-                    data-umami-track-book="true"
-                    data-cursor-plain
+                    data-umami-track-book
                   >
                     <img
                       alt={lastReadShelfBook.alt}
@@ -496,8 +501,7 @@ function buildSectionClassName(
                       rel="nofollow noreferrer"
                       href={book.href}
                       target="_blank"
-                      data-umami-track-book="true"
-                      data-cursor-plain
+                      data-umami-track-book
                     >
                       <img
                         alt={book.alt}
@@ -515,8 +519,7 @@ function buildSectionClassName(
                 <a
                   class="shelf-more-card"
                   href={statsBooksHref}
-                  data-umami-track-book="true"
-                  data-cursor-plain
+                  data-umami-track-book
                 >
                   <span class="shelf-more-label">{SHELF_MORE_LABEL[lang]}</span>
                   <span class="action-chip-arrow" aria-hidden="true"></span>
@@ -633,26 +636,6 @@ function buildSectionClassName(
         }
 
 
-        {
-          lang !== "en" ? (
-            <Fragment>
-            <HomeContour seed={41} />
-            <SkillStickers lang={lang} title={content.statsCompact.wakatime.title}>
-              <div class="section-actions">
-                {(() => {
-                  const resolved = resolveAction(viewAllStatsAction);
-                  return (
-                    <a class={resolved.variantClass} href={resolved.href} data-nav-page-id={resolved.navPageId} data-nav-source="wakatime">
-                      <span>{resolved.labelText}</span>
-                      <span class="action-chip-arrow" aria-hidden="true" />
-                    </a>
-                  );
-                })()}
-              </div>
-            </SkillStickers>
-            </Fragment>
-          ) : null
-        }
       </main>
 
       <PageFooter

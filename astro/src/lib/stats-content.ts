@@ -22,6 +22,18 @@ interface WakaTimeSection {
   readonly languagesUrl: string;
   readonly summaryUrl: string;
   readonly ariaLabel: string;
+  readonly yearsTitle: string;
+  readonly aiLabel: string;
+  readonly weekTitle: string;
+  readonly hoursUnit: string;
+  readonly hoursKey: string;
+  readonly contributionsKey: string;
+  readonly sinceLabel: string;
+  readonly aiShareLabel: string;
+  readonly busiestLabel: string;
+  readonly workdayLabel: string;
+  readonly weekendChip: string;
+  readonly weekendLabel: string;
 }
 
 interface GitHubCommitsSection {
@@ -85,7 +97,6 @@ interface GitHubProfileSection {
   readonly sourceHref: string;
   readonly sourceText: string;
   readonly reposAriaLabel: string;
-  readonly languageAriaLabel: string;
 }
 
 interface StatsSections {
@@ -195,6 +206,22 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
         languagesUrl: readString(wakatime, "languages_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
         summaryUrl: readString(wakatime, "summary_url", `root.pages.stats.locales.${lang}.sections.wakatime`),
         ariaLabel: readString(wakatime, "aria_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        yearsTitle: readString(wakatime, "years_title", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        aiLabel: readString(wakatime, "ai_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        weekTitle: readString(wakatime, "week_title", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        hoursUnit: readString(wakatime, "hours_unit", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        hoursKey: readString(wakatime, "hours_key", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        contributionsKey: readString(
+          wakatime,
+          "contributions_key",
+          `root.pages.stats.locales.${lang}.sections.wakatime`,
+        ),
+        sinceLabel: readString(wakatime, "since_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        aiShareLabel: readString(wakatime, "ai_share_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        busiestLabel: readString(wakatime, "busiest_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        workdayLabel: readString(wakatime, "workday_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        weekendChip: readString(wakatime, "weekend_chip", `root.pages.stats.locales.${lang}.sections.wakatime`),
+        weekendLabel: readString(wakatime, "weekend_label", `root.pages.stats.locales.${lang}.sections.wakatime`),
       },
       githubCommits: {
         title: readString(githubCommits, "title", `root.pages.stats.locales.${lang}.sections.github_commits`),
@@ -301,11 +328,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
         reposAriaLabel: readString(
           githubProfile,
           "repos_aria_label",
-          `root.pages.stats.locales.${lang}.sections.github_profile`,
-        ),
-        languageAriaLabel: readString(
-          githubProfile,
-          "language_aria_label",
           `root.pages.stats.locales.${lang}.sections.github_profile`,
         ),
       },

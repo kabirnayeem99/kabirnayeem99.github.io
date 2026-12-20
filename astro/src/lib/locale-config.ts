@@ -7,17 +7,16 @@ export type Lang = (typeof LANGS)[number];
 // eslint-disable-next-line @typescript-eslint/no-inferrable-types -- a switch: typed as the literal, the checks of it would count as dead code
 export const LOCALIZATION_ENABLED: boolean = true;
 
-// Languages offered in the switcher. Arabic pages still build and stay reachable by URL
-// (and in hreflang/sitemap), but are not offered in the menu.
-export const SWITCHER_LANGS: readonly Lang[] = ["en", "bn", "ur"];
+// Languages offered in the switcher: every language the site is written in.
+export const SWITCHER_LANGS: readonly Lang[] = ["en", "bn", "ar", "ur"];
 
 export const DEFAULT_LANG: Lang = "en";
 
 export const PAGE_IDS = ["index", "work", "project", "blog", "stats"] as const;
 export type PageId = (typeof PAGE_IDS)[number];
 
-// Every content page. "reading" is a stand-alone, English-only page: it is in the nav and the
-// route table, but has no shared per-language loader, so it is not one of PAGE_IDS.
+// Every content page, each in every language. "reading" has its own loader (reading-content.ts)
+// rather than the shared one, so it is not one of PAGE_IDS.
 export const ALL_PAGE_IDS = [...PAGE_IDS, "reading"] as const;
 export type AnyPageId = (typeof ALL_PAGE_IDS)[number];
 

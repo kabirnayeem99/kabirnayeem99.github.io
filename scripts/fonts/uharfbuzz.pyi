@@ -1,10 +1,12 @@
-# The parts of uharfbuzz (a compiled module that ships no stubs) watermark_svgs.py uses.
+# The parts of uharfbuzz (a compiled module that ships no stubs) that watermark_svgs.py and
+# salam_svg.py use.
 
 class Face:
     upem: int
     def __init__(self, blob: bytes) -> None: ...
 
 class Font:
+    face: Face
     def __init__(self, face: Face) -> None: ...
 
 class GlyphInfo:

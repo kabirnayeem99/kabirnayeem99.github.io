@@ -74,7 +74,7 @@
 
   .chart-num {
     font-family: var(--serif);
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     font-variant-numeric: tabular-nums;
     color: var(--faint);
   }
@@ -103,7 +103,7 @@
 
   .chart text {
     font-family: var(--serif);
-    font-size: 12px;
+    font-size: 14px;
     fill: var(--faint);
   }
 
@@ -236,7 +236,7 @@
       0 10px 22px -14px color-mix(in srgb, var(--text) 50%, transparent);
     translate: -50% 0;
     rotate: -0.6deg;
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     color: var(--soft);
   }
 
@@ -247,7 +247,7 @@
   }
 
   .slip small {
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     color: var(--faint);
   }
 
@@ -298,7 +298,7 @@
     margin: 18px 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9rem;
+    font-size: var(--type-note);
     color: var(--soft);
   }
 
@@ -326,7 +326,7 @@
 
   .longest-pages {
     font-family: var(--serif);
-    font-size: 0.8rem;
+    font-size: var(--type-small);
     color: var(--accent);
   }
 
@@ -389,7 +389,7 @@
     align-items: baseline;
     padding: 3px 6px;
     border-radius: 4px;
-    font-size: 0.92rem;
+    font-size: var(--type-note);
     cursor: var(--cursor-arrow, default);
   }
 
@@ -618,8 +618,9 @@
 
   .rd-side {
     position: absolute;
+    /* placed by the chart's own x, which does not mirror in right-to-left pages */
     inset-block-start: var(--y);
-    inset-inline-start: var(--x);
+    left: var(--x);
     display: grid;
     justify-items: center;
     padding: 4px 8px;
@@ -628,10 +629,6 @@
     text-align: center;
     cursor: var(--cursor-arrow, default);
     transition: background-color 0.2s var(--ease);
-  }
-
-  [dir="rtl"] .rd-side {
-    translate: 50% -50%;
   }
 
   .rd-share {
@@ -701,7 +698,7 @@
     border-block-end: 1px solid var(--map-ink);
     background: var(--wash-1);
     font-family: var(--serif);
-    font-size: 0.72rem;
+    font-size: var(--type-tiny);
     color: var(--text);
     white-space: nowrap;
   }
@@ -805,7 +802,7 @@
   }
 
   .chart text.g-scale {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .chart text.g-count {
@@ -877,7 +874,7 @@
   .slide-hint {
     display: none;
     margin-block-start: 6px;
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     color: var(--muted);
   }
 
@@ -916,8 +913,13 @@
       font-size: 1.35rem;
     }
 
+    /* the names at the chart's sides break onto two lines rather than run off the screen */
     .rd-name {
-      font-size: 0.85rem;
+      max-inline-size: 6.5em;
+      font-size: var(--type-small);
+      line-height: 1.2;
+      white-space: normal;
+      text-wrap: balance;
     }
   }
 }

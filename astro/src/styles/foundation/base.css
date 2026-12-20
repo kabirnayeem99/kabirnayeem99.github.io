@@ -9,7 +9,9 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-site);
-    font-size: 1.08rem;
+    --body-size: 1.22rem;
+
+    font-size: var(--body-size);
     line-height: 1.6;
     font-kerning: normal;
     font-optical-sizing: auto;
@@ -21,18 +23,24 @@
   }
 
   html:lang(bn) body {
-    font-size: 1.05rem;
+    --body-size: 1.19rem;
     line-height: 1.8;
   }
 
   html:lang(ar) body {
-    font-size: 1.2rem;
+    --body-size: 1.35rem;
     line-height: 1.85;
   }
 
   html:lang(ur) body {
-    font-size: 1.1rem;
+    --body-size: 1.25rem;
     line-height: 2.1;
+  }
+
+  /* the hand's Bangla has one weight: a bold the browser fakes thickens its joined letters
+     into a smudge, so Bangla is never made bold */
+  :lang(bn) {
+    font-synthesis-weight: none;
   }
 
   a {

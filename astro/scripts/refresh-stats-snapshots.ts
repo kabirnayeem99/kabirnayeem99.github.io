@@ -34,9 +34,7 @@ const STATS_PAGE_FILE = fileURLToPath(new URL("../src/data/site-content/pages/st
 // Written first, then renamed over the snapshot, so the file is never half-written.
 const TEMPORARY_FILE = `${SNAPSHOT_FILE}.tmp`;
 
-// The heatmap shows 53 weeks; older days, and days with no contributions (the page reads a
-// missing day as none), are left out to keep the bundle small.
-const HEATMAP_DAYS = 53 * 7;
+// The heatmaps' history is saved as one number a day from a start date, to keep the bundle small.
 // The page charts at most 14 languages; the long tail of tiny ones is left out.
 const TOP_LANGUAGES = 30;
 const TOP_REPOS = 6;
@@ -81,10 +79,86 @@ async function fetchJson(url: string, timeoutMs = 20_000): Promise<unknown> {
   return response.json();
 }
 
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const hoursOf = (seconds: number): number => Math.round(seconds / 36) / 100;
+
+/** Hours each year, and the part of them coding with AI, from WakaTime's daily figures. */
+function wakatimeYears(activity: unknown, aiHours: unknown): { year: number; hours: number; aiHours: number }[] {
+  const days = toRecord(activity)["days"];
+  const aiDays = toRecord(aiHours)["days"];
+  check(isNonEmptyArray(days) && isNonEmptyArray(aiDays), "WakaTime daily figures");
+  const seconds = new Map<number, number>();
+  const ai = new Map<number, number>();
+  for (const day of days) {
+    const { date, total } = toRecord(day);
+    check(typeof date === "string" && typeof total === "number" && Number.isFinite(total), "WakaTime day");
+    const year = Number(date.slice(0, 4));
+    seconds.set(year, (seconds.get(year) ?? 0) + total);
+  }
+  for (const day of aiDays) {
+    const { date, value } = toRecord(day);
+    check(typeof date === "string" && typeof value === "number" && Number.isFinite(value), "WakaTime AI day");
+    const year = Number(date.slice(0, 4));
+    ai.set(year, (ai.get(year) ?? 0) + value);
+  }
+  return [...seconds]
+    .sort(([a], [b]) => a - b)
+    .map(([year, total]) => {
+      const hours = hoursOf(total);
+      return { year, hours, aiHours: Math.min(hours, Math.round((ai.get(year) ?? 0) * 100) / 100) };
+    });
+}
+
+/** The average hours on each weekday, Monday first. */
+function wakatimeWeekdays(payload: unknown): number[] {
+  const weekdays = toRecord(payload)["weekdays"];
+  check(isNonEmptyArray(weekdays), "WakaTime weekdays");
+  const byName = new Map(
+    weekdays.map((day) => {
+      const { name, average } = toRecord(day);
+      check(typeof name === "string" && typeof average === "number" && Number.isFinite(average), "WakaTime weekday");
+      return [name, hoursOf(average)] as const;
+    }),
+  );
+  return WEEKDAYS.map((name) => {
+    const hours = byName.get(name);
+    check(hours !== undefined, `WakaTime ${name}`);
+    return hours;
+  });
+}
+
+const DAY_MS = 86_400_000;
+
+/** Every date from `first` to `last`, both included, as YYYY-MM-DD. */
+function datesBetween(first: string, last: string): string[] {
+  const start = Date.parse(`${first}T00:00:00Z`);
+  const count = Math.round((Date.parse(`${last}T00:00:00Z`) - start) / DAY_MS) + 1;
+  return Array.from({ length: count }, (_, index) => new Date(start + index * DAY_MS).toISOString().slice(0, 10));
+}
+
+/** Hours each day since tracking began, oldest first, to a tenth: the coding heatmap. */
+function wakatimeDaily(payload: unknown): { from: string; hours: number[] } {
+  const days = toRecord(payload)["days"];
+  check(isNonEmptyArray(days), "WakaTime heatmap");
+  const byDate = new Map<string, number>();
+  for (const day of days) {
+    const { date, total } = toRecord(day);
+    check(typeof date === "string" && typeof total === "number" && Number.isFinite(total), "WakaTime heatmap day");
+    byDate.set(date, Math.round(total / 360) / 10);
+  }
+  const sorted = [...byDate.keys()].sort();
+  const from = sorted[0] ?? "";
+  return { from, hours: datesBetween(from, sorted.at(-1) ?? from).map((date) => byDate.get(date) ?? 0) };
+}
+
 async function wakatime(sections: Sections): Promise<object> {
-  const [languages, summary] = await Promise.all([
+  const [languages, summary, activity, aiHours, weekdays, heatmap] = await Promise.all([
     fetchJson(endpoint(sections, "wakatime", "languages_url")),
     fetchJson(endpoint(sections, "wakatime", "summary_url")),
+    fetchJson(endpoint(sections, "wakatime", "activity_url")),
+    fetchJson(endpoint(sections, "wakatime", "ai_hours_url")),
+    fetchJson(endpoint(sections, "wakatime", "weekdays_url")),
+    fetchJson(endpoint(sections, "wakatime", "heatmap_url")),
   ]);
   const items = toRecord(languages)["data"];
   check(isNonEmptyArray(items), "WakaTime languages");
@@ -111,6 +185,9 @@ async function wakatime(sections: Sections): Promise<object> {
         .slice(0, TOP_LANGUAGES),
     },
     summaryPayload: { data: { best_day: bestDay, grand_total: total, range } },
+    years: wakatimeYears(activity, aiHours),
+    weekdays: wakatimeWeekdays(weekdays),
+    daily: wakatimeDaily(heatmap),
   };
 }
 
@@ -128,22 +205,19 @@ async function githubCommits(sections: Sections): Promise<object> {
   check(isRecord(total) && Object.keys(total).length > 0 && Object.values(total).every(isCount), "contribution totals");
   check(isNonEmptyArray(contributions), "contributions");
   const today = new Date().toISOString().slice(0, 10);
-  const cutoff = new Date(Date.now() - HEATMAP_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const past = contributions
-    .map((day) => requireRecord(day, "contribution day"))
-    .filter(isContributionDay)
-    .filter((day) => day.date <= today)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const [first] = past;
-  check(first !== undefined, "contribution days");
-  // The best day ever stays in, whatever its age: the page names it.
-  const best = past.reduce((top, day) => (day.count > top.count ? day : top), first);
-  return {
-    total,
-    contributions: past
-      .filter((day) => day.count > 0 && (day.date >= cutoff || day === best))
-      .map(({ date, count }) => ({ date, count })),
-  };
+  const byDate = new Map(
+    contributions
+      .map((day) => requireRecord(day, "contribution day"))
+      .filter(isContributionDay)
+      .filter((day) => day.date <= today)
+      .map((day) => [day.date, day.count] as const),
+  );
+  const active = [...byDate].filter(([, count]) => count > 0).map(([date]) => date).sort();
+  const [firstActive] = active;
+  check(firstActive !== undefined, "contribution days");
+  // From the first of January of the first year with any contribution, to today.
+  const from = `${firstActive.slice(0, 4)}-01-01`;
+  return { total, daily: { from, counts: datesBetween(from, today).map((date) => byDate.get(date) ?? 0) } };
 }
 
 async function githubProfile(sections: Sections): Promise<object> {

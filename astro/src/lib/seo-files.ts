@@ -1,12 +1,19 @@
 import { computeLegacyBuildTimestamp } from "./build-timestamp";
 import { loadIndexPageContent } from "./index-content";
-import { DEFAULT_LANG, LANGS, type Lang } from "./locale-config";
+import { ALL_PAGE_IDS, DEFAULT_LANG, LANGS, type Lang } from "./locale-config";
 
 type SitemapPriority = "1.0" | "0.8" | "0.7" | "0.6";
 
 interface SitemapEntry {
   readonly href: string;
   readonly priority: SitemapPriority;
+  /** The same page in every language, plus x-default (English): hreflang links in the sitemap. */
+  readonly alternates?: readonly { readonly hrefLang: string; readonly href: string }[];
+}
+
+/** A route's public URL, as the page's canonical link spells it: the English home is the site root. */
+function pageUrl(baseUrl: string, route: string): string {
+  return route === "index.html" ? `${baseUrl}/` : `${baseUrl}/${route}`;
 }
 
 export interface SeoFileContext {
@@ -35,28 +42,23 @@ export function buildSeoFileContext(): SeoFileContext {
   const indexPage = loadIndexPageContent(DEFAULT_LANG);
   const baseUrl = indexPage.site.baseUrl;
   const routes = indexPage.routes;
-  const sitemapEntries: SitemapEntry[] = [{ href: `${baseUrl}/`, priority: "1.0" }];
+  const sitemapEntries: SitemapEntry[] = [];
 
-  for (const lang of LANGS) {
-    if (lang === DEFAULT_LANG) {
-      continue;
-    }
-    sitemapEntries.push({
-      href: `${baseUrl}/${routes.index[lang]}`,
-      priority: DEFAULT_PRIORITY_BY_LANG[lang],
-    });
-  }
-
-  for (const pageId of ["work", "project", "blog", "stats"] as const) {
+  // Every page in every language, each listing all its language versions.
+  for (const pageId of ALL_PAGE_IDS) {
+    const pageRoutes = routes[pageId];
+    const alternates = [
+      ...LANGS.map((lang) => ({ hrefLang: lang, href: pageUrl(baseUrl, pageRoutes[lang]) })),
+      { hrefLang: "x-default", href: pageUrl(baseUrl, pageRoutes[DEFAULT_LANG]) },
+    ];
     for (const lang of LANGS) {
       sitemapEntries.push({
-        href: `${baseUrl}/${routes[pageId][lang]}`,
-        priority: DEFAULT_PRIORITY_BY_LANG[lang],
+        href: pageUrl(baseUrl, pageRoutes[lang]),
+        priority: pageId === "index" && lang === DEFAULT_LANG ? "1.0" : DEFAULT_PRIORITY_BY_LANG[lang],
+        alternates,
       });
     }
   }
-
-  sitemapEntries.push({ href: `${baseUrl}/reading.html`, priority: DEFAULT_PRIORITY_BY_LANG.en });
 
   sitemapEntries.push(
     { href: `${baseUrl}/llms.txt`, priority: "0.7" },

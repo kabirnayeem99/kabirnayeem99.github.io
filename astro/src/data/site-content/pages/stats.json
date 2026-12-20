@@ -4,7 +4,7 @@
     "en": {
       "meta": {
         "title": "Stats · Naimul Kabir",
-        "description": "Naimul Kabir’s coding, reading and practice stats, in numbers.",
+        "description": "Naimul Kabir’s numbers: coding time from WakaTime, top languages and commits on GitHub, LeetCode progress, what he is learning, and books read on Goodreads.",
         "keywords": "Naimul Kabir stats, LeetCode stats, coding activity, WakaTime, GitHub stats, typing speed, Monkeytype, coding time, developer stats"
       },
       "header": {
@@ -19,7 +19,23 @@
           "status_text": "WakaTime has tracked my coding since February 2021.",
           "languages_url": "https://wakatime.com/share/@kabirnayeem99/3ee188ec-1b6b-454a-9c7d-12b1d02cf86b.json",
           "summary_url": "https://wakatime.com/share/@kabirnayeem99/c002cbf8-c46e-46ee-b225-d7b680009c55.json",
-          "aria_label": "My most-used languages on WakaTime"
+          "activity_url": "https://wakatime.com/share/@kabirnayeem99/22ce4bc3-9428-4955-9598-5e0ce6e8124d.json",
+          "ai_hours_url": "https://wakatime.com/share/@kabirnayeem99/77818716-7bfa-49aa-a916-4e10478cf6e6.json",
+          "weekdays_url": "https://wakatime.com/share/@kabirnayeem99/96cbc3dc-32b2-4b67-a663-df12ba5c9db0.json",
+          "heatmap_url": "https://wakatime.com/share/@kabirnayeem99/0921d072-effb-489e-92ca-3eafecfc6e38.json",
+          "aria_label": "My most-used languages on WakaTime",
+          "years_title": "Year by year",
+          "ai_label": "with AI",
+          "week_title": "An average week",
+          "hours_unit": "{hours} h",
+          "hours_key": "Hours coding",
+          "contributions_key": "GitHub contributions",
+          "since_label": "of coding since {year}",
+          "ai_share_label": "of {year}’s coding with AI",
+          "busiest_label": "busiest day",
+          "workday_label": "on a workday",
+          "weekend_chip": "on a weekend day",
+          "weekend_label": "weekend"
         },
         "languages": {
           "title": "Languages I Use Most",
@@ -90,8 +106,7 @@
           "issues_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:issue",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "repos_aria_label": "Most starred GitHub repositories",
-          "language_aria_label": "Programming language distribution across GitHub repositories"
+          "repos_aria_label": "Most starred GitHub repositories"
         }
       },
       "typing": {
@@ -127,120 +142,141 @@
         "hours": "hrs",
         "minutes": "mins",
         "repo": "repo",
-        "repos": "repos"
+        "repos": "repos",
+        "coding_share": "{percent} of my coding time",
+        "most_used": "Most used",
+        "time_key": "Time coding",
+        "repos_key": "Repos on GitHub",
+        "contributions_row": "GitHub contributions",
+        "past_year": "Past year"
       },
       "footer_html": "Questions about any of this? My inbox is open."
     },
     "bn": {
       "meta": {
         "title": "পরিসংখ্যান · নাঈমুল কবির",
-        "description": "নাঈমুল কবিরের পাবলিক কোডিং পরিসংখ্যান, অনুশীলন এবং প্রয়োজনীয় অপ্রয়োজনীয় সব পরিসংখ্যান।",
-        "keywords": "নাঈমুল কবির পরিসংখ্যান, LeetCode পরিসংখ্যান, কোডিং অ্যাক্টিভিটি, WakaTime, গিটহাব পরিসংখ্যান, টাইপিং স্পিড, Monkeytype, পড়ার তালিকা, ডেভেলপার পরিসংখ্যান"
+        "description": "নাঈমুল কবিরের হিসাব: ওয়াকাটাইমে কোডিংয়ের সময়, গিটহাবে সবচেয়ে বেশি লেখা ভাষা আর কমিট, লিটকোডের অগ্রগতি, এখন কী শিখছেন, আর গুডরিডসে পড়া সব বই।",
+        "keywords": "নাঈমুল কবির পরিসংখ্যান, লিটকোড পরিসংখ্যান, কোডিং অ্যাক্টিভিটি, ওয়াকাটাইম, গিটহাব পরিসংখ্যান, টাইপিং স্পিড, মাংকিটাইপ, কোডিংয়ের সময়, ডেভেলপার পরিসংখ্যান"
       },
       "header": {
         "site_title": "পরিসংখ্যান",
-        "tagline": "একগাদা বেকার ডাটা!"
+        "tagline": "কোডিং, পড়া আর প্র্যাকটিস, সংখ্যায়।"
       },
       "intro": [],
       "sections": {
         "wakatime": {
-          "title": "ওয়াকাটাইম স্ট্যাটস",
+          "title": "দক্ষতা ও ভাষা",
           "index_title": "দক্ষতা ও ভাষা",
-          "status_text": "ওয়াকাটাইম আমার সবরকমের কোডিং ট্র্যাক করে আসছে, সম্ভবত সে 2021 (নাকি 2023!) থেকে।",
+          "status_text": "ফেব্রুয়ারি 2021 থেকে ওয়াকাটাইম আমার কোডিংয়ের হিসাব রাখছে।",
           "languages_url": "https://wakatime.com/share/@kabirnayeem99/3ee188ec-1b6b-454a-9c7d-12b1d02cf86b.json",
           "summary_url": "https://wakatime.com/share/@kabirnayeem99/c002cbf8-c46e-46ee-b225-d7b680009c55.json",
-          "aria_label": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে"
+          "activity_url": "https://wakatime.com/share/@kabirnayeem99/22ce4bc3-9428-4955-9598-5e0ce6e8124d.json",
+          "ai_hours_url": "https://wakatime.com/share/@kabirnayeem99/77818716-7bfa-49aa-a916-4e10478cf6e6.json",
+          "weekdays_url": "https://wakatime.com/share/@kabirnayeem99/96cbc3dc-32b2-4b67-a663-df12ba5c9db0.json",
+          "heatmap_url": "https://wakatime.com/share/@kabirnayeem99/0921d072-effb-489e-92ca-3eafecfc6e38.json",
+          "aria_label": "ওয়াকাটাইমে আমার সবচেয়ে বেশি ব্যবহার করা ভাষা",
+          "years_title": "বছরে বছরে",
+          "ai_label": "AI দিয়ে",
+          "week_title": "গড়ে একটা সপ্তাহ",
+          "hours_unit": "{hours} ঘণ্টা",
+          "hours_key": "কোডিংয়ের ঘণ্টা",
+          "contributions_key": "গিটহাব কন্ট্রিবিউশন",
+          "since_label": "{year} থেকে কোডিং",
+          "ai_share_label": "{year}-এর কোডিংয়ে AI",
+          "busiest_label": "সবচেয়ে ব্যস্ত দিন",
+          "workday_label": "কাজের দিনে",
+          "weekend_chip": "ছুটির দিনে",
+          "weekend_label": "ছুটি"
         },
         "languages": {
-          "title": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে",
-          "intro": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে, বলা যায় এ ল্যাঙ্গুয়েজগুলোতে আমি সবচেয়ে বেশী স্বাচ্ছ্যন্দবোধ করি। তবে জেনারেটিভ এআইয়ের যুগে, অন্য যেকোন ভাষাতেই কাজ করতে সংকোচ করবো না।",
-          "wakatime_copy": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে (পার্সোনাল আর অফিস প্রোজেক্ট)",
+          "title": "যেসব ভাষা সবচেয়ে বেশি ব্যবহার করি",
+          "intro": "যেসব ভাষায় সবচেয়ে বেশি কোড লিখেছি। এগুলোতেই আমি সবচেয়ে স্বচ্ছন্দ।",
+          "wakatime_copy": "ওয়াকাটাইমে শীর্ষ ভাষা, নিজের আর অফিসের প্রজেক্ট মিলিয়ে",
           "wakatime_profile_href": "https://wakatime.com/@877bdd59-77ed-4e91-839b-edf730c4e129",
           "wakatime_badge_src": "https://wakatime.com/badge/user/877bdd59-77ed-4e91-839b-edf730c4e129.svg",
-          "wakatime_badge_alt": "ফেব্রুয়ারি 2021 থেকে হিশাব চলছে",
+          "wakatime_badge_alt": "ফেব্রুয়ারি 2021 থেকে হিসাব চলছে",
           "wakatime_embed_src": "https://github-readme-stats.vercel.app/api/wakatime?username=kabirnayeem99&hide=xml,groovy,html,text,css,bash,yaml,sh,toml,todo.gitignore,gradle,other,markdown,svg,ps&langs_count=5&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "wakatime_embed_alt": "WakaTime Language Usage - kabirnayeem99",
-          "github_copy": "Most written and used Langauges hosted on GitHub (Mostly Personal)",
+          "wakatime_embed_alt": "kabirnayeem99-এর ওয়াকাটাইম ভাষার ব্যবহার",
+          "github_copy": "গিটহাবে শীর্ষ ভাষা, বেশিরভাগই নিজের প্রজেক্ট",
           "github_profile_href": "https://github.com/kabirnayeem99",
           "github_embed_src": "https://github-readme-stats.vercel.app/api/top-langs/?username=kabirnayeem99&hide=html,python,makefile&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "github_embed_alt": "সবচেয়ে বেশী কোড লিখেছি যেসব প্রোগ্রামিং ল্যাঙ্গুয়েজে (গিটহাবে, তাই ধরা যায় বেশীরভাগই পার্সোনাল প্রজেক্ট।)"
+          "github_embed_alt": "আমার গিটহাব রিপোজিটরিগুলোতে শীর্ষ ভাষা"
         },
         "github_commits": {
-          "title": "গিটহাব ব্যক্তিগত কমিট",
+          "title": "গিটহাবে নিজের কমিট",
           "status_text": "গিটহাব কন্ট্রিবিউশন লোড হচ্ছে…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "সোর্স:",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "heatmap_aria_label": "গিটহাব-স্টাইল কন্ট্রিবিউশন গ্রাফ",
-          "legend_aria_label": "কন্ট্রিবিউশন ইন্টেনসিটি"
+          "heatmap_aria_label": "গিটহাব-ধাঁচের কন্ট্রিবিউশন গ্রাফ",
+          "legend_aria_label": "কন্ট্রিবিউশন কতটা ঘন"
         },
         "leetcode": {
           "title": "লিটকোড প্রোফাইল",
-          "copy": "<a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিটকোডে</a>  মাঝে কিছুদিন প্রবলেম সলভ করা শুরু করেছিলাম। আবার মাঝে মাঝে একটু হতাশ লাগে, তাই বন্ধ করে দি। আবার শুরু করি। তবে পরিসংখ্যান খুব একটা ভালো না। মজার স্ট্যাটস। এখনো শুরুতেই আছি, তাই এই ফলাফলে খুব একটা খুশি না। আশা করি সামনে আরও ভালো হবে।",
+          "copy": "মাঝেমধ্যে <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিটকোড</a>-এ প্রবলেম সলভ করি। এখনো একদম শুরুর দিক।",
           "username": "kabirnayeem99",
           "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
           "profile_href": "https://leetcode.com/u/kabirnayeem99/",
           "profile_label": "লিটকোড প্রোফাইল দেখুন",
-          "status_text": "LeetCode স্ট্যাটস লোড হচ্ছে…"
+          "status_text": "লিটকোডের হিসাব লোড হচ্ছে…"
         },
         "learning_path": {
           "title": "লার্নিং পাথ",
-          "copy": "নতুন কিছু শেখার জন্য মাঝে মাঝে এখন<a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> ব্যবহার করি। এখন কি শিখছি, বা কি ঘাঁটছি, এটা নিয়ে সামান্য কিছু আইডিয়া দিতে পারে।",
+          "copy": "নতুন কিছু শিখতে <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> ব্যবহার করি। এই কার্ডে মোটামুটি দেখা যায়, এখন কী শিখছি।",
           "href": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
         "reading_stats": {
-          "title": "বছরে বছরে পড়া",
+          "title": "বছর ধরে পড়া",
           "headline_total": "{count}টি বই।",
           "headline_bangla": "বাংলায় {count}টি।",
           "headline_year": "শুধু {year} সালেই {count}টি।",
           "bangla_label": "বাংলা",
           "english_label": "ইংরেজি",
           "other_label": "উর্দু ও আরবি",
-          "chart_aria_label": "2012 থেকে প্রতি বছরে পড়া বই, ভাষা অনুযায়ী ভাগ করা"
+          "chart_aria_label": "2012 থেকে প্রতি বছর পড়া বই, ভাষা ধরে ভাগ করা"
         },
         "goodreads": {
-          "title": "এ বইগুলো সাম্প্রতিক পড়া হয়েছে",
-          "index_title": "সাম্প্রতিক প্রিয় বই",
+          "title": "পড়া বই",
+          "index_title": "সম্প্রতি ভালো লাগা বই",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
           "profile_href": "https://www.goodreads.com/user/show/45514357-naimul-kabir",
-          "profile_label": "পুরো গুডরিডস শেলফ দেখতে পারেন, মোটামুটি পড়া বইয়ের অনেগুলোই এখানে আছে।",
+          "profile_label": "গুডরিডসে পুরো তাক",
           "script_src": "https://www.goodreads.com/review/grid_widget/45514357.Naimul's%20bookshelf:%20read?cover_size=medium&hide_link=&hide_title=true&num_books=300&order=d&shelf=read&sort=date_read&widget_id=1771265103",
-          "status_text": "গুডরিডস থেকে আমার শেলফ নেমে আসছে, একটু সময় লাগবে…"
+          "status_text": "গুডরিডসের তাক লোড হচ্ছে…"
         },
         "github_profile": {
-          "title": "GitHub রিপোজিটরি",
-          "status_text": "GitHub প্রোফাইল লোড হচ্ছে…",
+          "title": "গিটহাব রিপোজিটরি",
+          "status_text": "গিটহাব প্রোফাইল লোড হচ্ছে…",
           "repos_api_url": "https://api.github.com/users/kabirnayeem99/repos?per_page=100&type=owner",
           "prs_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:pr+state:closed",
           "issues_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:issue",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "repos_aria_label": "সবচেয়ে বেশি স্টার পাওয়া GitHub রিপোজিটরি",
-          "language_aria_label": "GitHub রিপোজিটরিগুলোতে প্রোগ্রামিং ভাষার বিতরণ"
+          "repos_aria_label": "সবচেয়ে বেশি স্টার পাওয়া গিটহাব রিপোজিটরি"
         }
       },
       "typing": {
-        "title": "টাইপিংয়ের গতি",
-        "tracked_on": "ট্র্যাক করি",
+        "title": "টাইপিং স্পিড",
+        "tracked_on": "টাইপিং মাপি",
         "site_name": "মাংকিটাইপে",
-        "summary": "— ষাট সেকেন্ডের ইংরেজি টেস্ট, যতিচিহ্নসহ।",
+        "summary": "60 সেকেন্ডের টেস্টে, ইংরেজিতে, যতিচিহ্নসহ।",
         "recorded": "টেস্ট রেকর্ড হয়েছে।",
-        "personal_best": "ব্যক্তিগত সেরা",
+        "personal_best": "নিজের সেরা",
         "recent_average": "সাম্প্রতিক গড় (10)",
         "all_time_average": "সব মিলিয়ে গড়",
         "accuracy": "গড় নির্ভুলতা",
-        "wpm": "শব্দ/মিনিট"
+        "wpm": "WPM"
       },
       "widget_labels": {
         "total_coded": "মোট কোডিং",
-        "daily_average": "দৈনিক গড়",
+        "daily_average": "দিনে গড়ে",
         "best_day": "সেরা দিন",
-        "tracking_range": "ট্র্যাকিংয়ের সময়কাল",
+        "tracking_range": "হিসাবের সময়কাল",
         "all_time_contributions": "সব মিলিয়ে কন্ট্রিবিউশন",
         "year_contributions": "{year} সালের কন্ট্রিবিউশন",
         "last_30_days": "গত 30 দিন",
@@ -249,137 +285,158 @@
         "more": "বেশি",
         "merged_prs": "মার্জ হওয়া PR",
         "issues_opened": "খোলা ইস্যু",
-        "solved": "সমাধান",
+        "solved": "সলভ করা",
         "easy": "সহজ",
         "medium": "মাঝারি",
         "hard": "কঠিন",
-        "acceptance": "গ্রহণযোগ্যতা",
+        "acceptance": "অ্যাকসেপ্টেন্স",
         "hours": "ঘণ্টা",
         "minutes": "মিনিট",
         "repo": "রিপো",
-        "repos": "রিপো"
+        "repos": "রিপো",
+        "coding_share": "কোডিংয়ের সময়ের {percent}",
+        "most_used": "সবচেয়ে বেশি",
+        "time_key": "কোডিংয়ের সময়",
+        "repos_key": "গিটহাবে রিপো",
+        "contributions_row": "গিটহাব কন্ট্রিবিউশন",
+        "past_year": "গত এক বছর"
       },
-      "footer_html": "আর কোন ডাটা লাগলে, নক দিতে পারেন। ইমেইল খোলা আছে।"
+      "footer_html": "এসব নিয়ে কোনো প্রশ্ন? আমার ইনবক্স খোলা।"
     },
     "ar": {
       "meta": {
-        "title": "ٱلْإِحْصَائِيَّاتُ · نَعِيمُولُ كَبِير",
-        "description": "إِحْصَائِيَّاتُ نَعِيمُولِ كَبِير ٱلْعَلَنِيَّةُ فِي ٱلْبَرْمَجَةِ وَٱلتَّمْرِينِ، وَكُلُّ ٱلْأَرْقَامِ ٱلضَّرُورِيَّةِ وَغَيْرِ ٱلضَّرُورِيَّةِ.",
-        "keywords": "إِحْصَائِيَّاتُ نَعِيمِ ٱلْكَبِيرِ، LeetCode، نَشَاطُ ٱلْبَرْمَجَةِ، WakaTime، إِحْصَائِيَّاتُ GitHub، سُرْعَةُ ٱلطِّبَاعَةِ، Monkeytype، قَائِمَةُ ٱلْقِرَاءَةِ، وَقْتُ ٱلْبَرْمَجَةِ"
+        "title": "الإحصائيات · نعيم الكبير",
+        "description": "أرقام نعيم الكبير: وقت البرمجة على واكا تايم، وأكثر اللغات والمساهمات على غيتهاب، والتقدم على ليتكود، وما يتعلمه الآن، والكتب المقروءة على غودريدز.",
+        "keywords": "إحصائيات نعيم الكبير، إحصائيات ليتكود، نشاط البرمجة، واكا تايم، إحصائيات غيتهاب، سرعة الكتابة، منكي تايب، وقت البرمجة، إحصائيات المطور"
       },
       "header": {
-        "site_title": "ٱلْإِحْصَائِيَّاتُ",
-        "tagline": "كَمٌّ كَبِيرٌ مِنَ ٱلْبَيَانَاتِ ٱلْعَبَثِيَّةِ!"
+        "site_title": "الإحصائيات",
+        "tagline": "البرمجة والقراءة والتمرن، بالأرقام."
       },
       "intro": [],
       "sections": {
         "wakatime": {
-          "title": "إِحْصَائِيَّاتُ WakaTime",
-          "index_title": "ٱلْمَهَارَاتُ وَٱللُّغَاتُ",
-          "status_text": "يَتْبَعُ WakaTime كُلَّ أَنْوَاعِ ٱلْكِتَابَةِ ٱلْبَرْمَجِيَّةِ عِنْدِي، عَلَى ٱلظَّاهِرِ مُنْذُ 2021 (أَمْ 2023؟!).",
+          "title": "المهارات واللغات",
+          "index_title": "المهارات واللغات",
+          "status_text": "يتتبع وَاكَا تَايْم برمجتي منذ فبراير 2021.",
           "languages_url": "https://wakatime.com/share/@kabirnayeem99/3ee188ec-1b6b-454a-9c7d-12b1d02cf86b.json",
           "summary_url": "https://wakatime.com/share/@kabirnayeem99/c002cbf8-c46e-46ee-b225-d7b680009c55.json",
-          "aria_label": "لُغَاتُ ٱلْبَرْمَجَةِ ٱلَّتِي كَتَبْتُ فِيهَا أَكْثَرَ كُود"
+          "activity_url": "https://wakatime.com/share/@kabirnayeem99/22ce4bc3-9428-4955-9598-5e0ce6e8124d.json",
+          "ai_hours_url": "https://wakatime.com/share/@kabirnayeem99/77818716-7bfa-49aa-a916-4e10478cf6e6.json",
+          "weekdays_url": "https://wakatime.com/share/@kabirnayeem99/96cbc3dc-32b2-4b67-a663-df12ba5c9db0.json",
+          "heatmap_url": "https://wakatime.com/share/@kabirnayeem99/0921d072-effb-489e-92ca-3eafecfc6e38.json",
+          "aria_label": "أكثر اللغات التي أستعملها على وَاكَا تَايْم",
+          "years_title": "سنة بعد سنة",
+          "ai_label": "مع الذكاء الاصطناعي",
+          "week_title": "أسبوع عادي",
+          "hours_unit": "{hours} ساعة",
+          "hours_key": "ساعات البرمجة",
+          "contributions_key": "مساهمات GitHub",
+          "since_label": "من البرمجة منذ {year}",
+          "ai_share_label": "من برمجة {year} مع الذكاء الاصطناعي",
+          "busiest_label": "أكثر الأيام انشغالا",
+          "workday_label": "في يوم العمل",
+          "weekend_chip": "في يوم العطلة",
+          "weekend_label": "عطلة"
         },
         "languages": {
-          "title": "أَكْثَرُ لُغَاتِ ٱلْبَرْمَجَةِ ٱلَّتِي كَتَبْتُ فِيهَا كُودًا",
-          "intro": "هٰذِهِ هِيَ ٱللُّغَاتُ ٱلَّتِي كَتَبْتُ فِيهَا أَكْثَرَ كُود. وَيُمْكِنُ ٱلْقَوْلُ إِنِّي أَشْعُرُ بِأَكْبَرِ قَدْرٍ مِنَ ٱلرَّاحَةِ مَعَهَا. مَعَ ذٰلِكَ، فِي زَمَنِ ٱلذَّكَاءِ ٱلِٱصْطِنَاعِيِّ ٱلتَّوْلِيدِيِّ، لَنْ أَتَرَدَّدَ كَثِيرًا فِي ٱلْعَمَلِ بِلُغَاتٍ أُخْرَىٰ أَيْضًا.",
-          "wakatime_copy": "ٱللُّغَاتُ ٱلَّتِي كَتَبْتُ فِيهَا أَكْثَرَ كُود، بِحَسَبِ WakaTime (ٱلْمَشَارِيعُ ٱلشَّخْصِيَّةُ وَمَشَارِيعُ ٱلْعَمَلِ)",
+          "title": "اللغات التي أستعملها أكثر",
+          "intro": "اللغات التي كتبت بها أكثر الكود، والتي أرتاح إليها أكثر.",
+          "wakatime_copy": "أكثر اللغات على وَاكَا تايم، في المشاريع الشخصية ومشاريع العمل",
           "wakatime_profile_href": "https://wakatime.com/@877bdd59-77ed-4e91-839b-edf730c4e129",
           "wakatime_badge_src": "https://wakatime.com/badge/user/877bdd59-77ed-4e91-839b-edf730c4e129.svg",
-          "wakatime_badge_alt": "ٱلْحِسَابُ مُسْتَمِرٌّ مُنْذُ فِبْرَايِر 2021",
+          "wakatime_badge_alt": "أتتبع منذ فبراير 2021",
           "wakatime_embed_src": "https://github-readme-stats.vercel.app/api/wakatime?username=kabirnayeem99&hide=xml,groovy,html,text,css,bash,yaml,sh,toml,todo.gitignore,gradle,other,markdown,svg,ps&langs_count=5&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "wakatime_embed_alt": "WakaTime Language Usage - kabirnayeem99",
-          "github_copy": "ٱللُّغَاتُ ٱلَّتِي كَتَبْتُ فِيهَا أَكْثَرَ كُود عَلَى GitHub (فِي ٱلْغَالِبِ مَشَارِيعُ شَخْصِيَّةٌ)",
+          "wakatime_embed_alt": "استعمال اللغات على وَاكَا تَايْم لـkabirnayeem99",
+          "github_copy": "أكثر اللغات على غيتهاب، وأغلبها مشاريع شخصية",
           "github_profile_href": "https://github.com/kabirnayeem99",
           "github_embed_src": "https://github-readme-stats.vercel.app/api/top-langs/?username=kabirnayeem99&hide=html,python,makefile&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "github_embed_alt": "أَكْثَرُ لُغَاتِ ٱلْبَرْمَجَةِ ٱلَّتِي كَتَبْتُ فِيهَا كُودًا عَلَى GitHub"
+          "github_embed_alt": "أكثر اللغات في مستودعاتي على غِيتْهَاب"
         },
         "github_commits": {
-          "title": "ٱلْكُومِتَاتُ ٱلشَّخْصِيَّةُ عَلَى GitHub",
-          "status_text": "جَارٍ تَحْمِيلُ مُسَاهَمَاتِ GitHub…",
+          "title": "كُومِيتَاتِي الشخصية على غِيتْهَاب",
+          "status_text": "جار تحميل المساهمات من غِيتْهَاب…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
-          "source_label": "ٱلْمَصْدَر:",
+          "source_label": "المصدر:",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "heatmap_aria_label": "رَسْمُ مُسَاهَمَاتٍ بِنَمَطِ GitHub",
-          "legend_aria_label": "شِدَّةُ ٱلْمُسَاهَمَةِ"
+          "heatmap_aria_label": "رسم للمساهمات على طريقة غِيتْهَاب",
+          "legend_aria_label": "كثافة المساهمات"
         },
         "leetcode": {
-          "title": "مِلَفُّ LeetCode",
-          "copy": "بَدَأْتُ حَلَّ ٱلْمَسَائِلِ عَلَى <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LeetCode</a> لِفَتْرَةٍ. ثُمَّ أَشْعُرُ أَحْيَانًا بِبَعْضِ ٱلْإِحْبَاطِ، فَأَتَوَقَّفُ. ثُمَّ أَبْدَأُ مِنْ جَدِيدٍ. وَٱلْإِحْصَائِيَّاتُ لَيْسَتْ جَيِّدَةً جِدًّا أَصْلًا. إِحْصَائِيَّاتٌ مُضْحِكَةٌ. أَنَا مَا زِلْتُ فِي ٱلْبِدَايَةِ، فَلِذٰلِكَ لَسْتُ رَاضِيًا كَثِيرًا عَنْ هٰذِهِ ٱلنَّتَائِجِ. أَرْجُو أَنْ يَتَحَسَّنَ ٱلْأَمْرُ فِيمَا بَعْدُ.",
+          "title": "حسابي على لِيتْكُود",
+          "copy": "أحل مسائل على <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِيتْكُود</a> من حين إلى حين. ما زلت في البداية.",
           "username": "kabirnayeem99",
           "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
           "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "عَرْضُ مِلَفِّ LeetCode",
-          "status_text": "جَارٍ تَحْمِيلُ إِحْصَائِيَّاتِ LeetCode…"
+          "profile_label": "عرض حسابي على لِيتْكُود",
+          "status_text": "جار تحميل إحصائيات لِيتْكُود…"
         },
         "learning_path": {
-          "title": "مَسَارُ ٱلتَّعَلُّمِ",
-          "copy": "لِتَعَلُّمِ أَشْيَاءَ جَدِيدَةٍ أَسْتَعْمِلُ أَحْيَانًا <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a>. وَقَدْ يُعْطِي هٰذَا فِكْرَةً بَسِيطَةً عَمَّا أَتَعَلَّمُهُ ٱلْآنَ أَوْ أُجَرِّبُهُ.",
+          "title": "مسار التعلم",
+          "copy": "أستعمل <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> لأتعلم أشياء جديدة. وهذه البطاقة تبين تقريبا ما أتعلمه الآن.",
           "href": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
         },
         "reading_stats": {
-          "title": "ٱلْقِرَاءَةُ عَامًا بَعْدَ عَامٍ",
-          "headline_total": "كُتُبٌ قَرَأْتُهَا: {count}.",
-          "headline_bangla": "بِٱلْبَنْغَالِيَّةِ: {count}.",
-          "headline_year": "فِي عَامِ {year} وَحْدَهُ: {count}.",
-          "bangla_label": "ٱلْبَنْغَالِيَّةُ",
-          "english_label": "ٱلْإِنْجْلِيزِيَّةُ",
-          "other_label": "ٱلْأُرْدِيَّةُ وَٱلْعَرَبِيَّةُ",
-          "chart_aria_label": "ٱلْكُتُبُ ٱلْمَقْرُوءَةُ كُلَّ عَامٍ مُنْذُ 2012، مُقَسَّمَةً حَسَبَ ٱللُّغَةِ"
+          "title": "القراءة عاما بعد عام",
+          "headline_total": "{count} من الكتب.",
+          "headline_bangla": "منها {count} بالبنغالية.",
+          "headline_year": "و{count} في عام {year} وحده.",
+          "bangla_label": "البنغالية",
+          "english_label": "الإنجليزية",
+          "other_label": "الأردية والعربية",
+          "chart_aria_label": "الكتب التي قرأتها كل عام منذ 2012، مقسمة حسب اللغة"
         },
         "goodreads": {
-          "title": "هٰذِهِ ٱلْكُتُبُ قُرِئَتْ مُؤَخَّرًا",
-          "index_title": "مِنْ أَحَبِّ قِرَاءَاتِي ٱلْأَخِيرَةِ",
+          "title": "كتب قرأتها",
+          "index_title": "أحب قراءاتي الأخيرة",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
           "profile_href": "https://www.goodreads.com/user/show/45514357-naimul-kabir",
-          "profile_label": "يُمْكِنُكَ رُؤْيَةُ رَفِّ Goodreads كَامِلًا، فَأَكْثَرُ ٱلْكُتُبِ ٱلَّتِي قَرَأْتُهَا مَوْجُودَةٌ هُنَاكَ.",
+          "profile_label": "الرف كاملا على غُودْرِيدْز",
           "script_src": "https://www.goodreads.com/review/grid_widget/45514357.Naimul's%20bookshelf:%20read?cover_size=medium&hide_link=&hide_title=true&num_books=300&order=d&shelf=read&sort=date_read&widget_id=1771265103",
-          "status_text": "يَجْرِي جَلْبُ رَفِّي مِنْ Goodreads، قَدْ يَسْتَغْرِقُ ٱلْأَمْرُ قَلِيلًا…"
+          "status_text": "جار تحميل الرف من غُودْرِيدْز…"
         },
         "github_profile": {
-          "title": "مُسْتَوْدَعَاتُ GitHub",
-          "status_text": "جَارٍ تَحْمِيلُ مِلَفِّ GitHub…",
+          "title": "مستودعاتي على غِيتْهَاب",
+          "status_text": "جار تحميل حساب غِيتْهَاب…",
           "repos_api_url": "https://api.github.com/users/kabirnayeem99/repos?per_page=100&type=owner",
           "prs_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:pr+state:closed",
           "issues_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:issue",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "repos_aria_label": "أَكْثَرُ مُسْتَوْدَعَاتِ GitHub نُجُومًا",
-          "language_aria_label": "تَوْزِيعُ لُغَاتِ ٱلْبَرْمَجَةِ عَبْرَ مُسْتَوْدَعَاتِ GitHub"
+          "repos_aria_label": "أكثر مستودعاتي نجوما على غِيتْهَاب"
         }
       },
       "typing": {
-        "title": "سُرْعَةُ ٱلطِّبَاعَةِ",
-        "tracked_on": "يَتِمُّ تَتَبُّعُهَا عَلَىٰ",
+        "title": "سرعة الكتابة",
+        "tracked_on": "أقيس سرعتي على",
         "site_name": "مَنْكِي تَايْب",
-        "summary": "ٱخْتِبَارَاتٌ لِمُدَّةِ سِتِّينَ ثَانِيَةً بِٱلْإِنْجِلِيزِيَّةِ مَعَ عَلامَاتِ ٱلتَّرْقِيمِ.",
-        "recorded": "ٱخْتِبَارًا مُسَجَّلًا.",
-        "personal_best": "أَفْضَلُ نَتِيجَةٍ",
-        "recent_average": "مُتَوَسِّطُ ٱلْأَخِيرِ (10)",
-        "all_time_average": "مُتَوَسِّطُ كُلِّ ٱلْوَقْتِ",
-        "accuracy": "مُتَوَسِّطُ ٱلدِّقَّةِ",
-        "wpm": "كَلِمَة/د"
+        "summary": "باختبارات مدتها 60 ثانية، بالإنجليزية مع علامات الترقيم.",
+        "recorded": "من الاختبارات المسجلة.",
+        "personal_best": "أفضل نتيجة",
+        "recent_average": "متوسط آخر 10",
+        "all_time_average": "المتوسط الكلي",
+        "accuracy": "متوسط الدقة",
+        "wpm": "كلمة/دقيقة"
       },
       "widget_labels": {
-        "total_coded": "إجمالي البرمجة",
+        "total_coded": "مجموع البرمجة",
         "daily_average": "المتوسط اليومي",
         "best_day": "أفضل يوم",
         "tracking_range": "مدة التتبع",
         "all_time_contributions": "كل المساهمات",
         "year_contributions": "مساهمات {year}",
-        "last_30_days": "آخر 30 يومًا",
+        "last_30_days": "آخر 30 يوما",
         "most_active_day": "أنشط يوم",
         "less": "أقل",
         "more": "أكثر",
-        "merged_prs": "طلبات الدمج المقبولة",
-        "issues_opened": "المشكلات المفتوحة",
-        "solved": "المحلولة",
+        "merged_prs": "طلبات دمج مقبولة",
+        "issues_opened": "مشاكل فتحت",
+        "solved": "محلولة",
         "easy": "سهلة",
         "medium": "متوسطة",
         "hard": "صعبة",
@@ -387,66 +444,88 @@
         "hours": "ساعة",
         "minutes": "دقيقة",
         "repo": "مستودع",
-        "repos": "مستودعات"
+        "repos": "مستودعات",
+        "coding_share": "{percent} من وقت البرمجة",
+        "most_used": "الأكثر استخداما",
+        "time_key": "وقت البرمجة",
+        "repos_key": "مستودعات GitHub",
+        "contributions_row": "مساهمات GitHub",
+        "past_year": "آخر سنة"
       },
-      "footer_html": "إِذَا أَرَدْتَ بَيَانَاتٍ أُخْرَىٰ، فَيُمْكِنُكَ مُرَاسَلَتِي. ٱلْبَرِيدُ مَفْتُوحٌ."
+      "footer_html": "عندك سؤال عن شيء من هذا؟ بريدي مفتوح."
     },
     "ur": {
       "meta": {
         "title": "اعداد و شمار · نعیم الکبیر",
-        "description": "نعیم الکبیر کے پبلک کوڈنگ اعداد و شمار، پریکٹس، اور ضروری غیر ضروری ہر قسم کے نمبر۔",
-        "keywords": "نعیم الکبیر اعداد و شمار، LeetCode اعداد و شمار، کوڈنگ سرگرمی، WakaTime، GitHub اعداد و شمار، ٹائپنگ اسپیڈ، Monkeytype، مطالعہ کی فہرست، کوڈنگ وقت"
+        "description": "نعیم الکبیر کے اعداد و شمار: ویکا ٹائم پر کوڈنگ کا وقت، گٹ ہب پر زبانیں اور کمٹس، لیٹ کوڈ کی پیش رفت، آج کل کیا سیکھ رہے ہیں، اور گڈریڈز پر پڑھی کتابیں۔",
+        "keywords": "نعیم الکبیر اعداد و شمار، لیٹ کوڈ اعداد و شمار، کوڈنگ سرگرمی، واکا ٹائم، گٹ ہب اعداد و شمار، ٹائپنگ اسپیڈ، منکی ٹائپ، کوڈنگ کا وقت، ڈویلپر اعداد و شمار"
       },
       "header": {
         "site_title": "اعداد و شمار",
-        "tagline": "ایک ڈھیر فضول ڈیٹا!"
+        "tagline": "کوڈنگ، مطالعہ اور مشق، ہندسوں میں۔"
       },
       "intro": [],
       "sections": {
         "wakatime": {
-          "title": "WakaTime اسٹیٹس",
+          "title": "مہارتیں اور زبانیں",
           "index_title": "مہارتیں اور زبانیں",
-          "status_text": "WakaTime کافی عرصے سے میری ہر طرح کی کوڈنگ ٹریک کر رہا ہے، شاید 2021 سے (یا 2023 سے؟!).",
+          "status_text": "واکا ٹائم فروری 2021 سے میری کوڈنگ کا حساب رکھ رہا ہے۔",
           "languages_url": "https://wakatime.com/share/@kabirnayeem99/3ee188ec-1b6b-454a-9c7d-12b1d02cf86b.json",
           "summary_url": "https://wakatime.com/share/@kabirnayeem99/c002cbf8-c46e-46ee-b225-d7b680009c55.json",
-          "aria_label": "وہ پروگرامنگ زبانیں جن میں میں نے سب سے زیادہ کوڈ لکھا"
+          "activity_url": "https://wakatime.com/share/@kabirnayeem99/22ce4bc3-9428-4955-9598-5e0ce6e8124d.json",
+          "ai_hours_url": "https://wakatime.com/share/@kabirnayeem99/77818716-7bfa-49aa-a916-4e10478cf6e6.json",
+          "weekdays_url": "https://wakatime.com/share/@kabirnayeem99/96cbc3dc-32b2-4b67-a663-df12ba5c9db0.json",
+          "heatmap_url": "https://wakatime.com/share/@kabirnayeem99/0921d072-effb-489e-92ca-3eafecfc6e38.json",
+          "aria_label": "واکا ٹائم پر میری سب سے زیادہ استعمال ہونے والی زبانیں",
+          "years_title": "سال بہ سال",
+          "ai_label": "AI کے ساتھ",
+          "week_title": "ایک عام ہفتہ",
+          "hours_unit": "{hours} گھنٹے",
+          "hours_key": "کوڈنگ کے گھنٹے",
+          "contributions_key": "GitHub کنٹری بیوشنز",
+          "since_label": "{year} سے کوڈنگ",
+          "ai_share_label": "{year} کی کوڈنگ میں AI",
+          "busiest_label": "سب سے مصروف دن",
+          "workday_label": "کام کے دن",
+          "weekend_chip": "چھٹی کے دن",
+          "weekend_label": "چھٹی"
         },
         "languages": {
-          "title": "وہ پروگرامنگ زبانیں جن میں میں نے سب سے زیادہ کوڈ لکھا",
-          "intro": "یہ وہ زبانیں ہیں جن میں میں نے سب سے زیادہ کوڈ لکھا ہے۔ یوں کہہ سکتے ہیں کہ انہی زبانوں میں میں سب سے زیادہ آسانی محسوس کرتا ہوں۔ البتہ جنریٹو اے آئی کے دور میں، دوسری زبانوں میں کام کرنے میں بھی زیادہ ہچکچاہٹ نہیں ہوگی۔",
-          "wakatime_copy": "وہ زبانیں جن میں میں نے سب سے زیادہ کوڈ لکھا (پرسنل اور آفس پروجیکٹس)",
+          "title": "جو زبانیں سب سے زیادہ استعمال کرتا ہوں",
+          "intro": "وہ زبانیں جن میں سب سے زیادہ کوڈ لکھا، اور جن میں سب سے زیادہ سہولت محسوس کرتا ہوں۔",
+          "wakatime_copy": "واکا ٹائم پر سرِفہرست زبانیں، ذاتی اور دفتری پراجیکٹس ملا کر",
           "wakatime_profile_href": "https://wakatime.com/@877bdd59-77ed-4e91-839b-edf730c4e129",
           "wakatime_badge_src": "https://wakatime.com/badge/user/877bdd59-77ed-4e91-839b-edf730c4e129.svg",
-          "wakatime_badge_alt": "فروری 2021 سے حساب چل رہا ہے",
+          "wakatime_badge_alt": "فروری 2021 سے حساب جاری ہے",
           "wakatime_embed_src": "https://github-readme-stats.vercel.app/api/wakatime?username=kabirnayeem99&hide=xml,groovy,html,text,css,bash,yaml,sh,toml,todo.gitignore,gradle,other,markdown,svg,ps&langs_count=5&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "wakatime_embed_alt": "WakaTime Language Usage - kabirnayeem99",
-          "github_copy": "وہ زبانیں جن میں میں نے سب سے زیادہ کوڈ لکھا، GitHub کے حساب سے (یعنی غالباً زیادہ تر پرسنل پروجیکٹس)",
+          "wakatime_embed_alt": "kabirnayeem99 کی زبانوں کا استعمال، واکا ٹائم پر",
+          "github_copy": "گٹ ہب پر سرِفہرست زبانیں، زیادہ تر ذاتی پراجیکٹس",
           "github_profile_href": "https://github.com/kabirnayeem99",
           "github_embed_src": "https://github-readme-stats.vercel.app/api/top-langs/?username=kabirnayeem99&hide=html,python,makefile&hide_title=true&disable_animations=true&theme=transparent&text_color=2f261a&border_color=e7daca&cache_seconds=76400&border_radius=7&locale=en",
-          "github_embed_alt": "وہ پروگرامنگ زبانیں جن میں میں نے GitHub پر سب سے زیادہ کوڈ لکھا"
+          "github_embed_alt": "میری گٹ ہب ریپوزیٹریز میں سرِفہرست زبانیں"
         },
         "github_commits": {
-          "title": "GitHub ذاتی کمیٹس",
-          "status_text": "GitHub کنٹریبیوشنز لوڈ ہو رہی ہیں…",
+          "title": "گٹ ہب پر ذاتی کمٹس",
+          "status_text": "گٹ ہب کنٹری بیوشنز لوڈ ہو رہی ہیں…",
           "contrib_url": "https://github-contributions-api.jogruber.de/v4/kabirnayeem99",
           "source_label": "ماخذ:",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "heatmap_aria_label": "GitHub طرز کا کنٹریبیوشن گراف",
-          "legend_aria_label": "کنٹریبیوشن کی شدت"
+          "heatmap_aria_label": "گٹ ہب طرز کا کنٹری بیوشن گراف",
+          "legend_aria_label": "کنٹری بیوشن کی شدت"
         },
         "leetcode": {
-          "title": "LeetCode پروفائل",
-          "copy": "<a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LeetCode</a> پر کچھ دن مسئلے حل کرنا شروع کیا تھا۔ پھر کبھی کبھی تھوڑی مایوسی لگتی ہے، تو چھوڑ دیتا ہوں۔ پھر دوبارہ شروع کرتا ہوں۔ بہرحال اعداد و شمار خاص اچھے نہیں۔ مزے کے اسٹیٹس ہیں۔ ابھی تو شروعات ہی ہے، اس لیے ان نتائج سے زیادہ خوش نہیں ہوں۔ امید ہے آگے بہتر ہوگا۔",
+          "title": "لیٹ کوڈ پروفائل",
+          "copy": "کبھی کبھار <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لیٹ کوڈ</a> پر مسئلے حل کرتا ہوں۔ ابھی شروعات ہے۔",
           "username": "kabirnayeem99",
           "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
           "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "LeetCode پروفائل دیکھیں",
-          "status_text": "LeetCode اعداد و شمار لوڈ ہو رہے ہیں…"
+          "profile_label": "لیٹ کوڈ پروفائل دیکھیں",
+          "status_text": "لیٹ کوڈ کے اعداد و شمار لوڈ ہو رہے ہیں…"
         },
         "learning_path": {
           "title": "لرننگ پاتھ",
-          "copy": "نئی چیزیں سیکھنے کے لیے آج کل کبھی کبھی <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> استعمال کرتا ہوں۔ اس سے تھوڑا اندازہ ہو سکتا ہے کہ ابھی کیا سیکھ رہا ہوں یا کیا چھیڑ رہا ہوں۔",
+          "copy": "نئی چیزیں سیکھنے کے لیے <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> استعمال کرتا ہوں۔ یہ کارڈ موٹے طور پر بتاتا ہے کہ آج کل کیا سیکھ رہا ہوں۔",
           "href": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_src": "https://roadmap.sh/card/wide/690713b1b0418a041e32d9c5?variant=light",
           "image_alt": "roadmap.sh"
@@ -462,52 +541,51 @@
           "chart_aria_label": "2012 سے ہر سال پڑھی گئی کتابیں، زبان کے لحاظ سے"
         },
         "goodreads": {
-          "title": "یہ کتابیں حال ہی میں پڑھی گئی ہیں",
+          "title": "پڑھی ہوئی کتابیں",
           "index_title": "حالیہ پسندیدہ کتابیں",
           "widget_id": "1771265103",
           "user_id": "45514357",
           "user_name": "Naimul",
           "profile_href": "https://www.goodreads.com/user/show/45514357-naimul-kabir",
-          "profile_label": "پورا Goodreads شیلف دیکھ سکتے ہیں، پڑھی ہوئی کافی کتابیں وہاں موجود ہیں۔",
+          "profile_label": "گُڈ ریڈز پر پورا شیلف",
           "script_src": "https://www.goodreads.com/review/grid_widget/45514357.Naimul's%20bookshelf:%20read?cover_size=medium&hide_link=&hide_title=true&num_books=300&order=d&shelf=read&sort=date_read&widget_id=1771265103",
-          "status_text": "Goodreads سے میرا شیلف آ رہا ہے، تھوڑا وقت لگے گا…"
+          "status_text": "گُڈ ریڈز شیلف لوڈ ہو رہا ہے…"
         },
         "github_profile": {
-          "title": "GitHub ریپوزیٹریز",
-          "status_text": "GitHub پروفائل لوڈ ہو رہی ہے…",
+          "title": "گٹ ہب ریپوزیٹریز",
+          "status_text": "گٹ ہب پروفائل لوڈ ہو رہی ہے…",
           "repos_api_url": "https://api.github.com/users/kabirnayeem99/repos?per_page=100&type=owner",
           "prs_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:pr+state:closed",
           "issues_api_url": "https://api.github.com/search/issues?q=author:kabirnayeem99+type:issue",
           "source_href": "https://github.com/kabirnayeem99",
           "source_text": "github.com/kabirnayeem99",
-          "repos_aria_label": "سب سے زیادہ ستارے والی GitHub ریپوزیٹریز",
-          "language_aria_label": "GitHub ریپوزیٹریز میں پروگرامنگ زبانوں کی تقسیم"
+          "repos_aria_label": "سب سے زیادہ اسٹار والی گٹ ہب ریپوزیٹریز"
         }
       },
       "typing": {
         "title": "ٹائپنگ کی رفتار",
-        "tracked_on": "اس کا ریکارڈ",
+        "tracked_on": "ٹائپنگ کا ریکارڈ",
         "site_name": "منکی ٹائپ",
-        "summary": "پر موجود ہے: ساٹھ سیکنڈ کے انگریزی ٹیسٹ، رموزِ اوقاف کے ساتھ۔",
-        "recorded": "ٹیسٹ محفوظ ہیں۔",
+        "summary": "پر رکھتا ہوں: 60 سیکنڈ کے ٹیسٹ، انگریزی میں، رموزِ اوقاف کے ساتھ۔",
+        "recorded": "ٹیسٹ ریکارڈ ہو چکے ہیں۔",
         "personal_best": "ذاتی بہترین",
         "recent_average": "حالیہ اوسط (10)",
         "all_time_average": "مجموعی اوسط",
-        "accuracy": "اوسط درستگی",
-        "wpm": "لفظ/منٹ"
+        "accuracy": "اوسط درستی",
+        "wpm": "الفاظ فی منٹ"
       },
       "widget_labels": {
         "total_coded": "کل کوڈنگ",
         "daily_average": "روزانہ اوسط",
         "best_day": "بہترین دن",
-        "tracking_range": "ٹریکنگ کا عرصہ",
-        "all_time_contributions": "کل کنٹریبیوشنز",
-        "year_contributions": "{year} کی کنٹریبیوشنز",
+        "tracking_range": "ریکارڈ کا عرصہ",
+        "all_time_contributions": "کل کنٹری بیوشنز",
+        "year_contributions": "{year} کی کنٹری بیوشنز",
         "last_30_days": "پچھلے 30 دن",
         "most_active_day": "سب سے مصروف دن",
         "less": "کم",
         "more": "زیادہ",
-        "merged_prs": "مرج شدہ PRs",
+        "merged_prs": "مرج شدہ پی آر",
         "issues_opened": "کھولے گئے ایشوز",
         "solved": "حل شدہ",
         "easy": "آسان",
@@ -517,9 +595,15 @@
         "hours": "گھنٹے",
         "minutes": "منٹ",
         "repo": "ریپو",
-        "repos": "ریپوز"
+        "repos": "ریپوز",
+        "coding_share": "کوڈنگ کے وقت کا {percent}",
+        "most_used": "سب سے زیادہ",
+        "time_key": "کوڈنگ کا وقت",
+        "repos_key": "GitHub پر ریپوز",
+        "contributions_row": "GitHub کنٹری بیوشنز",
+        "past_year": "پچھلا ایک سال"
       },
-      "footer_html": "اور کوئی ڈیٹا چاہیے ہو تو دستک دے سکتے ہیں۔ ای میل کھلا ہے۔"
+      "footer_html": "ان میں سے کسی چیز پر سوال ہے؟ میرا ان باکس کھلا ہے۔"
     }
   }
 }

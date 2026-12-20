@@ -39,6 +39,7 @@
 @import "./shared/cursor.css";
 @import "./shared/slide-fade.css";
 @import "./shared/defer-render.css";
+@import "./shared/glance-icons.css";
 @import "./widgets/bookshelf.css";
 @import "./shared/ornaments.css";
 @import "./shared/watermark.css";

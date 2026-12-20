@@ -1,6 +1,5 @@
 import { localUnits, statsLabel } from "./stats-labels";
-import { chartColor, createMeter, decorateDonut } from "./chart-ink";
-import { formatDate, formatDuration, formatPercent, isolate, parseDateOnly, toSafeNumber } from "./stats-utils";
+import { formatDate, formatPercent, isolate, parseDateOnly, toSafeNumber } from "./stats-utils";
 import { isRecord, toArray, toRecord, hasText } from "./guards";
 import { personPortfolioSnapshots } from "./stats-snapshots";
 import { liveStatus, refreshFailedStatus, savedStatus, unavailableStatus, type SavedFigures } from "./stats-status";
@@ -28,11 +27,40 @@ interface WakatimeCacheEntry {
 interface LanguageItem {
   readonly name: string;
   readonly percent: number;
-  readonly color: string;
 }
 
+/** A language on the board: its share of my coding time, and my public repositories in it. */
+interface LanguageRow {
+  readonly name: string;
+  readonly percent: number;
+  readonly repos: number;
+}
+
+/** Language name → its mark in /assets/images/lang (simple-icons, CC0), drawn in the text's ink. */
+const LANGUAGE_ICONS: Readonly<Record<string, string>> = {
+  kotlin: "kotlin",
+  dart: "dart",
+  java: "java",
+  "c++": "cpp",
+  c: "c",
+  python: "python",
+  swift: "swift",
+  go: "go",
+  typescript: "typescript",
+  javascript: "javascript",
+  rust: "rust",
+  php: "php",
+  groovy: "groovy",
+  html: "html",
+  css: "css",
+};
+
+/** A language shows if I spend a real share of time in it or keep a few repositories in it. */
+const MIN_PERCENT = 1;
+const MIN_REPOS = 2;
+const MAX_ROWS = 8;
+
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const SVG_NS = "http://www.w3.org/2000/svg";
 
 const EXCLUDED_LANGUAGE_NAMES: ReadonlySet<string> = new Set([
   "html",
@@ -93,17 +121,11 @@ export function mountWakatimeCharts(): void {
 
   const languagesUrl = widget.getAttribute("data-wakatime-languages-url") ?? "";
   const summaryUrl = widget.getAttribute("data-wakatime-summary-url") ?? "";
-  const displayMode = widget.getAttribute("data-wakatime-display") === "compact" ? "compact" : "full";
 
   const statusEl = widget.querySelector<HTMLElement>('[data-role="status"]');
   const visualsEl = widget.querySelector<HTMLElement>('[data-role="visuals"]');
   const languageChartEl = widget.querySelector<HTMLElement>('[data-role="language-chart"]');
-  const languageDonutEl = widget.querySelector<HTMLElement>('[data-role="language-donut"]');
-  const languageDonutCenterEl = widget.querySelector<HTMLElement>('[data-role="language-donut-center"]');
-  const barsEl = widget.querySelector<HTMLOListElement>('[data-role="language-bars"]');
   const summaryEl = widget.querySelector<HTMLElement>('[data-role="summary-cards"]');
-  const chipsEl = widget.querySelector<HTMLUListElement>('[data-role="language-chips"]');
-  const topBarEl = widget.querySelector<HTMLDivElement>('[data-role="language-topbar"]');
 
   const cacheKey = `person-portfolio:wakatime:v1:${encodeURIComponent(languagesUrl)}:${encodeURIComponent(summaryUrl)}`;
 
@@ -130,12 +152,6 @@ export function mountWakatimeCharts(): void {
     statusEl.textContent = message;
     statusEl.classList.toggle("is-error", isError);
     statusEl.hidden = message.length === 0;
-  };
-
-  const totalTrackedSeconds = (payload: WakatimeSummaryPayload): number => {
-    const grandTotal = toRecord(toRecord(payload.data)["grand_total"]);
-
-    return toSafeNumber(grandTotal["total_seconds_including_other_language"] ?? grandTotal["total_seconds"]);
   };
 
   const fetchJsonWithTimeout = async (url: string, timeoutMs: number): Promise<unknown> => {
@@ -237,244 +253,96 @@ export function mountWakatimeCharts(): void {
         percent: toSafeNumber(item["percent"]),
       }))
       .filter((item) => item.percent > 0 && !shouldExcludeLanguage(item.name))
-      .sort((left, right) => right.percent - left.percent)
-      .map((item, index): LanguageItem => ({ ...item, color: chartColor(index) }));
+      .sort((left, right) => right.percent - left.percent);
   };
 
-  interface DonutSegmentUi {
-    readonly path: SVGPathElement;
-    readonly offsetX: number;
-    readonly offsetY: number;
-  }
-
-  const toRadians = (degrees: number): number => (degrees * Math.PI) / 180;
-
-  const polarToCartesian = (
-    centerX: number,
-    centerY: number,
-    radius: number,
-    angleDegrees: number,
-  ): { readonly x: number; readonly y: number } => {
-    return {
-      x: centerX + radius * Math.cos(toRadians(angleDegrees)),
-      y: centerY + radius * Math.sin(toRadians(angleDegrees)),
-    };
-  };
-
-  const describeArcPath = (
-    centerX: number,
-    centerY: number,
-    radius: number,
-    startAngle: number,
-    endAngle: number,
-  ): string => {
-    const start = polarToCartesian(centerX, centerY, radius, startAngle);
-    const end = polarToCartesian(centerX, centerY, radius, endAngle);
-    const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
-    return `M ${centerX.toFixed(3)} ${centerY.toFixed(3)} L ${start.x.toFixed(3)} ${start.y.toFixed(3)} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x.toFixed(3)} ${end.y.toFixed(3)} Z`;
-  };
-
-  const buildDonutSegments = (segments: readonly LanguageItem[]): readonly DonutSegmentUi[] => {
-    if (!(languageDonutEl instanceof HTMLElement)) {
-      return [];
-    }
-
-    const total = segments.reduce((sum, item) => sum + item.percent, 0);
-    if (total <= 0) {
-      languageDonutEl.innerHTML = "";
-      return [];
-    }
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("viewBox", "0 0 200 200");
-    svg.setAttribute("class", "wakatime-donut-svg");
-    svg.setAttribute("aria-hidden", "true");
-
-    const group = document.createElementNS(SVG_NS, "g");
-    group.setAttribute("class", "wakatime-donut-segments");
-
-    const donutSegments: DonutSegmentUi[] = [];
-    const radius = 86;
-    let currentAngle = -90;
-
-    segments.forEach((item) => {
-      const segmentAngle = (item.percent / total) * 360;
-      if (segmentAngle <= 0.01) {
-        currentAngle += segmentAngle;
-        return;
-      }
-
-      const startAngle = currentAngle;
-      const endAngle = currentAngle + segmentAngle;
-      const midAngle = (startAngle + endAngle) / 2;
-
-      const path = document.createElementNS(SVG_NS, "path");
-      path.setAttribute("class", "wakatime-donut-segment");
-      path.setAttribute("d", describeArcPath(100, 100, radius, startAngle, endAngle));
-      path.style.fill = item.color;
-      path.setAttribute("stroke", "color-mix(in srgb, var(--surface) 92%, white 8%)");
-      path.setAttribute("stroke-width", "1");
-      path.setAttribute("stroke-linecap", "round");
-      path.setAttribute("stroke-linejoin", "round");
-
-      group.appendChild(path);
-
-      donutSegments.push({
-        path,
-        offsetX: Math.cos(toRadians(midAngle)) * 3.2,
-        offsetY: Math.sin(toRadians(midAngle)) * 3.2,
-      });
-
-      currentAngle += segmentAngle;
+  /** WakaTime's time shares joined with the repositories GitHub counts per language. */
+  const languageRows = (languages: readonly LanguageItem[]): LanguageRow[] => {
+    const repos = new Map(
+      Object.entries(personPortfolioSnapshots.githubProfile.languages)
+        .filter(([name]) => !shouldExcludeLanguage(name))
+        .map(([name, count]) => [normalizeLanguageName(name), { name, count }]),
+    );
+    const rows: LanguageRow[] = languages.map((item) => {
+      const key = normalizeLanguageName(item.name);
+      const count = repos.get(key)?.count ?? 0;
+      repos.delete(key);
+      return { name: item.name, percent: item.percent, repos: count };
     });
-
-    svg.appendChild(group);
-    const top = segments[0];
-    if (top) {
-      decorateDonut(svg, top.name, formatPercent(top.percent));
-    }
-    languageDonutEl.innerHTML = "";
-    languageDonutEl.appendChild(svg);
-
-    return donutSegments;
+    for (const { name, count } of repos.values()) rows.push({ name, percent: 0, repos: count });
+    return rows
+      .filter((row) => row.percent >= MIN_PERCENT || row.repos >= MIN_REPOS)
+      .sort((a, b) => (b.percent === a.percent ? b.repos - a.repos : b.percent - a.percent))
+      .slice(0, MAX_ROWS);
   };
 
-  const activateDonutSegment = (segment: DonutSegmentUi): void => {
-    segment.path.classList.add("is-active");
-    segment.path.style.transform = `translate(${segment.offsetX.toFixed(2)}px, ${segment.offsetY.toFixed(2)}px) scale(1.01)`;
+  const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = ""): HTMLElementTagNameMap[K] => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== "") node.textContent = text;
+    return node;
   };
 
-  const deactivateDonutSegment = (segment: DonutSegmentUi): void => {
-    segment.path.classList.remove("is-active");
-    segment.path.style.transform = "";
+  /** The language's mark, or its first letters in a ring when there is none. */
+  const languageIcon = (name: string, className: string): HTMLElement => {
+    const file = LANGUAGE_ICONS[normalizeLanguageName(name)];
+    if (file === undefined) return element("span", `${className} lang-mono`, name.slice(0, 2));
+    const icon = element("i", className);
+    icon.style.setProperty("--icon", `url("/assets/images/lang/${file}.svg")`);
+    return icon;
   };
 
-  const createLegendRow = (item: LanguageItem, maxPercent: number, index: number): HTMLLIElement => {
-    const row = document.createElement("li");
-    row.className = "wakatime-language-chip wakatime-legend-item";
+  const repoText = (count: number): string =>
+    `${String(count)} ${count === 1 ? statsLabel("repo", "repo") : statsLabel("repos", "repos")}`;
 
-    const name = document.createElement("span");
-    name.className = "wakatime-legend-name";
-    name.textContent = item.name;
+  const shareText = (percent: number): string =>
+    statsLabel("coding_share", "{percent} of my coding time").replace("{percent}", formatPercent(percent));
 
-    const percent = document.createElement("span");
-    percent.className = "wakatime-legend-percent";
-    percent.textContent = formatPercent(item.percent);
-
-    row.appendChild(name);
-    row.appendChild(createMeter(item.color, maxPercent > 0 ? item.percent / maxPercent : 0, index));
-    row.appendChild(percent);
-    return row;
-  };
-
-  const renderLanguageCharts = (languages: readonly LanguageItem[], summaryPayload: WakatimeSummaryPayload): void => {
-    if (!(barsEl instanceof HTMLOListElement)) {
+  /** One board for both: the top language large, then a row a language, time solid, repos hatched. */
+  const renderLanguageBoard = (languages: readonly LanguageItem[]): void => {
+    if (!(languageChartEl instanceof HTMLElement)) {
       return;
     }
-
-    const chartSegments = languages.slice(0, 6);
-    const donutSegments = buildDonutSegments(chartSegments);
-    barsEl.innerHTML = "";
-    const trackedSeconds = totalTrackedSeconds(summaryPayload);
-
-    const maxPercent = chartSegments.reduce((max, item) => Math.max(max, item.percent), 0);
-    chartSegments.forEach((item, index) => {
-      const row = createLegendRow(item, maxPercent, index);
-      const donutSegment = donutSegments[index];
-
-      const activate = (): void => {
-        row.classList.add("is-active");
-        if (donutSegment) {
-          activateDonutSegment(donutSegment);
-        }
-      };
-
-      const deactivate = (): void => {
-        row.classList.remove("is-active");
-        if (donutSegment) {
-          deactivateDonutSegment(donutSegment);
-        }
-      };
-
-      row.addEventListener("mouseenter", activate);
-      row.addEventListener("mouseleave", deactivate);
-
-      if (donutSegment) {
-        donutSegment.path.addEventListener("mouseenter", activate);
-        donutSegment.path.addEventListener("mouseleave", deactivate);
-      }
-
-      barsEl.appendChild(row);
-    });
-
-    if (languageDonutEl instanceof HTMLElement) {
-      const segmentsLabel = chartSegments.map((item) => `${item.name}: ${formatPercent(item.percent)}`).join(", ");
-      languageDonutEl.setAttribute("role", "img");
-      languageDonutEl.setAttribute("aria-label", `Language share pie chart: ${segmentsLabel}`);
-      languageDonutEl.setAttribute("title", `Top language share: ${segmentsLabel}`);
-    }
-
-    if (languageDonutCenterEl instanceof HTMLElement) {
-      languageDonutCenterEl.innerHTML = "";
-
-      const value = document.createElement("span");
-      value.className = "wakatime-donut-value";
-      value.textContent = trackedSeconds > 0 ? formatDuration(trackedSeconds) : "n/a";
-
-      languageDonutCenterEl.appendChild(value);
-    }
-
-    if (languageChartEl instanceof HTMLElement) {
-      languageChartEl.hidden = false;
-    }
-  };
-
-  const renderLanguageChips = (languages: readonly LanguageItem[]): void => {
-    if (!(chipsEl instanceof HTMLUListElement)) {
+    const rows = languageRows(languages);
+    const [top] = rows;
+    languageChartEl.innerHTML = "";
+    if (top === undefined) {
       return;
     }
+    const maxPercent = Math.max(...rows.map((row) => row.percent), 1);
+    const maxRepos = Math.max(...rows.map((row) => row.repos), 1);
 
-    chipsEl.innerHTML = "";
+    const lead = element("div", "lang-lead");
+    lead.appendChild(languageIcon(top.name, "lang-lead-icon"));
+    const leadText = element("div", "lang-lead-text");
+    leadText.appendChild(element("span", "lang-lead-kicker", statsLabel("most_used", "Most used")));
+    leadText.appendChild(element("strong", "lang-lead-name", top.name));
+    leadText.appendChild(element("span", "lang-lead-note", `${shareText(top.percent)} · ${repoText(top.repos)}`));
+    lead.appendChild(leadText);
 
-    languages.slice(0, 14).forEach((item) => {
-      const chip = document.createElement("li");
-      chip.className = "wakatime-language-chip";
+    const keys = element("div", "lang-keys");
+    keys.setAttribute("aria-hidden", "true");
+    keys.appendChild(element("span", "lang-key lang-key--time", statsLabel("time_key", "Time coding")));
+    keys.appendChild(element("span", "lang-key lang-key--repos", statsLabel("repos_key", "Repos on GitHub")));
 
-      const swatch = document.createElement("span");
-      swatch.className = "wakatime-language-chip-swatch";
-      swatch.style.backgroundColor = item.color;
-
-      const name = document.createElement("span");
-      name.textContent = item.name;
-
-      chip.appendChild(swatch);
-      chip.appendChild(name);
-      chipsEl.appendChild(chip);
-    });
-  };
-
-  const renderLanguageTopBar = (languages: readonly LanguageItem[]): void => {
-    if (!(topBarEl instanceof HTMLDivElement)) {
-      return;
+    const list = element("ol", "lang-board");
+    for (const row of rows) {
+      const item = element("li", "lang-row");
+      item.setAttribute("aria-label", `${row.name}: ${shareText(row.percent)}, ${repoText(row.repos)}`);
+      item.appendChild(languageIcon(row.name, "lang-icon"));
+      item.appendChild(element("span", "lang-name", row.name));
+      const time = element("span", "lang-bar lang-bar--time");
+      time.style.setProperty("--share", (row.percent / maxPercent).toFixed(3));
+      item.appendChild(time);
+      item.appendChild(element("span", "lang-num lang-num--time", row.percent > 0 ? formatPercent(row.percent) : "–"));
+      const repos = element("span", "lang-bar lang-bar--repos");
+      repos.style.setProperty("--share", (row.repos / maxRepos).toFixed(3));
+      item.appendChild(repos);
+      list.appendChild(item);
     }
 
-    const segments = languages.slice(0, 8);
-    const total = segments.reduce((sum, item) => sum + item.percent, 0);
-    if (total <= 0) {
-      topBarEl.style.background = "transparent";
-      return;
-    }
-
-    let offset = 0;
-    const gradients = segments.map((item) => {
-      const size = (item.percent / total) * 100;
-      const start = offset;
-      const end = Math.min(100, start + size);
-      offset = end;
-      return `${item.color} ${start.toFixed(3)}% ${end.toFixed(3)}%`;
-    });
-
-    topBarEl.style.background = `linear-gradient(90deg,${gradients.join(",")})`;
+    languageChartEl.append(lead, keys, list);
+    languageChartEl.hidden = false;
   };
 
   const summaryItem = (label: string, value: string): HTMLDivElement => {
@@ -556,15 +424,9 @@ export function mountWakatimeCharts(): void {
       throw new Error("No language data available");
     }
 
-    if (displayMode === "compact") {
-      renderLanguageTopBar(languages);
-      renderLanguageChips(languages);
-      setStatus("", false);
-    } else {
-      renderLanguageCharts(languages, summaryPayload);
-      renderSummary(summaryPayload);
-      setStatus(statusMessage, false);
-    }
+    renderLanguageBoard(languages);
+    renderSummary(summaryPayload);
+    setStatus(statusMessage, false);
 
     if (visualsEl instanceof HTMLElement) {
       visualsEl.hidden = false;

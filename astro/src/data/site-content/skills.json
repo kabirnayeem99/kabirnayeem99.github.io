@@ -1,7 +1,7 @@
 {
   "groups": [
     {
-      "label": { "en": "I write in", "bn": "যে ভাষায় লিখি", "ar": "أَكْتُبُ بِـ", "ur": "جن زبانوں میں لکھتا ہوں" },
+      "label": { "en": "I write in", "bn": "যে ভাষায় লিখি", "ar": "أكتب بـ", "ur": "جن زبانوں میں لکھتا ہوں" },
       "items": [
         { "name": "Kotlin", "icon": "kotlin" },
         { "name": "Swift", "icon": "swift" },
@@ -14,10 +14,10 @@
       ]
     },
     {
-      "label": { "en": "I build for", "bn": "যার জন্য বানাই", "ar": "أَبْنِي لِـ", "ur": "جن کے لیے بناتا ہوں" },
+      "label": { "en": "I build for", "bn": "যার জন্য বানাই", "ar": "أبني لـ", "ur": "جن کے لیے بناتا ہوں" },
       "items": [
-        { "name": "Web" },
-        { "name": "Backend" },
+        { "name": "Web", "names": { "en": "Web", "bn": "ওয়েব", "ar": "الويب", "ur": "ویب" } },
+        { "name": "Backend", "names": { "en": "Backend", "bn": "ব্যাকএন্ড", "ar": "الباك إند", "ur": "بیک اینڈ" } },
         { "name": "Android", "icon": "android" },
         { "name": "iOS", "icon": "apple" },
         { "name": "Flutter", "icon": "flutter" },
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "label": { "en": "I build with", "bn": "যা দিয়ে বানাই", "ar": "أَبْنِي بِـ", "ur": "جن سے بناتا ہوں" },
+      "label": { "en": "I build with", "bn": "যা দিয়ে বানাই", "ar": "أبني بـ", "ur": "جن سے بناتا ہوں" },
       "items": [
         { "name": "Jetpack Compose", "icon": "jetpackcompose" },
         { "name": "Ktor", "icon": "ktor" },
@@ -41,7 +41,7 @@
       "label": {
         "en": "On-device ML",
         "bn": "অন-ডিভাইস এমএল",
-        "ar": "تَعَلُّمُ ٱلْآلَةِ عَلَى ٱلْجِهَازِ",
+        "ar": "تعلم الآلة على الجهاز",
         "ur": "آن ڈیوائس مشین لرننگ"
       },
       "items": [
@@ -54,7 +54,7 @@
       "label": {
         "en": "AI coding agents",
         "bn": "এআই এজেন্টিক কোডিং",
-        "ar": "ٱلْبَرْمَجَةُ بِوُكَلَاءِ ٱلذَّكَاءِ ٱلِٱصْطِنَاعِيِّ",
+        "ar": "البرمجة بوكلاء الذكاء الاصطناعي",
         "ur": "اے آئی ایجنٹک کوڈنگ"
       },
       "items": [
@@ -65,18 +65,18 @@
       ]
     },
     {
-      "label": { "en": "How I work", "bn": "যেভাবে কাজ করি", "ar": "كَيْفَ أَعْمَلُ", "ur": "کام کا طریقہ" },
+      "label": { "en": "How I work", "bn": "যেভাবে কাজ করি", "ar": "كيف أعمل", "ur": "کام کا طریقہ" },
       "items": [{ "name": "Agile" }, { "name": "Scrum" }, { "name": "Kanban" }]
     },
     {
-      "label": { "en": "I speak", "bn": "যে ভাষায় কথা বলি", "ar": "أَتَحَدَّثُ", "ur": "جو زبانیں بولتا ہوں" },
+      "label": { "en": "I speak", "bn": "যে ভাষায় কথা বলি", "ar": "أتحدث", "ur": "جو زبانیں بولتا ہوں" },
       "items": [
         { "name": "বাংলা", "lang": "bn" },
         { "name": "English", "lang": "en" },
         {
           "name": "اردو",
           "lang": "ur",
-          "note": { "en": "learning", "bn": "শিখছি", "ar": "أَتَعَلَّمُهَا", "ur": "سیکھ رہا ہوں" }
+          "note": { "en": "learning", "bn": "শিখছি", "ar": "أتعلمها", "ur": "سیکھ رہا ہوں" }
         }
       ]
     }

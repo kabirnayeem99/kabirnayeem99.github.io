@@ -1,7 +1,7 @@
 ---
 import BotanicalSprite from "./BotanicalSprite.astro";
 import SiteSidebar from "./SiteSidebar.astro";
-import { LANGS, PAGE_IDS, type Lang } from "../../lib/locale-config";
+import { ALL_PAGE_IDS, LANGS, type Lang } from "../../lib/locale-config";
 import routes from "../../data/site-content/routes.json";
 
 interface Props {
@@ -17,7 +17,7 @@ const { title, currentRoute } = Astro.props;
 // Which page and language this is, from the route table, so the header can offer the same
 // page in the other languages.
 const routeTable: Readonly<Record<string, Readonly<Record<Lang, string>>>> = routes;
-const match = PAGE_IDS.flatMap((pageId) =>
+const match = ALL_PAGE_IDS.flatMap((pageId) =>
   LANGS.filter((code) => routeTable[pageId]?.[code] === currentRoute).map((code) => ({ pageId, code })),
 )[0];
 const lang: Lang = match?.code ?? "en";

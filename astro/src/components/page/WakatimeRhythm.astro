@@ -1,0 +1,185 @@
+---
+// My coding at a glance, drawn at build time from the stats snapshot (no script):
+//   Year by year  two rows on the same years, each named and with its own scale: hours coded
+//                 (WakaTime, green, the part with AI filled in), then GitHub contributions (ink).
+//   An average week  hours on each weekday, the busiest marked, the weekend banded.
+// Each opens with a few figures and an icon, for the reader who only glances. A bar is one
+// element with uneven corners (pencilled, in CSS), so text stays its real size at every width.
+import { NUMBER_LOCALE } from "../../lib/reading-shelf";
+import type { Lang } from "../../lib/site-types";
+import snapshots from "../../data/stats-snapshots.json" with { type: "json" };
+
+interface Labels {
+  readonly yearsTitle: string;
+  readonly hoursKey: string;
+  readonly contributionsKey: string;
+  readonly sinceLabel: string;
+  readonly aiShareLabel: string;
+  readonly aiLabel: string;
+  readonly weekTitle: string;
+  readonly busiestLabel: string;
+  readonly workdayLabel: string;
+  readonly weekendChip: string;
+  readonly weekendLabel: string;
+  readonly hoursUnit: string;
+}
+
+interface Props {
+  readonly lang: Lang;
+  readonly labels: Labels;
+}
+
+const { lang, labels } = Astro.props;
+// The chart runs left to right in every language; its keys follow the page.
+const dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
+const { years: wakaYears, weekdays } = snapshots.wakatime;
+const contributions = new Map(
+  Object.entries(snapshots.githubCommits.total).map(([year, count]) => [Number(year), count]),
+);
+
+const whole = new Intl.NumberFormat(NUMBER_LOCALE[lang], { maximumFractionDigits: 0, numberingSystem: "latn" });
+const tenth = new Intl.NumberFormat(NUMBER_LOCALE[lang], {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+  numberingSystem: "latn",
+});
+const percent = new Intl.NumberFormat(NUMBER_LOCALE[lang], {
+  style: "percent",
+  maximumFractionDigits: 0,
+  numberingSystem: "latn",
+});
+const hours = (value: string): string => labels.hoursUnit.replace("{hours}", value);
+const withYear = (template: string, year: number): string => template.replace("{year}", String(year));
+// 2024-01-01 was a Monday: the next seven days name the weekdays in the page's language.
+const dayName = new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: "UTC" });
+const dayNames = weekdays.map((_, index) => dayName.format(Date.UTC(2024, 0, 1 + index)));
+const longDayName = new Intl.DateTimeFormat(lang, { weekday: "long", timeZone: "UTC" });
+
+// Year by year: from the first year either source counts in earnest.
+const firstGitHubYear = [...contributions].filter(([, count]) => count >= 100).map(([year]) => year)[0];
+const firstYear = Math.min(wakaYears[0]?.year ?? Infinity, firstGitHubYear ?? Infinity);
+const lastYear = Math.max(...wakaYears.map((y) => y.year), ...contributions.keys());
+const rows = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => {
+  const year = firstYear + index;
+  const waka = wakaYears.find((y) => y.year === year);
+  return { year, hours: waka?.hours ?? 0, aiHours: waka?.aiHours ?? 0, commits: contributions.get(year) ?? 0 };
+});
+const maxHours = Math.max(...rows.map((r) => r.hours), 1);
+const maxCommits = Math.max(...rows.map((r) => r.commits), 1);
+const totalHours = wakaYears.reduce((sum, y) => sum + y.hours, 0);
+const totalCommits = [...contributions.values()].reduce((sum, count) => sum + count, 0);
+const latest = wakaYears.at(-1);
+const aiShare = latest && latest.hours > 0 ? latest.aiHours / latest.hours : 0;
+const sinceYear = wakaYears[0]?.year ?? firstYear;
+// For a screen reader: the keys once, then each year's two figures.
+const yearsSummary = `${labels.yearsTitle}. ${labels.hoursKey} / ${labels.contributionsKey}: ${rows
+  .map((r) => `${String(r.year)} ${whole.format(r.hours)} / ${whole.format(r.commits)}`)
+  .join(", ")}.`;
+
+// The week, Monday first. The weekend here is Friday and Saturday.
+const WEEKEND = new Set([4, 5]);
+const maxDay = Math.max(...weekdays, 0.1);
+const busiest = weekdays.indexOf(Math.max(...weekdays));
+const mean = (values: readonly number[]): number =>
+  values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+const workday = mean(weekdays.filter((_, i) => !WEEKEND.has(i)));
+const weekend = mean(weekdays.filter((_, i) => WEEKEND.has(i)));
+const weekSummary = `${labels.weekTitle} (${labels.hoursUnit.replace("{hours}", "").trim()}): ${weekdays
+  .map((h, i) => `${dayNames[i] ?? ""} ${tenth.format(h)}`)
+  .join(", ")}.`;
+---
+
+<div class="rh">
+  <figure class="rh-figure rh-figure--years">
+    <figcaption class="rh-head">
+      <span class="rh-title">{labels.yearsTitle}</span>
+      <span class="rh-glances">
+        <span class="rh-glance" data-glance="clock">
+          <strong>{hours(whole.format(totalHours))}</strong>
+          <span>{withYear(labels.sinceLabel, sinceYear)}</span>
+        </span>
+        <span class="rh-glance" data-glance="commit">
+          <strong>{whole.format(totalCommits)}</strong>
+          <span>{labels.contributionsKey}</span>
+        </span>
+        {
+          latest && aiShare > 0 && (
+            <span class="rh-glance" data-glance="spark">
+              <strong>{percent.format(aiShare)}</strong>
+              <span>{withYear(labels.aiShareLabel, latest.year)}</span>
+            </span>
+          )
+        }
+      </span>
+    </figcaption>
+    {/* two rows on the same years, both rising: the hours (with the part coding with AI), then the contributions */}
+    <div class="rh-chart rh-chart--years" role="img" aria-label={yearsSummary} style={`--cols: ${String(rows.length)}`}>
+      <span dir={dir} class="rh-key" data-glance="clock">
+        {labels.hoursKey}<span class="rh-key-ai">{labels.aiLabel}</span>
+      </span>
+      {
+        rows.map((r) => (
+          <div class:list={["rh-col", { "is-peak": r.hours === maxHours }]}>
+            <div class="rh-up">
+              {r.hours > 0 && <span class="rh-value">{whole.format(r.hours)}</span>}
+              {r.hours > 0 && (
+                <i
+                  class="rh-bar"
+                  style={`--h:${(r.hours / maxHours).toFixed(2)}${r.aiHours > 0 ? `;--ai:${(r.aiHours / r.hours).toFixed(2)}` : ""}`}
+                />
+              )}
+            </div>
+          </div>
+        ))
+      }
+      <span dir={dir} class="rh-key" data-glance="commit">{labels.contributionsKey}</span>
+      {
+        rows.map((r) => (
+          <div class:list={["rh-col rh-col--gh", { "is-peak": r.commits === maxCommits }]}>
+            <div class="rh-up">
+              {r.commits > 0 && <span class="rh-value">{whole.format(r.commits)}</span>}
+              {r.commits > 0 && <i class="rh-bar" style={`--h:${(r.commits / maxCommits).toFixed(2)}`} />}
+            </div>
+            <span class="rh-year">{String(r.year)}</span>
+          </div>
+        ))
+      }
+    </div>
+  </figure>
+
+  <figure class="rh-figure rh-figure--week">
+    <figcaption class="rh-head">
+      <span class="rh-title">{labels.weekTitle}</span>
+      <span class="rh-glances">
+        <span class="rh-glance" data-glance="calendar">
+          <strong>{longDayName.format(Date.UTC(2024, 0, 1 + busiest))}</strong>
+          <span>{labels.busiestLabel}</span>
+        </span>
+        <span class="rh-glance" data-glance="clock">
+          <strong>{hours(tenth.format(workday))}</strong>
+          <span>{labels.workdayLabel}</span>
+        </span>
+        <span class="rh-glance" data-glance="cup">
+          <strong>{hours(tenth.format(weekend))}</strong>
+          <span>{labels.weekendChip}</span>
+        </span>
+      </span>
+    </figcaption>
+    <div class="rh-chart rh-chart--week" role="img" aria-label={weekSummary} style="--cols: 7">
+      {
+        weekdays.map((value, index) => (
+          <div
+            class:list={["rh-col", { "is-peak": index === busiest, "is-weekend": WEEKEND.has(index) }]}
+          >
+            {WEEKEND.has(index) && !WEEKEND.has(index - 1) && <span dir={dir} class="rh-weekend" data-glance="cup">{labels.weekendLabel}</span>}
+            <div class="rh-up">
+              <span class="rh-value">{tenth.format(value)}</span>
+              <i class="rh-bar" style={`--h:${(value / maxDay).toFixed(2)}`} />
+            </div>
+            <span class="rh-year">{dayNames[index]}</span>
+          </div>
+        ))
+      }
+    </div>
+  </figure>
+</div>

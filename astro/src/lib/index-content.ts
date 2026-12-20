@@ -52,8 +52,15 @@ interface IndexImage {
   readonly caption?: string;
 }
 
+/** The small drawing beside a "these days" label (content-schema.ts). */
+export type NowMark = "learning" | "reading" | "building";
+
+const isNowMark = (value: unknown): value is NowMark =>
+  value === "learning" || value === "reading" || value === "building";
+
 interface NowItem {
   readonly label: string;
+  readonly mark?: NowMark;
   readonly html: string;
   readonly image?: IndexImage;
 }
@@ -131,7 +138,6 @@ export interface IndexPageContent {
   readonly sections: readonly IndexSection[];
   readonly topActions: readonly IndexAction[];
   readonly socialRowLabel: string;
-  readonly viewAllStatsLabel: string;
   readonly footerHtml: string;
   readonly statsCompact: StatsCompactContent;
   readonly route: string;
@@ -156,8 +162,10 @@ function readNowItems(source: Record<string, unknown>, path: string): readonly N
     const item = asRecord(raw, itemPath);
     const image =
       item["image"] === undefined ? undefined : readIndexImages({ image: [item["image"]] }, "image", itemPath)[0];
+    const mark = item["mark"];
     return {
       label: readString(item, "label", itemPath),
+      ...(isNowMark(mark) ? { mark } : {}),
       html: withLastFinished(readString(item, "html", itemPath)),
       ...(image === undefined ? {} : { image }),
     };
@@ -172,7 +180,7 @@ function readPageIdArray(source: Record<string, unknown>, key: string, path: str
       pageIds.push(entry);
       continue;
     }
-    // Stand-alone pages that sit in the nav but have no shared page loader (English-only for now).
+    // Pages with their own loader (reading): in the nav, not among the shared page ids.
     if (NAV_ONLY_PAGES.has(entry)) {
       continue;
     }
@@ -454,7 +462,6 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
     sections: readIndexSections(indexLocale, `root.pages.index.locales.${lang}`),
     topActions: readActions(indexLocale, "top_actions", `root.pages.index.locales.${lang}`),
     socialRowLabel: readString(indexLocale, "social_row_label", `root.pages.index.locales.${lang}`),
-    viewAllStatsLabel: readString(indexLocale, "view_all_stats_label", `root.pages.index.locales.${lang}`),
     footerHtml: readString(indexLocale, "footer_html", `root.pages.index.locales.${lang}`),
     statsCompact: {
       wakatime: {

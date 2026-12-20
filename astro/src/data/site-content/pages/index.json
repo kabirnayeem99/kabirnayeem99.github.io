@@ -4,7 +4,7 @@
     "en": {
       "meta": {
         "title": "Naimul Kabir",
-        "description": "Personal site of Naimul Kabir: books, learning languages, faith, ideas, and the software I build for a living.",
+        "description": "Naimul Kabir, a software engineer who grew up on Sandwip island in Bangladesh: what he is reading, learning and building now, his work and his writing.",
         "keywords": "Naimul Kabir, reading, books, Urdu, Bangla, Islamic theology, philosophy, writing, personal website"
       },
       "header": {
@@ -30,6 +30,7 @@
           "items": [
             {
               "label": "Learning",
+              "mark": "learning",
               "html": "<strong>To read Urdu.</strong> Tried Manto's <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong>, gave up after two afsanas. Now trying <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> instead (literary value is not the priority).",
               "image": {
                 "src": "assets/images/now/hijaz-ki-aandhi.webp",
@@ -40,6 +41,7 @@
             },
             {
               "label": "Reading",
+              "mark": "reading",
               "html": "Just finished <strong><em><last-finished/></em></strong>. Now on Dr. Mufti Yasir Nadim al-Wajidi's <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>, and reading <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> out loud to practise speaking clearly.",
               "image": {
                 "src": "assets/images/now/tahafutul-malahida.webp",
@@ -50,6 +52,7 @@
             },
             {
               "label": "Building",
+              "mark": "building",
               "html": "<strong>Rasikh</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>), a small app for myself to learn the words of the surahs I have memorised, and new Urdu words from what I read. And <strong>Al-Khair</strong>, a Bangla-first daily app for Muslims: prayer times, Quran, hadith, duas and Qibla, now in beta with scholars.",
               "image": {
                 "src": "assets/images/now/al-khair.webp",
@@ -148,18 +151,17 @@
           "variant": "secondary"
         }
       ],
-      "view_all_stats_label": "View all stats",
       "social_row_label": "Social links"
     },
     "bn": {
       "meta": {
         "title": "নাঈমুল কবির",
-        "description": "নাঈমুল কবিরের ব্যক্তিগত সাইট: বই, ভাষা শেখা, বিশ্বাস, ভাবনা, আর পেশার সফটওয়্যারের কাজ।",
-        "keywords": "নাঈমুল কবির, বই, পড়া, উর্দু, বাংলা, ইসলামি আকিদা, দর্শন, লেখালেখি, ব্যক্তিগত ওয়েবসাইট"
+        "description": "নাঈমুল কবির একজন সফটওয়্যার ইঞ্জিনিয়ার, বড় হয়েছেন বাংলাদেশের সন্দ্বীপ দ্বীপে। এখন কী পড়ছেন, কী শিখছেন, কী বানাচ্ছেন, সঙ্গে তাঁর কাজের খবর আর নিজের লেখা।",
+        "keywords": "নাঈমুল কবির, পড়া, বই, উর্দু, বাংলা, ইসলামি আকিদা, দর্শন, লেখালেখি, পার্সোনাল ওয়েবসাইট"
       },
       "header": {
         "site_title": "নাঈমুল কবির",
-        "tagline": "মুসলিম · বইপোকা · জিজ্ঞাসু · সফটওয়্যার ইঞ্জিনিয়ার"
+        "tagline": "মুসলিম · বইপড়ুয়া · সফটওয়্যার ইঞ্জিনিয়ার"
       },
       "island_inset": {
         "name": "সন্দ্বীপ",
@@ -168,308 +170,446 @@
         "note": "এখানেই বড় হয়েছি",
         "struck": "লেখক"
       },
-      "colophon": "গ্রেপ নাটস, আরসালান ওয়েসাম আর কবিগুরু হরফে হাতে লেখা। লেখা চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
+      "colophon": "গ্রেপ নাটস, আরসালান ওয়েসাম আর কবিগুরু হরফে হাতে লেখা। লেখা হয়েছে চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
       "summary_card": [
-        "আসসালামু আলাইকুম। আমি নাঈমুল। এটা ইন্টারনেটে আমার নিজের একটা কোণ: <mark>কী পড়ছি, কী শিখছি, কী নিয়ে ভাবছি</mark>।",
-        "বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। লেখক হওয়া হয়নি, তবে পড়ার ভালোবাসাটা রয়ে গেছে। এখন বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
-        "পেশায় সফটওয়্যার লিখি, এখন <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">সাইয়ারাহ</a>-তে ইন্টার্নাল টুল বানাচ্ছি। বিস্তারিত আছে <a href=\"/bn/work.html\">কাজের পাতায়</a>।"
+        "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
+        "আমি নাঈম। বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। লেখক হওয়া হয়নি। তবে পড়ার ভালোবাসাটা রয়ে গেছে। আজকাল বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
+        "রুটিরুজির জন্য সফটওয়্যার লিখি। এখন আছি <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>সাইয়ারাহ</a>-তে, ওদের ইন্টার্নাল টুল বানাই। পাশাপাশি <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>মুলতাজিম সলিউশনস</a> নিয়ে একটা ব্যবসা দাঁড় করানোর চেষ্টা করছি।"
       ],
       "sections": [
         {
-          "title": "বর্তমানে",
-          "paragraphs": [
-            "<strong>উর্দু পড়তে শিখছি</strong>। মান্টোর <em>আতিশ পারে</em> (<span lang=\"ur\" dir=\"rtl\">آتش پارے</span>) দুটো আফসানা পড়ে রেখে দিয়েছি, এখন পড়ছি <span lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</span>।",
-            "সম্প্রতি <strong><last-finished/></strong> পড়ে শেষ করেছি। এখন পড়ছি <mark><em lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</em></mark>, আর স্পষ্ট করে বলার অনুশীলনে <span lang=\"bn\">সন্দ্বীপিডিয়া</span> জোরে জোরে পড়ছি।",
-            "নিজের জন্য একটা ছোট অ্যাপ বানাচ্ছি, <mark>রাসিখ</mark> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>): মুখস্থ সুরাগুলোর শব্দ আর পড়তে গিয়ে পাওয়া নতুন উর্দু শব্দ শেখার জন্য। আর বানাচ্ছি <mark>আল-খাইর</mark>, মুসলমানদের জন্য বাংলায় প্রতিদিনের অ্যাপ: নামাজের সময়, কোরআন, হাদিস, দোয়া আর কিবলা। এখন আলেমদের নিয়ে বেটা চলছে।"
-          ],
-          "images": [
+          "title": "আজকাল",
+          "items": [
             {
-              "src": "assets/images/now/hijaz-ki-aandhi.webp",
-              "alt": "ইনায়েতুল্লাহর হিজায কি আঁধি বইয়ের প্রচ্ছদ",
-              "width": 400,
-              "height": 635
+              "label": "শিখছি",
+              "mark": "learning",
+              "html": "<strong>উর্দু পড়া।</strong> মান্টোর <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> ধরেছিলাম। দুটো আফসানা পড়ে হাল ছেড়ে দিয়েছি। এখন চেষ্টা করছি <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> দিয়ে (কতটা উঁচু দরের সাহিত্য, সেটা এখানে আসল কথা না)।",
+              "image": {
+                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "alt": "ইনায়াতুল্লাহর লেখা হিজাজ কি আঁধি বইয়ের মলাট",
+                "width": 400,
+                "height": 635
+              }
             },
             {
-              "src": "assets/images/now/tahafutul-malahida.webp",
-              "alt": "ড. মুফতী ইয়াসির নাদিমের তাহাফুতুল মালাহিদা বইয়ের প্রচ্ছদ",
-              "width": 400,
-              "height": 396
+              "label": "পড়ছি",
+              "mark": "reading",
+              "html": "সবে শেষ করলাম <strong><em><last-finished/></em></strong>। এখন পড়ছি ড. মুফতি ইয়াসির নাদিম আল-ওয়াজিদির <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>। আর পরিষ্কার করে কথা বলাটা রপ্ত করতে <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> জোরে জোরে পড়ছি।",
+              "image": {
+                "src": "assets/images/now/tahafutul-malahida.webp",
+                "alt": "ড. মুফতি ইয়াসির নাদিম আল-ওয়াজিদির তাহাফুতুল মালাহিদা বইয়ের মলাট",
+                "width": 400,
+                "height": 396
+              }
             },
             {
-              "src": "assets/images/now/al-khair.webp",
-              "alt": "আল-খাইর অ্যাপের আইকন, তেলের ফোঁটার নিচে একটা চারাগাছ",
-              "width": 400,
-              "height": 400
+              "label": "বানাচ্ছি",
+              "mark": "building",
+              "html": "<strong>রাসিখ</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>)। নিজের জন্য ছোট একটা অ্যাপ। এটা দিয়ে মুখস্থ সুরাগুলোর শব্দ শিখি, আর পড়তে গিয়ে পাওয়া নতুন উর্দু শব্দও। আর <strong>আল-খাইর</strong>। মুসলমানদের জন্য রোজকার অ্যাপ, বাংলাকে আগে রেখে বানানো: নামাজের সময়, কুরআন, হাদিস, দোয়া আর কিবলা। এখন আলেমদের সঙ্গে এর বেটা চলছে।",
+              "image": {
+                "src": "assets/images/now/al-khair.webp",
+                "alt": "আল-খাইর অ্যাপের আইকন: তেলের এক ফোঁটার নিচে একটা চারাগাছ",
+                "width": 400,
+                "height": 400
+              }
             }
           ]
         },
         {
           "title": "কাজ",
           "paragraphs": [
-            "সফটওয়্যার বানাই শুরু থেকে শেষ পর্যন্ত: ব্যাকএন্ড, ওয়েব অ্যাপ, ইন্টার্নাল টুল, আর মোবাইল অ্যাপ, যেখানে কাজের বেশিরভাগ বছর কেটেছে। সাইয়ারাহ-তে গাড়ির ছবি আর ভিআইএন স্ক্যানের জন্য অন-ডিভাইস কম্পিউটার ভিশন টুল বানিয়েছি। তার আগে বাংলাদেশের সবচেয়ে বেশি ডাউনলোড হওয়া ইসলামি অ্যাপগুলোর একটি, আল-হাদিস, নতুন করে গড়ার কাজে ছিলাম।"
+            "শুরু থেকে শেষ পর্যন্ত সফটওয়্যার বানাই: ব্যাকএন্ড, ওয়েব অ্যাপ, ই-কমার্স সাইট, ইন্টার্নাল টুল আর মোবাইল অ্যাপ। বেশিরভাগ বছর অবশ্য গেছে মোবাইল অ্যাপেই।"
           ],
           "actions": [
             {
-              "label": "প্রজেক্ট দেখুন",
+              "label": "সব প্রজেক্ট দেখুন",
               "page_id": "project",
-              "variant": "secondary"
+              "variant": "primary"
             },
             {
-              "label": "কর্মজীবন",
+              "label": "কোথায় কাজ করেছি",
               "page_id": "work",
               "variant": "secondary"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
+              "alt": "ডেস্কটপে Mr. Perfume অনলাইন দোকানের হোমপেজ",
+              "width": 960,
+              "height": 600,
+              "caption": "Mr. Perfume, ই-কমার্স"
+            },
+            {
+              "src": "assets/images/projects/al-hadith/hadith-books.webp",
+              "alt": "আল-হাদিস অ্যাপ, হাদিসের কিতাবের তালিকা",
+              "width": 360,
+              "height": 640,
+              "caption": "আল-হাদিস"
+            },
+            {
+              "src": "assets/images/projects/islamqa/home.webp",
+              "alt": "IslamQA অ্যান্ড্রয়েড অ্যাপের হোম স্ক্রিন",
+              "width": 360,
+              "height": 760,
+              "caption": "IslamQA"
+            },
+            {
+              "src": "assets/images/projects/edumax/home-desktop.webp",
+              "alt": "ডেস্কটপে Edumax Consultancy-র হোমপেজ",
+              "width": 960,
+              "height": 600,
+              "caption": "Edumax"
+            },
+            {
+              "src": "assets/images/projects/samabay/home-desktop.webp",
+              "alt": "ডেস্কটপে সমবায় নথির হোমপেজ",
+              "width": 960,
+              "height": 600,
+              "caption": "সমবায় নথি"
             }
           ]
         },
         {
-          "title": "লেখালেখি ও নোটস",
-          "paragraphs": ["মোবাইল ডেভেলপমেন্ট, লিনাক্স, ক্যারিয়ার এবং বিভিন্ন ছাইপাশ নিয়ে লিখি।"],
+          "title": "লেখালেখি",
+          "paragraphs": ["মাঝেমধ্যে লিখি। সফটওয়্যার, লিনাক্স, ক্যারিয়ারে শেখা জিনিস, আর যা কিছু লিখে রাখার মতো।"],
           "articles": [
             {
-              "title": "আবার যদি মোবাইল ডেভেলপার হিসেবে শুরু করতে হতো",
+              "title": "মোবাইল ডেভেলপার হিসেবে আবার শুরু করতে হলে",
               "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "শুরুর দিকের ভুলগুলো থেকে শেখা কিছু কথা, আর জুনিয়র মোবাইল ডেভেলপারদের জন্য কিছু ব্যবহারিক পরামর্শ।"
+              "summary": "শুরুর দিকের ভুল থেকে যা শিখেছি। সঙ্গে জুনিয়র মোবাইল ডেভেলপারদের জন্য কাজে লাগার মতো কিছু পরামর্শ।"
             },
             {
-              "title": "মানজারো থেকে আর্চে যাওয়া",
+              "title": "মানজারো থেকে আর্চে",
               "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "আমার বেশি পড়া লেখাগুলোর একটি। মানজারো ইনস্টলকে আর্চে রূপান্তর করার একটা মোটামুটি গাইড। এখন পুরোনো, কিন্তু লিনাক্স নিয়ে ঘাঁটাঘাঁটি পছন্দ হলে এখনো মন্দ লাগবে না।"
+              "summary": "ইনস্টল করা মানজারোকে আর্চ বানানোর একটা মোটামুটি গাইড। এখন পুরোনো। তবু এটাই আমার সবচেয়ে বেশি পড়া লেখা।"
             }
           ],
           "actions": [
             {
-              "label": "সব লেখা দেখুন",
+              "label": "সব লেখা",
               "page_id": "blog",
               "variant": "secondary"
             }
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। অ্যাস্ট্রো দিয়ে বানানো।",
-      "top_actions_title": "ইমেইল পাঠান",
+      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।",
+      "top_actions_title": "আমাকে ইমেইল করুন",
       "top_actions": [
         {
-          "label": "ইমেইল পাঠান",
+          "label": "✉ ইমেইল পাঠান",
           "href": "mailto:kabirnayeem.99@gmail.com",
           "variant": "secondary"
         }
       ],
-      "view_all_stats_label": "সবগুলো পরিসংখ্যান দেখুন",
-      "social_row_label": "সামাজিক লিংকসমূহ"
+      "social_row_label": "সোশ্যাল লিংক"
     },
     "ar": {
       "meta": {
-        "title": "نَعِيمُولُ كَبِير",
-        "description": "ٱلْمَوْقِعُ ٱلشَّخْصِيُّ لِنَعِيمُولَ كَبِير: ٱلْكُتُبُ، وَتَعَلُّمُ ٱللُّغَاتِ، وَٱلْإِيمَانُ، وَٱلْأَفْكَارُ، وَٱلْبَرْمَجَةُ ٱلَّتِي يَكْسِبُ مِنْهَا رِزْقَهُ.",
-        "keywords": "نَعِيمُولُ كَبِير، كُتُبٌ، قِرَاءَةٌ، ٱلْأُرْدِيَّةُ، ٱلْبَنْغَالِيَّةُ، ٱلْعَقِيدَةُ ٱلْإِسْلَامِيَّةُ، فَلْسَفَةٌ، كِتَابَاتٌ، مَوْقِعٌ شَخْصِيٌّ"
+        "title": "نعيم الكبير",
+        "description": "نعيم الكبير مهندس برمجيات نشأ في جزيرة سندويب ببنغلاديش: ماذا يقرأ ويتعلم ويبني الآن، مع خبرته المهنية وكتاباته.",
+        "keywords": "نعيم الكبير، قراءة، كتب، الأردية، البنغالية، العقيدة الإسلامية، فلسفة، كتابة، موقع شخصي"
       },
       "header": {
-        "site_title": "نَعِيمُولُ كَبِير",
-        "tagline": "مُسْلِم · مُحِبُّ ٱلْقِرَاءَةِ · شَغُوفٌ بِٱلْمَعْرِفَةِ · مُهَنْدِسُ بَرْمَجِيَّاتٍ"
+        "site_title": "نعيم الكبير",
+        "tagline": "مسلم · قارئ · مهندس برمجيات"
       },
       "island_inset": {
         "name": "سَنْدْوِيب",
         "latitude": "22°29′ ش",
         "longitude": "91°26′ ق",
-        "note": "هنا نشأتُ",
+        "note": "هنا نشأت",
         "struck": "كاتب"
       },
-      "colophon": "ٱلْخُطُوطُ: غْرِيب نَاتْس وَأَرْسَلَان وِسَام وَكُوبِيغُورُو. كُتِبَ فِي شِيتَاغُونْغ. رُسُومُ ٱلْمَكْتَبِ مُقْتَبَسَةٌ مِنْ SVG Repo وَمِنْ Google Noto Emoji.",
+      "colophon": "مكتوب بخط اليد، بخطوط غريب نَاتْس وأرسلان وسام وَكُوبِيغُورُو. كتب في شِيتَاغُونْغ. رسوم المكتب مأخوذة بتصرف من إِس في جِي رِيبُو وغوغل نُوتُو إِيمُوجِي.",
       "summary_card": [
-        "ٱلسَّلَامُ عَلَيْكُمْ. أَنَا نَعِيمُول، وَهٰذَا رُكْنِي ٱلْخَاصُّ عَلَى ٱلْإِنْتَرْنِت: <mark>مَا أَقْرَأُهُ، وَمَا أَتَعَلَّمُهُ، وَمَا أُفَكِّرُ فِيهِ</mark>.",
-        "نَشَأْتُ فِي <mark>جَزِيرَةٍ مَعْزُولَةٍ فِي بَنْغْلَادِيش</mark>، وَكُنْتُ أَحْلُمُ أَنْ أَصِيرَ كَاتِبًا يَوْمًا مَا. لَمْ أَصِرْ كَاتِبًا، لَكِنَّ حُبَّ ٱلْقِرَاءَةِ بَقِيَ مَعِي، وَهِيَ ٱلْيَوْمَ تَكَادُ تَكُونُ تَسْلِيَتِي ٱلْوَحِيدَةَ.",
-        "أَكْسِبُ رِزْقِي مِنْ كِتَابَةِ ٱلْبَرْمَجِيَّاتِ، وَأَبْنِي حَالِيًّا أَدَوَاتٍ دَاخِلِيَّةً فِي <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سَيَّارَة</a>. ٱلتَّفَاصِيلُ فِي <a href=\"/ar/work.html\">صَفْحَةِ ٱلْعَمَلِ</a>."
+        "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
+        "معكم نعيم. نشأت في <mark>جزيرة معزولة في بنغلاديش</mark>، وكنت أحلم أن أصير كاتبا يوما ما. لم أصر كاتبا. لكن حب القراءة بقي معي. وهي اليوم تكاد تكون تسليتي الوحيدة.",
+        "أكسب رزقي من كتابة البرمجيات. أعمل الآن في <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سيارة</a>، وأبني أدواتها الداخلية. وأحاول كذلك أن أبني مشروعا تجاريا مع <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سُولُوشِنْز</a>."
       ],
       "sections": [
         {
-          "title": "حَالِيًّا",
-          "paragraphs": [
-            "<strong>أَتَعَلَّمُ قِرَاءَةَ ٱلْأُرْدِيَّةِ</strong>. جَرَّبْتُ «<span lang=\"ur\">آتش پارے</span>» لِمَنْتُو وَتَوَقَّفْتُ بَعْدَ قِصَّتَيْنِ، وَأَقْرَأُ ٱلْآنَ «<span lang=\"ur\">حجاز کی آندھی</span>».",
-            "فَرَغْتُ مُؤَخَّرًا مِنْ قِرَاءَةِ «<strong><last-finished/></strong>». أَقْرَأُ حَالِيًّا <mark>«<span lang=\"ur\">تہافت الملاحدہ</span>»</mark>، وَأَقْرَأُ «<span lang=\"bn\">সন্দ্বীপিডিয়া</span>» بِصَوْتٍ عَالٍ لِأَتَدَرَّبَ عَلَى ٱلنُّطْقِ ٱلْوَاضِحِ.",
-            "أَبْنِي لِنَفْسِي تَطْبِيقًا صَغِيرًا ٱسْمُهُ <mark>«رَاسِخ»</mark>، أَتَعَلَّمُ بِهِ كَلِمَاتِ ٱلسُّوَرِ ٱلَّتِي حَفِظْتُهَا، وَٱلْكَلِمَاتِ ٱلْأُرْدِيَّةَ ٱلْجَدِيدَةَ ٱلَّتِي أَمُرُّ بِهَا فِي قِرَاءَتِي. وَأَبْنِي كَذٰلِكَ <mark>«ٱلْخَيْر»</mark>، تَطْبِيقًا يَوْمِيًّا لِلْمُسْلِمِينَ بِٱلْبَنْغَالِيَّةِ: أَوْقَاتُ ٱلصَّلَاةِ، وَٱلْقُرْآنُ، وَٱلْحَدِيثُ، وَٱلْأَدْعِيَةُ، وَٱلْقِبْلَةُ، وَهُوَ ٱلْآنَ فِي مَرْحَلَةٍ تَجْرِيبِيَّةٍ مَعَ ٱلْعُلَمَاءِ."
-          ],
-          "images": [
+          "title": "حاليا",
+          "items": [
             {
-              "src": "assets/images/now/hijaz-ki-aandhi.webp",
-              "alt": "غِلَافُ كِتَابِ «حجاز کی آندھی» لِعِنَايَةِ ٱللّٰه",
-              "width": 400,
-              "height": 635
+              "label": "أتعلم",
+              "mark": "learning",
+              "html": "<strong>قراءة الأردية.</strong> جربت <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> لمنتو، وتوقفت بعد قصتين. وأجرب الآن <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> بدلا منه (فالقيمة الأدبية ليست هي المهمة هنا).",
+              "image": {
+                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "alt": "غلاف كتاب «حجاز کی آندھی» لعناية الله",
+                "width": 400,
+                "height": 635
+              }
             },
             {
-              "src": "assets/images/now/tahafutul-malahida.webp",
-              "alt": "غِلَافُ كِتَابِ «تَهَافُتُ ٱلْمَلَاحِدَةِ» لِلدُّكْتُورِ ٱلْمُفْتِي يَاسِر نَدِيم",
-              "width": 400,
-              "height": 396
+              "label": "أقرأ",
+              "mark": "reading",
+              "html": "فرغت للتو من <strong><em><last-finished/></em></strong>. وأقرأ الآن <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong> للدكتور المفتي ياسر نديم الواجدي. وأقرأ <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> بصوت عال، لأتدرب على الكلام الواضح.",
+              "image": {
+                "src": "assets/images/now/tahafutul-malahida.webp",
+                "alt": "غلاف كتاب «تهافت الملاحدة» للدكتور المفتي ياسر نديم الواجدي",
+                "width": 400,
+                "height": 396
+              }
             },
             {
-              "src": "assets/images/now/al-khair.webp",
-              "alt": "أَيْقُونَةُ تَطْبِيقِ «ٱلْخَيْر»، غِرْسَةٌ تَحْتَ قَطْرَةِ زَيْتٍ",
-              "width": 400,
-              "height": 400
+              "label": "أبني",
+              "mark": "building",
+              "html": "<strong>راسخ</strong>: تطبيق صغير لنفسي. أتعلم به كلمات السور التي حفظتها، والكلمات الأردية الجديدة فيما أقرأ. و<strong>الخير</strong>: تطبيق يومي للمسلمين، بالبنغالية أولا. فيه أوقات الصلاة، والقرآن، والحديث، والأدعية، والقبلة. وهو الآن في نسخة بِيتَا مع العلماء.",
+              "image": {
+                "src": "assets/images/now/al-khair.webp",
+                "alt": "أيقونة تطبيق الخير: غرسة تحت قطرة زيت",
+                "width": 400,
+                "height": 400
+              }
             }
           ]
         },
         {
-          "title": "ٱلْعَمَلُ",
+          "title": "العمل",
           "paragraphs": [
-            "أَبْنِي ٱلْبَرْمَجِيَّاتِ مِنَ ٱلْبِدَايَةِ إِلَى ٱلنِّهَايَةِ: ٱلْخَوَادِمَ، وَتَطْبِيقَاتِ ٱلْوِيبِ، وَٱلْأَدَوَاتِ ٱلدَّاخِلِيَّةَ، وَتَطْبِيقَاتِ ٱلْهَاتِفِ ٱلَّتِي قَضَيْتُ فِيهَا أَكْثَرَ سَنَوَاتِي. فِي سَيَّارَة بَنَيْتُ أَدَوَاتِ رُؤْيَةٍ حَاسُوبِيَّةٍ تَعْمَلُ عَلَى ٱلْجِهَازِ لِصُوَرِ ٱلسَّيَّارَاتِ وَمَسْحِ أَرْقَامِ ٱلْهَيْكَلِ، وَقَبْلَ ذٰلِكَ شَارَكْتُ فِي إِعَادَةِ بِنَاءِ تَطْبِيقِ ٱلْحَدِيثِ، مِنْ أَكْثَرِ ٱلتَّطْبِيقَاتِ ٱلْإِسْلَامِيَّةِ تَنْزِيلًا فِي بَنْغْلَادِيش."
+            "أبني البرمجيات من أولها إلى آخرها: الْبَاك إند، وتطبيقات الويب، ومواقع التجارة الإلكترونية، والأدوات الداخلية، وتطبيقات الْمُوبَايِل. وفي تطبيقات الْمُوبَايِل قضيت أكثر سنواتي."
           ],
           "actions": [
             {
-              "label": "ٱلْمَشَارِيعُ",
+              "label": "عرض كل المشاريع",
               "page_id": "project",
-              "variant": "secondary"
+              "variant": "primary"
             },
             {
-              "label": "ٱلْخِبْرَةُ ٱلْمِهَنِيَّةُ",
+              "label": "أين عملت",
               "page_id": "work",
               "variant": "secondary"
             }
+          ],
+          "images": [
+            {
+              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
+              "alt": "الصفحة الرئيسية لمتجر مِسْتَر بِيرْفْيُوم على الحاسوب",
+              "width": 960,
+              "height": 600,
+              "caption": "مِسْتَر بيرفيوم، تجارة إلكترونية"
+            },
+            {
+              "src": "assets/images/projects/al-hadith/hadith-books.webp",
+              "alt": "تطبيق الحديث: قائمة كتب الحديث",
+              "width": 360,
+              "height": 640,
+              "caption": "الحديث"
+            },
+            {
+              "src": "assets/images/projects/islamqa/home.webp",
+              "alt": "الشاشة الرئيسية لتطبيق إسلام كِيُو إِيه على أَنْدْرُوِيد",
+              "width": 360,
+              "height": 760,
+              "caption": "إسلام كِيُو إِيه"
+            },
+            {
+              "src": "assets/images/projects/edumax/home-desktop.webp",
+              "alt": "الصفحة الرئيسية لموقع إِيدُومَاكْس كُونْسَلْتَنْسِي على الحاسوب",
+              "width": 960,
+              "height": 600,
+              "caption": "إِيدُومَاكْس"
+            },
+            {
+              "src": "assets/images/projects/samabay/home-desktop.webp",
+              "alt": "الصفحة الرئيسية لـ«সমবায় নথি» على الحاسوب",
+              "width": 960,
+              "height": 600,
+              "caption": "সমবায় নথি"
+            }
           ]
         },
         {
-          "title": "ٱلْكِتَابَةُ وَٱلْمُلَاحَظَاتُ",
-          "paragraphs": ["أَنْشُرُ بَيْنَ ٱلْحِينِ وَٱلْآخَرِ نُصُوصًا عَن تَطْوِيرِ ٱلْمُوبَايِل وَلِنَکْس وَدُرُوسِ ٱلْمِهْنَةِ وَأَشْيَاءَ تَسْتَحِقُّ أَنْ تُكْتَبَ."],
+          "title": "الكتابة",
+          "paragraphs": ["أكتب بين حين وآخر عن البرمجيات، ولينكس، ودروس المهنة، وأشياء تستحق التدوين."],
           "articles": [
             {
-              "title": "لَوِ ٱضْطُرِرْتُ إِلَىٰ بَدْءِ مَسِيرَتِي مِنْ جَدِيدٍ كَمُطَوِّرِ مُوبَايِل",
+              "title": "لو بدأت مسيرتي في تطوير الْمُوبَايِل من جديد",
               "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "دُرُوسٌ خَرَجْتُ بِهَا مِنْ أَخْطَائِي ٱلْمُبَكِّرَةِ، مَعَ نَصَائِحَ عَمَلِيَّةٍ لِمُطَوِّرِي ٱلْمُوبَايِلِ ٱلْمُبْتَدِئِينَ."
+              "summary": "دروس من أخطائي الأولى. ومعها نصائح عملية لمطوري الْمُوبَايِل المبتدئين."
             },
             {
-              "title": "مِنْ منجارو إِلَىٰ آرچ",
+              "title": "من مَانْجَارُو إلى آرْچ",
               "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "إِحْدَى أَكْثَرِ تَدْوِينَاتِي قِرَاءَةً. دَلِيلٌ خَفِيفٌ لِتَحْوِيلِ تَثْبِيتِ منجارو إِلَىٰ آرچ. هِيَ قَدِيمَةٌ ٱلْآنَ، وَلٰكِنَّهَا مَا زَالَتْ مُسَلِّيَةً لِمَنْ يُحِبُّ تَجَارِبَ لِنَکْس."
+              "summary": "دليل تقريبي لتحويل نظام مَانْجَارُو المثبت إلى آرْچ. صار قديما الآن. لكنه ما زال أكثر تدويناتي قراءة."
             }
           ],
           "actions": [
             {
-              "label": "عَرْضُ كُلِّ ٱلْكِتَابَاتِ",
+              "label": "كل الكتابات",
               "page_id": "blog",
               "variant": "secondary"
             }
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> نَعِيمُولُ كَبِير. مَبْنِيّ بِـ أسترو.",
-      "top_actions_title": "رَاسِلْنِي",
+      "footer_html": "&copy; <span id=\"year\">2025</span> نعيم الكبير. تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>.",
+      "top_actions_title": "راسلني بالبريد",
       "top_actions": [
         {
-          "label": "أَرْسِلْ بَرِيدًا إِلِكْتُرُونِيًّا",
+          "label": "✉ أرسل بريدا إلكترونيا",
           "href": "mailto:kabirnayeem.99@gmail.com",
           "variant": "secondary"
         }
       ],
-      "view_all_stats_label": "عَرْضُ كُلِّ ٱلْإِحْصَائِيَّاتِ",
-      "social_row_label": "رَوَابِطُ ٱلتَّوَاصُلِ"
+      "social_row_label": "روابط التواصل"
     },
     "ur": {
       "meta": {
         "title": "نعیم الکبیر",
-        "description": "نعیم الکبیر کی ذاتی ویب سائٹ: کتابیں، زبانیں سیکھنا، ایمان، خیالات، اور روزی کے لیے سافٹ ویئر کا کام۔",
-        "keywords": "نعیم الکبیر، کتابیں، مطالعہ، اردو، بنگلہ، اسلامی عقائد، فلسفہ، تحریریں، ذاتی ویب سائٹ"
+        "description": "نعیم الکبیر، سافٹ ویئر انجینئر جو بنگلہ دیش کے جزیرے سندویپ میں پلے بڑھے: وہ آج کل کیا پڑھ، سیکھ اور بنا رہے ہیں، ساتھ ان کا کام اور تحریریں۔",
+        "keywords": "نعیم الکبیر، مطالعہ، کتابیں، اردو، بنگلہ، اسلامی عقائد، فلسفہ، تحریر، ذاتی ویب سائٹ"
       },
       "header": {
         "site_title": "نعیم الکبیر",
-        "tagline": "مسلمان · کتاب دوست · جستجو کرنے والا · سافٹ ویئر انجینئر"
+        "tagline": "مسلمان · کتاب دوست · سافٹ ویئر انجینئر"
       },
       "island_inset": {
-        "name": "سندیپ",
+        "name": "سندویپ",
         "latitude": "22°29′ ش",
         "longitude": "91°26′ م",
         "note": "یہیں پلا بڑھا",
         "struck": "ادیب"
       },
-      "colophon": "گریپ نٹس، ارسلان وسام اور کوبی گرو کے حروف میں ہاتھ سے لکھا۔ چٹاگانگ میں لکھا گیا۔ میز کی تصویریں SVG Repo اور Google Noto Emoji سے لے کر ڈھالی گئی ہیں۔",
+      "colophon": "گریپ نٹس، ارسلان وسام اور کوبی گرو کے حروف میں ہاتھ سے لکھا۔ چٹوگرام میں لکھا گیا۔ میز کی تصویریں ایس وی جی ریپو اور گوگل نوٹو ایموجی سے لے کر ڈھالی گئی ہیں۔",
       "summary_card": [
-        "السلام علیکم۔ میں نعیم ہوں۔ یہ انٹرنیٹ پر میرا اپنا گوشہ ہے: <mark>میں کیا پڑھ رہا ہوں، کیا سیکھ رہا ہوں، اور کن باتوں پر سوچتا ہوں</mark>۔",
-        "<mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، خواب تھا کہ ایک دن ادیب بنوں گا۔ ادیب تو نہ بن سکا، مگر پڑھنے کا شوق ساتھ رہا۔ اب یہی تقریباً میری واحد تفریح ہے۔",
-        "روزی کے لیے سافٹ ویئر لکھتا ہوں، آج کل <a href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\">سیارہ</a> میں اندرونی ٹولز بنا رہا ہوں۔ تفصیل <a href=\"/ur/work.html\">کام کے صفحے</a> پر ہے۔"
+        "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
+        "میں نعیم ہوں۔ <mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، اور خواب تھا کہ ایک دن ادیب بنوں گا۔ ادیب تو نہ بن سکا۔ مگر پڑھنے کا شوق ساتھ رہا۔ اب یہی تقریباً میری واحد تفریح ہے۔",
+        "روزی کے لیے سافٹ ویئر لکھتا ہوں۔ آج کل <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سیارہ</a> میں ہوں، ان کے انٹرنل ٹولز بناتا ہوں۔ ساتھ ہی <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سلوشنز</a> کے ساتھ ایک کاروبار کھڑا کرنے کی کوشش میں ہوں۔"
       ],
       "sections": [
         {
           "title": "فی الحال",
-          "paragraphs": [
-            "<strong>اردو پڑھنا سیکھ رہا ہوں</strong>۔ منٹو کی «آتش پارے» کے دو افسانے پڑھ کر چھوڑ دی، اب «حجاز کی آندھی» پڑھ رہا ہوں۔",
-            "حال ہی میں «<strong><last-finished/></strong>» پڑھ کر ختم کی ہے۔ آج کل <mark>«تہافت الملاحدہ»</mark> پڑھ رہا ہوں، اور صاف بولنے کی مشق کے لیے «<span lang=\"bn\">সন্দ্বীপিডিয়া</span>» بلند آواز سے پڑھتا ہوں۔",
-            "اپنے لیے ایک چھوٹی سی ایپ <mark>«راسخ»</mark> بنا رہا ہوں، جس سے حفظ کی ہوئی سورتوں کے الفاظ اور پڑھتے ہوئے ملنے والے نئے اردو الفاظ سیکھتا ہوں۔ ساتھ ہی <mark>«الخیر»</mark> بھی بنا رہا ہوں، مسلمانوں کے لیے بنگلہ زبان میں روزمرہ کی ایپ: نماز کے اوقات، قرآن، حدیث، دعائیں اور قبلہ۔ اب علماء کے ساتھ اس کا بیٹا چل رہا ہے۔"
-          ],
-          "images": [
+          "items": [
             {
-              "src": "assets/images/now/hijaz-ki-aandhi.webp",
-              "alt": "عنایت اللہ کی کتاب «حجاز کی آندھی» کا سرورق",
-              "width": 400,
-              "height": 635
+              "label": "سیکھ رہا ہوں",
+              "mark": "learning",
+              "html": "<strong>اردو پڑھنا۔</strong> منٹو کی <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> شروع کی، دو افسانوں کے بعد ہمت ہار دی۔ اب اس کی جگہ <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> آزما رہا ہوں (ادبی قدر یہاں ترجیح نہیں)۔",
+              "image": {
+                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "alt": "عنایت اللہ کی «حجاز کی آندھی» کا سرورق",
+                "width": 400,
+                "height": 635
+              }
             },
             {
-              "src": "assets/images/now/tahafutul-malahida.webp",
-              "alt": "ڈاکٹر مفتی یاسر ندیم کی کتاب «تہافت الملاحدہ» کا سرورق",
-              "width": 400,
-              "height": 396
+              "label": "پڑھ رہا ہوں",
+              "mark": "reading",
+              "html": "ابھی ابھی <strong><em><last-finished/></em></strong> ختم کی۔ اب ڈاکٹر مفتی یاسر ندیم الواجدی کی <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong> زیرِ مطالعہ ہے۔ اور صاف بولنے کی مشق کے لیے <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> بلند آواز سے پڑھ رہا ہوں۔",
+              "image": {
+                "src": "assets/images/now/tahafutul-malahida.webp",
+                "alt": "ڈاکٹر مفتی یاسر ندیم الواجدی کی «تہافت الملاحدہ» کا سرورق",
+                "width": 400,
+                "height": 396
+              }
             },
             {
-              "src": "assets/images/now/al-khair.webp",
-              "alt": "ایپ «الخیر» کا آئیکن، تیل کے قطرے کے نیچے ایک ننھا پودا",
-              "width": 400,
-              "height": 400
+              "label": "بنا رہا ہوں",
+              "mark": "building",
+              "html": "<strong>راسخ</strong>، اپنے لیے ایک چھوٹی سی ایپ۔ اس سے حفظ کی ہوئی سورتوں کے الفاظ سیکھتا ہوں، اور پڑھتے ہوئے ملنے والے نئے اردو الفاظ بھی۔ اور <strong>الخیر</strong>، مسلمانوں کے لیے روزمرہ کی ایپ، جس میں بنگلہ سب سے پہلے ہے: نماز کے اوقات، قرآن، حدیث، دعائیں اور قبلہ۔ اب علما کے ساتھ اس کی بیٹا ٹیسٹنگ چل رہی ہے۔",
+              "image": {
+                "src": "assets/images/now/al-khair.webp",
+                "alt": "الخیر ایپ کا آئیکن: تیل کے ایک قطرے کے نیچے ننھا پودا",
+                "width": 400,
+                "height": 400
+              }
             }
           ]
         },
         {
           "title": "کام",
           "paragraphs": [
-            "سافٹ ویئر شروع سے آخر تک بناتا ہوں: بیک اینڈ، ویب ایپس، اندرونی ٹولز، اور موبائل ایپس، جن پر میرے زیادہ تر سال گزرے ہیں۔ سیارہ میں گاڑیوں کی تصاویر اور VIN اسکیننگ کے لیے آن ڈیوائس کمپیوٹر وژن ٹولز بنائے۔ اس سے پہلے بنگلہ دیش کی سب سے زیادہ ڈاؤن لوڈ ہونے والی اسلامی ایپس میں سے ایک، الحدیث، کو نئے سرے سے بنانے میں ہاتھ بٹایا۔"
+            "سافٹ ویئر شروع سے آخر تک بناتا ہوں: بیک اینڈ، ویب ایپس، ای کامرس سائٹس، انٹرنل ٹولز اور موبائل ایپس۔ زیادہ تر سال موبائل ایپس میں گزرے۔"
           ],
           "actions": [
             {
-              "label": "پراجیکٹس",
+              "label": "سارے پراجیکٹس دیکھیں",
               "page_id": "project",
-              "variant": "secondary"
+              "variant": "primary"
             },
             {
-              "label": "تجربۂ کار",
+              "label": "کہاں کہاں کام کیا",
               "page_id": "work",
               "variant": "secondary"
+            }
+          ],
+          "images": [
+            {
+              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
+              "alt": "ڈیسک ٹاپ پر مسٹر پرفیوم کی آن لائن دکان کا ہوم پیج",
+              "width": 960,
+              "height": 600,
+              "caption": "مسٹر پرفیوم، ای کامرس"
+            },
+            {
+              "src": "assets/images/projects/al-hadith/hadith-books.webp",
+              "alt": "الحدیث ایپ، حدیث کی کتابوں کی فہرست",
+              "width": 360,
+              "height": 640,
+              "caption": "الحدیث"
+            },
+            {
+              "src": "assets/images/projects/islamqa/home.webp",
+              "alt": "اسلام کیو اے اینڈرائیڈ ایپ کی ہوم اسکرین",
+              "width": 360,
+              "height": 760,
+              "caption": "اسلام کیو اے"
+            },
+            {
+              "src": "assets/images/projects/edumax/home-desktop.webp",
+              "alt": "ڈیسک ٹاپ پر ایڈومیکس کنسلٹنسی کا ہوم پیج",
+              "width": 960,
+              "height": 600,
+              "caption": "ایڈومیکس"
+            },
+            {
+              "src": "assets/images/projects/samabay/home-desktop.webp",
+              "alt": "ڈیسک ٹاپ پر «সমবায় নথি» کا ہوم پیج",
+              "width": 960,
+              "height": 600,
+              "caption": "সমবায় নথি"
             }
           ]
         },
         {
-          "title": "تحریریں اور نوٹس",
+          "title": "تحریریں",
           "paragraphs": [
-            "کبھی کبھار موبائل ڈویلپمنٹ، لینکس، کیریئر کے اسباق اور ان چیزوں پر بھی لکھتا ہوں جنہیں درج کر لینا چاہیے۔"
+            "کبھی کبھار لکھتا ہوں: سافٹ ویئر، لینکس، کیریئر کے سبق، اور وہ باتیں جو لکھ رکھنے کے لائق ہوں۔"
           ],
           "articles": [
             {
-              "title": "اگر مجھے موبائل ڈویلپر کے طور پر دوبارہ شروع کرنا پڑتا",
+              "title": "اگر موبائل ڈویلپر کے طور پر کیریئر دوبارہ شروع کرنا پڑے",
               "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "ابتدائی غلطیوں سے سیکھے گئے اسباق، اور جونیئر موبائل ڈویلپرز کے لیے کچھ عملی مشورے۔"
+              "summary": "ابتدائی غلطیوں سے ملے سبق۔ ساتھ میں جونیئر موبائل ڈویلپرز کے لیے کام کے مشورے۔"
             },
             {
               "title": "منجارو سے آرچ تک",
               "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "یہ میری زیادہ پڑھی جانے والی تحریروں میں سے ایک ہے۔ منجارو انسٹال کو آرچ میں بدلنے کے لیے ایک مختصر رہنما۔ اب پرانی ہو چکی ہے، لیکن لینکس ایکسپیریمنٹس پسند ہوں تو اب بھی دلچسپ لگ سکتی ہے۔"
+              "summary": "منجارو کی انسٹالیشن کو آرچ میں بدلنے کی ایک کچی پکی گائیڈ۔ اب پرانی ہو چکی ہے۔ پھر بھی میری سب سے زیادہ پڑھی گئی تحریر یہی ہے۔"
             }
           ],
           "actions": [
             {
-              "label": "تمام تحریریں دیکھیں",
+              "label": "ساری تحریریں",
               "page_id": "blog",
               "variant": "secondary"
             }
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> نعیم الکبیر۔ أسترو کے ساتھ بنایا گیا۔",
+      "footer_html": "&copy; <span id=\"year\">2025</span> نعیم الکبیر۔ <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔",
       "top_actions_title": "مجھے ای میل کریں",
       "top_actions": [
         {
-          "label": "ای میل بھیجیں",
+          "label": "✉ ای میل بھیجیں",
           "href": "mailto:kabirnayeem.99@gmail.com",
           "variant": "secondary"
         }
       ],
-      "view_all_stats_label": "تمام اعداد و شمار دیکھیں",
-      "social_row_label": "سوشل روابط"
+      "social_row_label": "سوشل لنکس"
     }
   }
 }

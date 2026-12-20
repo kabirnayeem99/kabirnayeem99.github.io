@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { assertContentValid, findContentIssues, formatIssue } from "../../src/lib/content-validate.ts";
 import { CONTENT_SCHEMAS, statsSnapshotSourceSchemas } from "../../src/lib/content-schema.ts";
 import { listSiteContentFilePaths } from "../../src/lib/content-loader-shared.ts";
-import { ALL_PAGE_IDS } from "../../src/lib/locale-config.ts";
+import { ALL_PAGE_IDS, LANGS } from "../../src/lib/locale-config.ts";
 import { isRecord } from "../../src/scripts/modules/guards.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -190,8 +190,8 @@ const FAILURES: readonly Failure[] = [
   [
     "a bad contribution date",
     "stats-snapshots.json",
-    (d) => (at(d, "githubCommits", "contributions", 0)["date"] = "1/2/2026"),
-    "contributions[0].date",
+    (d) => (at(d, "githubCommits", "daily")["from"] = "1/2/2026"),
+    "daily.from",
     "YYYY-MM-DD",
   ],
   ["a page dropped from the nav", "site-content/navigation.json", (d) => list(d, "bn").pop(), "bn [bn]", "missing"],
@@ -221,7 +221,6 @@ test("accepts new fields and empty values in refreshed stats", () => {
   at(stats, "wakatime", "summaryPayload", "data", "grand_total")["new_field"] = null;
   at(stats, "wakatime", "languagePayload", "data", 0)["color"] = "";
   at(stats, "githubCommits", "total")["2031"] = 0;
-  delete at(stats, "githubCommits", "contributions", 0)["level"];
   at(stats, "githubProfile", "repos", 0)["language"] = null;
   at(stats, "githubProfile", "repos", 0)["description"] = "";
   at(stats, "githubProfile")["languages"] = {};
@@ -235,5 +234,45 @@ test("'Last updated' counts every page file, reading included", () => {
   const names = listSiteContentFilePaths().map((path) => path.split("/").pop());
   for (const id of ALL_PAGE_IDS) {
     assert.ok(names.includes(`${id}.json`), id);
+  }
+});
+
+/** A page file's `locales`, read straight from disk. */
+function pageLocales(id: string): Json {
+  const data: unknown = JSON.parse(readFileSync(join(ROOT, "src/data/site-content/pages", `${id}.json`), "utf8"));
+  return at(data, "locales");
+}
+
+test("every page exists in every language, each at its own route", () => {
+  const routes: unknown = JSON.parse(readFileSync(join(ROOT, "src/data/site-content/routes.json"), "utf8"));
+  const seen = new Set<unknown>();
+  for (const id of ALL_PAGE_IDS) {
+    const byLang = at(routes, id);
+    for (const lang of LANGS) {
+      const route = byLang[lang];
+      assert.equal(typeof route, "string", `${id}.${lang}`);
+      assert.ok(!seen.has(route), `${id}.${lang}: ${String(route)} is used twice`);
+      seen.add(route);
+    }
+    assert.deepEqual(Object.keys(pageLocales(id)).sort(), [...LANGS].sort(), id);
+  }
+});
+
+// Search snippets: long enough to say what is on the page, short enough not to be cut, and
+// Arabic without harakat (nobody searches with them).
+test("page titles and descriptions are fit for search results", () => {
+  const harakat = /[ً-ْٰ]/u;
+  for (const id of ALL_PAGE_IDS) {
+    const locales = pageLocales(id);
+    for (const lang of LANGS) {
+      const meta = at(locales, lang, "meta");
+      const title = String(meta["title"]);
+      const description = String(meta["description"]);
+      const length = [...new Intl.Segmenter(lang).segment(description)].length;
+      assert.ok(length >= 100 && length <= 170, `${id}.${lang} description is ${String(length)} letters`);
+      if (lang === "ar") {
+        assert.ok(!harakat.test(title + description), `${id}.ar title or description has harakat`);
+      }
+    }
   }
 });

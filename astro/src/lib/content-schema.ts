@@ -101,14 +101,14 @@ export const routesSchema = z.strictObject({
   reading: routeMap,
 });
 
-// Each language lists every shared page once; "reading" is optional (English has it today).
+// Each language lists every page once: every page exists in every language.
 const navOrder = z.array(anyPageId).superRefine((entries, context) => {
   entries.forEach((entry, index) => {
     if (entries.indexOf(entry) !== index) {
       context.addIssue({ code: "custom", path: [index], message: `"${entry}" is listed twice` });
     }
   });
-  for (const id of PAGE_IDS) {
+  for (const id of ALL_PAGE_IDS) {
     if (!entries.includes(id)) {
       context.addIssue({ code: "custom", message: `page "${id}" is missing` });
     }
@@ -135,6 +135,8 @@ const skillsSchema = z.strictObject({
       items: z.array(
         z.strictObject({
           name: text,
+          /** A plain word rather than a brand: written in each language. */
+          names: perLang(text).optional(),
           icon: icon.optional(),
           lang: languageTag.optional(),
           note: perLang(text).optional(),
@@ -249,11 +251,22 @@ export const statsSnapshotSourceSchemas = {
         range: z.looseObject({ start: text, end: text }),
       }),
     }),
+    // Hours tracked each year (all of it, and the part spent coding with AI), and the average
+    // hours on each weekday, Monday first: reduced from WakaTime's daily figures.
+    years: z
+      .array(
+        z.strictObject({ year: z.int().min(2000), hours: z.number().nonnegative(), aiHours: z.number().nonnegative() }),
+      )
+      .min(1),
+    weekdays: z.array(z.number().nonnegative()).length(7),
+    // Hours each day since tracking began, oldest first, from the day `from`: the heatmap.
+    daily: z.strictObject({ from: calendarDate, hours: z.array(z.number().nonnegative()).min(1) }),
   }),
   githubCommits: z.strictObject({
     generatedAt: timestamp,
     total: z.record(z.string(), count),
-    contributions: z.array(z.strictObject({ date: calendarDate, count, level: count.optional() })).min(1),
+    // Contributions each day since the first year with any, oldest first, from the day `from`.
+    daily: z.strictObject({ from: calendarDate, counts: z.array(count).min(1) }),
   }),
   githubProfile: z.strictObject({
     generatedAt: timestamp,
@@ -332,7 +345,17 @@ const indexSection = z.strictObject({
   title: text,
   paragraphs: z.array(text).optional(),
   images: z.array(image).optional(),
-  items: z.array(z.strictObject({ label: text, html: text, image: image.optional() })).optional(),
+  // mark: which small drawing sits beside the item's label, for reading the list at a glance
+  items: z
+    .array(
+      z.strictObject({
+        label: text,
+        mark: z.enum(["learning", "reading", "building"]).optional(),
+        html: text,
+        image: image.optional(),
+      }),
+    )
+    .optional(),
   highlights: z.array(card.pick({ title: true, href: true, meta: true, paragraphs: true, bullets: true })).optional(),
   tags: z.array(text).optional(),
   articles: z.array(article).optional(),
@@ -351,7 +374,6 @@ const indexLocale = z.strictObject({
   footer_html: text,
   top_actions_title: text,
   top_actions: z.array(action),
-  view_all_stats_label: text,
   social_row_label: text,
 });
 
@@ -386,6 +408,8 @@ const projectPageSchema = z.strictObject({
       meta,
       header,
       you_are_here: text,
+      /** The heading over the tool stickers (skills.json). */
+      tools_title: text,
       groups: z.array(z.strictObject({ title: text, layout: z.literal("compact").optional(), items: z.array(card) })),
       footer_html: text,
     }),
@@ -411,7 +435,23 @@ const statsSections = z.strictObject({
     status_text: text,
     languages_url: webUrl,
     summary_url: webUrl,
+    activity_url: webUrl,
+    ai_hours_url: webUrl,
+    weekdays_url: webUrl,
+    heatmap_url: webUrl,
     aria_label: text,
+    years_title: text,
+    hours_key: text,
+    contributions_key: text,
+    since_label: text.refine((value) => value.includes("{year}"), { error: "must contain {year}" }),
+    ai_share_label: text.refine((value) => value.includes("{year}"), { error: "must contain {year}" }),
+    ai_label: text,
+    week_title: text,
+    busiest_label: text,
+    workday_label: text,
+    weekend_chip: text,
+    weekend_label: text,
+    hours_unit: text.refine((value) => value.includes("{hours}"), { error: "must contain {hours}" }),
   }),
   languages: z.strictObject({
     title: text,
@@ -480,7 +520,6 @@ const statsSections = z.strictObject({
     source_href: webUrl,
     source_text: text,
     repos_aria_label: text,
-    language_aria_label: text,
   }),
 });
 
@@ -529,6 +568,12 @@ const statsPageSchema = z.strictObject({
         minutes: text,
         repo: text,
         repos: text,
+        coding_share: text.refine((value) => value.includes("{percent}"), { error: 'must contain "{percent}"' }),
+        most_used: text,
+        time_key: text,
+        repos_key: text,
+      contributions_row: text,
+      past_year: text,
       }),
       footer_html: text,
     }),
@@ -539,11 +584,11 @@ const statsPageSchema = z.strictObject({
 const optionalText = z.exactOptional(text);
 const countText = text.refine((value) => value.includes("{count}"), { error: 'must contain "{count}"' });
 
-// English only.
+// The same page in every language.
 export const readingPageSchema = z.strictObject({
   og_type: ogType,
-  locales: z.strictObject({
-    en: z.strictObject({
+  locales: perLang(
+    z.strictObject({
       meta,
       header: z.strictObject({ site_title: text }),
       intro: z.array(text),
@@ -621,19 +666,23 @@ export const readingPageSchema = z.strictObject({
         written_title: text,
         /** The axis label for the column of books written before 1850. */
         written_earlier: text,
+        /** A decade's label: "{year}" stands for its first year ("1990s"). */
+        written_decade: text.refine((value) => value.includes("{year}"), { error: 'must contain "{year}"' }),
         ratings_title: text,
         /** Under the gauge's needle: the average of every book's Goodreads average. */
         ratings_average: text,
         authors_title: text,
         languages_title: text,
         language_names: z.record(z.string(), text),
+        /** Authors' names in this language, keyed by book-facts.json's spelling; English needs none. */
+        author_names: z.record(z.string(), text),
         language_other: text,
         pages_count: countText,
         source: text,
       }),
       footer_html: text,
     }),
-  }),
+  ),
 });
 
 export const pageSchemas = {

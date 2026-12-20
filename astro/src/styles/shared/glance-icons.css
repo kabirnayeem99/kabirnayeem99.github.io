@@ -1,0 +1,60 @@
+/* Small drawings set before the labels a reader scans for (a date, a kind, a source), in
+   the pen the site is drawn with: one ink (the text's own colour, as a mask), round strokes,
+   slightly uneven. Sized in em, so each follows its label's size, in every language and
+   direction. Decorative only (pseudo-elements carry no text). */
+
+@layer components {
+  :root {
+    --glance-calendar: url("/assets/images/glance/calendar.svg");
+    --glance-book: url("/assets/images/glance/book.svg");
+    --glance-pen: url("/assets/images/glance/pen.svg");
+    --glance-hammer: url("/assets/images/glance/hammer.svg");
+    --glance-clock: url("/assets/images/glance/clock.svg");
+    --glance-tag: url("/assets/images/glance/tag.svg");
+    --glance-spark: url("/assets/images/glance/spark.svg");
+    --glance-commit: url("/assets/images/glance/commit.svg");
+    --glance-cup: url("/assets/images/glance/cup.svg");
+  }
+
+  :is(
+    .journal-entry-text > .meta,
+    .highlight > .meta,
+    .now-label[data-mark],
+    .footer-last-updated,
+    .journal-tags-label
+  )::before {
+    content: "";
+    display: inline-block;
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    margin-inline-end: 0.35em;
+    vertical-align: -0.17em;
+    background: currentcolor;
+    mask: var(--glance) center / contain no-repeat;
+  }
+
+  .journal-entry-text > .meta,
+  .highlight > .meta {
+    --glance: var(--glance-calendar);
+  }
+
+  .now-label[data-mark="learning"] {
+    --glance: var(--glance-pen);
+  }
+
+  .now-label[data-mark="reading"] {
+    --glance: var(--glance-book);
+  }
+
+  .now-label[data-mark="building"] {
+    --glance: var(--glance-hammer);
+  }
+
+  .footer-last-updated {
+    --glance: var(--glance-clock);
+  }
+
+  .journal-tags-label {
+    --glance: var(--glance-tag);
+  }
+}

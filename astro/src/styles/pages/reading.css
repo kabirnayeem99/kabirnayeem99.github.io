@@ -27,7 +27,7 @@
   }
 
   .reading-lang-level {
-    font: 400 0.75rem/1.5 var(--serif);
+    font: 400 var(--type-tiny)/1.5 var(--serif);
     color: var(--faint);
   }
 
@@ -46,7 +46,7 @@
   }
 
   .reading-note-meta {
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     color: var(--muted);
   }
 
@@ -96,7 +96,7 @@
 
   .reading-review figcaption {
     margin-block-start: 20px;
-    font-size: 0.95rem;
+    font-size: var(--type-note);
     color: var(--muted);
   }
 
@@ -417,7 +417,7 @@
     border-radius: var(--radius);
     background: var(--bg);
     color: var(--text);
-    font-size: 0.92rem;
+    font-size: var(--type-note);
     line-height: 1.3;
     text-align: start;
   }
@@ -451,7 +451,7 @@
     flex-wrap: wrap;
     gap: 8px 20px;
     align-items: center;
-    font-size: 0.9rem;
+    font-size: var(--type-note);
     color: var(--soft);
   }
 

@@ -34,3 +34,15 @@ export function applyScriptLang(el: HTMLElement, text: string): void {
     el.lang = lang;
   }
 }
+
+// Right-to-left blocks: Hebrew, Arabic, Syriac, Thaana, NKo and the Arabic presentation forms.
+const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/u;
+
+/**
+ * The direction dir="auto" would give the text (its first letter decides), worked out at build
+ * time: "rtl", or undefined where it comes out left to right, the page's own direction.
+ */
+export function rtlDir(text: string): "rtl" | undefined {
+  const first = /\p{L}/u.exec(text)?.[0];
+  return first !== undefined && RTL_LETTER.test(first) ? "rtl" : undefined;
+}

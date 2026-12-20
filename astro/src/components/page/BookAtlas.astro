@@ -116,7 +116,6 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
           href={`#atlas-${place.id}`}
           style={`${at(place.x, place.y)};--i:${index};--r:${((index * 7) % 11) - 5}deg`}
           aria-label={`${place.name}: ${place.books.map(({ book }) => displayTitle(book.title)).join(", ")}`}
-          data-cursor-plain
         >
           <span class="atlas-stamp" aria-hidden="true">
             {place.books.map(({ book }) => (
@@ -164,7 +163,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
         <ul>
           {place.books.map(({ book, lang: bookLang }) => (
             <li>
-              <a href={book.href} target="_blank" rel="nofollow noreferrer" lang={bookLang} dir="auto" data-umami-track-book="true">
+              <a href={book.href} target="_blank" rel="nofollow noreferrer" lang={bookLang} dir="auto" data-umami-track-book>
                 {displayTitle(book.title)}
               </a>
             </li>

@@ -368,9 +368,11 @@
       align-self: start;
     }
 
-    /* a capped plate on the end side still runs off to the window's edge */
+    /* a capped plate on the end side still runs off to the window's edge; sized by its column,
+       not by its lazy image, so it doesn't open from nothing when the image arrives */
     .route-stop[data-plate="end"] .route-plate {
       justify-self: end;
+      inline-size: 100%;
     }
   }
 

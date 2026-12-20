@@ -98,7 +98,7 @@
     align-items: baseline;
     gap: 4px 6px;
     margin-block-start: 12px;
-    font-size: 0.82rem;
+    font-size: var(--type-small);
   }
 
   .journal-tags-label {
@@ -124,7 +124,7 @@
     margin: 0;
     overflow-wrap: anywhere;
     border-radius: 4px;
-    font: 400 0.72rem/1.5 var(--serif);
+    font: 400 var(--type-tiny)/1.5 var(--serif);
     letter-spacing: 0.02em;
     color: var(--soft);
     padding: 0;
@@ -163,7 +163,7 @@
     border-radius: 999px;
     background: var(--bg);
     color: var(--text);
-    font-size: 0.82rem;
+    font-size: var(--type-small);
   }
 
   .journal-entry-paper,
@@ -219,7 +219,7 @@
 
   html:not(:lang(en)) .journal-tags li {
     font-family: var(--font-site);
-    font-size: 0.82rem;
+    font-size: var(--type-small);
   }
 
   .journal-tags li + li::before {

@@ -17,9 +17,15 @@ const { lang, title } = Astro.props;
 const skillGroups = skillsData.groups.map((group) => ({
   label: group.label[lang],
   items: group.items.map((item) => {
-    const extra: { name: string; icon?: string; lang?: string; note?: Readonly<Record<Lang, string>> } = item;
+    const extra: {
+      name: string;
+      names?: Readonly<Record<Lang, string>>;
+      icon?: string;
+      lang?: string;
+      note?: Readonly<Record<Lang, string>>;
+    } = item;
     return {
-      name: item.name,
+      name: extra.names?.[lang] ?? item.name,
       icon: hasText(extra.icon) ? toIconName(extra.icon, `skills.json ${item.name}`) : undefined,
       lang: extra.lang,
       note: extra.note?.[lang],

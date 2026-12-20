@@ -58,6 +58,15 @@ def _round(value: float) -> str:
     return f"{value:.0f}"
 
 
+def open_font(path: Path) -> tuple[TTFont, hb.Font]:
+    """Load a woff2 font for its outlines and for HarfBuzz to shape with."""
+    font = TTFont(path)
+    font.flavor = None
+    raw = io.BytesIO()
+    font.save(raw)
+    return font, hb.Font(hb.Face(raw.getvalue()))
+
+
 def draw_word(font: TTFont, shaper: hb.Font, word: str) -> tuple[str, tuple[int, int, int, int]]:
     """Return the word's SVG and its viewBox (font units, y down)."""
     glyphs = font.getGlyphSet()
@@ -103,13 +112,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.parse_args(argv)
 
-    font = TTFont(FONT_PATH)
-    font.flavor = None
-    raw = io.BytesIO()
-    font.save(raw)
-    face = hb.Face(raw.getvalue())
-    shaper = hb.Font(face)
-    upm = face.upem
+    font, shaper = open_font(FONT_PATH)
+    upm = shaper.face.upem
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rules = []

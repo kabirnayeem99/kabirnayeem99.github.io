@@ -1,11 +1,10 @@
 ---
-import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
-import { displayTitle } from "../../lib/book-title";
 import { parseReadDate } from "../../lib/read-date";
 import { NUMBER_LOCALE } from "../../lib/reading-shelf";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
+import WakatimeRhythm from "./WakatimeRhythm.astro";
 import PageFooter from "./PageFooter.astro";
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
@@ -16,11 +15,9 @@ import {
   UMAMI_WEBSITE_ID,
 } from "../../lib/page-shared";
 import { buildBreadcrumb, buildSchemaGraphJson } from "../../lib/seo";
-import { transliterateLocalizedText } from "../../lib/content-loader-shared";
-import { formatMarginDate, formatReadDate } from "../../lib/notebook";
+import { formatMarginDate } from "../../lib/notebook";
 import { loadStatsPageContent } from "../../lib/stats-content";
 import {
-  assetHref,
   buildAlternateLinks,
   buildOgLocaleAlternates,
   OG_LOCALE_BY_LANG,
@@ -34,7 +31,6 @@ interface Props {
 }
 
 /** Covers shown on the stats page shelf (bn/ar/ur): four rows of six. */
-const RECENT_SHELF = 24;
 const { lang } = Astro.props;
 const content = loadStatsPageContent(lang);
 const buildTimestamp = computeLegacyBuildTimestamp(lang);
@@ -97,13 +93,6 @@ const typingStats = (() => {
 
 const typingCopy = content.typing;
 
-const goodreadsBooks = goodreadsSnapshot.books.slice(0, RECENT_SHELF).map((book) => ({
-  ...book,
-  title: transliterateLocalizedText(displayTitle(book.title), lang),
-  alt: transliterateLocalizedText(book.alt, lang),
-  readDate: formatReadDate(book.dateRead ?? undefined, lang),
-}));
-
 // Reading by year: every logged book, its language guessed from the title's script.
 type BookScript = "bn" | "en" | "other";
 const bookScript = (title: string): BookScript => {
@@ -148,8 +137,8 @@ interface HeadlinePart {
   readonly big: boolean;
 }
 // The loader spells Latin letters in Arabic script on the ar/ur pages, placeholders included.
-const countSlot = transliterateLocalizedText("{count}", lang);
-const yearSlot = transliterateLocalizedText("{year}", lang);
+const countSlot = "{count}";
+const yearSlot = "{year}";
 const fillHeadline = (template: string, count: number, year?: number): readonly HeadlinePart[] =>
   template
     .split(countSlot)
@@ -208,7 +197,6 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
     pageStylesheetHref={pageAssets.pageStylesheetHref}
-    faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
     faviconIcoHref={pageAssets.faviconIcoHref}
@@ -295,17 +283,15 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
               <p class="wakatime-status" data-role="status" role="status">{content.sections.wakatime.statusText}</p>
               <div class="wakatime-visuals" data-role="visuals" hidden>
                 <div class="wakatime-summary" data-role="summary-cards"></div>
-                <div class="wakatime-language-chart" data-role="language-chart">
-                  <div class="wakatime-donut" data-role="language-donut"></div>
-                  <div class="wakatime-donut-center" data-role="language-donut-center"></div>
-                  <ol
-                    class="wakatime-legend"
-                    data-role="language-bars"
-                    aria-label={content.sections.wakatime.ariaLabel}
-                  ></ol>
-                </div>
+                <div
+                  class="wakatime-language-chart"
+                  data-role="language-chart"
+                  role="group"
+                  aria-label={content.sections.wakatime.ariaLabel}
+                ></div>
               </div>
             </div>
+            <WakatimeRhythm lang={lang} labels={content.sections.wakatime} />
           </div>
         </section>
         <section class="stats-report-section stats-report-section--github">
@@ -321,14 +307,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
               </p>
               <div class="github-commits-visuals" data-role="visuals" hidden>
                 <div class="github-commits-summary" data-role="summary-cards"></div>
-                {/* Both charts scroll sideways on phones: focusable, so a keyboard can scroll them. */}
-                <div
-                  class="github-yearly-wrap"
-                  data-role="yearly-chart"
-                  role="group"
-                  tabindex="0"
-                  aria-label={content.sections.githubCommits.title}
-                ></div>
+                {/* The heatmap scrolls sideways on phones: focusable, so a keyboard can scroll it. */}
                 <div class="github-heatmap-wrap">
                   <div
                     class="github-heatmap-scroll"
@@ -378,13 +357,6 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
                   data-role="repos"
                   aria-label={content.sections.githubProfile.reposAriaLabel}
                 ></div>
-                <div
-                  class="github-profile-lang-section"
-                  aria-label={content.sections.githubProfile.languageAriaLabel}
-                >
-                  <div class="github-profile-donut" data-role="language-donut"></div>
-                  <ol class="github-profile-lang-legend" data-role="language-legend"></ol>
-                </div>
               </div>
             </div>
             <p class="meta">
@@ -448,47 +420,6 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
             )}
           </div>
         </section>
-        {/* English: the book wall moved to the reading page. Elsewhere: the most recent books, then
-            the full shelf on Goodreads (all 342 covers ran to some 27,000px). */}
-        {lang !== "en" ? (
-        <section class="stats-report-section stats-report-section--books">
-          <div class="summary-card stats-card stats-bookshelf">
-            <h2 class="section-title">{content.sections.goodreads.title}</h2>
-            <div class="goodreads-widget" id={`gr_grid_widget_${content.sections.goodreads.widgetId}`}>
-              <div class="gr_grid_container">
-                {goodreadsBooks.map((book) => (
-                  <div class="gr_grid_book_container">
-                    {hasText(book.readDate) ? (
-                      <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span>
-                    ) : null}
-                    <a
-                      title={book.title}
-                      rel="nofollow noreferrer"
-                      href={book.href}
-                      target="_blank"
-                      data-umami-track-book="true"
-                      data-cursor-plain
-                    >
-                      <img
-                        alt={book.alt}
-                        src={assetHref(content.route, book.imageLocal.replace(/^\/+/, ""))}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                    <span class="book-strip book-strip--title" dir="auto" lang={scriptLang(book.title)}>{book.title}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p class="goodreads-profile-link">
-              <a href={content.sections.goodreads.profileHref} target="_blank" rel="noreferrer"
-                >{content.sections.goodreads.profileLabel}</a
-              >
-            </p>
-          </div>
-        </section>
-        ) : null}
       </main>
       <PageFooter
         signature={content.site.locale.author}

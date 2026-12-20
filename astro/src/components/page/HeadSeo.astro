@@ -38,7 +38,6 @@ interface Props {
   readonly stylesheetHref?: string;
   /** The page's own stylesheet, linked after the core one. */
   readonly pageStylesheetHref?: string | undefined;
-  readonly faviconSvgHref?: string;
   readonly favicon32Href?: string;
   readonly favicon16Href?: string;
   readonly faviconIcoHref?: string;
@@ -68,7 +67,6 @@ const {
   umamiWebsiteId,
   stylesheetHref = "assets/css/styles.css",
   pageStylesheetHref,
-  faviconSvgHref = "/assets/icons/favicon.svg",
   favicon32Href = "assets/icons/favicon-32x32.png",
   favicon16Href = "assets/icons/favicon-16x16.png",
   faviconIcoHref = "assets/icons/favicon.ico",
@@ -204,7 +202,6 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
   {PRIMARY_FONTS_BY_LANG[lang].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   <link rel="stylesheet" href={stylesheetHref} />
   {pageStylesheetHref === undefined ? null : <link rel="stylesheet" href={pageStylesheetHref} />}
-  <link rel="icon" type="image/svg+xml" href={faviconSvgHref} />
   <link rel="icon" type="image/png" sizes="32x32" href={favicon32Href} />
   <link rel="icon" type="image/png" sizes="16x16" href={favicon16Href} />
   <link rel="shortcut icon" href={faviconIcoHref} />

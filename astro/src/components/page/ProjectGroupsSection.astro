@@ -30,7 +30,8 @@ const stops = projectRoute(groups).map((stop) => ({
   shelves: stop.shelves.map((shelf) => ({ ...shelf, items: shelf.items.map((item) => ({ ...item, images: [] })) })),
 }));
 const yearName = new Intl.NumberFormat(NUMBER_LOCALE[lang], { useGrouping: false });
-const lastIndex = stops.length - 1;
+// the newest year leads the route and is where the reader is now (undated cards come last)
+const hereIndex = stops.findIndex((stop) => stop.year !== 0);
 const shape = (image: CardImage): string => (image.width > image.height ? "wide" : "phone");
 const ratio = (image: CardImage): string => `--ar:${(image.width / image.height).toFixed(3)}`;
 ---
@@ -39,10 +40,10 @@ const ratio = (image: CardImage): string => `--ar:${(image.width / image.height)
   {
     stops.map((stop, index) => (
       <li
-        class:list={["route-stop", { "route-stop--here": index === lastIndex }]}
+        class:list={["route-stop", { "route-stop--here": index === hereIndex }]}
         data-plate={stop.plate === undefined ? undefined : index % 2 === 0 ? "end" : "start"}
       >
-        {index === lastIndex ? (
+        {index === hereIndex ? (
           <svg class="map-mark route-stop-mark" aria-hidden="true" focusable="false" data-reveal>
             <use href="#map-pin" />
           </svg>
@@ -51,7 +52,7 @@ const ratio = (image: CardImage): string => `--ar:${(image.width / image.height)
           <h2 class="chapter-numeral route-year" id={`route-${stop.year}`}>
             {stop.year > 0 ? yearName.format(stop.year) : "·"}
           </h2>
-          {index === lastIndex ? <p class="map-label route-here">{youAreHere}</p> : null}
+          {index === hereIndex ? <p class="map-label route-here">{youAreHere}</p> : null}
         </div>
         {stop.plate === undefined ? null : (
           <div

@@ -2,7 +2,7 @@
   .margin-note {
     display: block;
     margin-block-end: 8px;
-    font: 500 0.75rem/1.5 var(--serif);
+    font: 500 var(--type-tiny)/1.5 var(--serif);
     color: var(--accent);
   }
 
@@ -16,7 +16,7 @@
   }
 
   .now-label {
-    font: 400 0.72rem/1.5 var(--serif);
+    font: 400 var(--type-tiny)/1.5 var(--serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent);
@@ -252,6 +252,14 @@
     transform-origin: left center;
   }
 
+  /* the Arabic salam drawn in the hand (scripts/fonts/salam_svg.py): its ink on the baseline
+     where the text's was, its box inside the text's line box, the ink running over it */
+  .salam {
+    display: inline;
+    overflow: visible;
+    vertical-align: -0.28438em;
+  }
+
   /* written first, then crossed out: the writer he meant to be, then the reader he is */
   .hero-struck {
     display: inline-block;
@@ -267,6 +275,12 @@
 
   .island-map .island-water {
     stroke-opacity: 0.45;
+  }
+
+  /* the water lines' own layer, exactly over the map (IslandInset.astro) */
+  .island-water-layer {
+    position: absolute;
+    inset: 0 0 auto;
   }
 
   /* the name and coordinates over the drawn-out island; the map is never mirrored, so this
@@ -449,10 +463,12 @@
       margin-block-end: 1.2rem;
     }
 
+    /* the name is in the flow here, so it starts at the line's start (the right in Urdu and
+       Arabic): the avatar goes at the line's end, clear of it */
     .island-inset .island-sketch {
       grid-row: 1;
       inset-block-start: 0;
-      right: 0;
+      inset-inline: auto 0;
       inline-size: 30%;
     }
   }
@@ -532,7 +548,8 @@
       animation-delay: 0.6s;
     }
 
-    .island-map .island-water {
+    /* the whole layer drifts, not the lines in it: the compositor moves what is drawn */
+    .island-water-layer {
       animation:
         ink-fade 0.5s var(--fast-out) 0.7s both,
         water-drift 11s ease-in-out 1.2s infinite alternate;
@@ -560,9 +577,10 @@
     }
   }
 
+  /* 3 by 1 units of the map's 312 by 264 viewBox */
   @keyframes water-drift {
     to {
-      translate: 3px 1px;
+      translate: 0.9615% 0.3788%;
     }
   }
 
@@ -617,7 +635,7 @@
       0 2px 3px -1px color-mix(in srgb, var(--text) 12%, transparent),
       0 16px 28px -14px color-mix(in srgb, var(--text) 38%, transparent);
     color: var(--soft);
-    font-size: 0.8rem;
+    font-size: var(--type-small);
     line-height: 1.4;
     text-align: start;
     opacity: 0;
@@ -666,7 +684,7 @@
   }
 
   .bn b {
-    font-size: 0.84rem;
+    font-size: var(--type-small);
     font-weight: 600;
     line-height: 1.25;
     color: var(--text);
@@ -676,7 +694,7 @@
   .bn i {
     --d: 110ms;
 
-    font-size: 0.74rem;
+    font-size: var(--type-tiny);
     line-height: 1.45;
     font-style: normal;
     color: var(--muted);
@@ -792,8 +810,8 @@
 
   .gr_grid_container {
     --w: 110px;
-    --title: 0.82rem;
-    --date: 1.35rem;
+    --title: var(--type-small);
+    --date: 1.55rem; /* room for the date at --type-tiny */
     --under: calc(10px + var(--title) * 2.7 + var(--date));
 
     display: flex;
@@ -847,6 +865,8 @@
     padding: 4px 8px 6px;
     background: var(--paper);
     box-shadow: var(--edge);
+    /* one line: the book's narrow column would fold it into a tall oval over the heading */
+    white-space: nowrap;
   }
 
   .gr_grid_book_placeholder {
@@ -858,7 +878,7 @@
   }
 
   .shelf-more-label {
-    font-size: 0.84rem;
+    font-size: var(--type-small);
   }
 
   .shelf-more-pocket {
@@ -934,4 +954,14 @@
     }
   }
 
+}
+
+/* Home: each of these days' notes in a soft panel */
+@layer ornaments {
+  .now-item > p {
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+    border-block-end: 0;
+  }
 }

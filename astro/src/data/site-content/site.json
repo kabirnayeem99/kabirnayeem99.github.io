@@ -9,7 +9,7 @@
     "en": "English",
     "bn": "বাংলা",
     "ur": "اردو",
-    "ar": "اَلْعَرَبِيَّةُ"
+    "ar": "العربية"
   },
   "locales": {
     "en": {
@@ -44,19 +44,19 @@
     "bn": {
       "dir": "ltr",
       "author": "নাঈমুল কবির",
-      "language_switcher_label": "ভাষা পরিবর্তন",
-      "og_image_alt": "নাঈমুল কবিরের ছবি",
+      "language_switcher_label": "ভাষা বদলান",
+      "og_image_alt": "নাঈমুল কবিরের লোগো",
       "labels": {
-        "skip_to_main": "মূল অংশে যান",
+        "skip_to_main": "মূল লেখায় যান",
         "close_page": "পাতা বন্ধ করুন",
         "open_menu": "মেনু",
-        "last_updated": "হালনাগাদ করা হয়েছে",
+        "last_updated": "সবশেষ আপডেট",
         "back_to_top": "উপরে ফিরে যান",
         "theme_dark": "ডার্ক মোডে যান",
         "theme_light": "লাইট মোডে যান"
       },
       "build_timestamp": {
-        "prefix": "বিল্ড ও ডিপ্লয় করা হয়েছে",
+        "prefix": "বিল্ড ও ডিপ্লয় হয়েছে",
         "day_period": {
           "morning": "সকাল",
           "afternoon": "দুপুর",
@@ -65,56 +65,56 @@
       },
       "social_platform_labels": {
         "github": "গিটহাব",
-        "linkedin": "লিঙ্কডইন",
+        "linkedin": "লিংকডইন",
         "medium": "মিডিয়াম",
         "leetcode": "লিটকোড"
       }
     },
     "ar": {
       "dir": "rtl",
-      "author": "نَعِيمُ ٱلْكَبِيرِ",
-      "language_switcher_label": "تَغْيِيرُ ٱللُّغَةِ",
-      "og_image_alt": "شِعَارُ نَعِيمِ ٱلْكَبِيرِ",
+      "author": "نعيم الكبير",
+      "language_switcher_label": "تغيير اللغة",
+      "og_image_alt": "شعار نعيم الكبير",
       "labels": {
-        "skip_to_main": "تَخَطَّ إلى المُحتَوَى الرَّئيسِي",
+        "skip_to_main": "تخط إلى المحتوى الرئيسي",
         "close_page": "إغلاق الصفحة",
-        "open_menu": "القَائِمَة",
+        "open_menu": "القائمة",
         "last_updated": "آخر تحديث",
-        "back_to_top": "العَودَةُ إلى الأَعلى",
-        "theme_dark": "التَّحوُّلُ إلى الوَضعِ الدَّاكِن",
-        "theme_light": "التَّحوُّلُ إلى الوَضعِ الفاتِح"
+        "back_to_top": "العودة إلى الأعلى",
+        "theme_dark": "التحول إلى الوضع الداكن",
+        "theme_light": "التحول إلى الوضع الفاتح"
       },
       "build_timestamp": {
-        "prefix": "تم البناء والنشر في",
+        "prefix": "بني ونشر في",
         "day_period": {
-          "morning": "صباحًا",
-          "afternoon": "ظهرًا",
-          "evening": "مساءً"
+          "morning": "صباحا",
+          "afternoon": "ظهرا",
+          "evening": "مساء"
         }
       },
       "social_platform_labels": {
         "github": "غِيتْهَاب",
-        "linkedin": "لِينْكِدْإِنْ",
+        "linkedin": "لِينْكِدْإِن",
         "medium": "مِيدِيُوم",
         "leetcode": "لِيتْكُود"
       }
     },
     "ur": {
       "dir": "rtl",
-      "author": "نَعِیمُ الْکَبِیر",
-      "language_switcher_label": "زبان تبدیل کریں",
-      "og_image_alt": "نَعِیمُ الْکَبِیر لوگو",
+      "author": "نعیم الکبیر",
+      "language_switcher_label": "زبان بدلیں",
+      "og_image_alt": "نعیم الکبیر کا لوگو",
       "labels": {
-        "skip_to_main": "مرکزی مواد پر جائیں",
+        "skip_to_main": "اصل مواد پر جائیں",
         "close_page": "صفحہ بند کریں",
         "open_menu": "مینو",
-        "last_updated": "آخری اپڈیٹ",
+        "last_updated": "آخری اپ ڈیٹ",
         "back_to_top": "اوپر واپس جائیں",
         "theme_dark": "ڈارک موڈ پر جائیں",
         "theme_light": "لائٹ موڈ پر جائیں"
       },
       "build_timestamp": {
-        "prefix": "بلڈ اور ڈپلائے کیا گیا",
+        "prefix": "بلڈ اور ڈپلائے ہوا",
         "day_period": {
           "morning": "صبح",
           "afternoon": "دوپہر",
@@ -122,7 +122,7 @@
         }
       },
       "social_platform_labels": {
-        "github": "گِٹ ہَب",
+        "github": "گٹ ہب",
         "linkedin": "لنکڈ اِن",
         "medium": "میڈیم",
         "leetcode": "لیٹ کوڈ"

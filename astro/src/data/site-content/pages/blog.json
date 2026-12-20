@@ -4,7 +4,7 @@
     "en": {
       "meta": {
         "title": "Writing · Naimul Kabir",
-        "description": "Posts, notes and tutorials by Naimul Kabir.",
+        "description": "Posts and tutorials by Naimul Kabir: restarting a mobile dev career, the Ktor2Curl library, Windows for Android work, and moving between Manjaro and Arch.",
         "keywords": "Naimul Kabir writing, blog, notes, software development, Linux"
       },
       "header": {
@@ -54,152 +54,152 @@
     "bn": {
       "meta": {
         "title": "ব্লগ · নাঈমুল কবির",
-        "description": "নাঈমুল কবিরের ব্লগ, নোটস ও টিউটোরিয়াল।",
-        "keywords": "নাঈমুল কবির ব্লগ, সফটওয়্যার ইঞ্জিনিয়ারিং, মোবাইল ডেভেলপমেন্ট, প্রোগ্রামিং, অ্যান্ড্রয়েড, কটলিন, টেকনোলজি, টিউটোরিয়াল, নোটস"
+        "description": "নাঈমুল কবিরের লেখা আর টিউটোরিয়াল: মোবাইল ডেভেলপার হিসেবে নতুন করে শুরু, Ktor2Curl লাইব্রেরি, অ্যান্ড্রয়েডের কাজে উইন্ডোজ, আর মানজারো থেকে আর্চে যাওয়া।",
+        "keywords": "নাঈমুল কবিরের লেখা, ব্লগ, নোট, সফটওয়্যার ডেভেলপমেন্ট, লিনাক্স"
       },
       "header": {
         "site_title": "ব্লগ",
-        "tagline": "ব্লগ, টিউটোরিয়াল, গাইড, ব্যক্তিগত অভিজ্ঞতা এবং কিছু এলোমেলো নোটস।"
+        "tagline": "লেখা, টিউটোরিয়াল আর নোট। বেশিরভাগই সফটওয়্যার আর লিনাক্স নিয়ে।"
       },
       "articles": [
         {
-          "title": "If I Had to Restart My Career as a Mobile Dev",
+          "title": "মোবাইল ডেভেলপার হিসেবে আবার শুরু করতে হলে",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "মিডিয়াম · ক্যারিয়ার",
-          "summary": "আমার ক্যারিয়ারের শুরুর দিকে করা আমার কিছু ভুল, আর জুনিয়র বা নতুন যারা এখানে ক্যারিয়ার করতে চান, তাদের প্রতি এ অধমের সামান্য কিছু কথা।"
+          "summary": "ক্যারিয়ারের শুরুতে যেসব ভুল করেছি। আর যাঁরা নতুন শুরু করছেন, তাঁদের জন্য কিছু পরামর্শ।"
         },
         {
-          "title": "Ktor2Curl: convert Ktor requests into curl logs",
+          "title": "Ktor2Curl: Ktor রিকোয়েস্টকে curl লগে বদলানো",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "মিডিয়াম · টুলিং",
-          "summary": "Ktor2Curl এর টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে, তবে এটা বানানো হয়েছে Ktor এবং Kotlin Multiplatform-এর জন্য।"
+          "summary": "Ktor2Curl-এর একটা টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে। তবে বানানো Ktor আর কটলিন মাল্টিপ্ল্যাটফর্মের জন্য।"
         },
         {
-          "title": "Setup Windows for Android development",
+          "title": "অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য উইন্ডোজ সেটআপ",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
           "meta": "মিডিয়াম · এনভায়রনমেন্ট",
-          "summary": "উইন্ডোজ পিসিতে অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য সবকিছু সেটআপ করা নিয়ে একটা গাইড।"
+          "summary": "অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য একটা উইন্ডোজ পিসি ঠিকঠাক সেটআপ করার গাইড।"
         },
         {
-          "title": "Make Arch look like Ubuntu",
+          "title": "আর্চকে উবুন্টুর মতো দেখানো",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
-          "meta": "মিডিয়াম · ডেস্কটপ টুইকস",
-          "summary": "থিম আর ফন্ট চেঞ্জ করে গ্নোম+আর্চকে কীভাবে একটা উবুন্টু লুক দেয়া যায়, সেটা নিয়ে কিছু আলাপ।"
+          "meta": "মিডিয়াম · ডেস্কটপ টুইক",
+          "summary": "থিম আর ফন্ট বদলে গ্নোম + আর্চকে আরেকটু উবুন্টুর মতো দেখানোর কিছু নোট।"
         },
         {
-          "title": "Manjaro to Arch conversation",
+          "title": "মানজারো থেকে আর্চে",
           "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
           "meta": "মিডিয়াম · ডিস্ট্রো হপিং",
-          "summary": "কিছু ট্রিক্স খাটিয়ে মানজারোকে আর্চ বানানো যায়। সে ট্রিক্সগুলা নিয়ে এ টিউটোরিয়াল। এখন সম্ভবত আর কাজ করে না। 2019 এ লেখা। আমার সবচেয়ে বেশী পড়া ব্লগ।"
+          "summary": "কয়েকটা ট্রিক খাটিয়ে মানজারোকে আর্চ বানানোর টিউটোরিয়াল। এখন সম্ভবত আর কাজ করে না। লেখা 2019-এ। আমার সবচেয়ে বেশি পড়া ব্লগ।"
         },
         {
-          "title": "Keep calm, switch back to Windows",
+          "title": "মাথা ঠান্ডা রাখুন, উইন্ডোজে ফিরে যান",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "মিডিয়াম · প্রোডাক্টিভিটি",
-          "summary": "একদম বেহুদা একটা লেখা। বলা যায় কিছু ব্যক্তিগত দিনলীপি হিশেবে মানায় এটা।"
+          "summary": "উইন্ডোজে ফিরে যাওয়া নিয়ে ছোট্ট, নিজের একটা লেখা।"
         }
       ],
-      "footer_html": "কোন কমেন্ট করতে হলে মিডিয়ামে করতে পারেন। বা আমাকে ইমেইলেও জানাতে পারেন।"
+      "footer_html": "কমেন্ট করতে চাইলে মিডিয়ামে করতে পারেন। নয়তো আমাকে ইমেইল করুন।"
     },
     "ar": {
       "meta": {
-        "title": "ٱلْمُدَوَّنَةُ · نَعِيمُ ٱلْكَبِيرِ",
-        "description": "مُدَوَّنَةُ نَعِيمِ ٱلْكَبِيرِ: مَقَالَاتٌ وَمُلَاحَظَاتٌ وَدُرُوسٌ عَمَلِيَّةٌ.",
-        "keywords": "مُدَوَّنَةُ نَعِيمِ ٱلْكَبِيرِ، هِنْدَسَةُ ٱلْبَرْمَجِيَّاتِ، تَطْوِيرُ ٱلْجَوَّالِ، بَرْمَجَةٌ، أَنْدْرُوِيد، كُوتْلِين، تِقْنِيَّةٌ، دُرُوسٌ عَمَلِيَّةٌ، مُلَاحَظَاتٌ"
+        "title": "المدونة · نعيم الكبير",
+        "description": "مقالات ودروس لنعيم الكبير: كيف تبدأ مسيرتك في تطوير الموبايل من جديد، ومكتبة كيتور تو كيرل، وويندوز لتطوير أندرويد، والانتقال من مانجارو إلى آرتش.",
+        "keywords": "كتابات نعيم الكبير، مدونة، ملاحظات، تطوير البرمجيات، لينكس"
       },
       "header": {
-        "site_title": "ٱلْمُدَوَّنَةُ",
-        "tagline": "مَقَالَاتٌ، دَلَائِلُ، تَجَارِبُ شَخْصِيَّةٌ، وَبَعْضُ مُلَاحَظَاتٍ مُتَفَرِّقَةٍ."
+        "site_title": "المدونة",
+        "tagline": "مقالات ودروس وملاحظات، أكثرها عن البرمجيات وَلِينُكْس."
       },
       "articles": [
         {
-          "title": "If I Had to Restart My Career as a Mobile Dev",
+          "title": "لو بدأت مسيرتي في تطوير الْمُوبَايِل من جديد",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-          "meta": "مِيدِيُوم · مِهْنَةٌ",
-          "summary": "بَعْضُ ٱلْأَخْطَاءِ فِي بَدَايَاتِي كَمُطَوِّرِ جَوَّالٍ، وَبَعْضُ ٱلْمُلَاحَظَاتِ ٱلصَّرِيحَةِ لِلْمُبْتَدِئِينَ."
+          "meta": "مِيدِيُوم · المهنة",
+          "summary": "أخطاء وقعت فيها في أول مسيرتي. وبعض النصائح لكل من يبدأ."
         },
         {
-          "title": "Ktor2Curl: convert Ktor requests into curl logs",
+          "title": "كِيتُور تُو كِيرْل: تحويل طلبات كِيتُور إلى سجلات كِيرْل",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
-          "meta": "مِيدِيُوم · أَدَوَاتٌ",
-          "summary": "دَلِيلٌ سَرِيعٌ لِـ Ktor2Curl، وَهُوَ شَبِيهٌ بِـ Ok2Curl وَلَكِنْ لِـ Ktor وَ Kotlin Multiplatform."
+          "meta": "مِيدِيُوم · أدوات",
+          "summary": "درس عن كِيتُور تُو كِيرْل. يعمل مثل أُوكِي تُو كِيرْل إلى حد بعيد، لكنه مبني لِكِيتُور وَكُوتْلِن مَالْتِي بْلَاتْفُورْم."
         },
         {
-          "title": "Setup Windows for Android development",
+          "title": "إعداد وِينْدُوز لتطوير أَنْدْرُوِيد",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
-          "meta": "مِيدِيُوم · بِيئَةٌ",
-          "summary": "كَيْفَ تُجَهِّزُ Windows لِيَكُونَ بِيئَةً مُنَاسِبَةً لِتَطْوِيرِ Android."
+          "meta": "مِيدِيُوم · بيئة العمل",
+          "summary": "دليل لإعداد جهاز وِينْدُوز إعدادا صحيحا لتطوير أَنْدْرُوِيد."
         },
         {
-          "title": "Make Arch look like Ubuntu",
+          "title": "اجعل آرْچ يشبه أُوبُونْتُو",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
-          "meta": "مِيدِيُوم · تَحْسِينَاتٌ",
-          "summary": "تَعْدِيلُ ٱلثِّيمَاتِ وَٱلْخُطُوطِ لِجَعْلِ Arch + GNOME أَقْرَبَ إِلَى Ubuntu."
+          "meta": "مِيدِيُوم · تعديلات سطح المكتب",
+          "summary": "ملاحظات عن تغيير الثِّيمَاتِ والخطوط، ليبدو غْنُوم مع آرْچ أقرب إلى أُوبُونْتُو."
         },
         {
-          "title": "Manjaro to Arch conversation",
+          "title": "من مَانْجَارُو إلى آرْچ",
           "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "مِيدِيُوم · تَنْقُّلٌ",
-          "summary": "طَرِيقَةٌ تَجْرِيبِيَّةٌ لِتَحْوِيلِ Manjaro إِلَى Arch. رُبَّمَا لَمْ تَعُدْ تَعْمَلُ ٱلْآنَ."
+          "meta": "مِيدِيُوم · التنقل بين التوزيعات",
+          "summary": "درس في بعض الحيل لتحويل مَانْجَارُو إلى آرْچ. لعلها لا تعمل اليوم. كتبته سنة 2019. وهو أكثر تدويناتي قراءة."
         },
         {
-          "title": "Keep calm, switch back to Windows",
+          "title": "اهدأ، وعد إلى وِينْدُوز",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
-          "meta": "مِيدِيُوم · إِنْتَاجِيَّةٌ",
-          "summary": "لَا أَعْرِفُ لِمَاذَا كَتَبْتُ هَذَا! بَعْضُ ٱلْأَفْكَارِ عَنْ ٱلْعَوْدَةِ إِلَى Windows."
+          "meta": "مِيدِيُوم · الإنتاجية",
+          "summary": "تدوينة قصيرة شخصية عن العودة إلى وِينْدُوز."
         }
       ],
-      "footer_html": "أَخْبِرْنِي إِذَا وُجِدَ خَطَأٌ أَوْ مُلَاحَظَةٌ."
+      "footer_html": "إن أردت أن تترك تعليقا، فمكانه على مِيدِيُوم. أو راسلني بالبريد."
     },
     "ur": {
       "meta": {
         "title": "بلاگ · نعیم الکبیر",
-        "description": "نعیم الکبیر کے بلاگز، نوٹس اور گائیڈز۔",
-        "keywords": "نعیم الکبیر بلاگ، سافٹ ویئر انجینئرنگ، موبائل ڈویلپمنٹ، پروگرامنگ، اینڈرائیڈ، کاٹلِن، ٹیکنالوجی، ٹیوٹوریلز، نوٹس"
+        "description": "نعیم الکبیر کی تحریریں اور ٹیوٹوریلز: موبائل ڈیولپمنٹ کا کیریئر نئے سرے سے، کیٹور ٹو کرل لائبریری، اینڈرائیڈ کے کام کے لیے ونڈوز، اور منجارو سے آرچ تک۔",
+        "keywords": "نعیم الکبیر تحریریں، بلاگ، نوٹس، سافٹ ویئر ڈویلپمنٹ، لینکس"
       },
       "header": {
         "site_title": "بلاگ",
-        "tagline": "بلاگز، ٹیوٹوریلز، گائیڈز، ذاتی تجربات اور کچھ بے ترتیب نوٹس۔"
+        "tagline": "تحریریں، ٹیوٹوریلز اور نوٹس، زیادہ تر سافٹ ویئر اور لینکس پر۔"
       },
       "articles": [
         {
-          "title": "If I Had to Restart My Career as a Mobile Dev",
+          "title": "اگر موبائل ڈویلپر کے طور پر کیریئر دوبارہ شروع کرنا پڑے",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "میڈیم · کیریئر",
-          "summary": "ابتدائی کیریئر میں کی گئی غلطیاں، اور نئے ڈویلپرز کے لیے چند سیدھی باتیں۔"
+          "summary": "کیریئر کے شروع میں کی گئی غلطیاں۔ اور نئے شروع کرنے والوں کے لیے کچھ مشورے۔"
         },
         {
-          "title": "Ktor2Curl: convert Ktor requests into curl logs",
+          "title": "کیٹور ٹو کرل: کیٹور کی ریکویسٹس کو کرل لاگز میں بدلنا",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "میڈیم · ٹولنگ",
-          "summary": "Ktor2Curl پر ایک مختصر گائیڈ، جو Ok2Curl جیسا ہے مگر Ktor اور Kotlin Multiplatform کے لیے۔"
+          "summary": "کیٹور ٹو کرل پر ایک ٹیوٹوریل۔ یہ بہت حد تک اوکے ٹو کرل کی طرح کام کرتی ہے۔ مگر کیٹور اور کوٹلن ملٹی پلیٹ فارم کے لیے بنی ہے۔"
         },
         {
-          "title": "Setup Windows for Android development",
+          "title": "اینڈرائیڈ ڈویلپمنٹ کے لیے ونڈوز سیٹ اپ کریں",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
-          "meta": "میڈیم · ماحول",
-          "summary": "Windows کو Android ڈویلپمنٹ کے لیے ٹھیک طرح سیٹ اپ کرنے کی گائیڈ۔"
+          "meta": "میڈیم · انوائرنمنٹ",
+          "summary": "اینڈرائیڈ ڈویلپمنٹ کے لیے ونڈوز پی سی کو ٹھیک سے سیٹ اپ کرنے کی گائیڈ۔"
         },
         {
-          "title": "Make Arch look like Ubuntu",
+          "title": "آرچ کو اوبنٹو جیسا بنائیں",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
           "meta": "میڈیم · ڈیسک ٹاپ ٹویکس",
-          "summary": "تھیمز اور فونٹس کے ذریعے Arch + GNOME کو Ubuntu جیسا بنانے کا طریقہ۔"
+          "summary": "تھیمز اور فونٹس بدل کر گنوم + آرچ کو اوبنٹو سے ملتا جلتا بنانے پر کچھ نوٹس۔"
         },
         {
-          "title": "Manjaro to Arch conversation",
+          "title": "منجارو سے آرچ تک",
           "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "میڈیم · ڈسٹریبو ہاپنگ",
-          "summary": "Manjaro کو Arch میں بدلنے کا ایک ہیکّی طریقہ۔ اب شاید کام نہ کرے۔"
+          "meta": "میڈیم · ڈسٹرو ہاپنگ",
+          "summary": "چند ترکیبوں سے منجارو کو آرچ بنانے کا ٹیوٹوریل۔ اب شاید کام نہ کرے۔ 2019 میں لکھا تھا۔ میرا سب سے زیادہ پڑھا گیا بلاگ۔"
         },
         {
-          "title": "Keep calm, switch back to Windows",
+          "title": "پریشان نہ ہوں، ونڈوز پر واپس آ جائیں",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "میڈیم · پروڈکٹیوٹی",
-          "summary": "پتہ نہیں کیوں لکھا۔ بس Windows پر واپس آنے کے بارے میں کچھ خیالات۔"
+          "summary": "ونڈوز پر واپس جانے کے بارے میں ایک مختصر، ذاتی تحریر۔"
         }
       ],
-      "footer_html": "اگر کوئی غلطی ہو تو ضرور بتائیں۔"
+      "footer_html": "تبصرہ کرنا ہو تو میڈیم پر کر سکتے ہیں۔ یا مجھے ای میل کر دیں۔"
     }
   }
 }

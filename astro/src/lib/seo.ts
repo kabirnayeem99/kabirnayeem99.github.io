@@ -40,8 +40,8 @@ const PERSON_FIELDS_BY_LANG: Partial<Record<string, { jobTitle: string; descript
     description: "সফটওয়্যার ইঞ্জিনিয়ার · মুসলিম · বইপ্রেমী · জ্ঞানপিপাসু",
   },
   ar: {
-    jobTitle: "مُهَنْدِسُ بَرْمَجِيَّات",
-    description: "مُهَنْدِسُ بَرْمَجِيَّات · مُسْلِم · مُحِبُّ ٱلْقِرَاءَةِ · فُضُولِيّ",
+    jobTitle: "مهندس برمجيات",
+    description: "مهندس برمجيات · مسلم · محب للقراءة · فضولي",
   },
   ur: {
     jobTitle: "سافٹ ویئر انجینئر",
@@ -96,6 +96,7 @@ export function buildSchemaGraphJson(input: SchemaGraphInput): string {
     "@type": "WebPage",
     "@id": `${input.canonicalUrl}#webpage`,
     url: input.canonicalUrl,
+    inLanguage: hasText(input.lang) ? input.lang : "en",
     isPartOf: { "@id": `${input.baseUrl}/#website` },
     about: { "@id": `${input.baseUrl}/#person` },
   };

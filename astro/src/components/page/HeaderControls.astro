@@ -25,6 +25,14 @@ const {
   themeDarkLabel,
   themeLightLabel,
 } = Astro.props;
+
+// Each language in the page's own language too ("বাংলা · Bangla" on an English page), so a reader
+// who can't read a script still finds their language. The names come from the runtime's ICU data.
+const namesHere = new Intl.DisplayNames([lang], { type: "language" });
+const glossFor = (code: Lang): string | undefined => {
+  const gloss = namesHere.of(code);
+  return code === lang || gloss === undefined || gloss === languageMenuLabels[code] ? undefined : gloss;
+};
 ---
 
 <div class="header-controls">
@@ -51,7 +59,6 @@ const {
         <button
           class="language-switcher-button"
           type="button"
-          aria-label={languageSwitcherLabel}
           aria-controls={languageMenuId}
           aria-expanded="false"
           aria-haspopup="true"
@@ -60,6 +67,9 @@ const {
           data-language-switcher-button
         >
           <Icon name="language" />
+          {/* the spoken name holds the visible one, so "click English" works by voice */}
+          <span class="visually-hidden">{languageSwitcherLabel}: </span>
+          <span class="language-switcher-current" lang={lang}>{languageMenuLabels[lang]}</span>
         </button>
         <div
           class="language-menu"
@@ -70,10 +80,12 @@ const {
           {SWITCHER_LANGS.map((localeCode) => (
             <a
               href={routeHref(currentRoute, languageLinks[localeCode])}
-              lang={localeCode}
+              hreflang={localeCode}
               aria-current={localeCode === lang ? "page" : undefined}
+              data-language-link
             >
-              {languageMenuLabels[localeCode]}
+              <span class="language-menu-name" lang={localeCode}>{languageMenuLabels[localeCode]}</span>
+              {glossFor(localeCode) === undefined ? null : <span class="language-menu-gloss">{glossFor(localeCode)}</span>}
             </a>
           ))}
         </div>

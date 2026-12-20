@@ -8,6 +8,7 @@ import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { bookFactsSchema } from "../../lib/content-schema.ts";
 import { displayTitle } from "../../lib/book-title";
 import { handLine, seeded } from "../../lib/hand-line";
+import { compactPath } from "../../lib/svg-path";
 import {
   eraBands,
   ratingBands,
@@ -53,10 +54,14 @@ interface Cover {
   /** A few degrees of wobble on top of the fan. */
   readonly turn: number;
 }
-/** The best-known books of a list as covers for a fan, each a little askew (seeded). */
+/** How well a book stands for its group: widely read (ratings, on a log scale so the bestsellers
+ * don't win on size alone) times well liked (average rating), English ones a little ahead. */
+const standing = (book: ReadBook): number =>
+  Math.log10(book.ratingsCount + 1) * (book.averageRating ?? 0) * (book.language === "English" ? 1.25 : 1);
+/** The books that best stand for a list, as covers for a fan, each a little askew (seeded). */
 const coversOf = (list: readonly ReadBook[], random: () => number, n = 3): Cover[] =>
   [...list]
-    .sort((x, y) => y.ratingsCount - x.ratingsCount)
+    .sort((x, y) => standing(y) - standing(x))
     .flatMap((book): Cover[] =>
       book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((random() - 0.5) * 6) }],
     )
@@ -169,7 +174,10 @@ const lengthsAnnounce = withCount(text.lengths_median, medianPages);
 const PIE = 260;
 const PC = PIE / 2;
 const PR = 112;
-function pie(entries: readonly { readonly name: string; readonly count: number; readonly books: readonly ReadBook[] }[], seed: number) {
+function pie(
+  entries: readonly { readonly name: string; readonly label?: string; readonly count: number; readonly books: readonly ReadBook[] }[],
+  seed: number,
+) {
   const random = seeded(seed);
   const total = Math.max(1, entries.reduce((sum, entry) => sum + entry.count, 0));
   let start = -90;
@@ -186,6 +194,7 @@ function pie(entries: readonly { readonly name: string; readonly count: number; 
     return {
       index,
       name: entry.name,
+      label: entry.label ?? entry.name,
       count: entry.count,
       share: Math.round((entry.count / total) * 100),
       slice: `M${PC} ${PC}L${rim.map(([x, y]) => `${round1(x)} ${round1(y)}`).join("L")}z`,
@@ -195,8 +204,18 @@ function pie(entries: readonly { readonly name: string; readonly count: number; 
     };
   });
 }
+// book-facts.json spells names as Goodreads does (with stray double spaces); each language
+// writes them in its own script, and an author not yet translated keeps that spelling.
+const authorName = (name: string): string => {
+  const tidy = name.replace(/\s+/g, " ").trim();
+  return text.author_names[tidy] ?? tidy;
+};
 const authorPie = pie(
-  topAuthors(books, 7).map((author) => ({ ...author, books: books.filter((book) => book.author === author.name) })),
+  topAuthors(books, 7).map((author) => ({
+    ...author,
+    label: authorName(author.name),
+    books: books.filter((book) => book.author === author.name),
+  })),
   500,
 );
 const languageNames = Object.keys(text.language_names);
@@ -218,16 +237,17 @@ const portraitOf = (name: string): string | null => {
   return portraits.has(src) ? src : null;
 };
 const pies = [
-  { title: text.authors_title, slices: authorPie, faces: true },
-  { title: text.languages_title, slices: languagePie, faces: false },
+  { title: text.authors_title, slices: authorPie, faces: true, mark: "person" },
+  { title: text.languages_title, slices: languagePie, faces: false, mark: "chat" },
 ];
 
 // 4. When the books were written: a desk calendar for each era, its block of sheets as thick
 //    as the books it holds; pointing at one fans out its best-known covers.
 const eraLabel = (band: Band): string => {
   if (band.from === null) return text.written_earlier;
-  if (band.to === null) return `${band.from}s`;
-  return band.to - band.from > 10 ? `${band.from}–${String(band.to - 1).slice(2)}` : `${band.from}s`;
+  const decade = text.written_decade.replace("{year}", String(band.from));
+  if (band.to === null) return decade;
+  return band.to - band.from > 10 ? `${band.from}–${String(band.to - 1).slice(2)}` : decade;
 };
 const ratingLabel = (band: Band): string => {
   if (band.from === null) return `< ${(band.to ?? 0).toFixed(1)}`;
@@ -337,7 +357,7 @@ const radarShape = straight(radarPoints);
   </div>
 
   <div class="charts-grid">
-    <figure class="chart chart--wide">
+    <figure class="chart chart--wide" data-mark="pages">
       <figcaption>
         <span class="chart-title">{text.pages_title}</span>
         {busiest === undefined ? null : <span class="chart-key">{busiest.year}: {withCount(text.pages_count, busiest.pages)}</span>}
@@ -348,14 +368,14 @@ const radarShape = straight(radarPoints);
             {years.map((entry) =>
               entry.bar === null ? null : (
                 <Fragment>
-                  <path class="yr-bar" d={entry.bar.fill} />
-                  <path class="pencil" d={entry.bar.edges} />
+                  <path class="yr-bar" d={compactPath(entry.bar.fill)} />
+                  <path class="pencil" d={compactPath(entry.bar.edges)} />
                 </Fragment>
               ),
             )}
-            <path class="yr-line" d={progress} />
+            <path class="yr-line" d={compactPath(progress)} />
             {years.map((entry) => <circle class="yr-dot" cx={entry.x} cy={round1(entry.top - 4)} r="3.5" />)}
-            <path class="axis" d={straight([[4, pagesBase], [W - 4, pagesBase]])} />
+            <path class="axis" d={compactPath(straight([[4, pagesBase], [W - 4, pagesBase]]))} />
             {years.map((entry, index) =>
               index % yearLabelStep === 0 || entry.year === lastYear ? (
                 <text class="tick" x={entry.x} y={pagesH - 6} text-anchor="middle">{entry.year}</text>
@@ -388,7 +408,7 @@ const radarShape = straight(radarPoints);
       <p class="slide-hint" aria-hidden="true"><span>←</span> {text.slide_hint}</p>
     </figure>
 
-    <figure class="chart chart--wide">
+    <figure class="chart chart--wide" data-mark="ruler">
       <figcaption>
         <span class="chart-title">{text.lengths_title}</span>
         <span class="chart-key">{lengthsAnnounce}</span>
@@ -396,21 +416,21 @@ const radarShape = straight(radarPoints);
       <div class="chart-slide" tabindex="0" role="region" aria-label={text.lengths_title}>
         <div class="stacks">
           <svg viewBox={`0 0 ${LEN_W} ${LEN_H}`} aria-hidden="true">
-            <path class="median" d={medianMark} />
+            <path class="median" d={compactPath(medianMark)} />
             {stacks.map((stack) => (
               <Fragment>
-                <path class="pencil" d={stack.lines} />
+                <path class="pencil" d={compactPath(stack.lines)} />
                 <text class="tick" x={stack.cx} y={LEN_H - 8} text-anchor="middle">{stack.label}</text>
               </Fragment>
             ))}
-            <path class="yr-line" d={countLine} />
+            <path class="yr-line" d={compactPath(countLine)} />
             {stacks.map((stack) => (
               <Fragment>
                 <circle class="yr-dot" cx={stack.cx} cy={stack.countY} r="3.5" />
                 <text class="stack-count" x={stack.cx} y={round1(stack.countY - 12)} text-anchor="middle">{fmt(stack.count)}</text>
               </Fragment>
             ))}
-            <path class="axis" d={straight([[4, lenBase], [LEN_W - 4, lenBase]])} />
+            <path class="axis" d={compactPath(straight([[4, lenBase], [LEN_W - 4, lenBase]]))} />
           </svg>
           <ol class="spots">
             {stacks.map((stack) => (
@@ -443,14 +463,14 @@ const radarShape = straight(radarPoints);
     </figure>
 
     {pies.map((chart) => (
-      <figure class="chart">
+      <figure class="chart" data-mark={chart.mark}>
         <figcaption><span class="chart-title">{chart.title}</span></figcaption>
         <div class="pie">
           <svg viewBox={`0 0 ${PIE} ${PIE}`} aria-hidden="true">
             {chart.slices.map((slice) => (
               <g class:list={["pie-slice", `pie-slice--${slice.index}`]} style={`--lx:${slice.lift.x}px;--ly:${slice.lift.y}px`}>
-                <path d={slice.slice} />
-                <path class="pencil" d={slice.edge} />
+                <path d={compactPath(slice.slice)} />
+                <path class="pencil" d={compactPath(slice.edge)} />
               </g>
             ))}
           </svg>
@@ -468,7 +488,7 @@ const radarShape = straight(radarPoints);
                     );
                   })()
                 ) : null}
-                <span dir="auto">{slice.name}</span>
+                <span dir="auto">{slice.label}</span>
                 <span class="chart-num">{fmt(slice.count)}</span>
                 <span class="fan" style={`--n:${slice.covers.length}`}>
                   {slice.covers.map((cover, index) => (
@@ -482,14 +502,14 @@ const radarShape = straight(radarPoints);
       </figure>
     ))}
 
-    <figure class="chart chart--wide">
+    <figure class="chart chart--wide" data-mark="tag">
       <figcaption><span class="chart-title">{text.genres_title}</span></figcaption>
       <div class="radar">
         <svg viewBox={`0 0 ${RD} ${RD}`} aria-hidden="true">
-          {radarRings.map((d) => <path class="rd-ring" d={d} />)}
-          {radarSides.map((side) => <path class:list={["rd-axis", `rd-axis--${side.key}`]} d={side.axis} />)}
-          <path class="rd-shape" d={radarShape} />
-          {radarSides.map((side) => <path class:list={["rd-dot", `rd-dot--${side.key}`]} d={side.loop} />)}
+          {radarRings.map((d) => <path class="rd-ring" d={compactPath(d)} />)}
+          {radarSides.map((side) => <path class:list={["rd-axis", `rd-axis--${side.key}`]} d={compactPath(side.axis)} />)}
+          <path class="rd-shape" d={compactPath(radarShape)} />
+          {radarSides.map((side) => <path class:list={["rd-dot", `rd-dot--${side.key}`]} d={compactPath(side.loop)} />)}
         </svg>
         <ul class="rd-sides">
           {radarSides.map((side) => (
@@ -512,7 +532,7 @@ const radarShape = straight(radarPoints);
       </div>
     </figure>
 
-    <figure class="chart chart--wide">
+    <figure class="chart chart--wide" data-mark="calendar">
       <figcaption><span class="chart-title">{text.written_title}</span></figcaption>
       <ol class="calendars">
         {calendars.map((calendar) => (
@@ -534,26 +554,26 @@ const radarShape = straight(radarPoints);
       </ol>
     </figure>
 
-    <figure class="chart chart--wide">
+    <figure class="chart chart--wide" data-mark="star">
       <figcaption><span class="chart-title">{text.ratings_title}</span></figcaption>
       <div class="gauge">
         <svg viewBox={`0 0 ${G_W} ${G_H}`} aria-hidden="true">
           {gauge.map((band) => (
             <Fragment>
-              <path class:list={["g-arc", { "is-peak": band.peak }]} d={band.arc} style={`stroke-width:${band.width}px`} />
-              <path class="g-edge" d={band.edge} />
+              <path class:list={["g-arc", { "is-peak": band.peak }]} d={compactPath(band.arc)} style={`stroke-width:${band.width}px`} />
+              <path class="g-edge" d={compactPath(band.edge)} />
             </Fragment>
           ))}
           {gaugeTicks.map((tick) => (
             <Fragment>
-              <path class="g-tick" d={tick.tick} />
+              <path class="g-tick" d={compactPath(tick.tick)} />
               <text class="g-scale" x={tick.at[0]} y={tick.at[1]} text-anchor="middle">{tick.rating.toFixed(1)}</text>
             </Fragment>
           ))}
           {gauge.map((band) => (
             <text class:list={["g-count", { "is-peak": band.peak }]} x={band.countAt.x} y={band.countAt.y} text-anchor="middle">{fmt(band.count)}</text>
           ))}
-          <path class="g-needle" d={needle} />
+          <path class="g-needle" d={compactPath(needle)} />
           <circle class="g-hub" cx={GX} cy={GY} r="7" />
           <text class="g-mean" x={GX} y={GY + 62} text-anchor="middle">{meanRating.toFixed(2)}</text>
           <text class="g-mean-label" x={GX} y={GY + 88} text-anchor="middle">{text.ratings_average}</text>

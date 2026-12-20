@@ -5,7 +5,7 @@
     align-items: center;
     gap: 8px;
     text-underline-offset: 4px;
-    font-size: 0.95rem;
+    font-size: var(--type-note);
     line-height: 1.2;
     text-decoration: none;
     transition:

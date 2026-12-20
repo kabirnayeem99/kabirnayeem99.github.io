@@ -1,0 +1,113 @@
+---
+import BackToTopButton from "./BackToTopButton.astro";
+import ClosePageHeader from "./ClosePageHeader.astro";
+import HeadSeo from "./HeadSeo.astro";
+import MapMarks from "./MapMarks.astro";
+import PageFooter from "./PageFooter.astro";
+import ProjectGroupsSection from "./ProjectGroupsSection.astro";
+import SkillStickers from "./SkillStickers.astro";
+import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
+import {
+  buildOgImageUrl,
+  buildPageAssetHrefs,
+  PAGE_LAYOUT,
+  UMAMI_WEBSITE_ID,
+} from "../../lib/page-shared";
+import type { Lang } from "../../lib/locale-config";
+import { buildBreadcrumb, buildSchemaGraphJson } from "../../lib/seo";
+import {
+  buildAlternateLinks,
+  buildOgLocaleAlternates,
+  loadProjectPageContent,
+  OG_LOCALE_BY_LANG,
+  routeHref,
+} from "../../lib/work-project-content";
+
+interface Props {
+  readonly lang: Lang;
+}
+
+const { lang: pageLang } = Astro.props;
+const content = loadProjectPageContent(pageLang);
+const buildTimestamp = computeLegacyBuildTimestamp(pageLang);
+const lang = content.lang;
+
+const canonicalUrl = `${content.site.baseUrl}/${content.route}`;
+const ogImageUrl = buildOgImageUrl(content.site.baseUrl);
+const schemaGraphJson = buildSchemaGraphJson({
+  baseUrl: content.site.baseUrl,
+  websiteName: content.site.websiteName,
+  personName: content.site.personName,
+  canonicalUrl,
+  ogImageUrl,
+  socialProfiles: content.site.socialProfiles,
+  lang,
+  pageTitle: content.meta.title,
+  pageDescription: content.meta.description,
+  breadcrumb: buildBreadcrumb("project", lang),
+});
+
+const alternateLinks = buildAlternateLinks(content.site.baseUrl, content.pageRoutes);
+const ogLocaleAlternates = buildOgLocaleAlternates(lang);
+const homeHref = routeHref(content.route, content.homeRoute);
+const pageAssets = buildPageAssetHrefs(content.route, "project");
+const uiLabels = content.site.locale.labels;
+---
+
+<!DOCTYPE html>
+<html lang={lang} dir={content.site.locale.dir}>
+  <HeadSeo
+    lang={lang}
+    title={content.meta.title}
+    description={content.meta.description}
+    keywords={content.meta.keywords}
+    author={content.site.locale.author}
+    canonicalUrl={canonicalUrl}
+    alternateLinks={alternateLinks}
+    ogType="website"
+    ogLocale={OG_LOCALE_BY_LANG[lang]}
+    ogLocaleAlternates={ogLocaleAlternates}
+    ogImageUrl={ogImageUrl}
+    ogImageAlt={content.site.locale.ogImageAlt}
+    twitterSite={content.site.twitterSite}
+    schemaGraphJson={schemaGraphJson}
+    googleSiteVerification={content.site.googleSiteVerification}
+    umamiWebsiteId={UMAMI_WEBSITE_ID}
+    stylesheetHref={pageAssets.stylesheetHref}
+    pageStylesheetHref={pageAssets.pageStylesheetHref}
+    favicon32Href={pageAssets.favicon32Href}
+    favicon16Href={pageAssets.favicon16Href}
+    faviconIcoHref={pageAssets.faviconIcoHref}
+    appleTouchIconHref={pageAssets.appleTouchIconHref}
+    manifestHref={pageAssets.manifestHref}
+  />
+  <body data-page-id="project" data-sw-path={pageAssets.swPath}>
+    <MapMarks marks={["pin"]} />
+    <a class={PAGE_LAYOUT.skipLinkClass} href={`#${PAGE_LAYOUT.mainContentId}`}>
+      {uiLabels.skipToMain}
+    </a>
+    <div class={PAGE_LAYOUT.siteClass}>
+      <ClosePageHeader
+        homeHref={homeHref}
+        closeLabel={uiLabels.closePage}
+        currentRoute={content.route}
+        title={content.header.siteTitle}
+      />
+      <main id={PAGE_LAYOUT.mainContentId}>
+        <ProjectGroupsSection groups={content.groups} lang={content.lang} youAreHere={content.youAreHere} />
+        <SkillStickers lang={lang} title={content.toolsTitle} />
+      </main>
+      <PageFooter
+        signature={content.site.locale.author}
+        footerHtml={content.footerHtml}
+        lastUpdatedLabel={uiLabels.lastUpdated}
+        timestampIso={buildTimestamp.iso}
+        timestampDisplay={buildTimestamp.display}
+      />
+    </div>
+    <BackToTopButton label={uiLabels.backToTop} />
+    <script>
+      import "../../scripts/entries/work-project-page";
+    </script>
+  </body>
+</html>

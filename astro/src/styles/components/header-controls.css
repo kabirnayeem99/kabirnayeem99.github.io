@@ -27,6 +27,23 @@
       background-color var(--dur-fast) ease;
   }
 
+  /* the language button names the language you are reading in, so it is found without guessing at a globe */
+  .language-switcher-button {
+    width: auto;
+    grid-auto-flow: column;
+    gap: 6px;
+    padding-inline: 8px 12px;
+    border-color: var(--hair);
+    border-radius: 999px;
+    color: var(--text);
+  }
+
+  .language-switcher-current {
+    font-size: var(--type-small);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
   .theme-toggle:hover,
   .language-switcher-button:hover,
   .language-switcher.is-open .language-switcher-button {
@@ -65,17 +82,31 @@
   }
 
   .language-menu a {
-    display: block;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
     padding: 6px 10px;
     border-radius: 6px;
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.95rem;
     line-height: 1.6;
   }
 
-  .language-menu a[lang="ar"] {
-    font-size: 1.1rem;
+  /* each name in its own script, sized so the four read alike */
+  .language-menu-name {
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+
+  .language-menu-name:lang(ar),
+  .language-menu-name:lang(ur) {
+    font-size: 1.25rem;
+  }
+
+  /* the same language named in the page's language: for a reader who can't read the script */
+  .language-menu-gloss {
+    margin-inline-start: auto;
+    font-size: var(--type-tiny);
   }
 
   .language-menu a:hover,
@@ -84,17 +115,19 @@
     background: var(--surface);
   }
 
+  /* the language you are in: shaded and ticked in the site's pen */
   .language-menu a[aria-current="page"] {
-    color: var(--text);
-    font-weight: 600;
+    background: var(--surface);
   }
 
-  .language-menu a[lang="ur"] {
-    font-size: 1.15rem;
-  }
-
-  .language-menu a[lang="bn"] {
-    font-size: 1.02rem;
+  .language-menu a[aria-current="page"]::after {
+    content: "";
+    align-self: center;
+    margin-inline-start: auto;
+    inline-size: 1em;
+    block-size: 1em;
+    background: var(--accent);
+    mask: url("/assets/images/glance/tick.svg") center / contain no-repeat;
   }
 
   @supports selector(:popover-open) {
@@ -123,9 +156,12 @@
       gap: 0;
     }
 
+    .sidebar-foot .theme-toggle {
+      width: 40px;
+    }
+
     .sidebar-foot .theme-toggle,
     .sidebar-foot .language-switcher-button {
-      width: 40px;
       height: 40px;
     }
   }

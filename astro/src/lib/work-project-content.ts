@@ -174,6 +174,8 @@ export interface ProjectPageContent extends CommonPageContent {
   readonly groups: readonly ProjectGroup[];
   /** Label beside the pin on the newest stop of the route. */
   readonly youAreHere: string;
+  /** The heading over the tool stickers. */
+  readonly toolsTitle: string;
 }
 
 function readContentCards(source: Record<string, unknown>, key: string, path: string): readonly ContentCard[] {
@@ -361,6 +363,7 @@ export function loadProjectPageContent(lang: Lang): ProjectPageContent {
     ...common,
     groups: readProjectGroups(localePage, `root.pages.project.locales.${lang}`),
     youAreHere: readString(localePage, "you_are_here", `root.pages.project.locales.${lang}`),
+    toolsTitle: readString(localePage, "tools_title", `root.pages.project.locales.${lang}`),
   };
 }
 

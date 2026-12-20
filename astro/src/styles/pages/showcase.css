@@ -120,7 +120,7 @@
   /* captions read as labels, like the "These days" margin */
   .showcase-item figcaption {
     margin-block-start: 14px;
-    font: 400 0.68rem/1.4 var(--serif);
+    font: 400 var(--type-tiny)/1.4 var(--serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);

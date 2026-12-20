@@ -27,7 +27,7 @@ if (isProductionHostMatch(readExpectedSiteHostname(), window.location.hostname))
       sent = ["article-click", { href, title: name(link.textContent) }];
     } else if (umamiTrackSocial === "true") {
       sent = ["social-click", { platform: name(socialPlatform), href }];
-    } else if (umamiTrackBook === "true") {
+    } else if (umamiTrackBook !== undefined) {
       const title =
         link.parentElement?.querySelector(".book-strip--title") ?? link.querySelector(".book-catalogue-title");
       sent = ["book-click", { title: name(title?.textContent ?? link.textContent), href }];

@@ -165,6 +165,7 @@ dependencies = [
     { name = "brotli" },
     { name = "fonttools" },
     { name = "pillow" },
+    { name = "typing-extensions" },
     { name = "uharfbuzz" },
 ]
 
@@ -180,6 +181,7 @@ requires-dist = [
     { name = "brotli", specifier = ">=1.1" },
     { name = "fonttools", specifier = ">=4.50" },
     { name = "pillow", specifier = ">=10" },
+    { name = "typing-extensions", specifier = ">=4.12" },
     { name = "uharfbuzz", specifier = ">=0.39" },
 ]
 

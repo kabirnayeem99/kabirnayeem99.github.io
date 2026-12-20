@@ -108,11 +108,11 @@
     }
 
     [data-github-commits-widget] {
-      min-height: 490px;
+      min-height: 380px;
     }
 
     [data-github-profile-widget] {
-      min-height: 600px;
+      min-height: 400px;
     }
 
     [data-leetcode-widget] {
@@ -145,12 +145,20 @@
       display: grid;
     }
 
-    .stats-report .wakatime-language-chart {
-      grid-template-columns: 210px minmax(0, 1fr);
+    /* GitHub: the figures in one row across the top (the lead large, the rest after it), the
+       heatmap under them */
+    .stats-report .github-commits-summary {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      grid-template-columns: max-content;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      column-gap: 40px;
+      align-items: end;
     }
 
-    .stats-report .github-commits-summary {
-      grid-row: 1;
+    .stats-report .github-commits-summary > :first-child {
+      grid-column: auto;
     }
 
     .stats-report .github-heatmap-wrap {

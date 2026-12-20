@@ -1,6 +1,6 @@
 ---
 import { hasText } from "../../scripts/modules/guards";
-import { scriptLang } from "../../lib/script-lang";
+import { rtlDir, scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
 import BookAtlas from "./BookAtlas.astro";
 import ReadingCharts from "./ReadingCharts.astro";
@@ -23,10 +23,20 @@ import { loadReadingPageContent } from "../../lib/reading-content";
 import { groupShelfByYear } from "../../lib/reading-shelf";
 import { buildBreadcrumb, buildSchemaGraphJson } from "../../lib/seo";
 import { loadStatsPageContent } from "../../lib/stats-content";
-import { assetHref, OG_LOCALE_BY_LANG, routeHref } from "../../lib/work-project-content";
+import type { Lang } from "../../lib/locale-config";
+import {
+  assetHref,
+  buildAlternateLinks,
+  buildOgLocaleAlternates,
+  OG_LOCALE_BY_LANG,
+  routeHref,
+} from "../../lib/work-project-content";
 
-// English-only for now (see reading-content.ts).
-const lang = "en" as const;
+interface Props {
+  readonly lang: Lang;
+}
+
+const { lang } = Astro.props;
 const content = loadReadingPageContent(lang);
 // The Goodreads widget settings (ids, script url, profile link) still live with the stats page data.
 const goodreads = loadStatsPageContent(lang).sections.goodreads;
@@ -87,6 +97,13 @@ const reviewUnderline = handLine(
   17,
   { wobble: 1.3, step: 32, overshoot: 3 },
 );
+// Each language's own quotation marks: guillemets for Arabic and Urdu.
+const QUOTE_MARKS: Readonly<Record<Lang, readonly [string, string]>> = {
+  en: ["“", "”"],
+  bn: ["“", "”"],
+  ar: ["«", "»"],
+  ur: ["«", "»"],
+};
 const reviews = content.reviews.items.flatMap((item) => {
   const book = snapshotByFile.get(item.book);
   return book === undefined ? [] : [{ quote: item.quote, title: displayTitle(book.title), href: book.href, lang: scriptLang(book.title) }];
@@ -102,14 +119,11 @@ const reviews = content.reviews.items.flatMap((item) => {
     keywords={content.meta.keywords}
     author={content.site.locale.author}
     canonicalUrl={canonicalUrl}
-    alternateLinks={[
-      { hrefLang: "en", href: canonicalUrl },
-      { hrefLang: "x-default", href: canonicalUrl },
-    ]}
+    alternateLinks={buildAlternateLinks(content.site.baseUrl, content.pageRoutes)}
     ogType="website"
     preconnectHrefs={["https://www.goodreads.com"]}
     ogLocale={OG_LOCALE_BY_LANG[lang]}
-    ogLocaleAlternates={[]}
+    ogLocaleAlternates={buildOgLocaleAlternates(lang)}
     ogImageUrl={ogImageUrl}
     ogImageAlt={content.site.locale.ogImageAlt}
     twitterSite={content.site.twitterSite}
@@ -118,7 +132,6 @@ const reviews = content.reviews.items.flatMap((item) => {
     umamiWebsiteId={UMAMI_WEBSITE_ID}
     stylesheetHref={pageAssets.stylesheetHref}
     pageStylesheetHref={pageAssets.pageStylesheetHref}
-    faviconSvgHref={pageAssets.faviconSvgHref}
     favicon32Href={pageAssets.favicon32Href}
     favicon16Href={pageAssets.favicon16Href}
     faviconIcoHref={pageAssets.faviconIcoHref}
@@ -152,7 +165,7 @@ const reviews = content.reviews.items.flatMap((item) => {
             {reviews.map((review, index) => (
               <figure class="reading-review" hidden={index > 0} data-review>
                 <blockquote class="headline">
-                  <p>“{review.quote}”</p>
+                  <p>{QUOTE_MARKS[lang][0]}{review.quote}{QUOTE_MARKS[lang][1]}</p>
                 </blockquote>
                 <figcaption>
                   —{" "}
@@ -240,11 +253,13 @@ const reviews = content.reviews.items.flatMap((item) => {
                   <div class="gr_grid_container">
                     {group.books.map((book) => (
                       <div class="gr_grid_book_container">
-                        {hasText(book.readDate) ? <span class="book-strip book-strip--date" dir="auto">{book.readDate}</span> : null}
-                        <a title={displayTitle(book.title)} rel="nofollow noreferrer" href={book.href} target="_blank" data-umami-track-book="true" data-cursor-plain>
-                          <img alt={book.alt} src={assetHref(content.route, book.imageLocal.replace(/^\/+/, ""))} loading="lazy" decoding="async" />
+                        {hasText(book.readDate) ? <span class="book-strip book-strip--date" dir={rtlDir(book.readDate)}>{book.readDate}</span> : null}
+                        {/* no title (the shelf's hover card names the book, a tooltip would cover
+                            it), and dir worked out here rather than "auto": ~340 covers */}
+                        <a rel="nofollow noreferrer" href={book.href} target="_blank" data-umami-track-book>
+                          <img alt={book.alt} src={assetHref(content.route, book.imageLocal.replace(/^\/+/, ""))} loading="lazy" />
                         </a>
-                        <span class="book-strip book-strip--title" dir="auto" lang={scriptLang(book.title)}>{displayTitle(book.title)}</span>
+                        <span class="book-strip book-strip--title" dir={rtlDir(book.title)} lang={scriptLang(book.title)}>{displayTitle(book.title)}</span>
                       </div>
                     ))}
                   </div>

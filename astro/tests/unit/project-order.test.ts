@@ -39,7 +39,7 @@ test("newestFirst sorts by year, keeps written order for ties, and puts undated 
   assert.deepEqual(newestFirst([]), []);
 });
 
-test("projectRoute runs oldest year first and splits each group by year", () => {
+test("projectRoute runs newest year first, undated last, and splits each group by year", () => {
   const groups = [
     {
       title: "apps",
@@ -48,13 +48,12 @@ test("projectRoute runs oldest year first and splits each group by year", () => 
         { id: "b", meta: "2021" },
       ],
     },
-    { title: "sites", items: [{ id: "c", meta: "২০২৬" }] },
+    { title: "sites", items: [{ id: "c", meta: "২০২৬" }, { id: "u" }] },
   ];
   const route = projectRoute(groups);
   assert.deepEqual(
     route.map((stop) => [stop.year, stop.shelves.map((shelf) => [shelf.title, shelf.items.map((item) => item.id)])]),
     [
-      [2021, [["apps", ["b"]]]],
       [
         2026,
         [
@@ -62,6 +61,8 @@ test("projectRoute runs oldest year first and splits each group by year", () => 
           ["sites", ["c"]],
         ],
       ],
+      [2021, [["apps", ["b"]]]],
+      [0, [["sites", ["u"]]]],
     ],
   );
   assert.deepEqual(projectRoute([]), []);

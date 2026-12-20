@@ -8,6 +8,7 @@
 @import "../widgets/stats-desk.css";
 @import "../widgets/language-chart.css";
 @import "../widgets/github-heatmap.css";
-@import "../widgets/github-yearly.css";
+@import "../widgets/waka-rhythm.css";
 @import "../widgets/github-repos.css";
 @import "../widgets/leetcode.css";
+@import "../widgets/stats-glance.css";

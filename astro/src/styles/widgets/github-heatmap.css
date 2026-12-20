@@ -27,7 +27,7 @@
     min-width: 100%;
     height: 1.2rem;
     margin-block-end: 4px;
-    font: 400 0.7rem/1.2rem var(--serif);
+    font: 400 var(--type-tiny)/1.2rem var(--serif);
     color: var(--faint);
   }
 
@@ -47,7 +47,6 @@
     min-width: 100%;
   }
 
-  .github-heatmap-dot,
   .github-heatmap-legend-swatch {
     --a: 6%;
     width: var(--github-heatmap-cell, 10px);
@@ -57,29 +56,20 @@
     background-image: none !important;
   }
 
-  .github-heatmap-dot[data-level="1"],
   .github-heatmap-legend-swatch[data-level="1"] {
     --a: 22%;
   }
 
-  .github-heatmap-dot[data-level="2"],
   .github-heatmap-legend-swatch[data-level="2"] {
     --a: 42%;
   }
 
-  .github-heatmap-dot[data-level="3"],
   .github-heatmap-legend-swatch[data-level="3"] {
     --a: 66%;
   }
 
-  .github-heatmap-dot[data-level="4"],
   .github-heatmap-legend-swatch[data-level="4"] {
     --a: 92%;
-  }
-
-  .github-heatmap-dot:hover {
-    outline: 1px solid var(--text);
-    outline-offset: 1px;
   }
 
   .github-heatmap-legend {
@@ -87,11 +77,149 @@
     align-items: center;
     gap: 4px;
     justify-self: end;
-    font: 400 0.72rem/1 var(--serif);
+    font: 400 var(--type-tiny)/1 var(--serif);
     color: var(--faint);
   }
 
-  .github-heatmap-dot.is-future {
-    --a: 0%;
+}
+
+@layer widgets {
+  /* the coding heatmap: years to pick, a key with each strip's total, two canvas strips, a day card */
+  .github-heatmap-wrap {
+    position: relative;
+  }
+
+  .heat-years {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-block-end: 2px;
+    scrollbar-width: none;
+  }
+
+  .heat-year {
+    flex: none;
+    min-block-size: 32px;
+    padding: 2px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 400 var(--type-small)/1 var(--serif);
+    font-variant-numeric: lining-nums;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .heat-year:hover {
+    color: var(--text);
+  }
+
+  .heat-year[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .heat-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+  }
+
+  .heat-key-item,
+  .heat-tip-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+  }
+
+  .heat-key-item::before,
+  .heat-tip-row::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    background: currentcolor;
+    mask: var(--glance-commit) center / contain no-repeat;
+  }
+
+  :is(.heat-key-item, .heat-tip-row)[data-mark="clock"]::before {
+    mask-image: var(--glance-clock);
+  }
+
+  /* the hours in the site's green: the key, the strip and the card agree */
+  :is(.heat-key-item, .heat-tip-row)[data-mark="clock"] {
+    color: var(--accent);
+  }
+
+  .heat-key-name {
+    order: 2;
+    font-size: var(--type-small);
+    color: var(--muted);
+  }
+
+  .heat-key-total {
+    font: 400 calc(var(--body-size) * 1.35)/1.1 var(--serif);
+    font-variant-numeric: lining-nums;
+  }
+
+  .github-heatmap-scroll {
+    direction: ltr;
+  }
+
+  .github-heatmap {
+    display: grid;
+    gap: 10px;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+
+  .heat-canvas {
+    display: block;
+    touch-action: pan-x;
+  }
+
+  .heat-tip {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    gap: 4px;
+    min-inline-size: 12rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--paper, var(--bg));
+    box-shadow: var(--edge), 0 6px 18px color-mix(in srgb, var(--text) 14%, transparent);
+    color: var(--text);
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+  }
+
+  .heat-tip[hidden] {
+    display: none;
+  }
+
+  .heat-tip-date {
+    padding-block-end: 4px;
+    border-block-end: 1px solid var(--hair);
+    font: 400 var(--type-tiny)/1.3 var(--serif);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .heat-tip-row {
+    white-space: nowrap;
+  }
+
+  .heat-tip-value {
+    font: 400 calc(var(--body-size) * 1.2)/1.15 var(--serif);
+    font-variant-numeric: lining-nums;
+  }
+
+  .heat-tip-label {
+    font-size: var(--type-tiny);
+    color: var(--muted);
   }
 }

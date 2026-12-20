@@ -5,7 +5,7 @@
   .book-strip {
     display: block;
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     line-height: 1.4;
   }
 }
@@ -64,7 +64,7 @@
     overflow: hidden;
     color: var(--text);
     margin-block-start: 12px;
-    font-size: 0.95rem;
+    font-size: var(--type-note);
     line-height: 1.35;
     transition: color var(--dur-fast) ease;
   }
@@ -74,7 +74,7 @@
     font-family: var(--serif);
     color: var(--muted);
     margin-block-start: 3px;
-    font-size: 0.7rem;
+    font-size: var(--type-tiny);
   }
 
   /* last read: same cell, marked with a small accent label */
@@ -85,7 +85,7 @@
     border: 0;
     border-radius: 999px;
     color: var(--accent);
-    font: 500 0.66rem/1.5 var(--serif);
+    font: 500 var(--type-tiny)/1.5 var(--serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 0;
@@ -133,17 +133,17 @@
   }
 
   .shelf-more-pocket span {
-    font: 400 0.68rem/1 var(--serif);
+    font: 400 var(--type-tiny)/1 var(--serif);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: var(--type-tiny);
     padding: 0;
     background: none;
   }
 
   .goodreads-profile-link {
     margin-block-start: 24px;
-    font-size: 0.95rem;
+    font-size: var(--type-note);
   }
 
   .gr_grid_book_container > a {
@@ -153,7 +153,7 @@
 
   html:not(:lang(en)) .book-strip--last-read {
     font-family: var(--font-site);
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     letter-spacing: 0;
     text-transform: none;
   }

@@ -40,7 +40,7 @@
 
   .meta {
     margin: 0 0 6px;
-    font: 400 0.75rem/1.5 var(--serif);
+    font: 400 var(--type-tiny)/1.5 var(--serif);
     letter-spacing: 0.02em;
     color: var(--muted);
   }
@@ -78,7 +78,7 @@
 
   html:not(:lang(en)) .meta {
     font-family: var(--font-site);
-    font-size: 0.85rem;
+    font-size: var(--type-small);
   }
 
   @media (max-width: 640px) {

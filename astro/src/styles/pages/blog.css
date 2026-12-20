@@ -77,7 +77,7 @@
 
   .field-note:first-child .field-note-summary {
     margin-block-start: 16px;
-    font-size: 1.12rem;
+    font-size: 1.3rem;
     line-height: 1.55;
     color: var(--text);
   }
@@ -87,7 +87,7 @@
   }
 
   .field-note:not(:first-child) .field-note-summary {
-    font-size: 1rem;
+    font-size: var(--type-note);
   }
 
   @media (min-width: 1001px) {

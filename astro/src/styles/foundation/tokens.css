@@ -21,12 +21,22 @@
     --accent-soft: color-mix(in srgb, var(--accent) 38%, transparent);
     --focus: var(--accent);
 
+    /* the type scale for everything smaller than body text. The hand's letters are small for
+       their size (a short x-height), so nothing goes below --type-tiny: labels, chart
+       figures, map names; then dates, meta lines and captions; then notes and chips */
+    --type-tiny: 0.95rem;
+    --type-small: 1.02rem;
+    --type-note: 1.1rem;
+
     /* every stack names all scripts; unicode-range sends each character to its own face */
     /* one hand for every language (fonts.css) */
     /* the pen the hand writes with: its strokes are about 5.6% of the font size (fonts.css), so
        underlines and drawn lines take the same weight in the same ink */
     --pen: 0.056em;
-    --serif: "Hand", Georgia, serif;
+    /* until a script's part of the hand has loaded, its letters fall back: name system faces
+       for Arabic and Bangla (Apple's, then Android's), so the browser need not search the system
+       for each letter (on a phone that search was most of the first layout) */
+    --serif: "Hand", Georgia, "Geeza Pro", "Noto Naskh Arabic", "Kohinoor Bangla", "Noto Sans Bengali", serif;
     /* code only: every other number, date and label is written in the hand (--serif) */
     --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --font-site: var(--serif);

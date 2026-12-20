@@ -15,12 +15,6 @@ test("formatPercent applies compact display rules", function () {
   assert.equal(statsUtils.formatPercent(9.876), "9.9%");
 });
 
-test("formatDuration renders seconds, minutes, and hours", function () {
-  assert.equal(statsUtils.formatDuration(45), "45 secs");
-  assert.equal(statsUtils.formatDuration(130), "2 mins");
-  assert.equal(statsUtils.formatDuration(5400), "1 hrs 30 mins");
-});
-
 test("date helpers are UTC-safe", function () {
   const parsed = statsUtils.parseDateOnly("2026-03-10");
   assert.ok(parsed instanceof Date);

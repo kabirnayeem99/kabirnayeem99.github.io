@@ -46,7 +46,7 @@
     flex-wrap: wrap;
     gap: 6px 20px;
     margin-block-start: 10px;
-    font-size: 0.85rem;
+    font-size: var(--type-small);
     color: var(--soft);
   }
 

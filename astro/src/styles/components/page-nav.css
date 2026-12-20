@@ -121,7 +121,7 @@
       justify-content: center;
       min-width: 32px;
       min-height: 44px;
-      font-size: 0.92rem;
+      font-size: var(--type-note);
       white-space: nowrap;
     }
 

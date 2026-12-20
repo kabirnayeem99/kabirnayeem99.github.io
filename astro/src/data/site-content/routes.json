@@ -31,8 +31,8 @@
   },
   "reading": {
     "en": "reading.html",
-    "bn": "reading.html",
-    "ar": "reading.html",
-    "ur": "reading.html"
+    "bn": "bn/reading.html",
+    "ar": "ar/reading.html",
+    "ur": "ur/reading.html"
   }
 }

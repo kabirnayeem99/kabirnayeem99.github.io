@@ -11,7 +11,7 @@
 
   .picture-credits h2 {
     margin: 0 0 6px;
-    font: 400 0.72rem/1.4 var(--serif);
+    font: 400 var(--type-tiny)/1.4 var(--serif);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--faint);
@@ -19,7 +19,7 @@
 
   /* letter-spaced mono would pull Arabic-script letters apart */
   html:not(:lang(en)) .picture-credits h2 {
-    font: 500 0.82rem/1.4 var(--font-site);
+    font: 500 var(--type-small)/1.4 var(--font-site);
     letter-spacing: 0;
   }
 
@@ -27,7 +27,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     line-height: 1.6;
     color: var(--muted);
   }
@@ -57,13 +57,13 @@
 
   .journal--work .journal-entry-text > .meta {
     margin: 0 0 20px;
-    font: 400 0.72rem/1.3 var(--serif);
+    font: 400 var(--type-tiny)/1.3 var(--serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
   html:not(:lang(en)) .journal--work .journal-entry-text > .meta {
-    font: 500 0.9rem/1.4 var(--font-site);
+    font: 500 var(--type-note)/1.4 var(--font-site);
     letter-spacing: 0;
   }
 
@@ -217,5 +217,15 @@
   .journal--work .highlight > .meta {
     grid-row: auto;
     order: 0;
+  }
+}
+
+/* Work: each job in a soft panel, so one reads apart from the next */
+@layer ornaments {
+  .journal--work .journal-entry-paper {
+    display: block;
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 3.5%, transparent);
   }
 }

@@ -11,11 +11,7 @@ import {
 } from "./content-loader-shared";
 import type { z } from "astro/zod";
 import { readingPageSchema } from "./content-schema.ts";
-import type { Lang } from "./locale-config";
-
-// The reading page is English-only for now: every locale falls back to the English copy
-// and one route (reading.html).
-const READING_ROUTE = "reading.html";
+import { mapLangs, type Lang } from "./locale-config";
 
 interface ReadingLanguage {
   readonly name: string;
@@ -67,6 +63,8 @@ export interface ReadingPageContent {
   readonly site: SiteData & { readonly locale: LocaleInfo };
   readonly route: string;
   readonly homeRoute: string;
+  /** The page's route in every language, for the hreflang links. */
+  readonly pageRoutes: Readonly<Record<Lang, string>>;
   readonly meta: MetaText;
   readonly title: string;
   readonly intro: readonly string[];
@@ -82,11 +80,13 @@ export interface ReadingPageContent {
 export function loadReadingPageContent(lang: Lang): ReadingPageContent {
   const root = loadSiteContentRoot();
   const site = asRecord(root.site, "root.site");
-  const siteLocale = asRecord(asRecord(site["locales"], "root.site.locales")["en"], "root.site.locales.en");
+  const siteLocale = asRecord(asRecord(site["locales"], "root.site.locales")[lang], `root.site.locales.${lang}`);
   const routes = asRecord(root.routes, "root.routes");
   const indexRoutes = asRecord(routes["index"], "root.routes.index");
+  const readingRoutes = asRecord(routes["reading"], "root.routes.reading");
+  const pageRoutes = mapLangs((code) => readString(readingRoutes, code, "root.routes.reading"));
 
-  const locale = readSiteContentFile("pages/reading.json", readingPageSchema).locales.en;
+  const locale = readSiteContentFile("pages/reading.json", readingPageSchema).locales[lang];
   const { meta, header, languages, notes, shelf, reviews, atlas } = locale;
 
   return {
@@ -98,10 +98,11 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
       twitterSite: readString(site, "twitter_site", "root.site"),
       socialProfiles: readStringArray(site, "social_profiles", "root.site"),
       googleSiteVerification: readString(site, "google_site_verification", "root.site"),
-      locale: readLocaleInfo(siteLocale, "root.site.locales.en"),
+      locale: readLocaleInfo(siteLocale, `root.site.locales.${lang}`),
     },
-    route: READING_ROUTE,
-    homeRoute: readString(indexRoutes, "en", "root.routes.index"),
+    route: pageRoutes[lang],
+    homeRoute: readString(indexRoutes, lang, "root.routes.index"),
+    pageRoutes,
     meta,
     title: header.site_title,
     intro: locale.intro,

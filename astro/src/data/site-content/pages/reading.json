@@ -4,7 +4,7 @@
     "en": {
       "meta": {
         "title": "Reading · Naimul Kabir",
-        "description": "What Naimul Kabir is reading now, every book he has logged since 2012, and the languages he reads in.",
+        "description": "What Naimul Kabir is reading now, every book he has logged since 2012, the languages he reads in, charts of the shelf, and a map of where the books are set.",
         "keywords": "Naimul Kabir reading list, books, reading log, Goodreads, Urdu, Bangla, Islamic theology, philosophy"
       },
       "header": {
@@ -109,6 +109,7 @@
         "genres_unit": "books",
         "written_title": "When they were written",
         "written_earlier": "Before 1900",
+        "written_decade": "{year}s",
         "ratings_title": "How other readers rated them",
         "authors_title": "Authors I keep going back to",
         "languages_title": "Read in",
@@ -119,9 +120,421 @@
         "language_other": "Others",
         "pages_count": "{count} pages",
         "source": "Page counts, genres and dates from Goodreads.",
-        "ratings_average": "average of all"
+        "ratings_average": "average of all",
+        "author_names": {}
       },
       "footer_html": "&copy; <span id=\"year\">2025</span> Naimul Kabir. Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>."
+    },
+    "bn": {
+      "meta": {
+        "title": "পড়া · নাঈমুল কবির",
+        "description": "নাঈমুল কবির এখন কী পড়ছেন, 2012 সাল থেকে খাতায় তোলা সব বই, কোন কোন ভাষায় পড়েন, তাকের হিসাব নিয়ে চার্ট, আর বইয়ের গল্প কোথায় ঘটে তার একটা মানচিত্র।",
+        "keywords": "নাঈমুল কবির, বইয়ের তালিকা, বই, পড়ার খাতা, গুডরিডস, উর্দু, বাংলা, ইসলামি আকিদা, দর্শন"
+      },
+      "header": {
+        "site_title": "পড়া"
+      },
+      "intro": [],
+      "languages": {
+        "title": "যে ভাষায় পড়ি",
+        "items": [
+          {
+            "name": "বাংলা",
+            "lang": "bn",
+            "level": "মাতৃভাষা",
+            "note": "পথের পাঁচালী এখনো প্রিয়।"
+          },
+          {
+            "name": "English",
+            "lang": "en",
+            "level": "রোজ",
+            "note": "আমার বেশিরভাগ পড়া এই ভাষাতেই।"
+          },
+          {
+            "name": "اردو",
+            "lang": "ur",
+            "level": "শিখছি",
+            "note": "ধীরে ধীরে।"
+          }
+        ]
+      },
+      "notes": {
+        "title": "বই নিয়ে নোট",
+        "items": []
+      },
+      "shelf": {
+        "title": "পুরো তাক",
+        "recent_label": "সম্প্রতি যোগ হয়েছে",
+        "undated_label": "তারিখ লেখা নেই",
+        "count_one": "{count}টি বই",
+        "count_other": "{count}টি বই"
+      },
+      "reviews": {
+        "label": "আমার রিভিউ থেকে",
+        "items": [
+          {
+            "quote": "নিশ্চয়ই সারাজীবন মনে রাখার মতো একটা বই।",
+            "book": "166997-stoner.webp"
+          },
+          {
+            "quote": "এর আসল পরিচয়, এটা একটা সুফি উপন্যাস। গল্পের কেন্দ্রে আছে তাসাউফ আর তাযকিয়া।",
+            "book": "211108503-book.webp"
+          },
+          {
+            "quote": "বড় হয়ে ওঠা নিয়ে যত ছোট উপন্যাস পড়েছি, এটা তার সেরাগুলোর একটা।",
+            "book": "38926465-the-body.webp"
+          },
+          {
+            "quote": "যে একে হরর ভেবেছে, সে বড় ভুল করেছে। বড় হয়ে ওঠার অসাধারণ এক গল্প।",
+            "book": "36911680-the-saturday-night-ghost-club.webp"
+          },
+          {
+            "quote": "বেশ গর্বের সঙ্গেই বলি, আমি সেই অনেক ছোট দলের একজন, যারা একসময় কবি হওয়ার স্বপ্ন দেখার সাহস করেছিল।",
+            "book": "14316-black-swan-green.webp"
+          },
+          {
+            "quote": "ওদের কুত্তাব, আমাদের মক্তব। ওদের শায়খ, আমাদের হুজুর। ওদের আফেন্দি, আমাদের অফিসার।",
+            "book": "440516-a-child-from-the-village-middle-east-literature-in-translati.webp"
+          }
+        ]
+      },
+      "atlas": {
+        "title": "বইয়ের গল্প যেখানে ঘটে",
+        "intro": "প্রতিটা বৃত্ত একটা জায়গা, যেখানে আমার প্রিয় কোনো বইয়ের গল্প ঘটে। তার রেখা বলে, বইটা কোন ভাষায় পড়েছি।",
+        "inset_label": "বাংলা অঞ্চল, বড় করে দেখানো",
+        "home_label": "সন্দ্বীপ, যেখানে বড় হয়েছি",
+        "list_title": "মানচিত্রের সব জায়গা",
+        "slide_hint": "মানচিত্রটা পাশে সরান",
+        "key": {
+          "title": "যে ভাষায় পড়েছি",
+          "bn": "বাংলা",
+          "en": "ইংরেজি",
+          "ur_ar": "উর্দু ও আরবি"
+        }
+      },
+      "charts": {
+        "title": "সংখ্যায় তাক",
+        "pages_title": "প্রতি বছর কত পাতা পড়েছি",
+        "slide_hint": "বাকিটা দেখতে পাশে সরান",
+        "pages_longest": "সে বছরের সবচেয়ে লম্বা বই",
+        "lengths_title": "বইগুলো কত লম্বা",
+        "lengths_median": "অর্ধেক বই {count} পাতার চেয়ে ছোট",
+        "genres_title": "কী পড়ি",
+        "genres": {
+          "thrillers": "থ্রিলার ও রহস্য",
+          "classics": "ক্লাসিক",
+          "literary": "লিটারারি ফিকশন",
+          "horror": "হরর",
+          "history": "ইতিহাস",
+          "speculative": "সায়েন্স ফিকশন ও ফ্যান্টাসি",
+          "humour": "রম্য",
+          "ideas": "দর্শন ও মন"
+        },
+        "genres_unit": "বই",
+        "written_title": "কবে লেখা",
+        "written_earlier": "1900-এর আগে",
+        "written_decade": "{year}-এর দশক",
+        "ratings_title": "অন্য পাঠকেরা কেমন রেটিং দিয়েছেন",
+        "authors_title": "যে লেখকদের কাছে বারবার ফিরি",
+        "languages_title": "যে ভাষায় পড়েছি",
+        "language_names": {
+          "Bengali": "বাংলা",
+          "English": "ইংরেজি"
+        },
+        "language_other": "অন্যান্য",
+        "pages_count": "{count} পাতা",
+        "source": "পাতার সংখ্যা, ধরন আর তারিখ গুডরিডস থেকে নেওয়া।",
+        "ratings_average": "সবগুলোর গড়",
+        "author_names": {
+          "Humayun Ahmed": "হুমায়ূন আহমেদ",
+          "Muhammed Zafar Iqbal": "মুহম্মদ জাফর ইকবাল",
+          "Agatha Christie": "আগাথা ক্রিস্টি",
+          "Stephen King": "স্টিফেন কিং",
+          "Jibanananda Das": "জীবনানন্দ দাশ",
+          "Harlan Coben": "হারলান কোবেন",
+          "Sarat Chandra Chattopadhyay": "শরৎচন্দ্র চট্টোপাধ্যায়",
+          "Tridib Kumar Chattopadhyay": "ত্রিদিবকুমার চট্টোপাধ্যায়",
+          "Rabindranath Tagore": "রবীন্দ্রনাথ ঠাকুর",
+          "Michael Robotham": "মাইকেল রোবোথাম",
+          "Ahmed Sofa": "আহমদ ছফা",
+          "Holly Jackson": "হলি জ্যাকসন"
+        }
+      },
+      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।"
+    },
+    "ar": {
+      "meta": {
+        "title": "القراءة · نعيم الكبير",
+        "description": "ماذا يقرأ نعيم الكبير الآن، وكل كتاب سجله منذ 2012، واللغات التي يقرأ بها، ورسوم بيانية عن رفه، وخريطة للأماكن التي تجري فيها أحداث الكتب.",
+        "keywords": "نعيم الكبير، قائمة القراءة، كتب، سجل القراءة، غودريدز، الأردية، البنغالية، العقيدة الإسلامية، الفلسفة"
+      },
+      "header": {
+        "site_title": "القراءة"
+      },
+      "intro": [],
+      "languages": {
+        "title": "لغات أقرأ بها",
+        "items": [
+          {
+            "name": "বাংলা",
+            "lang": "bn",
+            "level": "اللغة الأم",
+            "note": "ما زالت «پَاتِر پَانْتْشَالِي» من أحب الكتب إلي."
+          },
+          {
+            "name": "English",
+            "lang": "en",
+            "level": "كل يوم",
+            "note": "أغلب قراءاتي."
+          },
+          {
+            "name": "اردو",
+            "lang": "ur",
+            "level": "أتعلمها",
+            "note": "على مهل."
+          }
+        ]
+      },
+      "notes": {
+        "title": "ملاحظات على الكتب",
+        "items": []
+      },
+      "shelf": {
+        "title": "الرف كله",
+        "recent_label": "أضيفت حديثا",
+        "undated_label": "لم يسجل التاريخ",
+        "count_one": "{count} كتاب",
+        "count_other": "{count} من الكتب"
+      },
+      "reviews": {
+        "label": "من مراجعاتي",
+        "items": [
+          {
+            "quote": "كتاب يبقى في الذاكرة مدى الحياة، بلا شك.",
+            "book": "166997-stoner.webp"
+          },
+          {
+            "quote": "هويتها الأساسية أنها رواية صوفية: محور سردها التصوف والتزكية.",
+            "book": "211108503-book.webp"
+          },
+          {
+            "quote": "من أفضل الروايات القصيرة عن النضج التي قرأتها.",
+            "book": "38926465-the-body.webp"
+          },
+          {
+            "quote": "من ظنها رواية رعب فقد أخطأ خطأ كبيرا. قصة نضج مدهشة.",
+            "book": "36911680-the-saturday-night-ghost-club.webp"
+          },
+          {
+            "quote": "بشيء من الفخر: واحد من تلك الفئة الأصغر بكثير، ممن تجرؤوا يوما على أن يحلموا بأن يصيروا شعراء.",
+            "book": "14316-black-swan-green.webp"
+          },
+          {
+            "quote": "عندهم الكتاب وعندنا المكتب، وعندهم الشيخ وعندنا «الحُضُور»، وعندهم الأفندي وعندنا الضابط.",
+            "book": "440516-a-child-from-the-village-middle-east-literature-in-translati.webp"
+          }
+        ]
+      },
+      "atlas": {
+        "title": "أين تجري أحداث الكتب",
+        "intro": "كل دائرة مكان تجري فيه أحداث كتاب أحبه، ولون خطها يبين اللغة التي قرأته بها.",
+        "inset_label": "البنغال، مكبرة",
+        "home_label": "سَنْدْوِيب، حيث نشأت",
+        "list_title": "كل الأماكن على الخريطة",
+        "slide_hint": "اسحب الخريطة جانبا",
+        "key": {
+          "title": "لغة القراءة",
+          "bn": "البنغالية",
+          "en": "الإنجليزية",
+          "ur_ar": "الأردية والعربية"
+        }
+      },
+      "charts": {
+        "title": "الرف بالأرقام",
+        "pages_title": "الصفحات المقروءة كل سنة",
+        "slide_hint": "اسحب جانبا لترى الباقي",
+        "pages_longest": "أطول كتاب في تلك السنة",
+        "lengths_title": "أطوال الكتب",
+        "lengths_median": "نصفها أقصر من {count} صفحة",
+        "genres_title": "ماذا أقرأ",
+        "genres": {
+          "thrillers": "إثارة وغموض",
+          "classics": "كلاسيكيات",
+          "literary": "أدب روائي",
+          "horror": "رعب",
+          "history": "تاريخ",
+          "speculative": "خيال علمي وفَانْتَازْيَا",
+          "humour": "أدب ساخر",
+          "ideas": "فلسفة وعقل"
+        },
+        "genres_unit": "كتب",
+        "written_title": "متى كتبت",
+        "written_earlier": "قبل 1900",
+        "written_decade": "عقد {year}",
+        "ratings_title": "كيف قيمها القراء الآخرون",
+        "authors_title": "مؤلفون أعود إليهم دائما",
+        "languages_title": "لغة القراءة",
+        "language_names": {
+          "Bengali": "البنغالية",
+          "English": "الإنجليزية"
+        },
+        "language_other": "لغات أخرى",
+        "pages_count": "{count} صفحة",
+        "source": "عدد الصفحات والأنواع والتواريخ من غُودْرِيدْز.",
+        "ratings_average": "متوسط الجميع",
+        "author_names": {
+          "Humayun Ahmed": "همايون أحمد",
+          "Muhammed Zafar Iqbal": "محمد ظفر إقبال",
+          "Agatha Christie": "أجاثا كريستي",
+          "Stephen King": "ستيفن كينغ",
+          "Jibanananda Das": "جِيبَانَانَنْدَا دَاش",
+          "Harlan Coben": "هارلان كوبن",
+          "Sarat Chandra Chattopadhyay": "شَرَت تْشَانْدْرَا تْشَاتُوبَادْهْيَاي",
+          "Tridib Kumar Chattopadhyay": "تْرِيدِيب كُومَار تْشَاتُوبَادْهْيَاي",
+          "Rabindranath Tagore": "رابندرانات طاغور",
+          "Michael Robotham": "مايكل روبوثام",
+          "Ahmed Sofa": "أحمد صَفَا",
+          "Holly Jackson": "هولي جاكسون"
+        }
+      },
+      "footer_html": "&copy; <span id=\"year\">2025</span> نعيم الكبير. تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>."
+    },
+    "ur": {
+      "meta": {
+        "title": "مطالعہ · نعیم الکبیر",
+        "description": "نعیم الکبیر آج کل کیا پڑھ رہے ہیں، 2012 سے درج ہر کتاب، وہ کن زبانوں میں پڑھتے ہیں، الماری کے چارٹ، اور نقشہ کہ کتابوں کی کہانیاں کہاں ہوتی ہیں۔",
+        "keywords": "نعیم الکبیر، مطالعے کی فہرست، کتابیں، ریڈنگ لاگ، گڈریڈز، اردو، بنگلہ، اسلامی عقائد، فلسفہ"
+      },
+      "header": {
+        "site_title": "مطالعہ"
+      },
+      "intro": [],
+      "languages": {
+        "title": "جن زبانوں میں پڑھتا ہوں",
+        "items": [
+          {
+            "name": "বাংলা",
+            "lang": "bn",
+            "level": "مادری زبان",
+            "note": "پتھر پانچالی اب بھی پسندیدہ ہے۔"
+          },
+          {
+            "name": "English",
+            "lang": "en",
+            "level": "روزانہ",
+            "note": "زیادہ تر مطالعہ اسی میں۔"
+          },
+          {
+            "name": "اردو",
+            "lang": "ur",
+            "level": "سیکھ رہا ہوں",
+            "note": "آہستہ آہستہ۔"
+          }
+        ]
+      },
+      "notes": {
+        "title": "کتابوں پر نوٹس",
+        "items": []
+      },
+      "shelf": {
+        "title": "پوری الماری",
+        "recent_label": "حال ہی میں شامل",
+        "undated_label": "تاریخ درج نہیں",
+        "count_one": "{count} کتاب",
+        "count_other": "{count} کتابیں"
+      },
+      "reviews": {
+        "label": "میرے تبصروں سے",
+        "items": [
+          {
+            "quote": "یقیناً زندگی بھر یاد رکھنے والی کتاب۔",
+            "book": "166997-stoner.webp"
+          },
+          {
+            "quote": "اس کی اصل پہچان یہ ہے کہ یہ ایک صوفی ناول ہے: اس کا مرکزی بیانیہ تصوف اور تزکیہ ہے۔",
+            "book": "211108503-book.webp"
+          },
+          {
+            "quote": "بڑے ہونے کے بارے میں جو مختصر ناول میں نے پڑھے، یہ ان میں سے بہترین میں سے ایک ہے۔",
+            "book": "38926465-the-body.webp"
+          },
+          {
+            "quote": "جس نے اسے ڈراؤنی کہانی سمجھا، اس نے بڑی غلطی کی۔ بڑے ہونے کی ایک کمال کہانی۔",
+            "book": "36911680-the-saturday-night-ghost-club.webp"
+          },
+          {
+            "quote": "خاصے فخر سے کہتا ہوں کہ میں ان بہت تھوڑے لوگوں میں سے ہوں جنہوں نے کبھی شاعر بننے کا خواب دیکھنے کی جسارت کی تھی۔",
+            "book": "14316-black-swan-green.webp"
+          },
+          {
+            "quote": "ان کا کتّاب، ہمارا مکتب؛ ان کا شیخ، ہمارے حضور؛ ان کا آفندی، ہمارا افسر۔",
+            "book": "440516-a-child-from-the-village-middle-east-literature-in-translati.webp"
+          }
+        ]
+      },
+      "atlas": {
+        "title": "کتابوں کی کہانیاں کہاں ہوتی ہیں",
+        "intro": "ہر دائرہ ایک جگہ ہے جہاں کسی پسندیدہ کتاب کی کہانی ہوتی ہے۔ اس کی لکیر بتاتی ہے کہ میں نے وہ کتاب کس زبان میں پڑھی۔",
+        "inset_label": "بنگال، بڑا کر کے",
+        "home_label": "سندویپ، جہاں میں پلا بڑھا",
+        "list_title": "نقشے کی ساری جگہیں",
+        "slide_hint": "نقشہ ایک طرف کھسکائیں",
+        "key": {
+          "title": "کس زبان میں پڑھا",
+          "bn": "بنگلہ",
+          "en": "انگریزی",
+          "ur_ar": "اردو اور عربی"
+        }
+      },
+      "charts": {
+        "title": "الماری، اعداد میں",
+        "pages_title": "ہر سال کتنے صفحے پڑھے",
+        "slide_hint": "باقی دیکھنے کے لیے ایک طرف کھسکائیں",
+        "pages_longest": "اس سال کی سب سے لمبی کتاب",
+        "lengths_title": "کتابیں کتنی لمبی ہیں",
+        "lengths_median": "آدھی کتابیں {count} صفحوں سے چھوٹی ہیں",
+        "genres_title": "کیا پڑھتا ہوں",
+        "genres": {
+          "thrillers": "سنسنی اور معما",
+          "classics": "کلاسیک",
+          "literary": "ادبی فکشن",
+          "horror": "ہارر",
+          "history": "تاریخ",
+          "speculative": "سائنس فکشن اور فینٹسی",
+          "humour": "مزاح",
+          "ideas": "فلسفہ اور ذہن"
+        },
+        "genres_unit": "کتابیں",
+        "written_title": "کب لکھی گئیں",
+        "written_earlier": "1900 سے پہلے",
+        "written_decade": "{year} کی دہائی",
+        "ratings_title": "دوسرے قارئین کی ریٹنگ",
+        "authors_title": "جن مصنفین کی طرف بار بار لوٹتا ہوں",
+        "languages_title": "کس زبان میں پڑھا",
+        "language_names": {
+          "Bengali": "بنگلہ",
+          "English": "انگریزی"
+        },
+        "language_other": "دیگر",
+        "pages_count": "{count} صفحے",
+        "source": "صفحوں کی تعداد، اصناف اور تاریخیں گڈریڈز سے۔",
+        "ratings_average": "سب کا اوسط",
+        "author_names": {
+          "Humayun Ahmed": "ہمایوں احمد",
+          "Muhammed Zafar Iqbal": "محمد ظفر اقبال",
+          "Agatha Christie": "اگاتھا کرسٹی",
+          "Stephen King": "اسٹیفن کنگ",
+          "Jibanananda Das": "جیبنانند داس",
+          "Harlan Coben": "ہارلن کوبن",
+          "Sarat Chandra Chattopadhyay": "شرت چندر چٹوپادھیائے",
+          "Tridib Kumar Chattopadhyay": "تریدیب کمار چٹوپادھیائے",
+          "Rabindranath Tagore": "رابندر ناتھ ٹیگور",
+          "Michael Robotham": "مائیکل روبوتھم",
+          "Ahmed Sofa": "احمد صفا",
+          "Holly Jackson": "ہولی جیکسن"
+        }
+      },
+      "footer_html": "&copy; <span id=\"year\">2025</span> نعیم الکبیر۔ <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔"
     }
   }
 }

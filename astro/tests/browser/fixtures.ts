@@ -97,19 +97,21 @@ export async function useFixtures(context: BrowserContext, origin: string): Prom
 export async function stabilise(page: Page): Promise<void> {
   await page.waitForLoadState("networkidle");
 
+  // Each widget and something it shows once its fixture is drawn (the GitHub one, its heatmap).
   const widgets = [
-    ["[data-wakatime-widget]", "Kotlin"],
-    ["[data-github-commits-widget]", "2020"],
-    ["[data-github-profile-widget]", "fixture-repository-1"],
-    ["[data-leetcode-widget]", "150"],
+    ["[data-wakatime-widget]", "", /Kotlin/],
+    ["[data-github-commits-widget]", '[data-role="heatmap"] > *', null],
+    ["[data-github-profile-widget]", "", /fixture-repository-1/],
+    ["[data-leetcode-widget]", "", /150/],
   ] as const;
-  for (const [selector, marker] of widgets) {
+  for (const [selector, drawn, expected] of widgets) {
     if ((await page.locator(selector).count()) === 0) continue;
-    // The compact year labels read "'20".
-    const expected = marker === "2020" ? /2020|’20|'20/ : new RegExp(marker);
     // the stats widgets further down only load as they near the screen (near-view.ts)
     await page.locator(selector).scrollIntoViewIfNeeded();
-    await page.locator(selector).filter({ hasText: expected }).waitFor({ timeout: 10_000 });
+    const widget = page.locator(selector);
+    await (expected === null ? widget.locator(drawn).first() : widget.filter({ hasText: expected })).waitFor({
+      timeout: 10_000,
+    });
   }
   await page.evaluate(() => {
     window.scrollTo(0, 0);

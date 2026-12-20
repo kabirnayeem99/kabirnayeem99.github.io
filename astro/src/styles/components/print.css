@@ -22,7 +22,7 @@
 
   .print figcaption {
     margin-block-start: 6px;
-    font-size: 0.78rem;
+    font-size: var(--type-tiny);
     line-height: 1.4;
     color: var(--muted);
   }

@@ -23,8 +23,8 @@ const BUDGETS = {
   work: { html: 48, css: CSS, js: 10, images: 145, total: 720, nodes: 370 },
   project: { html: 84, css: CSS, js: 10, images: 660, total: 1270, nodes: 700 },
   blog: { html: 36, css: CSS, js: 9, images: 125, total: 630, nodes: 290 },
-  statsEnglish: { html: 33, css: CSS, js: 93, images: 125, total: 570, nodes: 1175 },
-  statsLocalised: { html: 305, css: CSS, js: 93, images: 5700, total: 6800, nodes: 3300 },
+  // the same page in every language: Bangla, Arabic and Urdu run a little longer in bytes
+  stats: { html: 42, css: CSS, js: 93, images: 125, total: 570, nodes: 1175 },
   // Every year of the shelf is open, with every cover.
   reading: { html: 360, css: CSS, js: 22, images: 6500, total: 7550, nodes: 3150 },
 } as const satisfies Readonly<Record<string, Figures>>;
@@ -44,7 +44,7 @@ function budgetFor(path: string): Figures {
     case "blog":
       return BUDGETS.blog;
     case "stats":
-      return path === "stats.html" ? BUDGETS.statsEnglish : BUDGETS.statsLocalised;
+      return BUDGETS.stats;
     case "reading":
       return BUDGETS.reading;
     default:

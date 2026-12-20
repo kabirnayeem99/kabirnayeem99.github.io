@@ -26,16 +26,17 @@ export interface RouteStop<S> {
 }
 
 /**
- * The projects page as a route, oldest year first: every year any card names, each holding
- * the groups (in written order) cut down to that year's cards. Groups with none are left out.
- * Undated cards (year 0) come first.
+ * The projects page as a route, newest year first (the latest work leads): every year any card
+ * names, each holding the groups (in written order) cut down to that year's cards. Groups with
+ * none are left out. Undated cards (year 0) come last, as in newestFirst.
  */
 export function projectRoute<T extends { readonly meta?: string }, S extends CardShelf<T>>(
   groups: readonly S[],
 ): readonly RouteStop<S>[] {
   const years = [...new Set(groups.flatMap((group) => group.items.map((item) => metaYear(item.meta))))];
   return years
-    .sort((a, b) => a - b)
+    // years are distinct; undated (0) sorts below every real year
+    .sort((a, b) => (b === 0 ? -1 : b) - (a === 0 ? -1 : a))
     .map((year) => ({
       year,
       shelves: groups

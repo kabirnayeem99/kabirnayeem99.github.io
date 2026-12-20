@@ -5,7 +5,6 @@ import type { Lang } from "../../lib/locale-config";
 export interface StatsUtils {
   readonly toSafeNumber: (value: unknown) => number;
   readonly formatPercent: (value: number) => string;
-  readonly formatDuration: (seconds: number) => string;
   readonly toUtcDateOnly: (date: Date) => Date;
   readonly parseDateOnly: (value: unknown) => Date | null;
   readonly addUtcDays: (date: Date, days: number) => Date;
@@ -24,24 +23,6 @@ export function formatPercent(value: number): string {
     return `${value.toFixed(2)}%`;
   }
   return `${value.toFixed(1)}%`;
-}
-
-export function formatDuration(seconds: number): string {
-  const totalSeconds = Math.max(0, Math.round(toSafeNumber(seconds)));
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const secondsRemainder = totalSeconds % 60;
-
-  if (hours > 0 && minutes > 0) {
-    return `${hours} hrs ${minutes} mins`;
-  }
-  if (hours > 0) {
-    return `${hours} hrs`;
-  }
-  if (minutes > 0) {
-    return `${minutes} mins`;
-  }
-  return `${secondsRemainder} secs`;
 }
 
 export function toUtcDateOnly(date: Date): Date {
@@ -92,7 +73,6 @@ export function formatNumber(value: number): string {
 export const personPortfolioStatsUtils: Readonly<StatsUtils> = Object.freeze({
   toSafeNumber,
   formatPercent,
-  formatDuration,
   toUtcDateOnly,
   parseDateOnly,
   addUtcDays,

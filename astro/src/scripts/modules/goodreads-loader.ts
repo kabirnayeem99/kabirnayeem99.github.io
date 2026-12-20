@@ -172,7 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const link = book.querySelector<HTMLAnchorElement>("a[href]");
     if (link instanceof HTMLAnchorElement) {
-      link.setAttribute("data-cursor-plain", "");
       if (book.querySelector(".book-strip--title") === null) {
         const title = displayTitle(link.getAttribute("title") ?? link.querySelector("img")?.getAttribute("alt") ?? "");
         if (title.length > 0) {
@@ -228,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const locale = lang === "" ? "en" : lang;
       const template =
         new Intl.PluralRules(locale).select(total) === "one" ? count.dataset["countOne"] : count.dataset["countOther"];
-      count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale).format(total));
+      count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale, { numberingSystem: "latn" }).format(total));
     }
     return true;
   };
