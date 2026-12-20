@@ -144,3 +144,18 @@
     background: color-mix(in srgb, var(--text) 3.5%, transparent);
   }
 }
+
+/* Without scripts the live figures never arrive: no "Loading…" lines and no space held for
+   them. Each section keeps its title, its words and its link to the source; the figures built
+   ahead (reading by year, year by year, the week, typing) stay. */
+@media (scripting: none) {
+  :is([data-github-commits-widget], [data-github-profile-widget], [data-leetcode-widget]),
+  .wakatime-language-chart {
+    display: none;
+  }
+
+  /* the height held for figures that would fill in */
+  [data-wakatime-widget] {
+    min-height: 0;
+  }
+}
