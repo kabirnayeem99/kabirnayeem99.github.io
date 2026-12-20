@@ -23,11 +23,10 @@ const FEELS: readonly Feel[] = [
   { k: 70, c: 15, kick: 0.12 }, // glides: slow, no overshoot
 ];
 
-// Text never drifts: a heading that slides would land on its own paragraph. Ornaments standing
-// free in the margins swing wide; pictures and rules beside text only sway.
-const FREE = [".journal-stamp", ".desk-thing", ".desk-pen", ".sleeve-flower", ".atlas-compass", ".footer-compass"].join(
-  ",",
-);
+// Text never drifts: a heading that slides would land on its own paragraph, and nor does what
+// is set in a line of text (a company's stamp beside its title). Ornaments standing free in the
+// margins swing wide; pictures and rules beside text only sway.
+const FREE = [".desk-thing", ".desk-pen", ".sleeve-flower", ".atlas-compass", ".footer-compass"].join(",");
 // the island map moves whole, with its notes and labels, so a mark never slides off its place
 const NEAR_TEXT = [".print", ".hand-rule", ".island-inset"].join(",");
 const SELECTOR = `${FREE},${NEAR_TEXT}`;

@@ -91,6 +91,9 @@
     outline-offset: 3px;
     opacity: 0.72;
     rotate: -6deg;
+    /* room for what the tilt and the outer ring draw outside the box, so the stamp never
+       lies over the line below it, beside the title or wrapped under it */
+    margin-block: 12px;
   }
 
   .journal--work .journal-stamp::before {
@@ -106,6 +109,7 @@
     .journal--work .journal-stamp {
       --stamp-h: 18px;
       padding: 6px 8px;
+      margin-block: 8px 10px;
     }
 
     .journal--work .journal-stamp::before {
