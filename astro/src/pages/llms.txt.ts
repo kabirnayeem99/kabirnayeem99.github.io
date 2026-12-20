@@ -8,6 +8,20 @@ function toAbsoluteUrl(baseUrl: string, path: string): string {
   return `${baseUrl}/${path}`;
 }
 
+// Each profile is named from its address, not from its place in the list.
+const PROFILES: readonly (readonly [domain: string, name: string, about: string])[] = [
+  ["github.com", "GitHub", "Open-source profile and repositories."],
+  ["linkedin.com", "LinkedIn", "Professional profile."],
+  ["medium.com", "Medium", "External articles and posts."],
+  ["leetcode.com", "LeetCode", "Problems solved."],
+  ["goodreads.com", "Goodreads", "Books read and reviewed."],
+];
+function profileLine(href: string): string {
+  const host = new URL(href).hostname;
+  const known = PROFILES.find(([domain]) => host === domain || host.endsWith(`.${domain}`));
+  return known === undefined ? `- [${host}](${href}): Profile.` : `- [${known[1]}](${href}): ${known[2]}`;
+}
+
 export function GET(): Response {
   const content = loadIndexPageContent(DEFAULT_LANG);
   const baseUrl = content.site.baseUrl;
@@ -49,9 +63,7 @@ export function GET(): Response {
     `- [Stats markdown](${baseUrl}/stats.md): Markdown mirror of the stats page.`,
     "",
     "## Optional",
-    `- [GitHub](${content.site.socialProfiles[0]}): Open-source profile and repositories.`,
-    `- [LinkedIn](${content.site.socialProfiles[1]}): Professional profile.`,
-    `- [Medium](${content.site.socialProfiles[2]}): External articles and posts.`,
+    ...[...content.site.socialProfiles, ...content.site.alsoOn].map(profileLine),
   ];
 
   return new Response(`${lines.join("\n")}\n`, {

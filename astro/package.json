@@ -15,6 +15,7 @@
     "precheck": "npm run css:build",
     "check": "astro check && tsc -p src/sw",
     "stats:refresh": "node scripts/refresh-stats-snapshots.ts",
+    "og:card": "node scripts/og-card.ts",
     "lint": "eslint --max-warnings 0 .",
     "knip": "knip",
     "test": "node --test tests/stats-utils.test.ts \"tests/unit/*.test.ts\"",

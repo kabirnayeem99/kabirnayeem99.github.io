@@ -19,7 +19,8 @@ export const PAGE_LAYOUT = {
 } as const;
 
 export function buildOgImageUrl(baseUrl: string): string {
-  return `${baseUrl}/${OG_IMAGE_PATH}`;
+  // versioned, so a site that keeps link previews fetches a changed card again
+  return `${baseUrl}/${versioned(OG_IMAGE_PATH)}`;
 }
 
 /** Pages with a stylesheet of their own, built from src/styles/bundles/<name>.css. */

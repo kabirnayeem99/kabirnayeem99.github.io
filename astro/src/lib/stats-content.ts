@@ -187,6 +187,7 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
       websiteName: readString(site, "website_name", "root.site"),
       twitterSite: readString(site, "twitter_site", "root.site"),
       socialProfiles: readStringArray(site, "social_profiles", "root.site"),
+      alsoOn: readStringArray(site, "also_on", "root.site"),
       googleSiteVerification: readString(site, "google_site_verification", "root.site"),
       locale: readLocaleInfo(localeRaw, `root.site.locales.${lang}`),
     },

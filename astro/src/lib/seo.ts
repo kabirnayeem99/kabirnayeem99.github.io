@@ -21,6 +21,8 @@ export interface SchemaGraphInput {
     readonly homeLabel: string;
     readonly pageLabel: string;
   };
+  /** The home page in some language: a ProfilePage, about its person. */
+  readonly isProfile?: boolean;
 }
 
 export function buildBreadcrumb(
@@ -93,13 +95,14 @@ export function buildSchemaGraphJson(input: SchemaGraphInput): string {
   };
 
   const webPageNode: Record<string, unknown> = {
-    "@type": "WebPage",
+    "@type": input.isProfile === true ? "ProfilePage" : "WebPage",
     "@id": `${input.canonicalUrl}#webpage`,
     url: input.canonicalUrl,
     inLanguage: hasText(input.lang) ? input.lang : "en",
     isPartOf: { "@id": `${input.baseUrl}/#website` },
     about: { "@id": `${input.baseUrl}/#person` },
   };
+  if (input.isProfile === true) webPageNode["mainEntity"] = { "@id": `${input.baseUrl}/#person` };
   if (input.pageTitle !== undefined) webPageNode["name"] = input.pageTitle;
   if (input.pageDescription !== undefined) webPageNode["description"] = input.pageDescription;
   if (input.breadcrumb !== undefined) {
@@ -112,7 +115,6 @@ export function buildSchemaGraphJson(input: SchemaGraphInput): string {
       "@id": `${input.baseUrl}/#website`,
       url: `${input.baseUrl}/`,
       name: input.websiteName,
-      sameAs: sameAsProfiles,
       publisher: { "@id": `${input.baseUrl}/#person` },
       inLanguage: [...LANGS],
     },

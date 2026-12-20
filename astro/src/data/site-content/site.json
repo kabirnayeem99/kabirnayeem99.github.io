@@ -4,6 +4,11 @@
   "website_name": "Naimul Kabir",
   "twitter_site": "@kabirnayeem99",
   "social_profiles": ["https://github.com/kabirnayeem99", "https://kabirnayeem99.medium.com/"],
+  "also_on": [
+    "https://www.linkedin.com/in/kabirnayeem99/",
+    "https://leetcode.com/u/kabirnayeem99/",
+    "https://www.goodreads.com/user/show/45514357-naimul-kabir"
+  ],
   "google_site_verification": "F9rV_qmMTwOKM_FXW_y4CvXUPVctz-VO_e1zY757H8w",
   "language_menu_labels": {
     "en": "English",
@@ -16,7 +21,7 @@
       "dir": "ltr",
       "author": "Naimul Kabir",
       "language_switcher_label": "Change language",
-      "og_image_alt": "Naimul Kabir logo",
+      "og_image_alt": "Naimul Kabir in four languages, beside an ink sketch",
       "labels": {
         "skip_to_main": "Skip to main content",
         "close_page": "Close page",
@@ -45,7 +50,7 @@
       "dir": "ltr",
       "author": "নাঈমুল কবির",
       "language_switcher_label": "ভাষা বদলান",
-      "og_image_alt": "নাঈমুল কবিরের লোগো",
+      "og_image_alt": "চার ভাষায় নাঈমুল কবির, পাশে কালির স্কেচ",
       "labels": {
         "skip_to_main": "মূল লেখায় যান",
         "close_page": "পাতা বন্ধ করুন",
@@ -74,7 +79,7 @@
       "dir": "rtl",
       "author": "نعيم الكبير",
       "language_switcher_label": "تغيير اللغة",
-      "og_image_alt": "شعار نعيم الكبير",
+      "og_image_alt": "نعيم الكبير بأربع لغات، بجانب رسم بالحبر",
       "labels": {
         "skip_to_main": "تخط إلى المحتوى الرئيسي",
         "close_page": "إغلاق الصفحة",
@@ -103,7 +108,7 @@
       "dir": "rtl",
       "author": "نعیم الکبیر",
       "language_switcher_label": "زبان بدلیں",
-      "og_image_alt": "نعیم الکبیر کا لوگو",
+      "og_image_alt": "چار زبانوں میں نعیم الکبیر، ساتھ سیاہی کا خاکہ",
       "labels": {
         "skip_to_main": "اصل مواد پر جائیں",
         "close_page": "صفحہ بند کریں",

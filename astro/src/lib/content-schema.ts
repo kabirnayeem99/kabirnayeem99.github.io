@@ -85,6 +85,8 @@ export const siteSchema = z.strictObject({
   website_name: text,
   twitter_site: z.string().regex(/^@\w+$/, { error: 'must be a handle such as "@name"' }),
   social_profiles: z.array(socialProfile),
+  // profiles elsewhere that the header does not link: named to search engines (sameAs) and agents
+  also_on: z.array(webUrl),
   google_site_verification: text,
   language_menu_labels: perLang(text),
   locales: perLang(localeInfoSchema),

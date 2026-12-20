@@ -60,21 +60,10 @@ export function buildSeoFileContext(): SeoFileContext {
     }
   }
 
-  sitemapEntries.push(
-    { href: `${baseUrl}/llms.txt`, priority: "0.7" },
-    { href: `${baseUrl}/index.md`, priority: "0.7" },
-    { href: `${baseUrl}/work.md`, priority: "0.6" },
-    { href: `${baseUrl}/project.md`, priority: "0.6" },
-    { href: `${baseUrl}/blog.md`, priority: "0.6" },
-    { href: `${baseUrl}/stats.md`, priority: "0.6" },
-    { href: `${baseUrl}/docs/api`, priority: "0.7" },
-    { href: `${baseUrl}/docs/api.json`, priority: "0.6" },
-    { href: `${baseUrl}/.well-known/api-catalog`, priority: "0.6" },
-    { href: `${baseUrl}/.well-known/mcp/server-card.json`, priority: "0.6" },
-    { href: `${baseUrl}/llms-full.txt`, priority: "0.6" },
-    { href: `${baseUrl}/.well-known/agent-skills.json`, priority: "0.6" },
-    { href: `${baseUrl}/.well-known/agent-card.json`, priority: "0.6" },
-  );
+  // Pages for people only. The markdown mirrors repeat the pages' own words (listed, a search
+  // engine may rank them against the pages), and the files for agents are found through
+  // llms.txt and each page's <link rel="alternate">, not through search.
+  sitemapEntries.push({ href: `${baseUrl}/docs/api`, priority: "0.6" });
 
   return {
     baseUrl,

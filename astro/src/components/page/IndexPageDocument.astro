@@ -67,9 +67,10 @@ const schemaGraphJson = buildSchemaGraphJson({
   personName: content.site.personName,
   canonicalUrl,
   ogImageUrl,
-  socialProfiles: content.site.socialProfiles,
+  socialProfiles: [...content.site.socialProfiles, ...content.site.alsoOn],
   lang,
   pageTitle: content.meta.title,
+  isProfile: true,
   pageDescription: content.meta.description,
 });
 

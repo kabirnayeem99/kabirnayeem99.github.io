@@ -171,9 +171,7 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content={twitterSite} />
   <meta name="twitter:creator" content={twitterSite} />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImageUrl} />
+  {/* X reads the title, description and image from the og: tags above when its own are absent. */}
   {
     DARK_THEME_ENABLED ? (
       <>

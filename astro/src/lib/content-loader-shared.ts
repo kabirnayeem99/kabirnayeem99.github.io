@@ -112,6 +112,8 @@ export interface SiteData {
   readonly websiteName: string;
   readonly twitterSite: string;
   readonly socialProfiles: readonly string[];
+  /** Profiles the header does not link, for search engines and agents. */
+  readonly alsoOn: readonly string[];
   readonly googleSiteVerification: string;
 }
 
