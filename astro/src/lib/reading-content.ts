@@ -99,6 +99,7 @@ export function loadReadingPageContent(lang: Lang): ReadingPageContent {
       socialProfiles: readStringArray(site, "social_profiles", "root.site"),
       alsoOn: readStringArray(site, "also_on", "root.site"),
       googleSiteVerification: readString(site, "google_site_verification", "root.site"),
+      yandexVerification: readString(site, "yandex_verification", "root.site"),
       locale: readLocaleInfo(siteLocale, `root.site.locales.${lang}`),
     },
     route: pageRoutes[lang],

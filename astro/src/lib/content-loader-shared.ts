@@ -115,6 +115,7 @@ export interface SiteData {
   /** Profiles the header does not link, for search engines and agents. */
   readonly alsoOn: readonly string[];
   readonly googleSiteVerification: string;
+  readonly yandexVerification: string;
 }
 
 export type RouteMap = Readonly<Record<Lang, string>>;

@@ -88,6 +88,7 @@ export const siteSchema = z.strictObject({
   // profiles elsewhere that the header does not link: named to search engines (sameAs) and agents
   also_on: z.array(webUrl),
   google_site_verification: text,
+  yandex_verification: text,
   language_menu_labels: perLang(text),
   locales: perLang(localeInfoSchema),
 });
