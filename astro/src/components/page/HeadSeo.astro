@@ -85,9 +85,6 @@ const shouldLoadUmami = shouldLoadUmamiScript(
   umamiWebsiteId,
   canonicalHostname,
 );
-const resolvedPreconnectHrefs = shouldLoadUmami
-  ? [...new Set([...preconnectHrefs, "https://cloud.umami.is"])]
-  : preconnectHrefs;
 const feedHref = (() => {
   try {
     return `${new URL(canonicalUrl).origin}/feed.xml`;
@@ -134,7 +131,7 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
 ---
 
 <head>
-  {resolvedPreconnectHrefs.map((href) => <link rel="preconnect" href={href} crossorigin />)}
+  {preconnectHrefs.map((href) => <link rel="preconnect" href={href} crossorigin />)}
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>

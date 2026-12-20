@@ -1,5 +1,6 @@
 // Umami loads only once the page is really shown: a prerendered page someone hovered but
-// never opened must not count as a visit. Inline in <head>, compiled to ES5.
+// never opened must not count as a visit. It also waits for the page to finish loading, so its
+// script and its report never compete with what draws the page. Inline in <head>, compiled to ES5.
 // HeadSeo.astro wraps the compiled script in a function that passes `umamiConfig`.
 declare var umamiConfig: {
   readonly websiteId: string;
@@ -24,10 +25,18 @@ function load(): void {
   document.head.appendChild(script);
 }
 
+function afterLoad(): void {
+  if (document.readyState === "complete") {
+    load();
+  } else {
+    window.addEventListener("load", load, { once: true });
+  }
+}
+
 if (document.prerendering === true) {
-  document.addEventListener("prerenderingchange", load, { once: true });
+  document.addEventListener("prerenderingchange", afterLoad, { once: true });
 } else {
-  load();
+  afterLoad();
 }
 
 export {};
