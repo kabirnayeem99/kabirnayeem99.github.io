@@ -2,104 +2,33 @@
  * Offline-first service worker. Auto-versioned at build time.
  *
  * Strategy (same-origin GET only):
- * - Pages and data: network-first (fresh first); offline, the cached copy or /offline.html.
- * - /_astro/ (content-hashed): cache-first, they never change under a name.
- * - /assets/ (stylesheets, fonts, drawings, pictures): stale-while-revalidate, answered from
- *   the cache at once and refreshed behind it; each build's new worker precaches afresh.
+ * - Pages and data: network-first, revalidated with the server every time (GitHub Pages lets
+ *   browsers keep a page ten minutes; a new build must show on the next visit, not after a
+ *   hard refresh); offline, the cached copy or /offline.html.
+ * - /_astro/ (content-hashed) and /assets/ with ?v= (content-versioned, src/lib/asset-version.ts):
+ *   cache-first, they never change under a name.
+ * - Other /assets/ (pictures): stale-while-revalidate, answered from the cache at once and
+ *   refreshed behind it.
  *
  * Served at /service-worker.js by src/pages/service-worker.js.ts, which compiles this file
- * and declares CACHE_VERSION ahead of it. Type-checked against the worker globals by the
+ * and declares CACHE_VERSION and ASSET_VERSIONS ahead of it. Type-checked against the worker globals by the
  * tsconfig.json beside it.
  */
+import { PRECACHE_URLS } from "./precache-urls";
+
 declare const CACHE_VERSION: string;
+/** Each precached file's content-versioned URL, by its plain one. */
+declare const ASSET_VERSIONS: Readonly<Record<string, string>>;
 declare const self: ServiceWorkerGlobalScope;
 
 const PRECACHE_NAME = "person-portfolio-precache-" + CACHE_VERSION;
 const RUNTIME_CACHE_NAME = "person-portfolio-runtime-" + CACHE_VERSION;
 
-const PRECACHE_URLS = [
-  "/",
-  "/index.html",
-  "/offline.html",
-  "/stats.html",
-  "/work.html",
-  "/project.html",
-  "/blog.html",
-  "/reading.html",
-  "/ar.html",
-  "/ar/stats.html",
-  "/ar/work.html",
-  "/ar/project.html",
-  "/ar/blog.html",
-  "/bn.html",
-  "/bn/stats.html",
-  "/bn/work.html",
-  "/bn/project.html",
-  "/bn/blog.html",
-  "/ur.html",
-  "/ur/stats.html",
-  "/ur/work.html",
-  "/ur/project.html",
-  "/ur/blog.html",
-  "/assets/css/styles.css",
-  "/assets/css/home.css",
-  "/assets/css/project.css",
-  "/assets/css/reading.css",
-  "/assets/css/stats.css",
-  "/assets/css/work.css",
-  "/assets/css/blog.css",
-  "/assets/css/not-found.css",
-  // what every page's first screen draws: the one font, cursors, legend and marks
-  "/assets/fonts/hand-latin.woff2",
-  "/assets/fonts/hand-arabic.woff2",
-  "/assets/fonts/hand-bengali.woff2",
-  "/assets/icons/cursor/torch.svg",
-  "/assets/icons/cursor/hammer.svg",
-  "/assets/icons/cursor/text.svg",
-  "/assets/icons/skills.svg",
-  "/assets/images/legend.svg",
-  "/assets/images/hand-rule.svg",
-  "/assets/images/flourish.svg",
-  "/assets/images/watermark/index.svg",
-  "/assets/images/watermark/reading.svg",
-  "/assets/images/watermark/work.svg",
-  "/assets/images/watermark/project.svg",
-  "/assets/images/watermark/blog.svg",
-  "/assets/images/watermark/stats.svg",
-  "/assets/images/desk/binder-clip.svg",
-  "/assets/images/desk/compass.svg",
-  "/assets/images/desk/fountain-pen.svg",
-  "/assets/images/desk/pencil.svg",
-  "/assets/images/desk/reading-glasses.svg",
-  "/assets/images/desk/tea-cup.svg",
-  "/assets/images/desk/typewriter.svg",
-  "/assets/images/glance/book.svg",
-  "/assets/images/glance/calendar.svg",
-  "/assets/images/glance/clock.svg",
-  "/assets/images/glance/commit.svg",
-  "/assets/images/glance/cup.svg",
-  "/assets/images/glance/hammer.svg",
-  "/assets/images/glance/pen.svg",
-  "/assets/images/glance/spark.svg",
-  "/assets/images/glance/tag.svg",
-  "/assets/images/glance/tick.svg",
-  "/assets/data/book-notes-en.json",
-  "/assets/data/book-notes-bn.json",
-  "/assets/data/book-notes-ar.json",
-  "/assets/data/book-notes-ur.json",
-  "/assets/icons/android-chrome-192x192.png",
-  "/assets/icons/android-chrome-512x512.png",
-  "/assets/icons/apple-touch-icon.png",
-  "/assets/icons/favicon-16x16.png",
-  "/assets/icons/favicon-32x32.png",
-  "/assets/icons/favicon.ico",
-  "/site.webmanifest",
-];
-
 // Install: precache shell + all pages so offline navigation works immediately.
 async function precacheSite(): Promise<void> {
   const cache = await caches.open(PRECACHE_NAME);
-  await cache.addAll(PRECACHE_URLS);
+  // past the HTTP cache: a copy a few minutes old must not become the offline one
+  await cache.addAll(PRECACHE_URLS.map((url) => new Request(ASSET_VERSIONS[url] ?? url, { cache: "reload" })));
   await self.skipWaiting();
 }
 
@@ -141,7 +70,8 @@ async function matchOfflineFallback(request: Request): Promise<Response | undefi
 async function networkFirst(request: Request): Promise<Response> {
   const runtime = await caches.open(RUNTIME_CACHE_NAME);
   try {
-    const networkResponse = await fetch(request);
+    // revalidated with the server: an unchanged file costs a 304, a changed one comes fresh
+    const networkResponse = await fetch(request, { cache: "no-cache" });
     if (networkResponse.ok) {
       await runtime.put(request, networkResponse.clone());
     }
@@ -172,7 +102,7 @@ self.addEventListener("fetch", (event) => {
   if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/_astro/")) {
+  if (url.pathname.startsWith("/_astro/") || (url.pathname.startsWith("/assets/") && url.searchParams.has("v"))) {
     event.respondWith(cacheFirst(request));
   } else if (url.pathname.startsWith("/assets/") && !url.pathname.startsWith("/assets/data/")) {
     event.respondWith(staleWhileRevalidate(request, event));

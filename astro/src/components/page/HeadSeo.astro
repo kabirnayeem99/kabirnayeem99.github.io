@@ -1,4 +1,5 @@
 ---
+import { versioned } from "../../lib/asset-version";
 import { hasText } from "../../scripts/modules/guards";
 import PAGE_ARRIVAL_SCRIPT from "../../inline/page-arrival.ts?es5-script";
 import THEME_BOOTSTRAP_SCRIPT from "../../inline/theme-bootstrap.ts?es5-script";
@@ -199,7 +200,11 @@ function buildUmamiLoader(websiteId: string, domains: string | null): string {
   {DARK_THEME_ENABLED ? <script is:inline set:html={THEME_BOOTSTRAP_SCRIPT} /> : null}
   <script is:inline set:html={PAGE_ARRIVAL_SCRIPT} />
   <script is:inline type="speculationrules" set:html={SPECULATION_RULES} />
-  {PRIMARY_FONTS_BY_LANG[lang].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  {
+    PRIMARY_FONTS_BY_LANG[lang].map((href) => (
+      <link rel="preload" href={versioned(href)} as="font" type="font/woff2" crossorigin />
+    ))
+  }
   <link rel="stylesheet" href={stylesheetHref} />
   {pageStylesheetHref === undefined ? null : <link rel="stylesheet" href={pageStylesheetHref} />}
   <link rel="icon" type="image/png" sizes="32x32" href={favicon32Href} />

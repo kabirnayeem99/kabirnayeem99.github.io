@@ -1,6 +1,7 @@
 @layer pages {
   /* Reading at a glance: each chapter and each chart opens with a drawing of its subject, in ink */
-  :is(.reading-atlas, .reading-charts, .reading-languages, .reading-notes, .stats-report-section--books) .chapter-title::before,
+  /* reading.css is this page's alone: every chapter here has a mark, the shelf's by default */
+  .chapter-title::before,
   [data-mark] .chart-title::before {
     content: "";
     display: inline-block;
@@ -9,7 +10,7 @@
     margin-inline-end: 0.35em;
     vertical-align: -0.05em;
     background: currentcolor;
-    mask: var(--mark) center / contain no-repeat;
+    mask: var(--mark, var(--glance-book)) center / contain no-repeat;
   }
 
   .reading-atlas {
@@ -20,17 +21,11 @@
     --mark: url("/assets/images/glance/bars.svg");
   }
 
-  .reading-languages {
-    --mark: url("/assets/images/glance/chat.svg");
-  }
 
   .reading-notes {
-    --mark: url("/assets/images/glance/pen.svg");
+    --mark: var(--glance-pen);
   }
 
-  .stats-report-section--books {
-    --mark: url("/assets/images/glance/book.svg");
-  }
 
   [data-mark="pages"] {
     --mark: url("/assets/images/glance/pages.svg");
@@ -44,16 +39,17 @@
     --mark: url("/assets/images/glance/person.svg");
   }
 
+  .reading-languages,
   [data-mark="chat"] {
     --mark: url("/assets/images/glance/chat.svg");
   }
 
   [data-mark="tag"] {
-    --mark: url("/assets/images/glance/tag.svg");
+    --mark: var(--glance-tag);
   }
 
   [data-mark="calendar"] {
-    --mark: url("/assets/images/glance/calendar.svg");
+    --mark: var(--glance-calendar);
   }
 
   [data-mark="star"] {

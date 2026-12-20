@@ -1,3 +1,4 @@
+import { versioned } from "./asset-version";
 import { assetHref } from "./work-project-content";
 
 export const UMAMI_WEBSITE_ID = "cdec8895-be63-42d6-a490-12dd2ea8f35c";
@@ -37,8 +38,10 @@ export interface PageAssetHrefs {
 
 export function buildPageAssetHrefs(currentRoute: string, pageStyle?: PageStyle): PageAssetHrefs {
   return {
-    stylesheetHref: assetHref(currentRoute, STYLESHEET_PATH),
-    pageStylesheetHref: pageStyle === undefined ? undefined : assetHref(currentRoute, `assets/css/${pageStyle}.css`),
+    // stylesheets keep their names from build to build: their content version is in the URL
+    stylesheetHref: versioned(assetHref(currentRoute, STYLESHEET_PATH)),
+    pageStylesheetHref:
+      pageStyle === undefined ? undefined : versioned(assetHref(currentRoute, `assets/css/${pageStyle}.css`)),
     favicon32Href: assetHref(currentRoute, FAVICON_32_PATH),
     favicon16Href: assetHref(currentRoute, FAVICON_16_PATH),
     faviconIcoHref: assetHref(currentRoute, FAVICON_ICO_PATH),

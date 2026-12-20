@@ -3,9 +3,12 @@
 // src/styles/bundles/<page>.css into public/assets/css/<page>.css; all generated, not tracked. Usage: `scripts/css.ts --help`.
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
+import { readFile, writeFile } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, context, type BuildContext, type BuildOptions } from "esbuild";
 import { onStopSignal, runCli, UsageError, type CommandLine } from "./cli.ts";
+import { versioned } from "../src/lib/asset-version.ts";
 
 const HELP = `usage: css.ts [-h] [--watch | --dev [-- ASTRO_ARG ...]]
 
@@ -41,12 +44,30 @@ const OPTIONS: BuildOptions = {
   logLevel: "warning",
 };
 
+const PUBLIC_DIR = join(APP_DIR, "public");
+
+// Each file a built stylesheet points at gets its content version (src/lib/asset-version.ts),
+// so a changed font or drawing is fetched afresh, never served stale from a cache.
+async function versionUrls(cssFile: string): Promise<void> {
+  const css = await readFile(cssFile, "utf8");
+  const stamped = css.replace(/url\((["']?)([^"')?#]+\.(?:woff2|svg|webp|png))\1\)/g, (whole, quote: string, url: string) => {
+    if (/^(?:[a-z]+:|\/\/)/i.test(url)) return whole;
+    const file = url.startsWith("/") ? join(PUBLIC_DIR, url) : join(dirname(cssFile), url);
+    const sitePath = `/${relative(PUBLIC_DIR, file).replaceAll("\\", "/")}`;
+    // written relative to the stylesheet, the shortest form: the budget counts every byte
+    const near = relative(dirname(cssFile), file).replaceAll("\\", "/");
+    return `url(${quote}${near}${versioned(sitePath).slice(sitePath.length)}${quote})`;
+  });
+  if (stamped !== css) await writeFile(cssFile, stamped);
+}
+
 async function buildOnce(): Promise<number> {
   onStopSignal((_signal, exitCode) => {
     process.exit(exitCode);
   });
   try {
-    await build(OPTIONS);
+    const result = await build({ ...OPTIONS, metafile: true });
+    await Promise.all(Object.keys(result.metafile.outputs).map(async (file) => versionUrls(join(APP_DIR, file))));
     return 0;
   } catch {
     // esbuild has already printed the errors; only the exit status is left to report.
