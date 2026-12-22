@@ -152,3 +152,18 @@
     translate: 0 -14px;
   }
 }
+
+/* pen marks: a stroke drawn along its own path (give the path pathLength="1" and a stroke that
+   scales with it), or, for a mark that is a mask, uncovered from where the pen goes down.
+   Nothing is stretched into place: ink does not move once it is on the paper. */
+@keyframes pen-stroke {
+  from {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.02;
+  }
+
+  to {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+}

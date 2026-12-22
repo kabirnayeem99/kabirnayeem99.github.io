@@ -153,13 +153,35 @@ export interface Shelf {
   readonly examples: readonly ReadBook[];
 }
 
+/** Popular genres: readers tag their old favourites "Classics" too (Christie, The Shining). */
+const POPULAR: readonly ShelfKey[] = ["thrillers", "horror", "speculative", "humour"];
+/** Written after this, a book has not yet had the time to become a classic. */
+const CLASSIC_UNTIL = 1970;
+/** Before this even a horror story or a scientific romance is one (Jekyll, The Time Machine). */
+const OLD_ENOUGH = 1900;
+
+const isOn = (book: ReadBook, key: ShelfKey): boolean =>
+  SHELF_GENRES[key].some((genre) => book.genres.includes(genre));
+
 /**
- * Each book sits on one shelf: when its genres name several, the first in this order wins, so
- * a literary novel with a murder in it counts as literary fiction, not a thriller.
+ * Whether a book is a classic: tagged one, old enough, and not popular fiction unless readers
+ * call it literature as well (Kafka) or it is from before 1900. Many Bengali editions carry the
+ * reprint's year, so a book is taken to be as old as its author's earliest here (`since`).
+ */
+function isClassic(book: ReadBook, since: number | null): boolean {
+  if (!isOn(book, "classics")) return false;
+  if (since !== null && since > CLASSIC_UNTIL) return false;
+  const popular = POPULAR.some((key) => isOn(book, key));
+  return !popular || book.genres.includes("Literature") || (book.published !== null && book.published < OLD_ENOUGH);
+}
+
+/**
+ * Each book sits on one shelf. A true classic is a classic first; after that, when its genres
+ * name several, the first in this order wins, so a literary novel with a murder in it counts as
+ * literary fiction, not a thriller.
  */
 const SHELF_ORDER: readonly ShelfKey[] = [
   "literary",
-  "classics",
   "horror",
   "speculative",
   "thrillers",
@@ -168,18 +190,62 @@ const SHELF_ORDER: readonly ShelfKey[] = [
   "ideas",
 ];
 
-function shelfOf(book: ReadBook): ShelfKey | null {
-  return SHELF_ORDER.find((key) => SHELF_GENRES[key].some((genre) => book.genres.includes(genre))) ?? null;
+function shelfOf(book: ReadBook, since: number | null): ShelfKey | null {
+  if (isClassic(book, since)) return "classics";
+  return SHELF_ORDER.find((key) => isOn(book, key)) ?? null;
+}
+
+/** The year of each author's earliest book on the list. */
+function earliestByAuthor(books: readonly ReadBook[]): ReadonlyMap<string, number> {
+  const earliest = new Map<string, number>();
+  for (const { author, published } of books) {
+    if (published !== null) earliest.set(author, Math.min(published, earliest.get(author) ?? published));
+  }
+  return earliest;
+}
+
+/** What a book adds to a shelf worth showing, by its Goodreads genres: each group counts once. */
+const WEIGHTS: readonly (readonly [weight: number, genres: readonly string[]])[] = [
+  [3, ["Literature", "Literary Fiction", "Poetry", "Plays", "Essays"]],
+  [2, ["Philosophy", "History", "Religion", "Islam", "Science", "Politics", "Biography", "Memoir", "Autobiography"]],
+  [1, ["Historical Fiction", "Short Stories", "Contemporary", "Drama", "Magical Realism", "Travel", "Satire"]],
+  [-3, ["Mystery", "Thriller", "Mystery Thriller", "Crime", "Suspense", "Horror", "Paranormal", "Fantasy"]],
+  [-2, ["Young Adult", "Childrens", "Juvenile", "Romance", "Adventure", "Comedy", "Pulp"]],
+  [-2, ["Self Help", "Business", "Personal Development", "Productivity", "Programming", "Reference"]],
+];
+
+/** How well a book represents its group: what it is first, then how known and liked it is. */
+function standing(book: ReadBook): number {
+  // Goodreads has no genres for many Bengali books, but a history says so in its title
+  const named = /ইতিহাস|\bhistory\b/i.test(book.title) && book.genres.length === 0 ? ["History"] : book.genres;
+  const kind = WEIGHTS.reduce(
+    (sum, [weight, genres]) => sum + (genres.some((genre) => named.includes(genre)) ? weight : 0),
+    // an old book people still read has earned its place, a whodunit of the 1930s included
+    (isClassic(book, book.published) ? 3 : 0) + (book.published !== null && book.published <= CLASSIC_UNTIL ? 1 : 0),
+  );
+  // up to about 1.2, so fame settles only near ties; English titles, which most visitors can
+  // read off the cover, a little ahead
+  const known = (Math.log10(book.ratingsCount + 1) * (book.averageRating ?? 0)) / 25;
+  return kind + known * (book.language === "English" ? 1.25 : 1);
+}
+
+/** The books that best stand for a list, best first: one to an author while there is a choice. */
+export function representatives(books: readonly ReadBook[], count = 3): ReadBook[] {
+  const ranked = books.toSorted((x, y) => standing(y) - standing(x));
+  const first = ranked.filter((book, index) => ranked.findIndex(({ author }) => author === book.author) === index);
+  const rest = ranked.filter((book) => !first.includes(book));
+  return [...first, ...rest].slice(0, count);
 }
 
 /** How many books sit on each genre shelf, by their Goodreads genres. */
 export function genreShelves(books: readonly ReadBook[], examples = 3): Shelf[] {
+  const earliest = earliestByAuthor(books);
   return SHELVES.map((key) => {
-    const onShelf = books.filter((book) => shelfOf(book) === key);
+    const onShelf = books.filter((book) => shelfOf(book, earliest.get(book.author) ?? null) === key);
     return {
       key,
       count: onShelf.length,
-      examples: [...onShelf].sort((x, y) => y.ratingsCount - x.ratingsCount).slice(0, examples),
+      examples: representatives(onShelf, examples),
     };
   });
 }
@@ -213,7 +279,7 @@ function bands(
       from,
       to,
       count: inside.length,
-      examples: [...inside].sort((a, b) => b.ratingsCount - a.ratingsCount).slice(0, examples),
+      examples: representatives(inside, examples),
     };
   });
 }

@@ -74,6 +74,7 @@ def draw_word(font: TTFont, shaper: hb.Font, word: str) -> tuple[str, tuple[int,
     buffer = hb.Buffer()
     buffer.add_str(word)
     buffer.guess_segment_properties()
+    buffer.language = "ur"  # the font's Urdu forms, as on a page marked lang="ur"
     hb.shape(shaper, buffer, {})
 
     pen = SVGPathPen(glyphs, ntos=_round)

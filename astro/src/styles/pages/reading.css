@@ -126,6 +126,7 @@
 
   .atlas-sheet {
     position: relative;
+    container-type: inline-size; /* the stamps scale with the map (cqi) */
   }
 
   .atlas-map {
@@ -221,11 +222,6 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* edge to edge, the outer frame would only draw the window's edge again */
-  .atlas-map > .atlas-frame:last-of-type {
-    display: none;
-  }
-
   .atlas-compass {
     fill: none;
     stroke: currentColor;
@@ -298,12 +294,12 @@
   .atlas-inset-label,
   .atlas-home-label {
     position: absolute;
-    white-space: nowrap;
   }
 
   /* over any stamp set down beside it */
   .atlas-inset-label {
     z-index: 2;
+    white-space: nowrap;
     padding-inline-end: 4px;
     translate: 0 calc(-100% - 4px);
     background: var(--bg);
@@ -312,11 +308,13 @@
   .atlas-home-label {
     display: flex;
     gap: 6px;
-    align-items: center;
+    align-items: baseline;
     translate: 0 5px;
+    text-wrap: balance; /* no wider than the inset, so it never runs into Africa */
   }
 
   .atlas-home-label .map-mark {
+    flex: none;
     inline-size: 9px;
     block-size: 13px;
     color: var(--accent);
@@ -363,38 +361,42 @@
     outline-offset: 1px;
   }
 
-  /* the place's books, stamped on just above and beside it: tiny covers with a paper edge,
-     each set down a little crooked */
-  .atlas-stamp {
-    position: absolute;
-    inset-block-end: 55%;
-    inset-inline-start: 55%;
-    display: flex;
-    pointer-events: none;
+  /* the tie from a ring to covers that had to stand off */
+  .atlas-tie {
+    fill: none;
+    stroke: var(--soft);
+    stroke-width: 1px;
+    stroke-linecap: round;
+    stroke-opacity: 0.8;
+    vector-effect: non-scaling-stroke;
   }
 
-  .atlas-dot--end .atlas-stamp {
-    inset-inline: auto 55%;
-    flex-direction: row-reverse;
+  /* the place's books, side by side where atlas-stamps.ts found room: tiny covers with a paper
+     edge, each set down a little crooked */
+  .atlas-stamp {
+    position: absolute;
+    left: calc(50% + var(--dx, 0px));
+    top: calc(50% + var(--dy, 0px));
+    display: flex;
+    gap: 0.19cqi;
+    transform: translate(-50%, -50%);
   }
 
   .atlas-stamp img {
-    inline-size: clamp(22px, 2.3vw, 36px);
+    inline-size: var(--stamp);
     max-inline-size: none;
     aspect-ratio: 2 / 3;
     object-fit: cover;
-    border: 2px solid #fdfbf5;
+    border: 1.5px solid #fdfbf5;
     border-radius: 1px;
     background: var(--surface);
     box-shadow: 0 1px 2px rgb(60 45 25 / 0.28);
     rotate: var(--r);
-    transform-origin: 50% 100%;
     transition: scale 400ms var(--ease);
   }
 
   .atlas-stamp img + img {
-    margin-inline-start: -30%;
-    rotate: calc(var(--r) * -1.6);
+    rotate: calc(var(--r) * -0.8);
   }
 
   .atlas-dot:hover .atlas-stamp img,
@@ -438,7 +440,7 @@
     display: grid;
   }
 
-  /* phones: the sheet slides; the hint says so (shown in the narrow query below) */
+  /* narrow screens: the sheet slides; the hint says so (shown in the narrow query below) */
   .atlas-slide {
     display: none;
     gap: 8px;
@@ -526,8 +528,8 @@
     }
   }
 
-  @media (max-width: 760px) {
-    /* phones: the map at a size the stamps can be told apart, sliding sideways */
+  @media (max-width: 1149px) {
+    /* narrower screens: the map at a size the stamps can be told apart, sliding sideways */
     .atlas {
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -535,15 +537,11 @@
     }
 
     .atlas-sheet {
-      inline-size: 230vw;
+      inline-size: 1150px;
     }
 
     .atlas-slide {
       display: flex;
-    }
-
-    .atlas-stamp img {
-      inline-size: 24px;
     }
   }
 }

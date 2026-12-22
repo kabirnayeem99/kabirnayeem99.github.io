@@ -430,7 +430,8 @@
       display: flex;
       gap: 14px;
       margin-inline-start: calc(-1 * (var(--gap) + var(--route-gutter) + 1px));
-      padding: 20px var(--gap) 16px calc(var(--gap) + var(--route-gutter));
+      margin-block-end: -20px;
+      padding: 20px var(--gap) 36px calc(var(--gap) + var(--route-gutter)); /* the shadows, inside the strip that cuts them */
       overflow-x: auto;
       overscroll-behavior-inline: contain;
       scroll-snap-type: x mandatory;
@@ -499,6 +500,15 @@
 
     .motion .route-stop-mark[data-reveal].is-waiting {
       translate: 0 -22px;
+    }
+  }
+}
+
+/* no edge fade where the strip does not slide (slide-fade.css) */
+@layer utilities {
+  @media (min-width: 641px) {
+    .route-thumbs {
+      mask: none;
     }
   }
 }

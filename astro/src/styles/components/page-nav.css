@@ -35,7 +35,7 @@
     color: var(--text);
   }
 
-  /* the current page: ringed in pencil (PageNav.astro), the ring drawn as the page opens */
+  /* the current page: ringed in pencil (PageNav.astro), drawn round as the page opens */
   .page-nav-label {
     position: relative;
   }
@@ -58,9 +58,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .page-nav-ring path {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pop-in 0.55s var(--spring) 0.15s backwards;
+      animation: pen-stroke 0.5s var(--pen-ease) 0.15s backwards;
     }
   }
 
@@ -127,6 +125,12 @@
 
     .site-sidebar .page-nav-icon {
       display: none;
+    }
+
+    /* six words fill the row: a closer loop, clear of the next one */
+    .page-nav-ring {
+      inset-inline: -0.3em;
+      inline-size: calc(100% + 0.6em);
     }
   }
 }

@@ -59,14 +59,6 @@
     color: var(--text);
   }
 
-  .chart-title--sub {
-    margin: 22px 0 8px;
-  }
-
-  .chart-note {
-    margin: 6px 0 0;
-  }
-
   .charts-source {
     margin: 24px 0 0;
     color: var(--faint);
@@ -158,17 +150,6 @@
     position: relative;
   }
 
-  .chart .hatch-line {
-    stroke: var(--soft);
-    stroke-width: 1.3px;
-  }
-
-  .chart .hatch-line--green {
-    stroke: var(--accent);
-    stroke-width: 1px;
-    opacity: 0.5;
-  }
-
   /* the year columns and the books on the shelf: drawn in the text's ink and pen, unfilled,
      like the desk drawings (the tea cup) */
   .chart .yr-bar {
@@ -181,6 +162,16 @@
     stroke-width: var(--chart-pen);
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
+  }
+
+  /* pages, bindings and shading on the standing books */
+  .chart .pencil--fine {
+    stroke-width: 0.8px;
+    stroke-opacity: 0.6;
+  }
+
+  .chart text.spine-pages {
+    fill: var(--text);
   }
 
   .chart .yr-line {
@@ -213,13 +204,27 @@
     border-radius: 4px;
     translate: -50% 0;
     cursor: var(--cursor-arrow, default);
-    transition: box-shadow 0.2s var(--ease);
   }
 
-  /* under the pointer: an ink line under the column, no fill */
-  .yr-spot:is(:hover, :focus-visible),
-  .len-spot:is(:hover, :focus-visible) {
-    box-shadow: inset 0 -1.6px var(--text);
+  /* under the pointer: the column's label underlined with one stroke of the pen */
+  :is(.yr-spot, .len-spot)::after {
+    content: "";
+    position: absolute;
+    inset: auto 18% -25px;
+    block-size: 8px;
+    background: var(--pencil-scribble) center / 100% 100% no-repeat;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+  }
+
+  [dir="rtl"] :is(.yr-spot, .len-spot)::after {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  /* drawn on the way in; gone at once on the way out */
+  :is(.yr-spot, .len-spot):is(:hover, :focus-visible)::after {
+    clip-path: inset(0);
+    transition: clip-path 220ms var(--pen-ease);
   }
 
   .slip {
@@ -411,8 +416,7 @@
   }
 
   .avatar--blank {
-    background: var(--bg)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='%23a39d93'%3E%3Ccircle cx='15' cy='11.5' r='5.5'/%3E%3Cpath d='M5 29c0-6 4.5-10 10-10s10 4 10 10z'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='%23a39d93'%3E%3Ccircle cx='15' cy='11.5' r='5.5'/%3E%3Cpath d='M5 29c0-6 4.5-10 10-10s10 4 10 10z'/%3E%3C/svg%3E")
       center / cover no-repeat;
   }
 
@@ -653,14 +657,12 @@
     background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
 
-  /* When written: a row of desk calendars, one per era. Each has a coloured header strip
-     with two binding rings, the count large on its sheet, and under it the block of sheets
-     still to tear off, as thick as the books it holds. The busiest era's header is green. */
+  /* When written: a row of tear-off calendars in pen (pen-charts.ts), one per era, the block
+     under each as thick as the books it holds. The busiest era is in green. */
   .calendars {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-    gap: 26px 18px;
-    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 18px;
     margin: 18px 0 0;
     padding: 0;
     list-style: none;
@@ -668,137 +670,35 @@
 
   .cal {
     position: relative;
-    display: grid;
-    margin-block-end: calc(var(--depth) * 26px + 4px);
-    translate: 0 var(--lift);
-    background: var(--bg);
-    box-shadow:
-      0 0 0 1px var(--map-ink),
-      0 8px 16px -12px color-mix(in srgb, var(--text) 55%, transparent);
-    text-align: center;
     cursor: var(--cursor-arrow, default);
     transition: translate 0.4s var(--spring, ease);
   }
 
-  /* the sheets underneath, edge on: hairlines down a block as deep as the era is busy */
-  .cal::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline: 3px;
-    block-size: calc(var(--depth) * 26px + 4px);
-    border: 1px solid var(--map-ink);
-    border-block-start: 0;
-    background: repeating-linear-gradient(var(--bg) 0 2px, var(--hair-strong) 2px 3px);
+  .chart text.cal-count {
+    font-size: 34px;
+    fill: var(--text);
   }
 
-  .cal-head {
-    position: relative;
-    padding: 12px 6px 5px;
-    border-block-end: 1px solid var(--map-ink);
-    background: var(--wash-1);
-    font-family: var(--serif);
-    font-size: var(--type-tiny);
-    color: var(--text);
-    white-space: nowrap;
+  .chart .is-peak.pencil,
+  .chart .is-peak .pencil {
+    stroke: var(--accent);
   }
 
-  /* two binding rings at the top of the header */
-  .cal-head::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -6px;
-    inset-inline: 22%;
-    block-size: 12px;
-    background:
-      radial-gradient(circle, transparent 3px, var(--map-ink) 3px 4.4px, transparent 4.6px) left / 12px 12px no-repeat,
-      radial-gradient(circle, transparent 3px, var(--map-ink) 3px 4.4px, transparent 4.6px) right / 12px 12px no-repeat;
-  }
-
-  .cal:nth-child(4n + 2) .cal-head {
-    background: var(--wash-4);
-  }
-
-  .cal:nth-child(4n + 3) .cal-head {
-    background: var(--wash-3);
-  }
-
-  .cal:nth-child(4n + 4) .cal-head {
-    background: var(--wash-5);
-  }
-
-  .cal.is-peak .cal-head {
-    background: var(--accent);
-    color: var(--bg);
-  }
-
-  .cal-count {
-    padding: 10px 4px 12px;
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--text);
-  }
-
-  .cal.is-peak .cal-count {
-    color: var(--accent);
+  .chart .is-peak :is(.label, .cal-count) {
+    fill: var(--accent);
   }
 
   .cal:is(:hover, :focus-visible) {
-    translate: 0 calc(var(--lift) - 6px);
+    translate: 0 -6px;
   }
 
-  .cal .fan {
-    inset-block-start: calc(100% + var(--depth) * 26px + 14px);
-  }
-
-  /* How other readers rated them: a gauge drawn in pencil. Arcs as thick as the books in
-     each range, the busiest in green; the needle points at the average of them all. */
+  /* How other readers rated them: a dial in the same pen. Bands as thick as the books in each
+     range, the busiest in green; the needle points at the average of them all. */
   .gauge {
     position: relative;
     container-type: inline-size;
     inline-size: min(100%, 640px);
     margin: 0 auto;
-  }
-
-  .chart .g-arc {
-    fill: none;
-    stroke: var(--wash-1);
-    stroke-linecap: butt;
-  }
-
-  .chart .g-arc:nth-of-type(3n + 1) {
-    stroke: var(--wash-4);
-  }
-
-  .chart .g-arc:nth-of-type(3n + 2) {
-    stroke: var(--wash-3);
-  }
-
-  .chart .g-arc.is-peak {
-    stroke: var(--wash-home);
-  }
-
-  .chart .g-edge {
-    fill: none;
-    stroke: var(--soft);
-    stroke-width: 1.2px;
-    stroke-linecap: round;
-  }
-
-  .chart .g-tick,
-  .chart .g-needle {
-    fill: none;
-    stroke: var(--soft);
-    stroke-width: 1.4px;
-    stroke-linecap: round;
-  }
-
-  .chart .g-needle {
-    stroke-width: 3px;
-  }
-
-  .chart .g-hub {
-    fill: var(--soft);
   }
 
   .chart text.g-scale {

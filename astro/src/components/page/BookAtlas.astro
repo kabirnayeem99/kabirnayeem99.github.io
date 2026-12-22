@@ -5,6 +5,7 @@
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { BANGLADESH_WASH, BENGAL_LAND, COUNTRY_WASH, WORLD_LAND } from "../../lib/atlas-land";
 import { ATLAS_HEIGHT, ATLAS_INSET, ATLAS_WIDTH, buildAtlas, outlineLength, washesAt, type ReadIn } from "../../lib/book-atlas";
+import { placeStamps, STAMP_WIDTH } from "../../lib/atlas-stamps";
 import { displayTitle } from "../../lib/book-title";
 import type { Lang } from "../../lib/locale-config";
 import type { AtlasText } from "../../lib/reading-content";
@@ -25,6 +26,28 @@ const placePoints = atlas.places.map((place): [number, number] => [place.x, plac
 const washes = COUNTRY_WASH.map((d) => washesAt(d, placePoints));
 const routes = atlas.places.flatMap((place) => (place.route === undefined ? [] : [{ ...place, route: place.route }]));
 
+// The covers, set down clear of each other, the rings, the labels, the pin and the compass.
+const INSET_LABEL_HEIGHT = 12;
+const HOME_LABEL_HEIGHT = 26;
+const stamps = placeStamps(atlas.places, {
+  width: ATLAS_WIDTH,
+  height: ATLAS_HEIGHT,
+  inset: ATLAS_INSET,
+  keepClear: [
+    { ...ATLAS_INSET, y: ATLAS_INSET.y - INSET_LABEL_HEIGHT, height: INSET_LABEL_HEIGHT },
+    { ...ATLAS_INSET, y: ATLAS_INSET.y + ATLAS_INSET.height, height: HOME_LABEL_HEIGHT },
+    { x: atlas.home.x - 5, y: atlas.home.y - 15, width: 10, height: 15 },
+    { x: 24, y: ATLAS_HEIGHT - 76, width: 52, height: 52 },
+  ],
+});
+const cqi = (value: number): string => `${((value / ATLAS_WIDTH) * 100).toFixed(2)}cqi`;
+/** The middle of a place's stamp, measured from its ring. */
+const stampAt = (index: number): string => {
+  const [place, stamp] = [atlas.places[index], stamps[index]];
+  if (place === undefined || stamp === undefined) return "";
+  return `--dx:${cqi(stamp.x + stamp.width / 2 - place.x)};--dy:${cqi(stamp.y + stamp.height / 2 - place.y)}`;
+};
+
 const percent = (value: number, of: number): string => `${((value / of) * 100).toFixed(2)}%`;
 const at = (x: number, y: number): string => `left:${percent(x, ATLAS_WIDTH)};top:${percent(y, ATLAS_HEIGHT)}`;
 // The preview opens away from the nearest edges of the map.
@@ -39,7 +62,7 @@ const KEY: readonly { readonly readIn: ReadIn; readonly label: string }[] = [
 ];
 const coverOf = (imageLocal: string): string => assetHref(route, imageLocal.replace(/^\/+/, ""));
 const insetLabelAt = at(ATLAS_INSET.x, ATLAS_INSET.y);
-const homeLabelAt = at(ATLAS_INSET.x, ATLAS_INSET.y + ATLAS_INSET.height);
+const homeLabelAt = `${at(ATLAS_INSET.x, ATLAS_INSET.y + ATLAS_INSET.height)};max-inline-size:${percent(ATLAS_INSET.width, ATLAS_WIDTH)}`;
 // Where a phone opens the sliding sheet: the middle of the Bengal inset (atlas-slide.ts).
 const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(3);
 ---
@@ -52,7 +75,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
 
   {/* on a phone the sheet is wider than the screen and slides sideways, opening on Bengal */}
   <div class="atlas" dir="ltr" data-atlas-opens-at={opensAt}>
-    <div class="atlas-sheet">
+    <div class="atlas-sheet" style={`--stamp:${cqi(STAMP_WIDTH)}`}>
     <svg class="atlas-map" viewBox={`0 0 ${ATLAS_WIDTH} ${ATLAS_HEIGHT}`} aria-hidden="true" focusable="false" data-reveal style={coastLengths}>
       <defs>
         <pattern id="atlas-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
@@ -92,10 +115,10 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
         width={ATLAS_INSET.width}
         height={ATLAS_INSET.height}
       />
-      <rect class="atlas-frame" x=".5" y=".5" width={ATLAS_WIDTH - 1} height={ATLAS_HEIGHT - 1} />
       <g mask="url(#atlas-route-ink)">
         {routes.map((place) => <path class={`atlas-route atlas-line--${place.readIn}`} d={place.route} />)}
       </g>
+      {stamps.map(({ tie }) => (tie === undefined ? null : <path class="atlas-tie" d={tie} />))}
       {atlas.places.map((place, index) => (
         <use href="#map-stop" class={`atlas-stop atlas-line--${place.readIn}`} x={place.x - 6} y={place.y - 6} width="12" height="12" style={`--i:${index}`} />
       ))}
@@ -108,7 +131,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
       {text.homeLabel}
     </span>
     {/* each place carries its books as small cover stamps (the shelf's own cover files),
-        set down a little crooked; the place and titles open beside it on hover or focus */}
+        set down a little crooked, tied to its ring where it stands off; the place and titles open beside it on hover or focus */}
     <div class="atlas-marks">
       {atlas.places.map((place, index) => (
         <a
@@ -117,7 +140,7 @@ const opensAt = ((ATLAS_INSET.x + ATLAS_INSET.width / 2) / ATLAS_WIDTH).toFixed(
           style={`${at(place.x, place.y)};--i:${index};--r:${((index * 7) % 11) - 5}deg`}
           aria-label={`${place.name}: ${place.books.map(({ book }) => displayTitle(book.title)).join(", ")}`}
         >
-          <span class="atlas-stamp" aria-hidden="true">
+          <span class="atlas-stamp" style={stampAt(index)} aria-hidden="true">
             {place.books.map(({ book }) => (
               <img src={coverOf(book.imageLocal)} alt={displayTitle(book.title)} loading="lazy" decoding="async" />
             ))}

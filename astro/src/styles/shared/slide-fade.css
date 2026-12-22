@@ -19,7 +19,7 @@
 @layer utilities {
   :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
     mask-image: linear-gradient(
-      to right,
+      to var(--slide-to, right),
       transparent,
       #000 var(--fade-start),
       #000 calc(100% - var(--fade-end)),
@@ -27,20 +27,33 @@
     );
   }
 
-  [dir="rtl"] :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
-    mask-image: linear-gradient(
-      to left,
-      transparent,
-      #000 var(--fade-start),
-      #000 calc(100% - var(--fade-end)),
-      transparent
-    );
+  /* not the atlas or the commit calendar: they run left to right on every page */
+  [dir="rtl"] :is(.now-list, .chart-slide, .route-thumbs) {
+    --slide-to: left;
   }
 
   @supports (animation-timeline: scroll(self inline)) {
     :is(.now-list, .atlas, .chart-slide, .route-thumbs, .github-heatmap-scroll) {
+      /* a strip that fits has no scroll to follow, and keeps this: no fade */
+      --fade-end: 0px;
+
       animation: slide-fade linear both;
       animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* Where a strip does not slide it has no mask at all: a mask cuts off whatever hangs outside
+     the box, and on a wide screen that is the binder clip's top and the prints' shadows. (The
+     home's and the projects' strips say so in home.css and project-route.css.) */
+  @media (min-width: 761px) {
+    .chart-slide {
+      mask: none;
+    }
+  }
+
+  @media (min-width: 1150px) {
+    .atlas {
+      mask: none;
     }
   }
 

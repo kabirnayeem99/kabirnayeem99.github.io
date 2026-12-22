@@ -4,6 +4,7 @@ import {
   genreShelves,
   eraBands,
   ratingBands,
+  representatives,
   languageTally,
   lengthBins,
   longestBooks,
@@ -101,6 +102,35 @@ test("each book sits on one genre shelf, literary fiction first, best-known firs
     shelves.reduce((sum, shelf) => sum + shelf.count, 0),
     3,
   );
+});
+
+test("a group is shown by its most substantial books, then its best known, one to an author", () => {
+  const picks = representatives([
+    book({ title: "Bestseller", author: "A", genres: ["Thriller"], ratingsCount: 3_000_000 }),
+    book({ title: "Novel", author: "B", genres: ["Literature"], ratingsCount: 50 }),
+    book({ title: "Same author", author: "B", genres: ["Literature"], ratingsCount: 40 }),
+    book({ title: "History", author: "C", genres: ["History"], ratingsCount: 10 }),
+  ]);
+  assert.deepEqual(picks.map(({ title }) => title), ["Novel", "History", "Bestseller"]);
+});
+
+test("only old books that are not popular fiction are classics", () => {
+  const shelves = genreShelves([
+    book({ title: "Dickens", author: "D", published: 1859, genres: ["Classics", "Literature"] }),
+    book({ title: "Christie", author: "C", published: 1934, genres: ["Mystery", "Classics"] }),
+    book({ title: "The Shining", author: "K", published: 1977, genres: ["Horror", "Classics"] }),
+    book({ title: "Jekyll", author: "S", published: 1886, genres: ["Classics", "Horror"] }),
+    book({ title: "Kafka", author: "F", published: 1915, genres: ["Classics", "Fantasy", "Literature"] }),
+    book({ title: "Modern", author: "M", published: 1997, genres: ["Classics", "Contemporary"] }),
+    book({ title: "Reprint", author: "S C", published: 2017, genres: ["Romance", "Classics"] }),
+    book({ title: "First edition", author: "S C", published: 1926, genres: ["Classics"] }),
+  ], 9);
+  const on = (key: string): string[] =>
+    (shelves.find((shelf) => shelf.key === key)?.examples ?? []).map(({ title }) => title).toSorted();
+  assert.deepEqual(on("classics"), ["Dickens", "First edition", "Jekyll", "Kafka", "Reprint"]);
+  assert.deepEqual(on("thrillers"), ["Christie"]);
+  assert.deepEqual(on("horror"), ["The Shining"]);
+  assert.deepEqual(on("literary"), ["Modern"]);
 });
 
 test("era and rating bands cover every placed book once, best-known first", () => {

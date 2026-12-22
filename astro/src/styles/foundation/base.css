@@ -86,3 +86,11 @@
     text-decoration-color: currentColor;
   }
 }
+
+/* Joined scripts are never letter-spaced: any spacing, tight or loose, pulls the joins apart and
+   makes the browser drop the ligatures. The labels' and headings' tracking is for Latin. */
+@layer utilities {
+  :is(:lang(ar), :lang(ur), :lang(bn)) {
+    letter-spacing: 0;
+  }
+}

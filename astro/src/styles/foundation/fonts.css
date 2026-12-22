@@ -5,7 +5,11 @@
    Built by a font script kept outside the repo, then cut by script into three files that share
    the one family, a page downloading only the scripts it shows (unicode-range). Each keeps
    only what the site writes: its script's letters and marks, the punctuation in use, and the
-   shaping it needs. Numbers are Latin digits in every language, so only Latin has digits. */
+   shaping it needs. Numbers are Latin digits in every language, so only Latin has digits.
+
+   Arabic keeps its long looping tails. Urdu cannot (ں ی ن ب would end alike), so text marked
+   lang="ur" gets plain forms of its own through the font's Urdu language system: round bowls,
+   flat trays, the hooked ہ. Urdu set without lang="ur" would fall back to the Arabic tails. */
 @font-face {
   font-family: "Hand";
   src: url("../fonts/hand-latin.woff2") format("woff2");

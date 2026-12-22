@@ -128,7 +128,8 @@
       display: flex;
       gap: 14px;
       margin-inline: calc(-1 * var(--gap));
-      padding: 26px var(--gap) 22px;
+      padding: 40px var(--gap) 38px; /* the clip and the shadows, inside the strip that cuts them */
+      margin-block: -14px -16px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
@@ -197,6 +198,26 @@
     margin-block-start: 0;
   }
 
+  /* the pen's loops round the marked phrase (pen-circles.ts); until they are ready the plain
+     loop of mark.css holds back, so it does not show and then change */
+  .intro-lede {
+    position: relative;
+  }
+
+  .pen-circles {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
   /* the opening line: the island paragraph's first sentences, set large */
   .summary-card .intro-lede {
     margin-block-end: 0.6em;
@@ -235,12 +256,30 @@
     block-size: auto;
     aspect-ratio: 312 / 264;
     color: var(--map-ink);
-    /* drawn by hand: the lines waver (#hand-wobble) and the coast is gone over twice */
-    filter: url("#hand-wobble");
   }
 
-  .island-map .island-retrace {
-    stroke-opacity: 0.35;
+  /* two passes make these lines (IslandInset.astro), so each is finer */
+  .island-map :is(.island-land, .island-big) {
+    stroke-width: 0.8;
+  }
+
+  .island-line {
+    vector-effect: none; /* as in the <use> copy */
+  }
+
+  /* the country in the avatar's ink (avatar-sketch.svg); Sandwip and the rest keep the map's */
+  .island-map .island-land {
+    stroke: #3b3a36;
+  }
+
+  /* that ink through the avatar's dark-page filter */
+  html[data-theme="dark"] .island-map .island-land {
+    stroke: #b0b1b5;
+  }
+
+  /* ruled by hand: these waver */
+  :is(.island-grid, .island-water-layer .island-map) {
+    filter: url("#hand-wobble");
   }
 
   .island-map .island-leader {
@@ -264,8 +303,18 @@
   .hero-struck {
     display: inline-block;
     color: var(--muted);
-    text-decoration: line-through 2px var(--note-red);
+    position: relative;
+    text-decoration: none; /* the pen strikes it out, below */
     rotate: -7deg;
+  }
+
+  .hero-struck::after {
+    content: "";
+    position: absolute;
+    inset: 38% -6% 34% -5%;
+    background: var(--note-red);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q28 3 52 6.5T98 3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
   .island-map .island-grid {
@@ -283,21 +332,27 @@
     inset: 0 0 auto;
   }
 
-  /* the name and coordinates over the drawn-out island; the map is never mirrored, so this
-     keeps to its right whatever the page's direction */
+  /* the name and coordinates written on the drawn-out island; the map is never mirrored, so
+     this keeps to its place whatever the page's direction */
   .island-caption {
     position: absolute;
-    inset-block-start: 26%;
-    right: 0;
+    top: 72.5%;
+    left: 79.8%;
     display: grid;
-    justify-items: end;
-    gap: 7px;
-    text-align: right;
+    justify-items: center;
+    gap: 6px;
+    transform: translate(-50%, -50%);
     rotate: 5deg; /* every note on the sheet at its own small angle */
   }
 
+  .island-coords {
+    display: grid;
+    justify-items: center;
+    font-size: 0.75rem;
+  }
+
   .island-name {
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.2;
     color: var(--text);
   }
@@ -311,7 +366,7 @@
     inset-block-end: calc(100% - 0.4rem);
     left: -2%;
     z-index: 3;
-    max-inline-size: 66%; /* clear of the avatar */
+    max-inline-size: 66%;
     margin: 0;
     pointer-events: auto;
     rotate: -4deg;
@@ -337,7 +392,8 @@
     inset: 42% -0.18em 4% -0.12em;
     z-index: -1;
     background: var(--note-yellow);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 5Q40 1 90 4T196 3L199 8 195 12 198 16Q130 19 70 17T3 17L1 12 5 9Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 5Q40 1 90 4T196 3L199 8 195 12 198 16Q130 19 70 17T3 17L1 12 5 9Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
   .hero-tagline {
@@ -357,23 +413,23 @@
     inset: auto 0 -2px;
     block-size: 8px;
     background: var(--note-green);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q20 2 38 6T74 6T110 5T146 6T198 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q20 2 38 6T74 6T110 5T146 6T198 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
-  /* the avatar, sketched in the map's empty north-east above the place's name: a
-     transparent pencil drawing, the coast's lines and its own on one sheet */
+  /* the avatar, behind the country like a man behind a hill: a shoulder crosses the
+     border's eastern tip, the coast's lines and his own on one sheet */
   .island-sketch {
     position: absolute;
-    inset-block-start: -25%;
-    right: 2%;
-    inline-size: 30%;
+    inset-block-start: -2%;
+    left: 49%;
+    inline-size: 40%;
     block-size: auto;
   }
 
   html[data-theme="dark"] .island-sketch {
     filter: invert(1) brightness(0.9);
   }
-
 
   .hero-text .summary-card p {
     font-size: 1.4rem;
@@ -421,14 +477,22 @@
   }
 
   /* the place's name, underlined twice in red marker */
+  .island-name::before,
   .island-name::after {
     content: "";
     position: absolute;
-    inset: auto -6% -4px -4%;
-    block-size: 9px;
+    inset: auto -6% 0 -4%;
+    block-size: 5px;
     background: var(--note-red);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 6Q70 2 196 4M30 11Q110 7 180 9' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M3 5Q70 1 196 3' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
     opacity: 0.85;
+  }
+
+  .island-name::after {
+    inset: auto 2% -4px 9%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M3 5Q90 1 197 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
   @media (max-width: 1000px) {
@@ -436,8 +500,8 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* one column: the drawing leads, the words follow. It is two rows: the name beside the
-       avatar, written in the flow so a tagline that wraps pushes the map down rather than
+    /* one column: the drawing leads, the words follow. It is two rows: the name,
+       written in the flow so a tagline that wraps pushes the map down rather than
        running into anything, then the map. The notes are placed in the map's row (an
        absolutely placed grid item takes its grid area as its frame), so they stay on the coast
        however far the name pushes it down */
@@ -463,13 +527,10 @@
       margin-block-end: 1.2rem;
     }
 
-    /* the name is in the flow here, so it starts at the line's start (the right in Urdu and
-       Arabic): the avatar goes at the line's end, clear of it */
-    .island-inset .island-sketch {
-      grid-row: 1;
-      inset-block-start: 0;
-      inset-inline: auto 0;
-      inline-size: 30%;
+    /* the island is smaller here; its name still fits inside it */
+    .island-inset .island-caption {
+      gap: 5px;
+      transform: translate(-50%, -50%) scale(0.8);
     }
   }
 
@@ -524,9 +585,12 @@
     /* pathLength="1" draws these in; Chrome ignores pathLength on a non-scaling stroke (the
        dashes would come out 1px long and the coast stay broken), so these strokes scale with
        the drawing: 1.1 units is about 1.6px, the hero's one pen, at the map's usual width */
-    .island-map :is(.island-land, .island-dot, .island-ring, .island-big) {
+    .island-map :is(.island-dot, .island-ring) {
       vector-effect: none;
       stroke-width: 1.1;
+    }
+
+    .island-map :is(.island-land, .island-dot, .island-ring, .island-big) {
       transform-box: fill-box;
       transform-origin: center;
       animation: pop-in 0.6s var(--spring) 0.1s both;
@@ -560,15 +624,79 @@
       animation: settle 0.6s var(--spring) 0.7s both;
     }
 
-    /* the notes go on last, over the finished map */
-    .island-notes,
-    .island-note,
-    .island-name::after {
-      animation: ink-fade 0.45s var(--fast-out) 0.95s both;
+    /* one hand marks up the finished sheet, a stroke at a time: the highlighter over the
+       name, the line under the tagline, the word struck out; then red round Sandwip and twice
+       under its name; then the blue note and its arrow. (pathLength needs a scaled stroke, as
+       above.) */
+    .island-notes path {
+      vector-effect: none;
+      stroke-width: 1.1;
     }
 
-    .intro-lede mark {
-      animation: circle-in 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both;
+    .hero-highlight::before {
+      animation: pen-wipe 0.5s var(--pen-ease) 0.2s both;
+    }
+
+    .hero-tagline::after {
+      animation: pen-wipe 0.45s var(--pen-ease) 0.8s both;
+    }
+
+    .hero-struck::after {
+      animation: pen-wipe 0.22s var(--pen-ease) 1.35s both;
+    }
+
+    .island-notes .note-red {
+      animation: pen-stroke 0.75s var(--pen-ease) 1.7s both;
+    }
+
+    .island-name::before {
+      animation: pen-wipe 0.22s var(--pen-ease) 2.6s both;
+    }
+
+    .island-name::after {
+      animation: pen-wipe 0.2s var(--pen-ease) 2.9s both;
+    }
+
+    .island-note {
+      animation: pen-wipe 0.55s linear 3.2s both;
+    }
+
+    .island-notes .note-blue {
+      animation: pen-stroke 0.28s var(--pen-ease) 3.85s both;
+    }
+
+    .island-notes .note-blue-head {
+      animation: pen-stroke 0.2s var(--pen-ease) 4.2s both;
+    }
+
+    [dir="rtl"] .hero-highlight::before,
+    [dir="rtl"] .hero-tagline::after,
+    [dir="rtl"] .hero-struck::after,
+    [dir="rtl"] .island-name::before,
+    [dir="rtl"] .island-name::after,
+    [dir="rtl"] .island-note {
+      animation-name: pen-wipe-rtl;
+    }
+  }
+
+  /* a little room all round, so ragged ends are not cut */
+  @keyframes pen-wipe {
+    from {
+      clip-path: inset(-4px 100% -4px -4px);
+    }
+
+    to {
+      clip-path: inset(-4px);
+    }
+  }
+
+  @keyframes pen-wipe-rtl {
+    from {
+      clip-path: inset(-4px -4px -4px 100%);
+    }
+
+    to {
+      clip-path: inset(-4px);
     }
   }
 
@@ -591,22 +719,18 @@
       translate: 0 6px;
     }
   }
-
-  @keyframes circle-in {
-    from {
-      background-size: 0% 100%;
-    }
-  }
 }
 
-/* the circle round the marked phrase is drawn from where the line starts */
+/* in the plain loop's own layer (mark.css), or it would win and show under the pen's */
 @layer ornaments {
-  .intro-lede mark {
-    background-position: left center;
+  .intro-lede.is-circled mark {
+    background: none;
   }
 
-  [dir="rtl"] .intro-lede mark {
-    background-position: right center;
+  @media (scripting: enabled) {
+    .intro-lede mark {
+      background: none;
+    }
   }
 }
 
@@ -700,7 +824,6 @@
     font-style: normal;
     color: var(--muted);
   }
-
 
   /* Nastaliq and Arabic marks need taller lines */
   html:is(:lang(ur), :lang(ar)) .bn :is(span, i) {
@@ -954,7 +1077,6 @@
       break-inside: avoid;
     }
   }
-
 }
 
 /* Home: each of these days' notes in a soft panel */
@@ -964,5 +1086,14 @@
     border-radius: 12px;
     background: color-mix(in srgb, var(--text) 3.5%, transparent);
     border-block-end: 0;
+  }
+}
+
+/* no edge fade where the strip does not slide (slide-fade.css) */
+@layer utilities {
+  @media (min-width: 761px) {
+    .now-list {
+      mask: none;
+    }
   }
 }

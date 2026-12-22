@@ -7,11 +7,14 @@ import bookFacts from "../../data/book-facts.json";
 import goodreadsSnapshot from "../../data/site-content/goodreads-snapshot.json";
 import { bookFactsSchema } from "../../lib/content-schema.ts";
 import { displayTitle } from "../../lib/book-title";
-import { handLine, seeded } from "../../lib/hand-line";
+import { handLine, handLoop, seeded } from "../../lib/hand-line";
+import { CALENDAR, dialBand, tearOffCalendar } from "../../lib/pen-charts";
+import { BOOK_DEPTH, shelfBook } from "../../lib/shelf-book";
 import { compactPath } from "../../lib/svg-path";
 import {
   eraBands,
   ratingBands,
+  representatives,
   type Band,
   languageTally,
   lengthBins,
@@ -54,18 +57,11 @@ interface Cover {
   /** A few degrees of wobble on top of the fan. */
   readonly turn: number;
 }
-/** How well a book stands for its group: widely read (ratings, on a log scale so the bestsellers
- * don't win on size alone) times well liked (average rating), English ones a little ahead. */
-const standing = (book: ReadBook): number =>
-  Math.log10(book.ratingsCount + 1) * (book.averageRating ?? 0) * (book.language === "English" ? 1.25 : 1);
 /** The books that best stand for a list, as covers for a fan, each a little askew (seeded). */
 const coversOf = (list: readonly ReadBook[], random: () => number, n = 3): Cover[] =>
-  [...list]
-    .sort((x, y) => standing(y) - standing(x))
-    .flatMap((book): Cover[] =>
-      book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((random() - 0.5) * 6) }],
-    )
-    .slice(0, n);
+  representatives(list.filter((book) => book.cover !== undefined), n).flatMap((book): Cover[] =>
+    book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((random() - 0.5) * 6) }],
+  );
 /** Every chart line in one pen, like the desk drawings: a gentle waver of the hand, drawn once,
  * no overshoot. Seeded from the points, so it is the same on every build. */
 const straight = (points: readonly (readonly [number, number])[]): string =>
@@ -134,31 +130,24 @@ const BOOK_H = 168;
 const stacks = bins.map((bin, index) => {
   const cx = round1(index * binW + binW / 2);
   const pagesMid = bin.to === null ? bin.from + 150 : (bin.from + bin.to) / 2;
-  // the spine about a millimetre per 12 pages, at the shelf's scale; the heights differ a
+  // as thick beside its height as a real book of that many pages; the heights differ a
   // little, as books on a shelf do (the width is the data, the height is not)
-  const w = round1(12 + pagesMid * 0.075);
+  const w = round1(8 + pagesMid * 0.042);
   const h = round1(BOOK_H - 14 + lenRandom() * 22);
-  const [x0, x1, y0] = [cx - w / 2, cx + w / 2, lenBase - h];
-  const band = (y: number): string => straight([[x0, y], [x1, y]]);
-  // the title runs down the spine: one stroke on a thin book, two on a thick one
-  const titleLines = (w > 40 ? [-0.14, 0.14] : [0]).map((at) => straight([[cx + w * at, y0 + h * 0.24], [cx + w * at, y0 + h * 0.62]]));
-  const lines = [
-    straight([[x0, lenBase], [x0, y0], [x1, y0], [x1, lenBase]]),
-    band(y0 + 10),
-    band(y0 + 14),
-    band(lenBase - 14),
-    band(lenBase - 10),
-    ...titleLines,
-    // the publisher's mark near the foot
-    w > 22 ? straight([[cx - w * 0.12, lenBase - 26], [cx + w * 0.12, lenBase - 26]]) : "",
-  ].join("");
+  // the front cover shows on the right, so the spine stands a little left of the middle
+  const spineX = cx - (w + BOOK_DEPTH[0]) / 2;
+  const drawn = shelfBook(spineX, w, h, lenBase, 40 + index);
   const inBin = books.filter((book) => book.pages !== null && book.pages >= bin.from && (bin.to === null || book.pages < bin.to));
   return {
     label: binLabel(bin),
     count: bin.count,
     cx,
     countY: round1(countLow - (bin.count / binsMost) * (countLow - countTop)),
-    lines,
+    ...drawn,
+    // the typical length of the books in the range, lettered down the spine
+    typical: inBin.length === 0 ? null : fmt(Math.round(median(inBin.map((book) => book.pages ?? 0)))),
+    typicalAt: `translate(${round1(spineX + w * 0.48)} ${round1(drawn.titleY)}) rotate(90)`,
+    typicalSize: round1(Math.max(9, Math.min(21, w * 0.62))),
     covers: coversOf(inBin, lenRandom),
   };
 });
@@ -257,12 +246,11 @@ const ratingLabel = (band: Band): string => {
 const eraRandom = seeded(17);
 const eras = eraBands(books).filter((band) => band.count > 0);
 const eraMost = Math.max(1, ...eras.map((band) => band.count));
-const calendars = eras.map((band) => ({
+const calendars = eras.map((band, index) => ({
   label: eraLabel(band),
   count: band.count,
   peak: band.count === eraMost,
-  depth: round1(band.count / eraMost),
-  lift: Math.round((eraRandom() - 0.5) * 10),
+  drawing: tearOffCalendar(band.count / eraMost, 40 + index),
   covers: band.examples.flatMap((book): Cover[] =>
     book.cover === undefined ? [] : [{ src: book.cover, alt: book.title, turn: round1((eraRandom() - 0.5) * 6) }],
   ),
@@ -284,24 +272,21 @@ const rated = books.filter((book) => book.averageRating !== null && book.ratings
 const meanRating = rated.reduce((sum, book) => sum + (book.averageRating ?? 0), 0) / Math.max(1, rated.length);
 const gaugeBands = ratingBands(books).filter((band) => band.count > 0);
 const gaugeMost = Math.max(1, ...gaugeBands.map((band) => band.count));
-const gauge = gaugeBands.map((band) => {
+const gauge = gaugeBands.map((band, index) => {
   const from = (band.from ?? 3) + 0.02;
   const to = (band.to ?? 5) - 0.02;
-  const [ax, ay] = gaugeAt(from, GR);
-  const [bx, by] = gaugeAt(to, GR);
   const width = round1(8 + 30 * (band.count / gaugeMost));
-  // a fine line along the band's outer edge
-  const edge = Array.from({ length: 49 }, (_, step) => gaugeAt(from + ((to - from) * step) / 48, GR + width / 2 + 3));
+  const peak = band.count === gaugeMost;
+  // the busiest range is hatched closest
+  const drawing = dialBand(gaugeAt, { from, to, inner: GR - width / 2, outer: GR + width / 2 }, peak ? 0.012 : 0.022, 60 + index);
   const middle = (from + to) / 2;
   const [hx, hy] = gaugeAt(middle, GR);
   const [cx, cy] = gaugeAt(middle, GR - 46);
   return {
     label: ratingLabel(band),
     count: band.count,
-    peak: band.count === gaugeMost,
-    arc: `M${ax} ${ay}A${GR} ${GR} 0 0 1 ${bx} ${by}`,
-    edge: straight(edge),
-    width,
+    peak,
+    drawing,
     hot: { x: round1((hx / G_W) * 100), y: round1((hy / G_H) * 100) },
     countAt: { x: cx, y: cy },
     covers: band.examples.flatMap((book): Cover[] =>
@@ -314,7 +299,15 @@ const gaugeTicks = [3, 3.5, 4, 4.5, 5].map((rating) => ({
   tick: straight([gaugeAt(rating, GR + 26), gaugeAt(rating, GR + 38)]),
   at: gaugeAt(rating, GR + 58),
 }));
-const needle = straight([[GX, GY], gaugeAt(meanRating, GR - 70)]);
+const gaugePens = [false, true].map((peak) => {
+  const drawings = gauge.filter((band) => band.peak === peak).map((band) => band.drawing);
+  return { peak, ink: drawings.map(({ ink }) => ink).join(""), fine: drawings.map(({ fine }) => fine).join("") };
+});
+// the needle, drawn there and back so it narrows to its point, and the pin it turns on
+const [tipX, tipY] = gaugeAt(meanRating, GR - 62);
+const needle =
+  handLine([[GX - 4, GY - 8], [tipX, tipY], [GX + 4, GY - 8]], 71, { wobble: 0.4, step: 200, overshoot: 0 }) +
+  handLoop(GX, GY, 8, 8, 72, 0.05);
 
 const shelves = genreShelves(books);
 const shelfMost = Math.max(1, ...shelves.map((shelf) => shelf.count));
@@ -419,7 +412,11 @@ const radarShape = straight(radarPoints);
             <path class="median" d={compactPath(medianMark)} />
             {stacks.map((stack) => (
               <Fragment>
-                <path class="pencil" d={compactPath(stack.lines)} />
+                <path class="pencil pencil--fine" d={compactPath(stack.fine)} />
+                <path class="pencil" d={compactPath(stack.ink)} />
+                {stack.typical === null ? null : (
+                  <text class="spine-pages" transform={stack.typicalAt} text-anchor="middle" dominant-baseline="central" style={`font-size:${stack.typicalSize}px`}>{stack.typical}</text>
+                )}
                 <text class="tick" x={stack.cx} y={LEN_H - 8} text-anchor="middle">{stack.label}</text>
               </Fragment>
             ))}
@@ -538,12 +535,15 @@ const radarShape = straight(radarPoints);
         {calendars.map((calendar) => (
           <li
             class:list={["spot", "cal", { "is-peak": calendar.peak }]}
-            style={`--depth:${calendar.depth};--lift:${calendar.lift}px`}
             tabindex="0"
             aria-label={`${calendar.label}: ${fmt(calendar.count)} ${text.genres_unit}`}
           >
-            <span class="cal-head" aria-hidden="true">{calendar.label}</span>
-            <span class="cal-count" aria-hidden="true">{fmt(calendar.count)}</span>
+            <svg viewBox={`0 0 ${CALENDAR.width} ${CALENDAR.height}`} aria-hidden="true">
+              <path class="pencil" d={compactPath(calendar.drawing.ink)} />
+              <path class="pencil pencil--fine" d={compactPath(calendar.drawing.fine)} />
+              <text class="label" x={CALENDAR.width / 2} y={CALENDAR.label} text-anchor="middle" direction={/^[\d–]+$/.test(calendar.label) ? "ltr" : undefined}>{calendar.label}</text>
+              <text class="cal-count" x={CALENDAR.width / 2} y={CALENDAR.count} text-anchor="middle">{fmt(calendar.count)}</text>
+            </svg>
             <span class="fan" style={`--n:${calendar.covers.length}`}>
               {calendar.covers.map((cover, index) => (
                 <img src={cover.src} alt={cover.alt} width="80" height="120" loading="lazy" decoding="async" style={`--i:${index};--turn:${cover.turn}deg`} />
@@ -558,23 +558,19 @@ const radarShape = straight(radarPoints);
       <figcaption><span class="chart-title">{text.ratings_title}</span></figcaption>
       <div class="gauge">
         <svg viewBox={`0 0 ${G_W} ${G_H}`} aria-hidden="true">
-          {gauge.map((band) => (
+          {gaugePens.map((pen) => (
             <Fragment>
-              <path class:list={["g-arc", { "is-peak": band.peak }]} d={compactPath(band.arc)} style={`stroke-width:${band.width}px`} />
-              <path class="g-edge" d={compactPath(band.edge)} />
+              <path class:list={["pencil", { "is-peak": pen.peak }]} d={compactPath(pen.ink)} />
+              <path class:list={["pencil pencil--fine", { "is-peak": pen.peak }]} d={compactPath(pen.fine)} />
             </Fragment>
           ))}
+          <path class="pencil" d={compactPath(gaugeTicks.map((tick) => tick.tick).join("") + needle)} />
           {gaugeTicks.map((tick) => (
-            <Fragment>
-              <path class="g-tick" d={compactPath(tick.tick)} />
-              <text class="g-scale" x={tick.at[0]} y={tick.at[1]} text-anchor="middle">{tick.rating.toFixed(1)}</text>
-            </Fragment>
+            <text class="g-scale" x={tick.at[0]} y={tick.at[1]} text-anchor="middle">{tick.rating.toFixed(1)}</text>
           ))}
           {gauge.map((band) => (
             <text class:list={["g-count", { "is-peak": band.peak }]} x={band.countAt.x} y={band.countAt.y} text-anchor="middle">{fmt(band.count)}</text>
           ))}
-          <path class="g-needle" d={compactPath(needle)} />
-          <circle class="g-hub" cx={GX} cy={GY} r="7" />
           <text class="g-mean" x={GX} y={GY + 62} text-anchor="middle">{meanRating.toFixed(2)}</text>
           <text class="g-mean-label" x={GX} y={GY + 88} text-anchor="middle">{text.ratings_average}</text>
         </svg>

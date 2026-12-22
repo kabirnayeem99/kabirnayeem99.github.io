@@ -18,6 +18,7 @@ class GlyphPosition:
     y_offset: int
 
 class Buffer:
+    language: str
     glyph_infos: list[GlyphInfo]
     glyph_positions: list[GlyphPosition]
     def add_str(self, text: str) -> None: ...

@@ -39,7 +39,8 @@
 
 @layer ornaments {
   /* section titles get a scribbled underline, drawn after the section lands when it settles
-     in (data-reveal): it grows from its start, by scale alone */
+     in (data-reveal): it is uncovered from its start, as
+     a pen would leave it, never stretched */
   .section-title {
     padding-block-end: 14px;
   }
@@ -52,20 +53,20 @@
     inline-size: 132px;
     block-size: 12px;
     background: var(--pencil-scribble) 0 0 / 100% 100% no-repeat;
-    transform-origin: left;
     pointer-events: none;
   }
 
-  [dir="rtl"] .section-title::after {
-    transform-origin: right;
-  }
-
   .motion .section-title::after {
-    transition: scale 900ms var(--ease) 300ms;
+    clip-path: inset(-2px);
+    transition: clip-path 450ms var(--pen-ease) 300ms;
   }
 
   .motion .is-waiting .section-title::after {
-    scale: 0 1;
+    clip-path: inset(-2px 100% -2px -2px);
+  }
+
+  .motion[dir="rtl"] .is-waiting .section-title::after {
+    clip-path: inset(-2px -2px -2px 100%);
   }
 
   .section-actions {

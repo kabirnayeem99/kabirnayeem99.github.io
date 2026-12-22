@@ -28,23 +28,23 @@
 
   body[data-page-id="reading"]::before {
     --wm: url("../images/watermark/reading.svg");
-    inline-size: 2.654em;
-    block-size: 0.648em;
-    bottom: 0.036em;
+    inline-size: 2.14em;
+    block-size: 0.818em;
+    bottom: -0.134em;
   }
 
   body[data-page-id="work"]::before {
     --wm: url("../images/watermark/work.svg");
-    inline-size: 1.969em;
+    inline-size: 2.139em;
     block-size: 0.995em;
     bottom: -0.048em;
   }
 
   body[data-page-id="project"]::before {
     --wm: url("../images/watermark/project.svg");
-    inline-size: 2.964em;
-    block-size: 0.812em;
-    bottom: -0.184em;
+    inline-size: 2.391em;
+    block-size: 0.761em;
+    bottom: -0.154em;
   }
 
   body[data-page-id="blog"]::before {
@@ -56,9 +56,9 @@
 
   body[data-page-id="stats"]::before {
     --wm: url("../images/watermark/stats.svg");
-    inline-size: 2.493em;
-    block-size: 0.699em;
-    bottom: -0.184em;
+    inline-size: 1.92em;
+    block-size: 0.662em;
+    bottom: -0.147em;
   }
 
   /* it drifts up against the scroll, a slower layer than the page: driven by the scroll on the
