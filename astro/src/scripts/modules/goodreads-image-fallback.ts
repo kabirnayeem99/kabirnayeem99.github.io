@@ -1,6 +1,8 @@
 import { hasText } from "./guards";
+import { whenIdle } from "./when-idle";
 
-document.addEventListener("DOMContentLoaded", () => {
+// A cover that fails before this runs is found by its empty size, so it can wait for a quiet moment.
+whenIdle(() => {
   const widget = document.querySelector<HTMLElement>(".goodreads-widget");
   if (!(widget instanceof HTMLElement)) {
     return;

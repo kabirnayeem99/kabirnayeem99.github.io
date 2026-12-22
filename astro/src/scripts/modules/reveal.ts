@@ -6,27 +6,26 @@
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function onScreen(element: Element): boolean {
-  const box = element.getBoundingClientRect();
-  return box.top < window.innerHeight && box.bottom > 0;
-}
-
 if (!reduced && "IntersectionObserver" in window) {
-  const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
-  const later = targets.filter((element) => !onScreen(element));
-  for (const element of later) element.classList.add("is-waiting");
   root.classList.add("motion");
+  // The observer's first report says where everything is, once the browser has laid the page
+  // out for itself: asking sooner would force a layout while the page is still opening.
+  const met = new WeakSet<Element>();
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement || entry.target instanceof SVGElement))
-          continue;
-        const element = entry.target;
-        observer.unobserve(element);
-        element.classList.remove("is-waiting");
+      for (const { target, isIntersecting, boundingClientRect: box } of entries) {
+        const first = !met.has(target);
+        met.add(target);
+        const onScreen = first && box.top < window.innerHeight && box.bottom > 0;
+        if (isIntersecting || onScreen) {
+          observer.unobserve(target);
+          target.classList.remove("is-waiting");
+        } else if (first) {
+          target.classList.add("is-waiting");
+        }
       }
     },
     { rootMargin: "0px 0px -12% 0px" },
   );
-  for (const element of later) observer.observe(element);
+  for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
 }

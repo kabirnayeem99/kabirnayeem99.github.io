@@ -3,8 +3,9 @@ import { applyScriptLang } from "../../lib/script-lang";
 import { onFirstInteraction } from "./first-interaction";
 import { isRecord } from "./guards";
 import { setupLastReadSlot } from "./last-read-book";
+import { whenIdle } from "./when-idle";
 
-document.addEventListener("DOMContentLoaded", () => {
+const setUpShelf = (): void => {
   const widget = document.querySelector<HTMLElement>(".goodreads-widget");
   if (!(widget instanceof HTMLElement)) {
     return;
@@ -375,16 +376,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(script);
   };
 
-  const scheduleOnIdle = (): void => {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(injectScript, { timeout: 3000 });
-      return;
-    }
-
-    window.setTimeout(injectScript, 250);
-  };
-
   // The local snapshot is already on the page; only refresh from Goodreads once the
   // reader engages, keeping its script and third-party cookies off the initial load.
-  onFirstInteraction(scheduleOnIdle);
+  onFirstInteraction(() => {
+    whenIdle(injectScript);
+  });
+};
+
+// Home's shelf opens the page's books with the last one read, so it is set at once; the long
+// shelf on the reading page sits far below the opening screen and waits for a quiet moment.
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.body.getAttribute("data-page-id") === "index") setUpShelf();
+  else whenIdle(setUpShelf);
 });
