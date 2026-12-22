@@ -10,6 +10,7 @@ dependencies = [
   "fonttools>=4.50",
   "brotli>=1.1",
   "uharfbuzz>=0.39",
+  "skia-pathops>=0.8",
   "typing-extensions>=4.12",
 ]
 
@@ -43,7 +44,7 @@ ignore = [
 [tool.ty.environment]
 python-version = "3.11"
 # The scripts are standalone files, not a package.
-extra-paths = ["fonts", "goodreads_snapshot"]
+extra-paths = ["avatar", "fonts", "goodreads_snapshot"]
 
 [tool.ty.rules]
 all = "error"

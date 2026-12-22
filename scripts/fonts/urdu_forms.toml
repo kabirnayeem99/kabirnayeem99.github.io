@@ -1,0 +1,386 @@
+# Plain Urdu letter forms for the Arabic part of the hand, drawn with one pen.
+# urdu_forms.py adds them to hand-arabic-base.woff2.
+#
+# strokes  centre lines (M, L, C; font units, y up), "@N" for a pen N units wide instead of the
+#          usual one
+# marks    take the dots, hamza or tah of another glyph, their middle moved to (x, y)
+# outline  start from the whole outline of another glyph
+# like     the glyph whose mark positions (harakat) this one takes over
+
+[[glyph]]
+name = "ur.noonghunna"
+advance = 520
+strokes = ["M430 270 C465 170 475 -10 420 -90 C360 -165 270 -200 185 -190 C75 -175 15 -90 45 45"]
+like = "uni06BA"
+
+[[glyph]]
+name = "ur.noonghunna.fina"
+advance = 485
+strokes = ["M500 50 C460 50 430 75 420 160 C445 80 460 -30 420 -90 C360 -165 270 -200 185 -190 C75 -175 15 -90 45 45"]
+like = "glyph00264"
+
+[[glyph]]
+name = "ur.noon"
+advance = 520
+strokes = ["M430 270 C465 170 475 -10 420 -90 C360 -165 270 -200 185 -190 C75 -175 15 -90 45 45"]
+marks = { of = "uni0646", x = 245, y = 150 }
+like = "uni0646"
+
+[[glyph]]
+name = "ur.noon.fina"
+advance = 485
+strokes = ["M500 50 C460 50 430 75 420 160 C445 80 460 -30 420 -90 C360 -165 270 -200 185 -190 C75 -175 15 -90 45 45"]
+marks = { of = "uni0646", x = 235, y = 130 }
+like = "glyph00214"
+
+[[glyph]]
+name = "ur.yeh"
+advance = 560
+strokes = ["M505 300 C455 385 330 365 325 275 C322 190 465 200 470 85 C475 -60 330 -160 205 -160 C75 -160 10 -80 50 55"]
+like = "uni06CC"
+
+[[glyph]]
+name = "ur.yeh.fina"
+advance = 585
+strokes = ["M600 50 C520 50 430 60 405 20 C390 -10 470 -25 470 -95 C470 -195 330 -245 210 -240 C80 -235 10 -155 45 -20"]
+like = "glyph00226"
+
+[[glyph]]
+name = "ur.yehhamza"
+advance = 560
+strokes = ["M505 300 C455 385 330 365 325 275 C322 190 465 200 470 85 C475 -60 330 -160 205 -160 C75 -160 10 -80 50 55"]
+marks = { of = "uni0626", x = 215, y = 430 }
+like = "uni0626"
+
+[[glyph]]
+name = "ur.yehhamza.fina"
+advance = 585
+strokes = ["M600 50 C520 50 430 60 405 20 C390 -10 470 -25 470 -95 C470 -195 330 -245 210 -240 C80 -235 10 -155 45 -20"]
+marks = { of = "uni0626", x = 250, y = 215 }
+like = "glyph00114"
+
+[[glyph]]
+name = "ur.beh"
+advance = 760
+strokes = ["M700 230 C735 130 720 45 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0628", x = 370, y = -130 }
+like = "uni0628"
+
+[[glyph]]
+name = "ur.beh.fina"
+advance = 755
+strokes = ["M770 50 C725 50 705 75 695 160 C715 90 700 40 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0628", x = 370, y = -130 }
+like = "glyph00123"
+
+[[glyph]]
+name = "ur.peh"
+advance = 760
+strokes = ["M700 230 C735 130 720 45 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni067E", x = 370, y = -150 }
+like = "uni067E"
+
+[[glyph]]
+name = "ur.peh.fina"
+advance = 755
+strokes = ["M770 50 C725 50 705 75 695 160 C715 90 700 40 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni067E", x = 370, y = -150 }
+like = "glyph00638"
+
+[[glyph]]
+name = "ur.teh"
+advance = 760
+strokes = ["M700 230 C735 130 720 45 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni062A", x = 370, y = 210 }
+like = "uni062A"
+
+[[glyph]]
+name = "ur.teh.fina"
+advance = 755
+strokes = ["M770 50 C725 50 705 75 695 160 C715 90 700 40 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni062A", x = 370, y = 210 }
+like = "glyph00131"
+
+[[glyph]]
+name = "ur.theh"
+advance = 760
+strokes = ["M700 230 C735 130 720 45 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni062B", x = 370, y = 230 }
+like = "uni062B"
+
+[[glyph]]
+name = "ur.theh.fina"
+advance = 755
+strokes = ["M770 50 C725 50 705 75 695 160 C715 90 700 40 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni062B", x = 370, y = 230 }
+like = "glyph00138"
+
+[[glyph]]
+name = "ur.tteh"
+advance = 760
+strokes = ["M700 230 C735 130 720 45 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0679", x = 370, y = 250 }
+like = "uni0679"
+
+[[glyph]]
+name = "ur.tteh.fina"
+advance = 755
+strokes = ["M770 50 C725 50 705 75 695 160 C715 90 700 40 620 25 C470 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0679", x = 370, y = 250 }
+like = "glyph00642"
+
+[[glyph]]
+name = "ur.lam"
+advance = 545
+strokes = ["M440 640 C455 450 485 200 470 60 C455 -80 350 -180 215 -175 C80 -170 15 -80 45 60"]
+like = "uni0644"
+
+[[glyph]]
+name = "ur.lam.fina"
+advance = 530
+strokes = [
+  "M440 640 C455 450 485 200 470 60 C455 -80 350 -180 215 -175 C80 -170 15 -80 45 60",
+  "M545 50 L472 50",
+]
+like = "glyph00206"
+
+[[glyph]]
+name = "ur.feh"
+advance = 770
+strokes = ["M695 195 C640 130 555 175 570 255 C585 335 700 330 710 225 C720 110 700 40 600 20 C460 -10 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0641", x = 635, y = 430 }
+like = "uni0641"
+
+[[glyph]]
+name = "ur.feh.fina"
+advance = 765
+strokes = ["M780 50 C700 50 635 60 615 115 C600 175 640 225 690 208 C745 185 730 90 655 45 C560 5 220 -10 115 25 C40 55 20 120 50 200"]
+marks = { of = "uni0641", x = 680, y = 350 }
+like = "glyph00195"
+
+[[glyph]]
+name = "ur.qaf"
+advance = 520
+strokes = ["M445 195 C390 130 305 175 320 255 C335 335 450 330 462 225 C480 60 470 -40 400 -105 C330 -170 260 -195 185 -185 C75 -170 15 -90 45 45"]
+marks = { of = "uni0642", x = 385, y = 430 }
+like = "uni0642"
+
+[[glyph]]
+name = "ur.qaf.fina"
+advance = 545
+strokes = ["M560 50 C490 50 420 60 400 115 C385 175 425 225 475 208 C530 185 505 40 480 -10 C430 -120 330 -195 215 -190 C80 -185 15 -90 45 45"]
+marks = { of = "uni0642", x = 455, y = 350 }
+like = "glyph00198"
+
+[[glyph]]
+name = "ur.seen"
+advance = 840
+strokes = ["M785 200 C800 95 765 50 715 50 C665 50 645 90 640 165 C640 90 610 50 570 50 C520 50 500 95 500 170 C515 60 500 -60 415 -125 C350 -175 270 -200 185 -190 C75 -175 15 -90 45 45"]
+like = "uni0633"
+
+[[glyph]]
+name = "ur.seen.fina"
+advance = 835
+strokes = ["M850 50 C800 50 780 85 775 165 C772 90 750 50 710 50 C660 50 642 90 638 165 C636 90 610 50 570 50 C520 50 500 95 500 170 C515 60 500 -60 415 -125 C350 -175 270 -200 185 -190 C75 -175 15 -90 45 45"]
+like = "glyph00163"
+
+[[glyph]]
+name = "ur.sheen"
+advance = 840
+strokes = ["M785 200 C800 95 765 50 715 50 C665 50 645 90 640 165 C640 90 610 50 570 50 C520 50 500 95 500 170 C515 60 500 -60 415 -125 C350 -175 270 -200 185 -190 C75 -175 15 -90 45 45"]
+marks = { of = "uni0634", x = 640, y = 340 }
+like = "uni0634"
+
+[[glyph]]
+name = "ur.sheen.fina"
+advance = 835
+strokes = ["M850 50 C800 50 780 85 775 165 C772 90 750 50 710 50 C660 50 642 90 638 165 C636 90 610 50 570 50 C520 50 500 95 500 170 C515 60 500 -60 415 -125 C350 -175 270 -200 185 -190 C75 -175 15 -90 45 45"]
+marks = { of = "uni0634", x = 640, y = 320 }
+like = "glyph00166"
+
+[[glyph]]
+name = "ur.sad"
+advance = 850
+strokes = [
+  "M468 55 C550 215 690 310 775 255 C840 200 760 75 640 52 C570 42 500 42 468 55",
+  "M450 165 C480 60 470 -60 405 -120 C340 -175 270 -200 185 -190 C75 -175 15 -90 45 45",
+]
+like = "uni0635"
+
+[[glyph]]
+name = "ur.sad.fina"
+advance = 840
+strokes = [
+  "M468 55 C550 215 690 310 775 255 C840 200 760 75 640 52 C570 42 500 42 468 55",
+  "M450 165 C480 60 470 -60 405 -120 C340 -175 270 -200 185 -190 C75 -175 15 -90 45 45",
+  "M855 50 L650 52",
+]
+like = "glyph00169"
+
+[[glyph]]
+name = "ur.dad"
+advance = 850
+strokes = [
+  "M468 55 C550 215 690 310 775 255 C840 200 760 75 640 52 C570 42 500 42 468 55",
+  "M450 165 C480 60 470 -60 405 -120 C340 -175 270 -200 185 -190 C75 -175 15 -90 45 45",
+]
+marks = { of = "uni0636", x = 640, y = 400 }
+like = "uni0636"
+
+[[glyph]]
+name = "ur.dad.fina"
+advance = 840
+strokes = [
+  "M468 55 C550 215 690 310 775 255 C840 200 760 75 640 52 C570 42 500 42 468 55",
+  "M450 165 C480 60 470 -60 405 -120 C340 -175 270 -200 185 -190 C75 -175 15 -90 45 45",
+  "M855 50 L650 52",
+]
+marks = { of = "uni0636", x = 640, y = 400 }
+like = "glyph00172"
+
+[[glyph]]
+name = "ur.yehbarree"
+advance = 670
+strokes = ["M330 255 C230 285 60 215 55 65 C52 -25 180 -45 330 -42 C450 -40 560 -30 620 15"]
+like = "uni06D2"
+
+[[glyph]]
+name = "ur.yehbarreehamza"
+advance = 670
+strokes = ["M330 255 C230 285 60 215 55 65 C52 -25 180 -45 330 -42 C450 -40 560 -30 620 15"]
+marks = { of = "uni06D3", x = 230, y = 420 }
+like = "uni06D3"
+
+[[glyph]]
+name = "ur.yehbarree.fina"
+advance = 200
+strokes = ["M205 50 C75 65 32 20 30 -70 C28 -185 90 -212 210 -210 C330 -207 410 -195 470 -150"]
+like = "glyph00657"
+
+[[glyph]]
+name = "ur.yehbarreehamza.fina"
+advance = 200
+strokes = ["M205 50 C75 65 32 20 30 -70 C28 -185 90 -212 210 -210 C330 -207 410 -195 470 -150"]
+marks = { of = "glyph00660", x = 75, y = 250 }
+like = "glyph00660"
+
+[[glyph]]
+name = "ur.dal.fina"
+advance = 405
+strokes = [
+  "M205 275 C245 205 305 110 288 52 C240 12 110 15 30 45",
+  "M425 50 L290 50",
+]
+like = "glyph00159"
+
+[[glyph]]
+name = "ur.thal.fina"
+advance = 405
+strokes = [
+  "M205 275 C245 205 305 110 288 52 C240 12 110 15 30 45",
+  "M425 50 L290 50",
+]
+marks = { of = "glyph00160", x = 190, y = 400 }
+like = "glyph00160"
+
+[[glyph]]
+name = "ur.ddal.fina"
+advance = 405
+strokes = [
+  "M205 275 C245 205 305 110 288 52 C240 12 110 15 30 45",
+  "M425 50 L290 50",
+]
+marks = { of = "glyph00648", x = 190, y = 430 }
+like = "glyph00648"
+
+[[glyph]]
+name = "ur.heh_yehbarree"
+advance = 415
+strokes = [
+  "M355 265 C385 150 345 50 200 50",
+  "M262 -25 C207 -70 210 -138 262 -138 C297 -138 310 -112 296 -92@42",
+  "M200 50 C75 65 32 10 30 -90 C28 -205 90 -232 220 -230 C350 -227 440 -215 500 -165",
+]
+like = "glyph00258"
+
+[[glyph]]
+name = "ur.heh_yehbarree.fina"
+advance = 465
+strokes = [
+  "M480 50 C405 50 375 75 360 165 C350 75 310 50 200 50",
+  "M275 -25 C220 -70 223 -138 275 -138 C310 -138 323 -112 309 -92@42",
+  "M200 50 C75 65 32 10 30 -90 C28 -205 90 -232 220 -230 C350 -227 440 -215 500 -165",
+]
+like = "glyph00261"
+
+[[glyph]]
+name = "ur.heh"
+advance = 465
+strokes = ["M205 395 C270 325 405 265 400 150 C393 35 105 10 80 130 C62 235 190 290 300 285"]
+like = "uni06D5"
+
+[[glyph]]
+name = "ur.heh.fina"
+advance = 385
+strokes = ["M400 50 C330 45 300 130 235 135 C150 138 120 40 85 -45 C62 -105 95 -150 150 -128"]
+like = "glyph00665"
+
+[[glyph]]
+name = "ur.hehhamza"
+advance = 465
+strokes = ["M205 395 C270 325 405 265 400 150 C393 35 105 10 80 130 C62 235 190 290 300 285"]
+marks = { of = "uni06C0", x = 235, y = 540 }
+like = "uni06C0"
+
+[[glyph]]
+name = "ur.hehhamza.fina"
+advance = 385
+strokes = ["M400 50 C330 45 300 130 235 135 C150 138 120 40 85 -45 C62 -105 95 -150 150 -128"]
+marks = { of = "uni06C0", x = 225, y = 310 }
+like = "glyph00665"
+
+[[glyph]]
+name = "ur.tehmarbuta"
+advance = 465
+strokes = ["M205 395 C270 325 405 265 400 150 C393 35 105 10 80 130 C62 235 190 290 300 285"]
+marks = { of = "uni0629", x = 235, y = 520 }
+like = "uni0629"
+
+[[glyph]]
+name = "ur.tehmarbuta.fina"
+advance = 385
+strokes = ["M400 50 C330 45 300 130 235 135 C150 138 120 40 85 -45 C62 -105 95 -150 150 -128"]
+marks = { of = "uni0629", x = 225, y = 290 }
+like = "glyph00665"
+
+[[glyph]]
+name = "ur.heh.init"
+advance = 215
+strokes = [
+  "M160 265 C190 150 150 50 0 50",
+  "M112 -50 C40 -110 25 -245 105 -248 C160 -250 180 -205 158 -160@46",
+]
+like = "glyph00258"
+
+[[glyph]]
+name = "ur.heh.medi"
+advance = 265
+strokes = [
+  "M280 50 C205 50 175 75 160 165 C150 75 110 50 0 50",
+  "M125 -50 C40 -110 25 -245 105 -248 C160 -250 180 -205 158 -160@46",
+]
+like = "glyph00261"
+
+[[glyph]]
+name = "ar.alefwasla"
+advance = 162
+strokes = ["M150 720 C110 690 105 760 140 790 C175 815 215 780 190 745 C165 715 110 715 60 740 C40 755 35 775 45 790@34"]
+outline = "uni0627"
+like = "uni0627"
+
+[[glyph]]
+name = "ar.alefwasla.fina"
+advance = 195
+strokes = ["M150 720 C110 690 105 760 140 790 C175 815 215 780 190 745 C165 715 110 715 60 740 C40 755 35 775 45 790@34"]
+outline = "glyph00121"
+like = "glyph00121"
