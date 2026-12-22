@@ -23,8 +23,3 @@ whenNear("[data-github-profile-widget]", () => {
     mountGithubProfile();
   });
 });
-whenNear("[data-leetcode-widget]", () => {
-  void import("../modules/leetcode-stats").then(({ mountLeetcodeStats }) => {
-    mountLeetcodeStats();
-  });
-});

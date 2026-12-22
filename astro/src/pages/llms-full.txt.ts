@@ -168,9 +168,6 @@ function buildStatsSection(): string {
   lines.push(`- Source: [${toMarkdownText(content.sections.githubCommits.sourceText)}](${content.sections.githubCommits.sourceHref})`);
   lines.push(`- Contributions API: ${content.sections.githubCommits.contribUrl}`);
   lines.push("");
-  lines.push(`## ${toMarkdownText(content.sections.leetcode.title)}`);
-  lines.push(`- ${toMarkdownText(content.sections.leetcode.copy)}`);
-  lines.push(`- API: ${content.sections.leetcode.apiUrl}`);
   lines.push("");
   lines.push(`## ${toMarkdownText(content.sections.learningPath.title)}`);
   lines.push(`- ${toMarkdownText(content.sections.learningPath.copy)}`);

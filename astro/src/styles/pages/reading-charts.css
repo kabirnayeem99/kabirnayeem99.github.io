@@ -800,8 +800,14 @@
       min-inline-size: 760px;
     }
 
+    /* the pie on top, its names under it on lines of their own */
     .pie {
-      grid-template-columns: 130px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pie > svg {
+      inline-size: min(100%, 200px);
+      justify-self: center;
     }
 
     /* the sliding strip clips what hangs below it: make room while a loop is open */

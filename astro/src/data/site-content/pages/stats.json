@@ -4,12 +4,12 @@
     "en": {
       "meta": {
         "title": "Coding and Reading Stats · Naimul Kabir",
-        "description": "Naimul Kabir’s numbers: coding time from WakaTime, top languages and commits on GitHub, LeetCode progress, what he is learning, and books read on Goodreads.",
-        "keywords": "Naimul Kabir stats, LeetCode stats, coding activity, WakaTime, GitHub stats, typing speed, Monkeytype, coding time, developer stats"
+        "description": "Naimul Kabir’s numbers: coding time from WakaTime, top languages and commits on GitHub, what he is learning, and books read on Goodreads.",
+        "keywords": "Naimul Kabir stats, coding activity, WakaTime, GitHub stats, coding time, developer stats"
       },
       "header": {
         "site_title": "Stats",
-        "tagline": "Coding, reading and practice, in numbers."
+        "tagline": "Coding and reading, in numbers."
       },
       "intro": [],
       "sections": {
@@ -61,15 +61,6 @@
           "heatmap_aria_label": "GitHub-style contribution graph",
           "legend_aria_label": "Contribution intensity"
         },
-        "leetcode": {
-          "title": "LeetCode Profile",
-          "copy": "I solve problems on <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LeetCode</a> on and off. It’s still early days.",
-          "username": "kabirnayeem99",
-          "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
-          "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "View LeetCode profile",
-          "status_text": "Loading LeetCode stats…"
-        },
         "learning_path": {
           "title": "Learning Path",
           "copy": "I use <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> to learn new things. This card shows roughly what I’m learning now.",
@@ -109,22 +100,9 @@
           "repos_aria_label": "Most starred GitHub repositories"
         }
       },
-      "typing": {
-        "title": "Typing Speed",
-        "tracked_on": "Tracked on",
-        "site_name": "Monkeytype",
-        "summary": "60-second tests, English with punctuation.",
-        "recorded": "tests recorded.",
-        "personal_best": "Personal Best",
-        "recent_average": "Recent Avg (10)",
-        "all_time_average": "All-Time Avg",
-        "accuracy": "Avg Accuracy",
-        "wpm": "WPM"
-      },
       "widget_labels": {
         "total_coded": "Total coded",
         "daily_average": "Daily average",
-        "best_day": "Best day",
         "tracking_range": "Tracking range",
         "all_time_contributions": "All-time contributions",
         "year_contributions": "{year} contributions",
@@ -134,11 +112,6 @@
         "more": "More",
         "merged_prs": "Merged PRs",
         "issues_opened": "Issues opened",
-        "solved": "Solved",
-        "easy": "Easy",
-        "medium": "Medium",
-        "hard": "Hard",
-        "acceptance": "Acceptance",
         "hours": "hrs",
         "minutes": "mins",
         "repo": "repo",
@@ -155,12 +128,12 @@
     "bn": {
       "meta": {
         "title": "কোডিং আর বই পড়ার পরিসংখ্যান · নাঈমুল কবির",
-        "description": "নাঈমুল কবিরের হিসাব: ওয়াকাটাইমে কোডিংয়ের সময়, গিটহাবে সবচেয়ে বেশি লেখা ভাষা আর কমিট, লিটকোডের অগ্রগতি, এখন কী শিখছেন, আর গুডরিডসে পড়া সব বই।",
-        "keywords": "নাঈমুল কবির পরিসংখ্যান, লিটকোড পরিসংখ্যান, কোডিং অ্যাক্টিভিটি, ওয়াকাটাইম, গিটহাব পরিসংখ্যান, টাইপিং স্পিড, মাংকিটাইপ, কোডিংয়ের সময়, ডেভেলপার পরিসংখ্যান"
+        "description": "নাঈমুল কবিরের হিসাব: ওয়াকাটাইমে কোডিংয়ের সময়, গিটহাবে সবচেয়ে বেশি ব্যবহার করা প্রোগ্রামিং ভাষা আর কমিট, এখন কী শিখছেন, আর গুডরিডসে বছর ধরে ধরে পড়া সব বই।",
+        "keywords": "নাঈমুল কবির পরিসংখ্যান, কোডিং অ্যাক্টিভিটি, ওয়াকাটাইম, গিটহাব পরিসংখ্যান, কোডিংয়ের সময়, ডেভেলপার পরিসংখ্যান"
       },
       "header": {
         "site_title": "পরিসংখ্যান",
-        "tagline": "কোডিং, পড়া আর প্র্যাকটিস, সংখ্যায়।"
+        "tagline": "কোডিং আর পড়া, সংখ্যায়।"
       },
       "intro": [],
       "sections": {
@@ -212,15 +185,6 @@
           "heatmap_aria_label": "গিটহাব-ধাঁচের কন্ট্রিবিউশন গ্রাফ",
           "legend_aria_label": "কন্ট্রিবিউশন কতটা ঘন"
         },
-        "leetcode": {
-          "title": "লিটকোড প্রোফাইল",
-          "copy": "মাঝেমধ্যে <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিটকোড</a>-এ প্রবলেম সলভ করি। এখনো একদম শুরুর দিক।",
-          "username": "kabirnayeem99",
-          "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
-          "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "লিটকোড প্রোফাইল দেখুন",
-          "status_text": "লিটকোডের হিসাব লোড হচ্ছে…"
-        },
         "learning_path": {
           "title": "লার্নিং পাথ",
           "copy": "নতুন কিছু শিখতে <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> ব্যবহার করি। এই কার্ডে মোটামুটি দেখা যায়, এখন কী শিখছি।",
@@ -260,22 +224,9 @@
           "repos_aria_label": "সবচেয়ে বেশি স্টার পাওয়া গিটহাব রিপোজিটরি"
         }
       },
-      "typing": {
-        "title": "টাইপিং স্পিড",
-        "tracked_on": "টাইপিং মাপি",
-        "site_name": "মাংকিটাইপে",
-        "summary": "60 সেকেন্ডের টেস্টে, ইংরেজিতে, যতিচিহ্নসহ।",
-        "recorded": "টেস্ট রেকর্ড হয়েছে।",
-        "personal_best": "নিজের সেরা",
-        "recent_average": "সাম্প্রতিক গড় (10)",
-        "all_time_average": "সব মিলিয়ে গড়",
-        "accuracy": "গড় নির্ভুলতা",
-        "wpm": "WPM"
-      },
       "widget_labels": {
         "total_coded": "মোট কোডিং",
         "daily_average": "দিনে গড়ে",
-        "best_day": "সেরা দিন",
         "tracking_range": "হিসাবের সময়কাল",
         "all_time_contributions": "সব মিলিয়ে কন্ট্রিবিউশন",
         "year_contributions": "{year} সালের কন্ট্রিবিউশন",
@@ -285,11 +236,6 @@
         "more": "বেশি",
         "merged_prs": "মার্জ হওয়া PR",
         "issues_opened": "খোলা ইস্যু",
-        "solved": "সলভ করা",
-        "easy": "সহজ",
-        "medium": "মাঝারি",
-        "hard": "কঠিন",
-        "acceptance": "অ্যাকসেপ্টেন্স",
         "hours": "ঘণ্টা",
         "minutes": "মিনিট",
         "repo": "রিপো",
@@ -306,12 +252,12 @@
     "ar": {
       "meta": {
         "title": "إحصائيات البرمجة والقراءة · نعيم الكبير",
-        "description": "أرقام نعيم الكبير: وقت البرمجة على واكا تايم، وأكثر اللغات والمساهمات على غيتهاب، والتقدم على ليتكود، وما يتعلمه الآن، والكتب المقروءة على غودريدز.",
-        "keywords": "إحصائيات نعيم الكبير، إحصائيات ليتكود، نشاط البرمجة، واكا تايم، إحصائيات غيتهاب، سرعة الكتابة، منكي تايب، وقت البرمجة، إحصائيات المطور"
+        "description": "أرقام نعيم الكبير: وقت البرمجة على واكا تايم، وأكثر اللغات والمساهمات على غيتهاب، وما يتعلمه الآن، والكتب المقروءة على غودريدز.",
+        "keywords": "إحصائيات نعيم الكبير، نشاط البرمجة، واكا تايم، إحصائيات غيتهاب، وقت البرمجة، إحصائيات المطور"
       },
       "header": {
         "site_title": "الإحصائيات",
-        "tagline": "البرمجة والقراءة والتمرن، بالأرقام."
+        "tagline": "البرمجة والقراءة، بالأرقام."
       },
       "intro": [],
       "sections": {
@@ -363,15 +309,6 @@
           "heatmap_aria_label": "رسم للمساهمات على طريقة غِيتْهَاب",
           "legend_aria_label": "كثافة المساهمات"
         },
-        "leetcode": {
-          "title": "حسابي على لِيتْكُود",
-          "copy": "أحل مسائل على <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِيتْكُود</a> من حين إلى حين. ما زلت في البداية.",
-          "username": "kabirnayeem99",
-          "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
-          "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "عرض حسابي على لِيتْكُود",
-          "status_text": "جار تحميل إحصائيات لِيتْكُود…"
-        },
         "learning_path": {
           "title": "مسار التعلم",
           "copy": "أستعمل <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> لأتعلم أشياء جديدة. وهذه البطاقة تبين تقريبا ما أتعلمه الآن.",
@@ -411,22 +348,9 @@
           "repos_aria_label": "أكثر مستودعاتي نجوما على غِيتْهَاب"
         }
       },
-      "typing": {
-        "title": "سرعة الكتابة",
-        "tracked_on": "أقيس سرعتي على",
-        "site_name": "مَنْكِي تَايْب",
-        "summary": "باختبارات مدتها 60 ثانية، بالإنجليزية مع علامات الترقيم.",
-        "recorded": "من الاختبارات المسجلة.",
-        "personal_best": "أفضل نتيجة",
-        "recent_average": "متوسط آخر 10",
-        "all_time_average": "المتوسط الكلي",
-        "accuracy": "متوسط الدقة",
-        "wpm": "كلمة/دقيقة"
-      },
       "widget_labels": {
         "total_coded": "مجموع البرمجة",
         "daily_average": "المتوسط اليومي",
-        "best_day": "أفضل يوم",
         "tracking_range": "مدة التتبع",
         "all_time_contributions": "كل المساهمات",
         "year_contributions": "مساهمات {year}",
@@ -436,11 +360,6 @@
         "more": "أكثر",
         "merged_prs": "طلبات دمج مقبولة",
         "issues_opened": "مشاكل فتحت",
-        "solved": "محلولة",
-        "easy": "سهلة",
-        "medium": "متوسطة",
-        "hard": "صعبة",
-        "acceptance": "نسبة القبول",
         "hours": "ساعة",
         "minutes": "دقيقة",
         "repo": "مستودع",
@@ -457,12 +376,12 @@
     "ur": {
       "meta": {
         "title": "کوڈنگ اور مطالعے کے اعداد و شمار · نعیم الکبیر",
-        "description": "نعیم الکبیر کے اعداد و شمار: واکا ٹائم پر کوڈنگ کا وقت، گٹ ہب پر زبانیں اور کمٹس، لیٹ کوڈ کی پیش رفت، آج کل کیا سیکھ رہے ہیں، اور گڈریڈز پر پڑھی کتابیں۔",
-        "keywords": "نعیم الکبیر اعداد و شمار، لیٹ کوڈ اعداد و شمار، کوڈنگ سرگرمی، واکا ٹائم، گٹ ہب اعداد و شمار، ٹائپنگ اسپیڈ، منکی ٹائپ، کوڈنگ کا وقت، ڈویلپر اعداد و شمار"
+        "description": "نعیم الکبیر کے اعداد و شمار: واکا ٹائم پر کوڈنگ کا وقت، گٹ ہب پر زبانیں اور کمٹس، آج کل کیا سیکھ رہے ہیں، اور گڈریڈز پر پڑھی کتابیں۔",
+        "keywords": "نعیم الکبیر اعداد و شمار، کوڈنگ سرگرمی، واکا ٹائم، گٹ ہب اعداد و شمار، کوڈنگ کا وقت، ڈویلپر اعداد و شمار"
       },
       "header": {
         "site_title": "اعداد و شمار",
-        "tagline": "کوڈنگ، مطالعہ اور مشق، ہندسوں میں۔"
+        "tagline": "کوڈنگ اور مطالعہ، ہندسوں میں۔"
       },
       "intro": [],
       "sections": {
@@ -514,15 +433,6 @@
           "heatmap_aria_label": "گٹ ہب طرز کا کنٹری بیوشن گراف",
           "legend_aria_label": "کنٹری بیوشن کی شدت"
         },
-        "leetcode": {
-          "title": "لیٹ کوڈ پروفائل",
-          "copy": "کبھی کبھار <a href=\"https://leetcode.com/u/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لیٹ کوڈ</a> پر مسئلے حل کرتا ہوں۔ ابھی شروعات ہے۔",
-          "username": "kabirnayeem99",
-          "api_url": "https://alfa-leetcode-api.onrender.com/kabirnayeem99",
-          "profile_href": "https://leetcode.com/u/kabirnayeem99/",
-          "profile_label": "لیٹ کوڈ پروفائل دیکھیں",
-          "status_text": "لیٹ کوڈ کے اعداد و شمار لوڈ ہو رہے ہیں…"
-        },
         "learning_path": {
           "title": "لرننگ پاتھ",
           "copy": "نئی چیزیں سیکھنے کے لیے <a href=\"https://roadmap.sh/\" target=\"_blank\" rel=\"noreferrer\">roadmap.sh</a> استعمال کرتا ہوں۔ یہ کارڈ موٹے طور پر بتاتا ہے کہ آج کل کیا سیکھ رہا ہوں۔",
@@ -562,22 +472,9 @@
           "repos_aria_label": "سب سے زیادہ اسٹار والی گٹ ہب ریپوزیٹریز"
         }
       },
-      "typing": {
-        "title": "ٹائپنگ کی رفتار",
-        "tracked_on": "ٹائپنگ کا ریکارڈ",
-        "site_name": "منکی ٹائپ",
-        "summary": "پر رکھتا ہوں: 60 سیکنڈ کے ٹیسٹ، انگریزی میں، رموزِ اوقاف کے ساتھ۔",
-        "recorded": "ٹیسٹ ریکارڈ ہو چکے ہیں۔",
-        "personal_best": "ذاتی بہترین",
-        "recent_average": "حالیہ اوسط (10)",
-        "all_time_average": "مجموعی اوسط",
-        "accuracy": "اوسط درستی",
-        "wpm": "الفاظ فی منٹ"
-      },
       "widget_labels": {
         "total_coded": "کل کوڈنگ",
         "daily_average": "روزانہ اوسط",
-        "best_day": "بہترین دن",
         "tracking_range": "ریکارڈ کا عرصہ",
         "all_time_contributions": "کل کنٹری بیوشنز",
         "year_contributions": "{year} کی کنٹری بیوشنز",
@@ -587,11 +484,6 @@
         "more": "زیادہ",
         "merged_prs": "مرج شدہ پی آر",
         "issues_opened": "کھولے گئے ایشوز",
-        "solved": "حل شدہ",
-        "easy": "آسان",
-        "medium": "درمیانے",
-        "hard": "مشکل",
-        "acceptance": "قبولیت",
         "hours": "گھنٹے",
         "minutes": "منٹ",
         "repo": "ریپو",

@@ -36,7 +36,6 @@ const API_FIXTURES: readonly (readonly [string, unknown])[] = [
     "c002cbf8-c46e-46ee-b225-d7b680009c55",
     {
       data: {
-        best_day: { date: "2025-06-12", text: "10 hrs 10 mins" },
         grand_total: {
           total_seconds: 3_600_000,
           human_readable_total: "1,000 hrs",
@@ -56,10 +55,6 @@ const API_FIXTURES: readonly (readonly [string, unknown])[] = [
   ["api.github.com/users/", repos],
   ["type:pr", { total_count: 42 }],
   ["type:issue", { total_count: 24 }],
-  [
-    "alfa-leetcode-api.onrender.com",
-    { solvedProblem: 150, easySolved: 90, mediumSolved: 50, hardSolved: 10 },
-  ],
 ];
 
 /** Answers the stats APIs from the fixtures (all other outside requests stay blocked). */
@@ -102,7 +97,6 @@ export async function stabilise(page: Page): Promise<void> {
     ["[data-wakatime-widget]", "", /Kotlin/],
     ["[data-github-commits-widget]", '[data-role="heatmap"] > *', null],
     ["[data-github-profile-widget]", "", /fixture-repository-1/],
-    ["[data-leetcode-widget]", "", /150/],
   ] as const;
   for (const [selector, drawn, expected] of widgets) {
     if ((await page.locator(selector).count()) === 0) continue;
@@ -125,12 +119,6 @@ export async function stabilise(page: Page): Promise<void> {
     setText(".margin-note", "15 Jan 2026");
     setText("[data-last-finished]", "A Stand-in Book With a Reasonably Long Title");
     setText(".shelf-more-pocket > span", "+100 more");
-    setText(".stats-report-section--typing .leetcode-card-value", "88.8 WPM");
-    const typingNote = document.querySelector(".stats-report-section--typing .summary-card > p");
-    for (const node of typingNote?.childNodes ?? []) {
-      if (node.nodeType === Node.TEXT_NODE) node.textContent = (node.textContent ?? "").replace(/\p{Nd}+/gu, "100");
-    }
-
     const cover =
       "data:image/svg+xml," +
       encodeURIComponent(

@@ -22,8 +22,8 @@
       "colophon": "Written by hand in Grape Nuts, Arslan Wessam and Kobiguru. Written in Chattogram. Desk drawings adapted from SVG Repo and Google Noto Emoji.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "Nayeem here. Grew up on <mark>an isolated island in Bangladesh</mark>, dreaming of becoming a writer someday. Never became one, but I still carry the love of reading. These days it is almost my only entertainment.",
-        "I write software for a living. Currently at <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>Syarah</a>, building their internal tools. Also, trying to build a business with <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>Multazim Solutions</a>."
+        "Nayeem here. Grew up on <mark>an isolated island in Bangladesh</mark>, dreaming of becoming a writer someday. I still carry the love of reading. These days it is almost my only entertainment.",
+        "I write software for a living. Currently at <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>Syarah</a>, building their internal tools, among them an on-device model that sorts car photos and a real-time VIN scanner. Also, trying to build a business with <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>Multazim Solutions</a>."
       ],
       "sections": [
         {
@@ -129,9 +129,9 @@
               "summary": "Lessons from my early mistakes, plus practical advice for junior mobile developers."
             },
             {
-              "title": "Manjaro to Arch conversion",
-              "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "A rough guide to turning a Manjaro install into Arch. Old now, but still my most-read post."
+              "title": "Ktor2Curl: convert Ktor requests into curl logs",
+              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
+              "summary": "A tutorial on Ktor2Curl. It works a lot like Ok2Curl, but is built for Ktor and Kotlin Multiplatform."
             }
           ],
           "actions": [
@@ -175,8 +175,8 @@
       "colophon": "গ্রেপ নাটস, আরসালান ওয়েসাম আর কবিগুরু হরফে হাতে লেখা। লেখা হয়েছে চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "আমি নাঈম। বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। লেখক হওয়া হয়নি। তবে পড়ার ভালোবাসাটা রয়ে গেছে। আজকাল বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
-        "রুটিরুজির জন্য সফটওয়্যার লিখি। এখন আছি <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>সাইয়ারাহ</a>-তে, ওদের ইন্টার্নাল টুল বানাই। পাশাপাশি <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>মুলতাজিম সলিউশনস</a> নিয়ে একটা ব্যবসা দাঁড় করানোর চেষ্টা করছি।"
+        "আমি নাঈম। বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। পড়ার ভালোবাসাটা এখনো রয়ে গেছে। আজকাল বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
+        "রুটিরুজির জন্য সফটওয়্যার লিখি। এখন আছি <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>সাইয়ারাহ</a>-তে, ওদের ইন্টার্নাল টুল বানাই। এর মধ্যে আছে গাড়ির ছবি বাছাইয়ের একটা অন-ডিভাইস মডেল আর একটা রিয়েল-টাইম VIN স্ক্যানার। পাশাপাশি <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>মুলতাজিম সলিউশনস</a> নিয়ে একটা ব্যবসা দাঁড় করানোর চেষ্টা করছি।"
       ],
       "sections": [
         {
@@ -282,9 +282,9 @@
               "summary": "শুরুর দিকের ভুল থেকে যা শিখেছি। সঙ্গে জুনিয়র মোবাইল ডেভেলপারদের জন্য কাজে লাগার মতো কিছু পরামর্শ।"
             },
             {
-              "title": "মানজারো থেকে আর্চে",
-              "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "ইনস্টল করা মানজারোকে আর্চ বানানোর একটা মোটামুটি গাইড। এখন পুরোনো। তবু এটাই আমার সবচেয়ে বেশি পড়া লেখা।"
+              "title": "Ktor2Curl: Ktor রিকোয়েস্টকে curl লগে বদলানো",
+              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
+              "summary": "Ktor2Curl-এর একটা টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে। তবে বানানো Ktor আর কটলিন মাল্টিপ্ল্যাটফর্মের জন্য।"
             }
           ],
           "actions": [
@@ -328,8 +328,8 @@
       "colophon": "مكتوب بخط اليد، بخطوط غريب نَاتْس وأرسلان وسام وَكُوبِيغُورُو. كتب في شِيتَاغُونْغ. رسوم المكتب مأخوذة بتصرف من إِس في جِي رِيبُو وغوغل نُوتُو إِيمُوجِي.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "معكم نعيم. نشأت في <mark>جزيرة معزولة في بنغلاديش</mark>، وكنت أحلم أن أصير كاتبا يوما ما. لم أصر كاتبا. لكن حب القراءة بقي معي. وهي اليوم تكاد تكون تسليتي الوحيدة.",
-        "أكسب رزقي من كتابة البرمجيات. أعمل الآن في <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سيارة</a>، وأبني أدواتها الداخلية. وأحاول كذلك أن أبني مشروعا تجاريا مع <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سُولُوشِنْز</a>."
+        "معكم نعيم. نشأت في <mark>جزيرة معزولة في بنغلاديش</mark>، وكنت أحلم أن أصير كاتبا يوما ما. وما زال حب القراءة معي. وهي اليوم تكاد تكون تسليتي الوحيدة.",
+        "أكسب رزقي من كتابة البرمجيات. أعمل الآن في <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سيارة</a>، وأبني أدواتها الداخلية. ومنها مُودِيلٌ يعمل على الجهاز نفسه ويصنف صور السيارات، وَسْكَانَر يقرأ رقم الهيكل في الوقت الفعلي. وأحاول كذلك أن أبني مشروعا تجاريا مع <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سُولُوشِنْز</a>."
       ],
       "sections": [
         {
@@ -435,9 +435,9 @@
               "summary": "دروس من أخطائي الأولى. ومعها نصائح عملية لمطوري الْمُوبَايِل المبتدئين."
             },
             {
-              "title": "من مَانْجَارُو إلى آرْچ",
-              "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "دليل تقريبي لتحويل نظام مَانْجَارُو المثبت إلى آرْچ. صار قديما الآن. لكنه ما زال أكثر تدويناتي قراءة."
+              "title": "كِيتُور تُو كِيرْل: تحويل طلبات كِيتُور إلى سجلات كِيرْل",
+              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
+              "summary": "درس عن كِيتُور تُو كِيرْل. يعمل مثل أُوكِي تُو كِيرْل إلى حد بعيد، لكنه مبني لِكِيتُور وَكُوتْلِن مَالْتِي بْلَاتْفُورْم."
             }
           ],
           "actions": [
@@ -481,8 +481,8 @@
       "colophon": "گریپ نٹس، ارسلان وسام اور کوبی گرو کے حروف میں ہاتھ سے لکھا۔ چٹوگرام میں لکھا گیا۔ میز کی تصویریں ایس وی جی ریپو اور گوگل نوٹو ایموجی سے لے کر ڈھالی گئی ہیں۔",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
-        "میں نعیم ہوں۔ <mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، اور خواب تھا کہ ایک دن ادیب بنوں گا۔ ادیب تو نہ بن سکا۔ مگر پڑھنے کا شوق ساتھ رہا۔ اب یہی تقریباً میری واحد تفریح ہے۔",
-        "روزی کے لیے سافٹ ویئر لکھتا ہوں۔ آج کل <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سیارہ</a> میں ہوں، ان کے انٹرنل ٹولز بناتا ہوں۔ ساتھ ہی <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سلوشنز</a> کے ساتھ ایک کاروبار کھڑا کرنے کی کوشش میں ہوں۔"
+        "میں نعیم ہوں۔ <mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، اور خواب تھا کہ ایک دن ادیب بنوں گا۔ پڑھنے کا شوق آج بھی ساتھ ہے۔ اب یہی تقریباً میری واحد تفریح ہے۔",
+        "روزی کے لیے سافٹ ویئر لکھتا ہوں۔ آج کل <a class=\"inline-logo-link\" href=\"https://syarah.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/syarah-logo.webp&quot;);--stamp-ratio:2.118\"></span>سیارہ</a> میں ہوں، ان کے انٹرنل ٹولز بناتا ہوں۔ ان میں گاڑیوں کی تصویریں چھانٹنے والا ایک آن ڈیوائس ماڈل اور ایک ریئل ٹائم وی آئی این اسکینر شامل ہیں۔ ساتھ ہی <a class=\"inline-logo-link\" href=\"https://multazimsolutions.com/\" target=\"_blank\" rel=\"noreferrer\"><span class=\"inline-logo inline-logo--tilt-r\" aria-hidden=\"true\" style=\"--stamp:url(&quot;/assets/images/work/multazim-logo.webp&quot;);--stamp-ratio:0.857\"></span>ملتزم سلوشنز</a> کے ساتھ ایک کاروبار کھڑا کرنے کی کوشش میں ہوں۔"
       ],
       "sections": [
         {
@@ -590,9 +590,9 @@
               "summary": "ابتدائی غلطیوں سے ملے سبق۔ ساتھ میں جونیئر موبائل ڈویلپرز کے لیے کام کے مشورے۔"
             },
             {
-              "title": "منجارو سے آرچ تک",
-              "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-              "summary": "منجارو کی انسٹالیشن کو آرچ میں بدلنے کی ایک کچی پکی گائیڈ۔ اب پرانی ہو چکی ہے۔ پھر بھی میری سب سے زیادہ پڑھی گئی تحریر یہی ہے۔"
+              "title": "کیٹور ٹو کرل: کیٹور کی ریکویسٹس کو کرل لاگز میں بدلنا",
+              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
+              "summary": "کیٹور ٹو کرل پر ایک ٹیوٹوریل۔ یہ بہت حد تک اوکے ٹو کرل کی طرح کام کرتی ہے۔ مگر کیٹور اور کوٹلن ملٹی پلیٹ فارم کے لیے بنی ہے۔"
             }
           ],
           "actions": [

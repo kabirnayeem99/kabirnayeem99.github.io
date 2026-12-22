@@ -369,9 +369,7 @@ export function mountWakatimeCharts(): void {
 
     const data = toRecord(payload.data);
     const total = toRecord(data["grand_total"]);
-    const best = toRecord(data["best_day"]);
     const range = toRecord(data["range"]);
-    const hasBestDate = Boolean(best["date"]);
     const hasRangeEnd = Boolean(range["end"]);
 
     summaryEl.innerHTML = "";
@@ -396,13 +394,6 @@ export function mountWakatimeCharts(): void {
             ),
           ),
         ),
-      ),
-    );
-
-    summaryEl.appendChild(
-      summaryItem(
-        statsLabel("best_day", "Best day"),
-        `${isolate(localUnits(displayText(best["text"])))}${hasBestDate ? ` · ${isolate(formatIsoDay(best["date"]))}` : ""}`,
       ),
     );
 

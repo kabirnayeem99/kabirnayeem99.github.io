@@ -224,7 +224,6 @@ test("accepts new fields and empty values in refreshed stats", () => {
   at(stats, "githubProfile", "repos", 0)["language"] = null;
   at(stats, "githubProfile", "repos", 0)["description"] = "";
   at(stats, "githubProfile")["languages"] = {};
-  at(stats, "leetcode", "solved", "acSubmissionNum", 0)["beats"] = 1.5;
   for (const [name, schema] of Object.entries(statsSnapshotSourceSchemas)) {
     assert.equal(schema.safeParse(stats[name]).error, undefined, name);
   }

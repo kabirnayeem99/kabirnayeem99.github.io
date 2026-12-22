@@ -55,7 +55,6 @@ export const PRECACHE_URLS = [
   "/assets/images/desk/pencil.svg",
   "/assets/images/desk/reading-glasses.svg",
   "/assets/images/desk/tea-cup.svg",
-  "/assets/images/desk/typewriter.svg",
   "/assets/images/glance/book.svg",
   "/assets/images/glance/calendar.svg",
   "/assets/images/glance/clock.svg",

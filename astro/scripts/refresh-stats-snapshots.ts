@@ -15,7 +15,7 @@ import { onStopSignal, runCli } from "./cli.ts";
 
 const HELP = `usage: refresh-stats-snapshots.ts [-h]
 
-Fetch the stats page's figures from the public WakaTime, GitHub and LeetCode
+Fetch the stats page's figures from the public WakaTime and GitHub
 endpoints (no keys) and rewrite src/data/stats-snapshots.json. A source that
 fails keeps its previous figures and date, with a warning.
 
@@ -162,11 +162,10 @@ async function wakatime(sections: Sections): Promise<object> {
   ]);
   const items = toRecord(languages)["data"];
   check(isNonEmptyArray(items), "WakaTime languages");
-  const { best_day: bestDay, grand_total: total, range } = toRecord(toRecord(summary)["data"]);
-  const { date } = toRecord(bestDay);
+  const { grand_total: total, range } = toRecord(toRecord(summary)["data"]);
   const { start, end } = toRecord(range);
   check(
-    Number(toRecord(total)["total_seconds"]) > 0 && Boolean(date) && Boolean(start) && Boolean(end),
+    Number(toRecord(total)["total_seconds"]) > 0 && Boolean(start) && Boolean(end),
     "WakaTime summary",
   );
   return {
@@ -184,7 +183,7 @@ async function wakatime(sections: Sections): Promise<object> {
         .sort((a, b) => b.percent - a.percent)
         .slice(0, TOP_LANGUAGES),
     },
-    summaryPayload: { data: { best_day: bestDay, grand_total: total, range } },
+    summaryPayload: { data: { grand_total: total, range } },
     years: wakatimeYears(activity, aiHours),
     weekdays: wakatimeWeekdays(weekdays),
     daily: wakatimeDaily(heatmap),
@@ -256,23 +255,7 @@ async function githubProfile(sections: Sections): Promise<object> {
   };
 }
 
-async function leetcode(sections: Sections): Promise<object> {
-  // The API sleeps when idle and can take most of a minute to wake.
-  const solved = toRecord(await fetchJson(`${endpoint(sections, "leetcode", "api_url")}/solved`, 60_000));
-  const counts = ["solvedProblem", "easySolved", "mediumSolved", "hardSolved"];
-  check(counts.every((key) => isCount(solved[key])) && Number(solved["solvedProblem"]) > 0, "LeetCode solved");
-  const { totalSubmissionNum, acSubmissionNum } = solved;
-  check(Array.isArray(totalSubmissionNum) && Array.isArray(acSubmissionNum), "LeetCode submissions");
-  return {
-    solved: {
-      ...Object.fromEntries(counts.map((key) => [key, solved[key]])),
-      totalSubmissionNum,
-      acSubmissionNum,
-    },
-  };
-}
-
-const SOURCES = { wakatime, githubCommits, githubProfile, leetcode };
+const SOURCES = { wakatime, githubCommits, githubProfile };
 
 function isSourceName(name: string): name is keyof typeof SOURCES {
   return Object.hasOwn(SOURCES, name);

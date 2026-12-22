@@ -50,7 +50,7 @@
     color: var(--muted);
   }
 
-  /* a line from a review, set large between the parts; review-line picks one per visit. A
+  /* a line from a review, set between the parts; review-line picks one per visit. A
      pencil underline runs under its caption, and reading glasses lie beside it. */
   .reading-reviews {
     position: relative;
@@ -92,6 +92,9 @@
 
   .reading-review blockquote p {
     margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    letter-spacing: 0;
   }
 
   .reading-review figcaption {

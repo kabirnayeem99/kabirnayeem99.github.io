@@ -1,5 +1,5 @@
 @layer widgets {
-  /* Stats at a glance: every section heading wears its source's mark (GitHub, LeetCode,
+  /* Stats at a glance: every section heading wears its source's mark (GitHub,
      WakaTime) or a drawing of its subject, and every figure's label an icon, all in ink.
      Status lines step back: small and quiet, after the figures in weight. */
   .stats-report-section .section-title::before,
@@ -32,14 +32,6 @@
     --section-mark: url("/assets/images/brand/github.svg");
   }
 
-  .stats-report-section--leetcode {
-    --section-mark: url("/assets/images/brand/leetcode.svg");
-  }
-
-  .stats-report-section--typing {
-    --section-mark: url("/assets/images/glance/keyboard.svg");
-  }
-
   /* figure labels: a little larger than before, each after its icon */
   .stats-report [class$="-card-label"] {
     font-size: var(--type-small);
@@ -60,11 +52,11 @@
     --mark: url("/assets/images/glance/bars.svg");
   }
 
-  :is(.wakatime-summary > :nth-child(3), .github-commits-summary > :nth-child(4)) {
+  .github-commits-summary > :nth-child(4) {
     --mark: url("/assets/images/glance/star.svg");
   }
 
-  :is(.wakatime-summary > :nth-child(4), .github-commits-summary > :nth-child(2)) {
+  :is(.wakatime-summary > :nth-child(3), .github-commits-summary > :nth-child(2)) {
     --mark: var(--glance-calendar);
   }
 
@@ -72,8 +64,7 @@
     --mark: var(--glance-commit);
   }
 
-  .github-commits-summary > :nth-child(3),
-  .stats-report-section--typing .leetcode-summary > :first-child {
+  .github-commits-summary > :nth-child(3) {
     --mark: url("/assets/images/glance/bolt.svg");
   }
 
@@ -81,22 +72,8 @@
     --mark: url("/assets/images/glance/merge.svg");
   }
 
-  .github-profile-summary > :nth-child(2),
-  .leetcode-summary > :last-child {
+  .github-profile-summary > :nth-child(2) {
     --mark: url("/assets/images/glance/target.svg");
-  }
-
-  .leetcode-summary > :first-child {
-    --mark: url("/assets/images/glance/tick.svg");
-  }
-
-  /* Easy, Medium and Hard carry the legend's own swatches: no icon */
-  .stats-report-section--leetcode .leetcode-summary > :is(:nth-child(2), :nth-child(3), :nth-child(4)) > ::before {
-    content: none;
-  }
-
-  .stats-report-section--typing .leetcode-summary > :nth-child(3) {
-    --mark: url("/assets/images/glance/bars.svg");
   }
 
   /* the status: small, quiet, after a clock */
@@ -131,7 +108,7 @@
 /* Stats: every chart and visual group in a soft panel (as the language board and the
      year-by-year charts are); the headline figures stay open, on their pencil rules */
 @layer ornaments {
-  :is(.reading-years, .github-heatmap-wrap, .leetcode-difficulty) {
+  :is(.reading-years, .github-heatmap-wrap) {
     padding: 1.1rem 1.25rem 1.25rem;
     border-radius: 12px;
     background: color-mix(in srgb, var(--text) 3.5%, transparent);
@@ -147,9 +124,9 @@
 
 /* Without scripts the live figures never arrive: no "Loading…" lines and no space held for
    them. Each section keeps its title, its words and its link to the source; the figures built
-   ahead (reading by year, year by year, the week, typing) stay. */
+   ahead (reading by year, year by year, the week) stay. */
 @media (scripting: none) {
-  :is([data-github-commits-widget], [data-github-profile-widget], [data-leetcode-widget]),
+  :is([data-github-commits-widget], [data-github-profile-widget]),
   .wakatime-language-chart {
     display: none;
   }

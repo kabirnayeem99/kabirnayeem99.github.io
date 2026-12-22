@@ -69,7 +69,7 @@ export function GET(): Response {
       },
       {
         name: "get-stats",
-        description: "Read public developer stats (coding, reading, leetcode) as Markdown.",
+        description: "Read public developer stats (coding, reading) as Markdown.",
         endpoint: {
           method: "GET",
           url: `${baseUrl}/stats.md`,

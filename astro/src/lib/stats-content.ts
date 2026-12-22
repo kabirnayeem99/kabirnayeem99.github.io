@@ -47,16 +47,6 @@ interface GitHubCommitsSection {
   readonly legendAriaLabel: string;
 }
 
-interface LeetCodeSection {
-  readonly title: string;
-  readonly copy: string;
-  readonly username: string;
-  readonly apiUrl: string;
-  readonly profileHref: string;
-  readonly profileLabel: string;
-  readonly statusText: string;
-}
-
 interface LearningPathSection {
   readonly title: string;
   readonly copy: string;
@@ -103,7 +93,6 @@ interface StatsSections {
   readonly wakatime: WakaTimeSection;
   readonly githubCommits: GitHubCommitsSection;
   readonly githubProfile: GitHubProfileSection;
-  readonly leetcode: LeetCodeSection;
   readonly learningPath: LearningPathSection;
   readonly goodreads: GoodreadsSection;
   readonly readingStats: ReadingStatsSection;
@@ -113,19 +102,6 @@ interface StatsSiteData extends SiteData {
   readonly locale: LocaleInfo;
 }
 
-interface StatsTyping {
-  readonly title: string;
-  readonly trackedOn: string;
-  readonly siteName: string;
-  readonly summary: string;
-  readonly recorded: string;
-  readonly personalBest: string;
-  readonly recentAverage: string;
-  readonly allTimeAverage: string;
-  readonly accuracy: string;
-  readonly wpm: string;
-}
-
 export interface StatsPageContent {
   readonly lang: Lang;
   readonly site: StatsSiteData;
@@ -133,7 +109,6 @@ export interface StatsPageContent {
   readonly header: HeaderText;
   readonly intro: readonly string[];
   readonly sections: StatsSections;
-  readonly typing: StatsTyping;
   /** For the widgets' scripts, by the keys of widget_labels in pages/stats.json. */
   readonly widgetLabels: Readonly<Record<string, string>>;
   readonly footerHtml: string;
@@ -160,8 +135,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
   const meta = asRecord(statsLocale["meta"], `root.pages.stats.locales.${lang}.meta`);
   const header = asRecord(statsLocale["header"], `root.pages.stats.locales.${lang}.header`);
   const sections = asRecord(statsLocale["sections"], `root.pages.stats.locales.${lang}.sections`);
-  const typingPath = `root.pages.stats.locales.${lang}.typing`;
-  const typing = asRecord(statsLocale["typing"], typingPath);
   const labelsPath = `root.pages.stats.locales.${lang}.widget_labels`;
   const widgetLabels = asRecord(statsLocale["widget_labels"], labelsPath);
   const wakatime = asRecord(sections["wakatime"], `root.pages.stats.locales.${lang}.sections.wakatime`);
@@ -169,7 +142,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
     sections["github_commits"],
     `root.pages.stats.locales.${lang}.sections.github_commits`,
   );
-  const leetcode = asRecord(sections["leetcode"], `root.pages.stats.locales.${lang}.sections.leetcode`);
   const learningPath = asRecord(sections["learning_path"], `root.pages.stats.locales.${lang}.sections.learning_path`);
   const goodreads = asRecord(sections["goodreads"], `root.pages.stats.locales.${lang}.sections.goodreads`);
   const readingStatsPath = `root.pages.stats.locales.${lang}.sections.reading_stats`;
@@ -263,15 +235,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
           `root.pages.stats.locales.${lang}.sections.github_commits`,
         ),
       },
-      leetcode: {
-        title: readString(leetcode, "title", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        copy: readString(leetcode, "copy", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        username: readString(leetcode, "username", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        apiUrl: readString(leetcode, "api_url", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        profileHref: readString(leetcode, "profile_href", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        profileLabel: readString(leetcode, "profile_label", `root.pages.stats.locales.${lang}.sections.leetcode`),
-        statusText: readString(leetcode, "status_text", `root.pages.stats.locales.${lang}.sections.leetcode`),
-      },
       learningPath: {
         title: readString(learningPath, "title", `root.pages.stats.locales.${lang}.sections.learning_path`),
         copy: readString(learningPath, "copy", `root.pages.stats.locales.${lang}.sections.learning_path`),
@@ -333,18 +296,6 @@ export function loadStatsPageContent(lang: Lang): StatsPageContent {
           `root.pages.stats.locales.${lang}.sections.github_profile`,
         ),
       },
-    },
-    typing: {
-      title: readString(typing, "title", typingPath),
-      trackedOn: readString(typing, "tracked_on", typingPath),
-      siteName: readString(typing, "site_name", typingPath),
-      summary: readString(typing, "summary", typingPath),
-      recorded: readString(typing, "recorded", typingPath),
-      personalBest: readString(typing, "personal_best", typingPath),
-      recentAverage: readString(typing, "recent_average", typingPath),
-      allTimeAverage: readString(typing, "all_time_average", typingPath),
-      accuracy: readString(typing, "accuracy", typingPath),
-      wpm: readString(typing, "wpm", typingPath),
     },
     widgetLabels: Object.fromEntries(
       Object.keys(widgetLabels).map((key) => [key, readString(widgetLabels, key, labelsPath)]),

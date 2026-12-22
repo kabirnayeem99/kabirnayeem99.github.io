@@ -157,11 +157,6 @@
     },
     "summaryPayload": {
       "data": {
-        "best_day": {
-          "date": "2026-07-12",
-          "text": "14 hrs 46 mins",
-          "total_seconds": 53193.299
-        },
         "grand_total": {
           "daily_average": 12992,
           "daily_average_including_other_language": 13819,
@@ -475,59 +470,6 @@
       "Rust": 1,
       "C++": 1,
       "PHP": 1
-    }
-  },
-  "leetcode": {
-    "generatedAt": "2026-12-20T07:06:04.393Z",
-    "solved": {
-      "solvedProblem": 136,
-      "easySolved": 89,
-      "mediumSolved": 44,
-      "hardSolved": 3,
-      "totalSubmissionNum": [
-        {
-          "difficulty": "All",
-          "count": 139,
-          "submissions": 561
-        },
-        {
-          "difficulty": "Easy",
-          "count": 89,
-          "submissions": 316
-        },
-        {
-          "difficulty": "Medium",
-          "count": 46,
-          "submissions": 241
-        },
-        {
-          "difficulty": "Hard",
-          "count": 4,
-          "submissions": 4
-        }
-      ],
-      "acSubmissionNum": [
-        {
-          "difficulty": "All",
-          "count": 136,
-          "submissions": 414
-        },
-        {
-          "difficulty": "Easy",
-          "count": 89,
-          "submissions": 227
-        },
-        {
-          "difficulty": "Medium",
-          "count": 44,
-          "submissions": 184
-        },
-        {
-          "difficulty": "Hard",
-          "count": 3,
-          "submissions": 3
-        }
-      ]
     }
   }
 }

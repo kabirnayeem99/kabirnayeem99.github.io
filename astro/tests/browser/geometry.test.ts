@@ -82,7 +82,6 @@ async function misalignments(page: Page, viewport: Viewport["name"]): Promise<st
     const grids = [
       [".gr_grid_container", ":scope > div", "a img, .shelf-more-card"],
       [".github-repos-grid", ":scope > *", ""],
-      [".leetcode-summary", ":scope > :not(:first-child)", ""],
     ] as const;
     for (const [grid, item, art] of grids) {
       for (const [number, container] of shown(grid).entries()) {
@@ -106,7 +105,7 @@ async function misalignments(page: Page, viewport: Viewport["name"]): Promise<st
 /** The stats widgets further down load only as they near the screen (near-view.ts): bring each
  * into view so the grid checks find them filled, then go back to the top. */
 async function showLazyWidgets(page: Page): Promise<void> {
-  for (const selector of ["[data-github-profile-widget]", "[data-leetcode-widget]", "[data-github-commits-widget]"]) {
+  for (const selector of ["[data-github-profile-widget]", "[data-github-commits-widget]"]) {
     const widget = page.locator(selector);
     if ((await widget.count()) === 0) continue;
     await widget.first().scrollIntoViewIfNeeded();

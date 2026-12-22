@@ -15,10 +15,6 @@
     min-height: 840px;
   }
 
-  [data-leetcode-widget] {
-    min-height: 310px;
-  }
-
   .stats-card .meta a {
     color: inherit;
   }
@@ -37,9 +33,6 @@
       min-height: 1600px;
     }
 
-    [data-leetcode-widget] {
-      min-height: 370px;
-    }
   }
 
   /* the opening figures, set like spot heights on a map: a small triangle, the figure, and
@@ -183,7 +176,7 @@
   }
 
   /* figures: open tiles, each under its own hairline; the first leads, on its own line and
-     large ("136" solved, "7,691" contributions), the rest sit quieter under it */
+     large ("7,691" contributions), the rest sit quieter under it */
   [class$="-summary"] {
     display: grid;
     margin-block: 16px 24px;
@@ -221,12 +214,6 @@
     line-height: 0.95;
     letter-spacing: -0.03em;
     font-variant-numeric: lining-nums;
-  }
-
-  /* the unit beside a lead figure stays at reading size */
-  .stats-unit {
-    font-size: 1.25rem;
-    letter-spacing: 0;
   }
 
   html:not(:lang(en)) [class$="-summary"] > :first-child > [class$="-value"] {

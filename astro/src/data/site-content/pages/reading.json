@@ -49,7 +49,7 @@
         "label": "From my reviews",
         "items": [
           {
-            "quote": "Certainly a book to remember for lifetime.",
+            "quote": "Certainly a book to remember for a lifetime.",
             "book": "166997-stoner.webp"
           },
           {
@@ -57,16 +57,12 @@
             "book": "211108503-book.webp"
           },
           {
-            "quote": "One of the best coming of age novella I’ve read.",
+            "quote": "One of the best coming-of-age novellas I’ve read.",
             "book": "38926465-the-body.webp"
           },
           {
-            "quote": "Anyone who mistook it for a horror made a big mistake. An amazing coming of age story.",
+            "quote": "Anyone who mistook it for horror made a big mistake. An amazing coming-of-age story.",
             "book": "36911680-the-saturday-night-ghost-club.webp"
-          },
-          {
-            "quote": "Rather proudly, a member of that much smaller group of people who once had the audacity to dream of becoming a poet.",
-            "book": "14316-black-swan-green.webp"
           },
           {
             "quote": "Their kuttab and our maktab; their shaykh and our huzur; their effendi and our officer.",
@@ -187,10 +183,6 @@
           {
             "quote": "যে একে হরর ভেবেছে, সে বড় ভুল করেছে। বড় হয়ে ওঠার অসাধারণ এক গল্প।",
             "book": "36911680-the-saturday-night-ghost-club.webp"
-          },
-          {
-            "quote": "বেশ গর্বের সঙ্গেই বলি, আমি সেই অনেক ছোট দলের একজন, যারা একসময় কবি হওয়ার স্বপ্ন দেখার সাহস করেছিল।",
-            "book": "14316-black-swan-green.webp"
           },
           {
             "quote": "ওদের কুত্তাব, আমাদের মক্তব। ওদের শায়খ, আমাদের হুজুর। ওদের আফেন্দি, আমাদের অফিসার।",
@@ -326,10 +318,6 @@
             "book": "36911680-the-saturday-night-ghost-club.webp"
           },
           {
-            "quote": "بشيء من الفخر: واحد من تلك الفئة الأصغر بكثير، ممن تجرؤوا يوما على أن يحلموا بأن يصيروا شعراء.",
-            "book": "14316-black-swan-green.webp"
-          },
-          {
             "quote": "عندهم الكتاب وعندنا المكتب، وعندهم الشيخ وعندنا «الحُضُور»، وعندهم الأفندي وعندنا الضابط.",
             "book": "440516-a-child-from-the-village-middle-east-literature-in-translati.webp"
           }
@@ -461,10 +449,6 @@
           {
             "quote": "جس نے اسے ڈراؤنی کہانی سمجھا، اس نے بڑی غلطی کی۔ بڑے ہونے کی ایک کمال کہانی۔",
             "book": "36911680-the-saturday-night-ghost-club.webp"
-          },
-          {
-            "quote": "خاصے فخر سے کہتا ہوں کہ میں ان بہت تھوڑے لوگوں میں سے ہوں جنہوں نے کبھی شاعر بننے کا خواب دیکھنے کی جسارت کی تھی۔",
-            "book": "14316-black-swan-green.webp"
           },
           {
             "quote": "ان کا کتّاب، ہمارا مکتب؛ ان کا شیخ، ہمارے حضور؛ ان کا آفندی، ہمارا افسر۔",

@@ -1,5 +1,5 @@
-/* --chart-* / --lc-*: colour only where it tells things apart (language bars and donuts,
-   LeetCode difficulty), in muted inks that sit on paper. Each theme's set passes the
+/* --chart-*: colour only where it tells things apart (language bars and
+   donuts), in muted inks that sit on paper. Each theme's set passes the
    dataviz validator in this order (3:1 on the page, neighbours CVD-safe); text labels
    accompany every colour. Magnitude (heatmap, yearly bars) stays ink. chart-ink.ts hands
    them out in order. */

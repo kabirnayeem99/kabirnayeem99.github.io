@@ -239,8 +239,6 @@ export const bookFactsSchema = z.strictObject({
 const count = z.int().nonnegative();
 const calendarDate = z.iso.date({ error: "must be a date as YYYY-MM-DD" });
 
-const submissionCounts = z.array(z.looseObject({ difficulty: z.string(), count, submissions: count }));
-
 export const statsSnapshotSourceSchemas = {
   wakatime: z.strictObject({
     generatedAt: timestamp,
@@ -249,7 +247,6 @@ export const statsSnapshotSourceSchemas = {
     }),
     summaryPayload: z.strictObject({
       data: z.strictObject({
-        best_day: z.looseObject({ date: text }),
         grand_total: z.looseObject({ total_seconds: z.number().positive() }),
         range: z.looseObject({ start: text, end: text }),
       }),
@@ -287,17 +284,6 @@ export const statsSnapshotSourceSchemas = {
     mergedPrs: count,
     issuesOpened: count,
     languages: z.record(z.string(), count),
-  }),
-  leetcode: z.strictObject({
-    generatedAt: timestamp,
-    solved: z.strictObject({
-      solvedProblem: count,
-      easySolved: count,
-      mediumSolved: count,
-      hardSolved: count,
-      totalSubmissionNum: submissionCounts,
-      acSubmissionNum: submissionCounts,
-    }),
   }),
 };
 
@@ -487,15 +473,6 @@ const statsSections = z.strictObject({
     heatmap_aria_label: text,
     legend_aria_label: text,
   }),
-  leetcode: z.strictObject({
-    title: text,
-    copy: text,
-    username: text,
-    api_url: webUrl,
-    profile_href: webUrl,
-    profile_label: text,
-    status_text: text,
-  }),
   learning_path: z.strictObject({ title: text, copy: text, href: webUrl, image_src: webUrl, image_alt: text }),
   reading_stats: z.strictObject({
     title: text,
@@ -541,25 +518,11 @@ const statsPageSchema = z.strictObject({
       header,
       intro: z.array(text),
       sections: statsSections,
-      /** The typing section, built from the Monkeytype export. */
-      typing: z.strictObject({
-        title: text,
-        tracked_on: text,
-        site_name: text,
-        summary: text,
-        recorded: text,
-        personal_best: text,
-        recent_average: text,
-        all_time_average: text,
-        accuracy: text,
-        wpm: text,
-      }),
       /** The words the widgets' scripts write in (stats-labels.ts); hours and minutes replace
        * WakaTime's "hrs" and "mins". */
       widget_labels: z.strictObject({
         total_coded: text,
         daily_average: text,
-        best_day: text,
         tracking_range: text,
         all_time_contributions: text,
         year_contributions: text.refine((value) => value.includes("{year}"), { error: 'must contain "{year}"' }),
@@ -569,11 +532,6 @@ const statsPageSchema = z.strictObject({
         more: text,
         merged_prs: text,
         issues_opened: text,
-        solved: text,
-        easy: text,
-        medium: text,
-        hard: text,
-        acceptance: text,
         hours: text,
         minutes: text,
         repo: text,
@@ -626,7 +584,7 @@ export const readingPageSchema = z.strictObject({
         count_one: countText,
         count_other: countText,
       }),
-      /** Lines from reviews, one shown large per visit (the first without scripts). */
+      /** Lines from reviews, one shown per visit (the first without scripts). */
       reviews: z.strictObject({
         label: text,
         items: z
