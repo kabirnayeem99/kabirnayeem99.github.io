@@ -105,20 +105,14 @@
   }
 }
 
-/* Stats: every chart and visual group in a soft panel (as the language board and the
-     year-by-year charts are); the headline figures stay open, on their pencil rules */
+/* Stats: every chart on its own paper (scraps.css), the commits in a gap in the page */
 @layer ornaments {
-  :is(.reading-years, .github-heatmap-wrap) {
-    padding: 1.1rem 1.25rem 1.25rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  .stats-report-section--github {
+    margin-block: 128px 112px;
   }
 
   .github-repo-card {
-    margin-block-end: 1rem;
-    padding: 0.9rem 1rem 1rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+    margin-block-end: 1.4rem;
   }
 }
 

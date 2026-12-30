@@ -1,6 +1,7 @@
 ---
 import { Code } from "astro:components";
 import { assetHref, type ContentCard } from "../../lib/work-project-content";
+import { PROJECT_LOGOS } from "../../lib/project-logos";
 import Icon from "./Icon.astro";
 import ProjectVideo from "./ProjectVideo.astro";
 
@@ -55,6 +56,8 @@ const icon = card.stickers?.[0]?.icon;
         dir="ltr"
       />
     </div>
+  ) : card.id !== undefined && PROJECT_LOGOS.has(card.id) ? (
+    <div class="project-blank"><img src={`/assets/images/projects/logos/${card.id}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" /></div>
   ) : (
     <div class="project-blank" aria-hidden="true">{icon === undefined ? null : <Icon name={icon} />}</div>
   )

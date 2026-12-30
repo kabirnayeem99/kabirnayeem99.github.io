@@ -2,6 +2,8 @@
 import type { Lang } from "../../lib/index-content";
 import { newestFirst } from "../../lib/project-order";
 import { assetHref, loadProjectPageContent, routeHref } from "../../lib/work-project-content";
+import { paperOf } from "../../lib/papers";
+import ProjectLogo from "./ProjectLogo.astro";
 import ProjectVideo from "./ProjectVideo.astro";
 
 interface Props {
@@ -31,7 +33,7 @@ const cardHref = (id: string | undefined): string => (id === undefined ? page : 
       const videos = card.videos?.slice(0, lead ? undefined : 1) ?? [];
       const [image] = card.images ?? [];
       return (
-        <li class:list={["home-project", { "home-project--lead": lead }]} style={`--tint:${card.tint ?? "var(--faint)"}`}>
+        <li class:list={["home-project", lead ? "home-project--lead" : paperOf(index)]} style={`--tint:${card.tint ?? "var(--faint)"}`}>
           <div class="project-mat">
             {videos.length > 0 ? (
               videos.map((video) => <ProjectVideo video={video} />)
@@ -46,8 +48,9 @@ const cardHref = (id: string | undefined): string => (id === undefined ? page : 
               />
             )}
           </div>
-          <div class="home-project-text">
+          <div class:list={["home-project-text", lead && "scrap scrap--kraft"]}>
             <h3>
+              <ProjectLogo card={card} />
               <a href={cardHref(card.id)} data-nav-page-id="project" data-nav-source="home-projects">{card.title}</a>
             </h3>
             {lead ? card.paragraphs.map((paragraph) => <p set:html={paragraph} />) : null}
@@ -71,7 +74,7 @@ const cardHref = (id: string | undefined): string => (id === undefined ? page : 
   {
     others.map((card) => (
       <li style={`--tint:${card.tint ?? "var(--faint)"}`}>
-        <a href={cardHref(card.id)} data-nav-page-id="project" data-nav-source="home-projects">{card.title}</a>
+        <a href={cardHref(card.id)} data-nav-page-id="project" data-nav-source="home-projects"><ProjectLogo card={card} />{card.title}</a>
       </li>
     ))
   }

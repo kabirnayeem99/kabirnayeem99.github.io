@@ -62,17 +62,13 @@
   }
 }
 
-/* Reading: each chart, and each language, in a soft panel */
+/* room for the tears around the charts (torn-paper.css) */
 @layer ornaments {
-  .reading-charts .chart {
-    padding: 1.1rem 1.25rem 1.25rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  .reading-charts {
+    margin-block: 124px 112px;
   }
 
-  .reading-lang {
-    padding: 0.9rem 1rem 1rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+  .reading-charts .chart {
+    padding: 1.1rem 1.4rem 1.4rem;
   }
 }

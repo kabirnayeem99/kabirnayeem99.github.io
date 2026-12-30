@@ -160,7 +160,7 @@
     min-height: 28px;
     padding: 3px 10px;
     border: 1px solid var(--hair);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--bg);
     color: var(--text);
     font-size: var(--type-small);

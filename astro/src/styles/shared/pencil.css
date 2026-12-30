@@ -3,22 +3,17 @@
 @layer ornaments {
   /* pencil rules replace hairlines: drawn as a background strip along the edge */
   .highlight,
-  .article-item,
   .sticker-group,
   .journal-entry,
-  .site-colophon,
   .wakatime-card,
   .github-commits-card,
   .github-profile-card,
-  .github-repo-card,
-  .reading-lang,
   .shelf-year {
     border-block-start: 0 !important;
     background: var(--pencil-rule) left top / 600px 6px repeat-x;
   }
 
   .highlight-list > .highlight:last-child,
-  .article-item:last-child,
   .sticker-group:last-child,
   .journal-entry:last-child {
     border-block-end: 0 !important;

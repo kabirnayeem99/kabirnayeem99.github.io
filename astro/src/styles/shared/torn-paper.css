@@ -1,0 +1,42 @@
+/* The page torn open: a darker sheet shows under it, from one edge of the window to the other.
+   The tears are drawn by scripts/torn-paper.ts, none of them level. The page ends in one above
+   the footer; .torn is a section seen through a gap in it. */
+
+@layer ornaments {
+  /* the small print is darker here, as the sheet is darker than the page */
+  .torn,
+  .site-colophon {
+    --faint: var(--muted);
+    --accent: var(--accent-deep);
+
+    position: relative;
+  }
+
+  .torn::before,
+  .site-colophon::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -92px calc(-1 * var(--frame-gutter)) -76px;
+    background:
+      var(--torn-top) 50% 0 / max(100%, 1600px) 96px no-repeat,
+      var(--torn-foot) 50% 100% / max(100%, 1600px) 96px no-repeat,
+      linear-gradient(var(--sheet) 0 0) 0 95px / 100% calc(100% - 190px) no-repeat;
+    pointer-events: none;
+  }
+
+  /* down to the end of the page (.site's padding) */
+  .site-colophon::before {
+    inset-block: -88px -64px;
+    background:
+      var(--torn-end) 50% 0 / max(100%, 1600px) 96px no-repeat,
+      linear-gradient(var(--sheet) 0 0) 0 95px / 100% calc(100% - 95px) no-repeat;
+  }
+
+  @media print, (forced-colors: active) {
+    .torn::before,
+    .site-colophon::before {
+      content: none;
+    }
+  }
+}

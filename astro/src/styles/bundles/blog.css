@@ -3,5 +3,5 @@
 
 @layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
 
-@import "../components/hand-rule.css";
 @import "../pages/blog.css";
+@import "../components/scraps.css";

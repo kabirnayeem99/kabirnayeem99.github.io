@@ -13,6 +13,10 @@
     --ink-gain-title: 0.75px; /* the same, for titles */
     --bg: #faf8f3;
     --surface: #f2eee5;
+    --sheet: #ebe3d2; /* the paper under the page, where it is torn (torn-paper.css) */
+    --torn-top: url("../images/torn/top-light.svg");
+    --torn-foot: url("../images/torn/foot-light.svg");
+    --torn-end: url("../images/torn/end-light.svg");
     --text: #17140f;
     --soft: #221e18;
     --muted: #39342b;
@@ -20,6 +24,7 @@
     --hair: #e5e0d5;
     --hair-strong: #cdc6b7;
     --accent: #1d5c43;
+    --accent-deep: color-mix(in srgb, var(--accent) 60%, var(--text)); /* on coloured paper */
     --accent-soft: color-mix(in srgb, var(--accent) 38%, transparent);
     --focus: var(--accent);
 
@@ -53,7 +58,7 @@
     --measure: 720px;
     --gap: 24px;
     --space: 56px; /* between sections: close, so a page reads as one sheet */
-    --radius: 6px;
+    --radius: 2px;
 
     /* motion: in answer to a tap, hover or page change, and as things arrive on screen
        (lines drawing in, blocks settling: reveal.ts). Never a loop that pulls the eye while
@@ -81,6 +86,10 @@
     color-scheme: dark;
     --bg: #12100d;
     --surface: #1c1915;
+    --sheet: #211d17;
+    --torn-top: url("../images/torn/top-dark.svg");
+    --torn-foot: url("../images/torn/foot-dark.svg");
+    --torn-end: url("../images/torn/end-dark.svg");
     --text: #f3efe7;
     --soft: #e8e2d7;
     --muted: #cfc7b9;

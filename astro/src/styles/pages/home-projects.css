@@ -5,6 +5,7 @@
 @layer pages {
   .index-section:has(> .home-projects) {
     max-inline-size: none;
+    margin-block: 124px 108px; /* room for the tears (torn-paper.css) */
   }
 
   .home-project--lead p {
@@ -19,8 +20,8 @@
   .home-projects {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin: 22px 0 0;
+    gap: 34px 30px;
+    margin: 26px 8px 0;
     padding: 0;
     list-style: none;
   }
@@ -29,7 +30,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 14px 0 26px;
+    margin: 34px 0 26px;
     padding: 0;
     list-style: none;
   }
@@ -39,10 +40,10 @@
   }
 
   .home-projects-more a {
-    display: block;
+    display: flex;
     padding: 4px 13px;
     border: 1px solid color-mix(in srgb, var(--tint) 45%, var(--hair-strong));
-    border-radius: 99px;
+    border-radius: 2px;
     background: color-mix(in srgb, var(--tint) 10%, var(--bg));
     font-size: var(--type-small);
     text-decoration: none;
@@ -60,19 +61,14 @@
   .home-project {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     min-inline-size: 0;
     margin: 0;
-    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--tint) 3%, var(--bg));
   }
 
   .home-project .project-mat {
     display: flex;
     justify-content: center;
-    padding: 12px;
-    border-block-end: 3px solid var(--tint);
+    padding: 12px 12px 26px;
   }
 
   .home-project .project-video {
@@ -80,17 +76,11 @@
     min-inline-size: 0;
   }
 
-  .home-project .project-video video {
-    border-radius: 6px;
-  }
-
   .home-project--lead .project-mat {
     flex: 1;
     min-inline-size: 0;
     gap: 14px;
-    padding: 18px;
-    border-block-end: 0;
-    border-inline-end: 3px solid var(--tint);
+    padding: 18px 18px 32px;
   }
 
   /* an app's screen stands on the foot of its mat, as high as the recordings beside it */
@@ -107,13 +97,22 @@
     block-size: calc(100% - 12px);
     border: solid #1d1a16;
     border-width: 4px 4px 0;
-    border-radius: 14px 14px 0 0;
+    border-radius: 4px 4px 0 0;
     object-fit: cover;
     object-position: top;
   }
 
   .home-project-text {
-    padding: 6px 14px 8px;
+    padding: 8px 4px 0;
+  }
+
+  /* not quite in line with each other */
+  .home-project:nth-child(3n) {
+    translate: 0 7px;
+  }
+
+  .home-project:nth-child(4n) {
+    translate: 0 -5px;
   }
 
   .home-project h3 {
@@ -135,8 +134,9 @@
   .home-project--lead .home-project-text {
     flex: none;
     align-self: center;
-    inline-size: 290px;
-    padding: 18px 22px;
+    inline-size: 300px;
+    margin-inline: -26px 0;
+    padding: 1.2rem 1.6rem 1.5rem;
   }
 
   .home-project--lead h3 {
@@ -157,26 +157,21 @@
       flex-direction: column;
     }
 
-    .home-project--lead .project-mat {
-      border-block-end: 3px solid var(--tint);
-      border-inline-end: 0;
-    }
-
     .home-project--lead .home-project-text {
       align-self: auto;
       inline-size: auto;
-      padding-block: 12px 16px;
+      margin: -20px 12px 0;
     }
   }
 
   @media (max-width: 640px) {
     .home-projects {
-      gap: 10px;
+      gap: 26px 22px;
     }
 
     .home-project .project-mat {
       gap: 8px;
-      padding: 9px;
+      padding: 9px 9px 24px;
     }
 
     .home-project .project-mat:has(> img) {
@@ -184,7 +179,32 @@
     }
 
     .home-project-text {
-      padding-inline: 10px;
+      padding-inline: 0;
+    }
+
+    .home-project:not(.home-project--lead) h3 {
+      font-size: 1.05rem;
+    }
+  }
+}
+
+/* Home's other cards: the three notes and the posts, set a little out of line */
+@layer ornaments {
+  .article-item > a {
+    padding-inline-start: 50px;
+  }
+
+  .article-icon {
+    inset-inline-start: 18px;
+  }
+
+  @media (min-width: 761px) {
+    .now-item:nth-child(2) > p {
+      margin-inline: 20px -20px;
+    }
+
+    .now-item:nth-child(3) > p {
+      margin-inline: -10px 14px;
     }
   }
 }

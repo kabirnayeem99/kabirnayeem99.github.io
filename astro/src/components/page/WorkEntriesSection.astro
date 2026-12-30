@@ -4,6 +4,8 @@ import type { Lang } from "../../lib/locale-config";
 import { loadProjectPageContent, type ContentCard, type PictureCredit } from "../../lib/work-project-content";
 import HandArrow from "./HandArrow.astro";
 import JournalEntry from "./JournalEntry.astro";
+import { notePaperOf, paperOf } from "../../lib/papers";
+import ProjectLogo from "./ProjectLogo.astro";
 import ProjectMedia from "./ProjectMedia.astro";
 
 interface Props {
@@ -47,13 +49,14 @@ const demosOf = (entry: ContentCard): readonly ContentCard[] =>
           numeral={yearSpan(entry.meta, lang) ?? entry.meta}
           contourSeed={index > 0 ? 11 + index * 7 : undefined}
           reveal
+          paper={notePaperOf(index)}
         >
           {entry.projects === undefined ? null : (
             <ul class="work-demos">
-              {demosOf(entry).map((project) => (
-                <li class="work-demo" style={`--tint:${project.tint ?? "var(--faint)"}`}>
+              {demosOf(entry).map((project, place) => (
+                <li class={`work-demo ${paperOf(place)}`} style={`--tint:${project.tint ?? "var(--faint)"}`}>
                   <div class="project-mat"><ProjectMedia card={project} eager={false} /></div>
-                  <a href={`${projectsLink.href}#${project.id ?? ""}`}>{project.title}</a>
+                  <a href={`${projectsLink.href}#${project.id ?? ""}`}><ProjectLogo card={project} />{project.title}</a>
                 </li>
               ))}
             </ul>

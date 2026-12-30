@@ -7,11 +7,6 @@
     margin: 20px 0 0;
   }
 
-  .reading-lang {
-    padding-block-start: 14px;
-    border-block-start: 1px solid var(--hair);
-  }
-
   /* fixed line box so Bangla, Latin and Urdu names keep the notes on one line */
   .reading-lang dt {
     display: flex;

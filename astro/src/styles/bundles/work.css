@@ -5,5 +5,8 @@
 
 @import "../components/hand-rule.css";
 @import "../components/project-media.css";
+@import "../components/project-code.css";
+@import "../components/highlight.css";
 @import "../pages/journal.css";
 @import "../pages/work.css";
+@import "../components/scraps.css";

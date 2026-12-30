@@ -97,11 +97,11 @@
             },
             {
               "id": "al-khair",
-              "tint": "#2f7d5b",
+              "tint": "#b57f1c",
               "title": "Al-Khair",
               "meta": "2026",
               "paragraphs": [
-                "A daily app for Muslims in Bangladesh: prayer times, Quran, hadith and duas. It is in beta with scholars."
+                "A daily app for Muslims in Bangladesh: prayer times, Quran and duas, all offline. It is in beta while scholars review it."
               ],
               "tags": ["Kotlin", "Android"],
               "stickers": [
@@ -663,11 +663,11 @@
             },
             {
               "id": "al-khair",
-              "tint": "#2f7d5b",
+              "tint": "#b57f1c",
               "title": "আল-খাইর",
               "meta": "2026",
               "paragraphs": [
-                "বাংলাদেশের মুসলমানদের রোজকার অ্যাপ: নামাজের সময়, কুরআন, হাদিস আর দোয়া। আলেমদের সঙ্গে বেটা চলছে।"
+                "বাংলাদেশের মুসলমানদের রোজকার অ্যাপ: নামাজের সময়, কুরআন আর দোয়া, ইন্টারনেট ছাড়াই। বেটা চলছে, আলেমরা দেখে দিচ্ছেন।"
               ],
               "tags": ["Kotlin", "Android"],
               "stickers": [
@@ -1225,11 +1225,11 @@
             },
             {
               "id": "al-khair",
-              "tint": "#2f7d5b",
+              "tint": "#b57f1c",
               "title": "الخير",
               "meta": "2026",
               "paragraphs": [
-                "تطبيق يومي للمسلمين في بنغلاديش: أوقات الصلاة والقرآن والحديث والأدعية. هو الآن في نسخة بِيتَا مع العلماء."
+                "تطبيق يومي للمسلمين في بنغلاديش: أوقات الصلاة والقرآن والأدعية، بلا إنترنت. هو الآن في نسخة بِيتَا يراجعها العلماء."
               ],
               "tags": ["Kotlin", "Android"],
               "stickers": [
@@ -1789,11 +1789,11 @@
             },
             {
               "id": "al-khair",
-              "tint": "#2f7d5b",
+              "tint": "#b57f1c",
               "title": "الخیر",
               "meta": "2026",
               "paragraphs": [
-                "بنگلہ دیش کے مسلمانوں کی روزمرہ ایپ: نماز کے اوقات، قرآن، حدیث اور دعائیں۔ علما کے ساتھ بیٹا چل رہا ہے۔"
+                "بنگلہ دیش کے مسلمانوں کی روزمرہ ایپ: نماز کے اوقات، قرآن اور دعائیں، انٹرنیٹ کے بغیر۔ ابھی بیٹا میں ہے، علما جائزہ لے رہے ہیں۔"
               ],
               "tags": ["Kotlin", "Android"],
               "stickers": [

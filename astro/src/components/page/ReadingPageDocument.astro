@@ -1,4 +1,5 @@
 ---
+import { paperOf } from "../../lib/papers";
 import { hasText } from "../../scripts/modules/guards";
 import { rtlDir, scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
@@ -192,8 +193,8 @@ const reviews = content.reviews.items.flatMap((item) => {
           </div>
           {hasText(content.languages.intro) ? <p>{content.languages.intro}</p> : null}
           <dl class="reading-langs">
-            {content.languages.items.map((item) => (
-              <div class="reading-lang">
+            {content.languages.items.map((item, place) => (
+              <div class={`reading-lang ${paperOf(place)}`}>
                 <dt>
                   <span lang={item.lang} dir="auto" class="reading-lang-name">{item.name}</span>
                   <span class="reading-lang-level">{item.level}</span>

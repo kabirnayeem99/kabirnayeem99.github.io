@@ -7,9 +7,6 @@
  * Inside main, every direct child keeps the reading measure by default, set against the
  * start edge so the far side stays free for things placed in the margin. To go wider, add:
  *   .frame-wide       the whole frame (up to --frame)
- *   .frame-bleed      out to both edges of the window
- *   .frame-bleed-end  from the start edge of the frame out to the far edge of the window
- *                     (a plate running off the page)
  * These work on direct children of main (or anything already as wide as the frame).
  *
  * Custom properties, readable anywhere inside .site:
@@ -31,6 +28,9 @@
     padding: 40px var(--gap) 64px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    /* on a tall window a short page still reaches the foot: the footer's sheet ends the page */
+    grid-template-rows: auto 1fr auto;
+    min-block-size: calc(100vh - 104px);
     align-items: start;
   }
 
@@ -67,18 +67,8 @@
     margin-block-start: 0;
   }
 
-  .frame-wide,
-  .frame-bleed,
-  .frame-bleed-end {
+  .frame-wide {
     max-inline-size: none;
-  }
-
-  .frame-bleed {
-    margin-inline: calc(-1 * var(--frame-gutter));
-  }
-
-  .frame-bleed-end {
-    margin-inline-end: calc(-1 * var(--frame-gutter));
   }
 
   @media (max-width: 1000px) {
@@ -87,6 +77,7 @@
 
       display: block;
       box-sizing: border-box;
+      min-block-size: 0;
       max-width: calc(var(--measure) + var(--gap) * 2);
       padding-block-start: 32px;
     }

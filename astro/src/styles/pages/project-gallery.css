@@ -137,27 +137,21 @@
   .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px 24px;
+    gap: 48px 42px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* each its own sheet: framed, its pictures on a mat in its own colour, a strip of that
-     colour under them */
+  /* each its own sheet of torn paper (scraps.css), its pictures on a mat in its own colour */
   .project-card {
     min-inline-size: 0;
     margin: 0;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--tint) 3%, var(--bg));
-    box-shadow: 0 10px 24px -20px rgb(40 30 15 / 45%);
     scroll-margin-block-start: 24px;
   }
 
-  .project-card:not(.project-card--lead) .project-mat {
-    border-block-end: 3px solid var(--tint);
+  .project-card:nth-child(3n) {
+    translate: 0 9px;
   }
 
   .project-card[hidden] {
@@ -165,7 +159,7 @@
   }
 
   .project-text {
-    padding: 14px 18px 18px;
+    padding: 12px 6px 4px;
   }
 
   .project-text h2 {
@@ -202,7 +196,7 @@
   }
 
   .project-videos video {
-    border-radius: var(--radius);
+    border-radius: 0;
   }
 
   .project-videos figcaption {

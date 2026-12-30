@@ -53,10 +53,10 @@
             {
               "label": "Building",
               "mark": "building",
-              "html": "<strong>Rasikh</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>), a small app for myself to learn the words of the surahs I have memorised, and new Urdu words from what I read. And <strong>Al-Khair</strong>, a Bangla-first daily app for Muslims: prayer times, Quran, hadith, duas and Qibla, now in beta with scholars.",
+              "html": "<strong>Rasikh</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>), a small app for myself to learn the words of the surahs I have memorised, and new Urdu words from what I read. And <strong>Al-Khair</strong>, a Bangla-first daily app for Muslims: prayer times, Quran, duas and Qibla, all offline. Now in beta, while scholars review it.",
               "image": {
-                "src": "assets/images/now/al-khair.webp",
-                "alt": "The Al-Khair app icon, a sapling under a drop of oil",
+                "src": "assets/images/now/al-khair.svg",
+                "alt": "The Al-Khair app icon: the Arabic letter kha growing two leaves, its dot a red drop",
                 "width": 400,
                 "height": 400
               }
@@ -179,10 +179,10 @@
             {
               "label": "বানাচ্ছি",
               "mark": "building",
-              "html": "<strong>রাসিখ</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>)। নিজের জন্য ছোট একটা অ্যাপ। এটা দিয়ে মুখস্থ সুরাগুলোর শব্দ শিখি, আর পড়তে গিয়ে পাওয়া নতুন উর্দু শব্দও। আর <strong>আল-খাইর</strong>। মুসলমানদের জন্য রোজকার অ্যাপ, বাংলাকে আগে রেখে বানানো: নামাজের সময়, কুরআন, হাদিস, দোয়া আর কিবলা। এখন আলেমদের সঙ্গে এর বেটা চলছে।",
+              "html": "<strong>রাসিখ</strong> (<span lang=\"ar\" dir=\"rtl\">راسخ</span>)। নিজের জন্য ছোট একটা অ্যাপ। এটা দিয়ে মুখস্থ সুরাগুলোর শব্দ শিখি, আর পড়তে গিয়ে পাওয়া নতুন উর্দু শব্দও। আর <strong>আল-খাইর</strong>। মুসলমানদের জন্য রোজকার অ্যাপ, বাংলাকে আগে রেখে বানানো: নামাজের সময়, কুরআন, দোয়া আর কিবলা, সবই ইন্টারনেট ছাড়া চলে। এখন বেটা চলছে, আলেমরা দেখে দিচ্ছেন।",
               "image": {
-                "src": "assets/images/now/al-khair.webp",
-                "alt": "আল-খাইর অ্যাপের আইকন: তেলের এক ফোঁটার নিচে একটা চারাগাছ",
+                "src": "assets/images/now/al-khair.svg",
+                "alt": "আল-খাইর অ্যাপের আইকন: আরবি খা হরফ থেকে দুটো পাতা গজিয়েছে, নুকতাটা লাল একটা ফোঁটা",
                 "width": 400,
                 "height": 400
               }
@@ -305,10 +305,10 @@
             {
               "label": "أبني",
               "mark": "building",
-              "html": "<strong>راسخ</strong>: تطبيق صغير لنفسي. أتعلم به كلمات السور التي حفظتها، والكلمات الأردية الجديدة فيما أقرأ. و<strong>الخير</strong>: تطبيق يومي للمسلمين، بالبنغالية أولا. فيه أوقات الصلاة، والقرآن، والحديث، والأدعية، والقبلة. وهو الآن في نسخة بِيتَا مع العلماء.",
+              "html": "<strong>راسخ</strong>: تطبيق صغير لنفسي. أتعلم به كلمات السور التي حفظتها، والكلمات الأردية الجديدة فيما أقرأ. و<strong>الخير</strong>: تطبيق يومي للمسلمين، بالبنغالية أولا. فيه أوقات الصلاة، والقرآن، والأدعية، والقبلة، وكله يعمل بلا إنترنت. وهو الآن في نسخة بِيتَا يراجعها العلماء.",
               "image": {
-                "src": "assets/images/now/al-khair.webp",
-                "alt": "أيقونة تطبيق الخير: غرسة تحت قطرة زيت",
+                "src": "assets/images/now/al-khair.svg",
+                "alt": "أيقونة تطبيق الخير: حرف الخاء تنبت منه ورقتان، ونقطته قطرة حمراء",
                 "width": 400,
                 "height": 400
               }
@@ -431,10 +431,10 @@
             {
               "label": "بنا رہا ہوں",
               "mark": "building",
-              "html": "<strong>راسخ</strong>، اپنے لیے ایک چھوٹی سی ایپ۔ اس سے حفظ کی ہوئی سورتوں کے الفاظ سیکھتا ہوں، اور پڑھتے ہوئے ملنے والے نئے اردو الفاظ بھی۔ اور <strong>الخیر</strong>، مسلمانوں کے لیے روزمرہ کی ایپ، جس میں بنگلہ سب سے پہلے ہے: نماز کے اوقات، قرآن، حدیث، دعائیں اور قبلہ۔ اب علما کے ساتھ اس کی بیٹا ٹیسٹنگ چل رہی ہے۔",
+              "html": "<strong>راسخ</strong>، اپنے لیے ایک چھوٹی سی ایپ۔ اس سے حفظ کی ہوئی سورتوں کے الفاظ سیکھتا ہوں، اور پڑھتے ہوئے ملنے والے نئے اردو الفاظ بھی۔ اور <strong>الخیر</strong>، مسلمانوں کے لیے روزمرہ کی ایپ، جس میں بنگلہ سب سے پہلے ہے: نماز کے اوقات، قرآن، دعائیں اور قبلہ، سب کچھ انٹرنیٹ کے بغیر۔ ابھی بیٹا میں ہے اور علما اس کا جائزہ لے رہے ہیں۔",
               "image": {
-                "src": "assets/images/now/al-khair.webp",
-                "alt": "الخیر ایپ کا آئیکن: تیل کے ایک قطرے کے نیچے ننھا پودا",
+                "src": "assets/images/now/al-khair.svg",
+                "alt": "الخیر ایپ کا آئیکن: حرف خا سے دو پتے نکل رہے ہیں، اور اس کا نقطہ ایک سرخ قطرہ ہے",
                 "width": 400,
                 "height": 400
               }

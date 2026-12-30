@@ -4,8 +4,38 @@
 @layer pages {
   .project-mat {
     --shot-h: 160px;
-    padding: 18px;
-    background: color-mix(in srgb, var(--tint) 20%, var(--bg));
+    position: relative;
+    isolation: isolate;
+    padding: 18px 18px 30px;
+  }
+
+  /* its torn shape is a layer of its own: clipping the mat would mask the recordings on it
+     again for every frame */
+  .project-mat::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: color-mix(in srgb, var(--tint) 22%, var(--bg));
+    clip-path: polygon(0 3px, 38% 0px, 100% 5px, 100% calc(100% - 1px), 86% calc(100% - 1px), 76% calc(100% - 5px), 61% calc(100% - 3px), 51% calc(100% - 7px), 37% calc(100% - 4px), 27% calc(100% - 8px), 13% calc(100% - 8px), 0% calc(100% - 6px));
+  }
+
+  :nth-child(even) > .project-mat::before {
+    scale: -1 1;
+  }
+
+  /* the mat's foot in its full colour, torn along both its edges */
+  .project-mat::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 17px;
+    background: var(--tint);
+    mask: url("../images/torn/label.svg") -120px 0 / 900px 17px;
+  }
+
+  :nth-child(3n) > .project-mat::after {
+    mask-position: -430px 0;
   }
 
   /* side by side at one height, every picture whole: each takes width by its shape (--ar), and
@@ -44,7 +74,6 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 10px;
     box-shadow: 0 24px 70px -12px rgb(20 15 5 / 55%);
     transform-origin: 0 0;
     pointer-events: none;
@@ -52,7 +81,6 @@
 
   .project-shots :is(img, video) {
     block-size: auto;
-    border-radius: 4px;
     outline: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
     outline-offset: -1px;
   }
@@ -60,27 +88,6 @@
   .project-shots:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 4px;
-  }
-
-  /* small enough that the longest line fits a card */
-  .project-code pre.astro-code {
-    block-size: var(--shot-h);
-    padding: 12px;
-    background: var(--bg) !important;
-    font-size: 0.66rem;
-  }
-
-  /* no picture: the mark of what it is built with */
-  .project-blank {
-    display: grid;
-    place-items: center;
-    block-size: var(--shot-h);
-    color: color-mix(in srgb, var(--tint) 75%, var(--text));
-  }
-
-  .project-blank .icon {
-    inline-size: 64px;
-    block-size: 64px;
   }
 
   /* what it is built with: small stickers, each with its own mark */
@@ -99,10 +106,25 @@
     gap: 7px;
     margin: 0;
     padding: 4px 11px 4px 8px;
-    border-radius: 8px;
+    border-radius: 2px;
     background: color-mix(in srgb, var(--tint) 12%, var(--bg));
     color: var(--text);
     font-size: var(--type-small);
     line-height: 1.4;
+  }
+
+  /* a long name wraps beside its logo, not under it */
+  :is(h2, h3, a):has(> .project-logo) {
+    display: flex;
+    align-items: center;
+  }
+
+  /* its logo stands before its name, and without one the mark of what it is built with */
+  .project-logo {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-inline-end: 0.4em;
+    border-radius: 3px;
   }
 }

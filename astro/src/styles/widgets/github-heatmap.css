@@ -102,7 +102,7 @@
     min-block-size: 32px;
     padding: 2px 12px;
     border: 1px solid var(--hair);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--muted);
     font: 400 var(--type-small)/1 var(--serif);
@@ -189,7 +189,7 @@
     gap: 4px;
     min-inline-size: 12rem;
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--paper, var(--bg));
     box-shadow: var(--edge), 0 6px 18px color-mix(in srgb, var(--text) 14%, transparent);
     color: var(--text);

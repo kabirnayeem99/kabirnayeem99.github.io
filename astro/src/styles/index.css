@@ -34,7 +34,6 @@
 @import "./components/action-chip.css";
 @import "./components/social-chip.css";
 @import "./components/print.css";
-@import "./components/highlight.css";
 @import "./components/map.css";
 @import "./shared/cursor.css";
 @import "./shared/slide-fade.css";
@@ -44,5 +43,6 @@
 @import "./shared/ornaments.css";
 @import "./shared/watermark.css";
 @import "./shared/pencil.css";
+@import "./shared/torn-paper.css";
 @import "./shared/motion.css";
 @import "./shared/utilities.css";

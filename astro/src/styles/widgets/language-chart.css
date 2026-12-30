@@ -7,8 +7,6 @@
     display: grid;
     gap: 0.9rem;
     padding: 1.1rem 1.25rem 1.25rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
   }
 
   .lang-lead {
@@ -100,7 +98,7 @@
 
   .lang-row {
     padding: 0.45rem 0.4rem;
-    border-radius: 6px;
+    border-radius: 2px;
     transition: background-color var(--dur-fast) ease;
   }
 

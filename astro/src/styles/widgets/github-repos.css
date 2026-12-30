@@ -71,4 +71,8 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  .github-repo-card.scrap {
+    padding: 1rem 1.05rem 1.1rem;
+  }
 }

@@ -1,0 +1,24 @@
+/* What stands for a project without pictures: some of its code, or a mark. */
+
+@layer pages {
+  /* small enough that the longest line fits a card */
+  .project-code pre.astro-code {
+    block-size: var(--shot-h);
+    padding: 12px;
+    background: var(--bg) !important;
+    font-size: 0.66rem;
+  }
+
+  /* no picture: the mark of what it is built with */
+  .project-blank {
+    display: grid;
+    place-items: center;
+    block-size: var(--shot-h);
+    color: color-mix(in srgb, var(--tint) 75%, var(--text));
+  }
+
+  .project-blank .icon {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+}

@@ -28,19 +28,6 @@
     overflow: hidden;
   }
 
-  .pressed {
-    display: block;
-    overflow: visible;
-    pointer-events: none;
-    filter: grayscale(1);
-    opacity: 0.22;
-  }
-
-  html[data-theme="dark"] .pressed {
-    filter: grayscale(1) invert(1);
-    opacity: 0.16;
-  }
-
   .sleeve-flower {
     position: absolute;
     z-index: 2; /* over the logo's page-coloured backing */

@@ -208,7 +208,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
         <section class="stats-report-section stats-report-section--reading">
           <div class="summary-card stats-card">
             <h2 class="section-title">{content.sections.readingStats.title}</h2>
-            <figure class="reading-years">
+            <figure class="reading-years scrap scrap--squared">
               <ol class="reading-years__bars" aria-label={content.sections.readingStats.chartAriaLabel}>
                 {readingYears.map((entry) => (
                   <li class:list={["reading-years__year", { "is-busiest": entry.year === busiestYear.year }]}>
@@ -254,7 +254,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
               <div class="wakatime-visuals" data-role="visuals" hidden>
                 <div class="wakatime-summary" data-role="summary-cards"></div>
                 <div
-                  class="wakatime-language-chart"
+                  class="wakatime-language-chart scrap"
                   data-role="language-chart"
                   role="group"
                   aria-label={content.sections.wakatime.ariaLabel}
@@ -264,7 +264,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
             <WakatimeRhythm lang={lang} labels={content.sections.wakatime} />
           </div>
         </section>
-        <section class="stats-report-section stats-report-section--github">
+        <section class="stats-report-section stats-report-section--github torn">
           <div class="summary-card stats-card">
             <h2 class="section-title">{content.sections.githubCommits.title}</h2>
             <div
@@ -278,7 +278,7 @@ const headlineClauses: readonly (readonly HeadlinePart[])[] = [
               <div class="github-commits-visuals" data-role="visuals" hidden>
                 <div class="github-commits-summary" data-role="summary-cards"></div>
                 {/* The heatmap scrolls sideways on phones: focusable, so a keyboard can scroll it. */}
-                <div class="github-heatmap-wrap">
+                <div class="github-heatmap-wrap scrap scrap--news">
                   <div
                     class="github-heatmap-scroll"
                     role="group"

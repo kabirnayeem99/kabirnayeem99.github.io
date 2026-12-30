@@ -344,13 +344,13 @@ const radarPoints = [...radarSides.map((side) => side.point), radarSides[0]?.poi
 const radarShape = straight(radarPoints);
 ---
 
-<section class="reading-charts frame-wide" aria-labelledby="charts-title">
+<section class="reading-charts frame-wide torn" aria-labelledby="charts-title">
   <div class="chapter-head">
     <h2 class="chapter-title" id="charts-title">{text.title}</h2>
   </div>
 
   <div class="charts-grid">
-    <figure class="chart chart--wide" data-mark="pages">
+    <figure class="chart chart--wide scrap scrap--squared" data-mark="pages">
       <figcaption>
         <span class="chart-title">{text.pages_title}</span>
         {busiest === undefined ? null : <span class="chart-key">{busiest.year}: {withCount(text.pages_count, busiest.pages)}</span>}
@@ -401,7 +401,7 @@ const radarShape = straight(radarPoints);
       <p class="slide-hint" aria-hidden="true"><span>←</span> {text.slide_hint}</p>
     </figure>
 
-    <figure class="chart chart--wide" data-mark="ruler">
+    <figure class="chart chart--wide scrap scrap--news" data-mark="ruler">
       <figcaption>
         <span class="chart-title">{text.lengths_title}</span>
         <span class="chart-key">{lengthsAnnounce}</span>
@@ -459,8 +459,8 @@ const radarShape = straight(radarPoints);
       </ol>
     </figure>
 
-    {pies.map((chart) => (
-      <figure class="chart" data-mark={chart.mark}>
+    {pies.map((chart, place) => (
+      <figure class={`chart ${place === 0 ? "scrap" : "scrap scrap--news"}`} data-mark={chart.mark}>
         <figcaption><span class="chart-title">{chart.title}</span></figcaption>
         <div class="pie">
           <svg viewBox={`0 0 ${PIE} ${PIE}`} aria-hidden="true">
@@ -499,7 +499,7 @@ const radarShape = straight(radarPoints);
       </figure>
     ))}
 
-    <figure class="chart chart--wide" data-mark="tag">
+    <figure class="chart chart--wide scrap scrap--squared" data-mark="tag">
       <figcaption><span class="chart-title">{text.genres_title}</span></figcaption>
       <div class="radar">
         <svg viewBox={`0 0 ${RD} ${RD}`} aria-hidden="true">
@@ -529,7 +529,7 @@ const radarShape = straight(radarPoints);
       </div>
     </figure>
 
-    <figure class="chart chart--wide" data-mark="calendar">
+    <figure class="chart chart--wide scrap" data-mark="calendar">
       <figcaption><span class="chart-title">{text.written_title}</span></figcaption>
       <ol class="calendars">
         {calendars.map((calendar) => (
@@ -554,7 +554,7 @@ const radarShape = straight(radarPoints);
       </ol>
     </figure>
 
-    <figure class="chart chart--wide" data-mark="star">
+    <figure class="chart chart--wide scrap scrap--news" data-mark="star">
       <figcaption><span class="chart-title">{text.ratings_title}</span></figcaption>
       <div class="gauge">
         <svg viewBox={`0 0 ${G_W} ${G_H}`} aria-hidden="true">

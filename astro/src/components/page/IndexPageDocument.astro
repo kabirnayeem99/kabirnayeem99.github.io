@@ -270,6 +270,9 @@ function buildSectionClassName(
   if (role === "lead") {
     classNames.push("index-section--lead");
   }
+  if (section.projects.length > 0) {
+    classNames.push("torn");
+  }
   if (section.highlights.length > 0) {
     classNames.push("index-section--showcase");
   }
@@ -389,10 +392,10 @@ function buildSectionClassName(
                 <div class="now-note">
                   <span class="margin-note" aria-hidden="true">{marginDate}</span>
                   <ul class="now-list">
-                    {nowItems.map((item) => (
+                    {nowItems.map((item, place) => (
                       <li class="now-item">
                         {item.label === undefined ? null : <span class="now-label" data-mark={item.mark}>{item.label}</span>}
-                        <p set:html={item.html} />
+                        <p class={["scrap scrap--ruled", "scrap scrap--kraft", "scrap scrap--squared scrap--ruled"][place % 3]} set:html={item.html} />
                         {item.image ? (
                           <figure class="print now-thumb">
                             <img
@@ -521,7 +524,10 @@ function buildSectionClassName(
         {
           remainingSections.map((section, index) => (
             <Fragment>
-            <HomeContour seed={14 + index * 5} />
+            {/* the projects lie in a gap torn in the page, which needs no line on either side */}
+            {section.projects.length > 0 || (remainingSections[index - 1]?.projects.length ?? 0) > 0 ? null : (
+              <HomeContour seed={14 + index * 5} />
+            )}
             <section class={buildSectionClassName(section)}>
               <HomeChapterHead title={section.title} />
               {section.paragraphs.map((paragraph) => (
@@ -537,11 +543,12 @@ function buildSectionClassName(
               ) : null}
               {section.articles.length > 0 ? (
                 <ul class="article-list">
-                  {section.articles.map((article) => {
+                  {section.articles.map((article, place) => {
                     const mast = clippingMast(article.href);
                     return (
                       <li class="article-item">
                         <a
+                          class={place % 2 === 0 ? "scrap scrap--news" : "scrap scrap--squared scrap--ruled"}
                           href={article.href}
                           target="_blank"
                           rel="noreferrer"

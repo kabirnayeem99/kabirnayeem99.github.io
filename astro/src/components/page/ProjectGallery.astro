@@ -8,6 +8,8 @@ import {
   type ProjectGroup,
 } from "../../lib/work-project-content";
 import { toIconName } from "../../lib/icons";
+import { paperOf } from "../../lib/papers";
+import ProjectLogo from "./ProjectLogo.astro";
 import ProjectMedia from "./ProjectMedia.astro";
 import ProjectVideo from "./ProjectVideo.astro";
 
@@ -86,7 +88,7 @@ const total = String(cards.length);
       const lead = isLead(card);
       return (
         <li
-          class:list={["project-card", { "project-card--lead": lead }]}
+          class:list={["project-card", lead ? "project-card--lead scrap scrap--kraft" : paperOf(index)]}
           id={card.id}
           style={`--tint:${card.tint ?? "var(--faint)"}`}
           data-project
@@ -108,6 +110,7 @@ const total = String(cards.length);
           {lead ? null : <div class="project-mat"><ProjectMedia card={card} eager={index < 3} /></div>}
           <div class="project-text">
             <h2>
+              <ProjectLogo card={card} />
               {hasText(card.href) ? (
                 <a href={card.href} target="_blank" rel="noreferrer">{card.title}</a>
               ) : (

@@ -1,3 +1,4 @@
+import { paperOf } from "../../lib/papers";
 import { statsLabel } from "./stats-labels";
 import starSvg from "@material-symbols/svg-400/rounded/star.svg?raw";
 import { chartColor } from "./chart-ink";
@@ -237,9 +238,9 @@ export function mountGithubProfile(): void {
     reposEl.innerHTML = "";
     const charted = topLanguages(languages).map(([name]) => name);
 
-    repos.forEach((repo) => {
+    repos.forEach((repo, index) => {
       const card = document.createElement("div");
-      card.className = "github-repo-card";
+      card.className = `github-repo-card ${paperOf(index)}`;
 
       const header = document.createElement("div");
       header.className = "github-repo-card-header";

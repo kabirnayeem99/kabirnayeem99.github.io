@@ -35,10 +35,24 @@
   .now-thumb {
     position: relative;
     padding: 7px 7px 18px;
-    background: var(--paper);
-    box-shadow:
-      var(--edge),
-      0 14px 24px -16px color-mix(in srgb, var(--text) 55%, transparent);
+  }
+
+  /* torn from a sheet, as the notes are (scraps.css) */
+  .now-thumb::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8px;
+    border: 32px solid transparent;
+    border-image: var(--lined) 32 fill / 32px stretch;
+  }
+
+  .now-item:nth-child(2) .now-thumb::after {
+    border-image-source: var(--kraft);
+  }
+
+  .now-item:nth-child(3) .now-thumb::after {
+    border-image-source: var(--news);
   }
 
   .now-item:first-child .now-thumb::before {
@@ -74,15 +88,6 @@
       padding-block-start: 0.3em;
     }
 
-    .now-item > p {
-      padding-block-end: 20px;
-      border-block-end: 1px solid var(--hair);
-    }
-
-    .now-item:last-child > p {
-      border: 0;
-    }
-
     .now-thumb {
       grid-column: -2;
       grid-row: 1 / span 2;
@@ -111,8 +116,8 @@
     .now-item:nth-child(3) .now-thumb {
       z-index: 2;
       inline-size: 128px;
-      margin-block-start: 110px;
-      margin-inline-start: 40px;
+      margin-block-start: 44px;
+      margin-inline-start: 62px;
       rotate: -7deg;
     }
 
@@ -144,10 +149,6 @@
       gap: 10px;
       padding: 16px 16px 20px;
       scroll-snap-align: start;
-      background: var(--paper);
-      box-shadow:
-        var(--edge),
-        0 12px 22px -18px color-mix(in srgb, var(--text) 60%, transparent);
     }
 
     .now-thumb {
@@ -1043,8 +1044,8 @@
   .home-book .article-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 32px;
-    margin-block: 20px 18px;
+    gap: 22px 32px;
+    margin-block: 24px 22px;
   }
 
   .home-book .article-item > a {
@@ -1068,15 +1069,6 @@
   }
 }
 
-/* side by side, each post keeps only its top rule (pencil.css draws the last one's foot) */
-@layer ornaments {
-  @media (min-width: 761px) {
-    .home-book .article-item:last-child {
-      background: var(--pencil-rule) left top / 600px 6px repeat-x;
-    }
-  }
-}
-
 /* Skills (bn, ar, ur): on wide screens the sheet runs across the frame in two columns, so the
    last chapter stays short. The heads keep their own measure. */
 @layer pages {
@@ -1095,16 +1087,6 @@
       grid-template-columns: 130px minmax(0, 1fr);
       break-inside: avoid;
     }
-  }
-}
-
-/* Home: each of these days' notes in a soft panel */
-@layer ornaments {
-  .now-item > p {
-    padding: 0.9rem 1.1rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
-    border-block-end: 0;
   }
 }
 

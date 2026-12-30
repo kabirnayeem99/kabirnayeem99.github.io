@@ -5,7 +5,7 @@
 @layer pages {
   .post-row {
     display: grid;
-    gap: 22px;
+    gap: 38px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -26,7 +26,6 @@
     block-size: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px;
     outline: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
     outline-offset: -1px;
     transition: rotate var(--dur-fast) ease;
@@ -85,7 +84,6 @@
 
   .post-row--lead .post-picture {
     aspect-ratio: 16 / 9;
-    border-radius: 12px;
   }
 
   .post-row--lead .headline {
@@ -108,8 +106,13 @@
     font-feature-settings: "calt";
   }
 
-  .posts > .hand-rule {
-    margin-block: 24px;
+  /* the middle row shows through a gap in the page (torn-paper.css) */
+  .post-row--recent {
+    margin-block: 128px 112px;
+  }
+
+  .post:nth-child(even) {
+    translate: 0 10px;
   }
 
   .desk-pen {
@@ -134,12 +137,12 @@
 
     .post-row--recent {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
+      gap: 44px;
     }
 
     .post-row--older {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 26px;
+      gap: 40px;
     }
 
     .post-row:not(.post-row--lead) .post {

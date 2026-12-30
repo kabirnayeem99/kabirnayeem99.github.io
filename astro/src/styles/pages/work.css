@@ -93,7 +93,7 @@
     width: min(calc(var(--stamp-h) * var(--stamp-ratio, 2)), 108px);
     padding: 8px 11px;
     border: 2px solid var(--accent);
-    border-radius: 6px;
+    border-radius: 2px;
     outline: 1px solid var(--accent);
     outline-offset: 3px;
     opacity: 0.72;
@@ -169,8 +169,8 @@
     grid-column: 1;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-    gap: 18px;
-    margin: 18px 0 0;
+    gap: 38px 34px;
+    margin: 34px 8px 0;
     padding: 0;
     list-style: none;
   }
@@ -178,21 +178,16 @@
   .work-demo {
     min-inline-size: 0;
     margin: 0;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
-    border-radius: 12px;
-    background: var(--bg);
   }
 
   .work-demo .project-mat {
     --shot-h: 124px;
-    padding: 14px;
-    border-block-end: 3px solid var(--tint);
+    padding: 14px 14px 28px;
   }
 
   .work-demo > a {
-    display: block;
-    padding: 8px 14px 10px;
+    display: flex;
+    padding: 8px 2px 0;
     font-size: var(--type-note);
     font-weight: 500;
     line-height: 1.4;
@@ -207,12 +202,12 @@
   @media (max-width: 640px) {
     .journal--work .journal-entry > .work-demos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 28px 26px;
     }
 
     .work-demo .project-mat {
       --shot-h: 84px;
-      padding: 10px;
+      padding: 10px 10px 24px;
     }
 
     .work-demo .project-shots {
@@ -220,7 +215,7 @@
     }
 
     .work-demo > a {
-      padding: 6px 10px 8px;
+      padding: 6px 0 0;
       font-size: var(--type-small);
     }
   }
@@ -300,12 +295,10 @@
   }
 }
 
-/* Work: each job in a soft panel, so one reads apart from the next */
+/* Work: each job on its own paper (scraps.css) */
 @layer ornaments {
   .journal--work .journal-entry-paper {
     display: block;
-    padding: 1.1rem 1.25rem 1.25rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text) 3.5%, transparent);
+    padding-inline: 1.25rem; /* any wider and a line wraps until the font arrives */
   }
 }

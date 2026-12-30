@@ -15,8 +15,7 @@
   .site-colophon {
     display: grid;
     gap: 6px;
-    margin-block-start: 40px;
-    padding-block-start: 20px;
+    margin-block-start: 116px; /* room for the tear above it (torn-paper.css) */
     font-size: var(--type-small);
     color: var(--muted);
   }

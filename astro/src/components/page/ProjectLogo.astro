@@ -1,0 +1,21 @@
+---
+import type { ContentCard } from "../../lib/work-project-content";
+import { PROJECT_LOGOS } from "../../lib/project-logos";
+
+interface Props {
+  readonly card: ContentCard;
+}
+
+// Beside the project's name, which says the same, so it has no words of its own. Without a logo,
+// the mark of what the project is built with.
+const { card } = Astro.props;
+const icon = card.stickers?.[0]?.icon;
+---
+
+{
+  card.id !== undefined && PROJECT_LOGOS.has(card.id) ? (
+    <img class="project-logo" src={`/assets/images/projects/logos/${card.id}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" />
+  ) : icon === undefined ? null : (
+    <svg class="icon project-logo" aria-hidden="true" focusable="false"><use href={`/assets/icons/skills.svg#${icon}`} /></svg>
+  )
+}

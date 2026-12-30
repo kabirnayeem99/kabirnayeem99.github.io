@@ -1,11 +1,11 @@
 ---
+import { paperOf } from "../../lib/papers";
 import { hasText } from "../../scripts/modules/guards";
 import type { BlogArticle } from "../../lib/blog-content";
 import { handLoop } from "../../lib/hand-line";
 import { clippingMast, formatReadDate } from "../../lib/notebook";
 import type { Lang } from "../../lib/site-types";
 import { assetHref } from "../../lib/work-project-content";
-import HandRule from "./HandRule.astro";
 
 interface Props {
   readonly articles: readonly BlogArticle[];
@@ -28,13 +28,11 @@ const rows = [
 <section class="posts">
   {
     rows.map(({ name, from, to }) => (
-      <>
-        {from > 0 ? <HandRule seed={5 + from * 13} /> : null}
-        <ol class={`post-row post-row--${name}`} start={from + 1}>
-          {articles.slice(from, to).map((article) => {
+        <ol class={`post-row post-row--${name}${name === "recent" ? " torn" : ""}`} start={from + 1}>
+          {articles.slice(from, to).map((article, place) => {
             const { topic, publication } = clippingMast(article.href, article.meta);
             return (
-              <li class="post" data-reveal>
+              <li class={`post ${from === 0 ? "scrap scrap--kraft" : paperOf(from + place)}`} data-reveal>
                 <img
                   class="post-picture"
                   src={assetHref(route, article.image.src)}
@@ -70,7 +68,6 @@ const rows = [
             );
           })}
         </ol>
-      </>
     ))
   }
 </section>

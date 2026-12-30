@@ -1,0 +1,76 @@
+/* .scrap: a card on torn paper (drawn by scripts/torn-paper.ts): a notebook leaf, or with a second
+   class brown paper, squared paper or newsprint. The paper lies a little askew under the words,
+   which stay level. .scrap--ruled prints the leaf's lines, or the squares. */
+
+@layer ornaments {
+  :root {
+    --lined: url("../images/torn/lined-light.svg");
+    --kraft: url("../images/torn/kraft-light.svg");
+    --squared: url("../images/torn/squared-light.svg");
+    --news: url("../images/torn/news-light.svg");
+    --ruling: rgb(70 110 170 / 18%);
+  }
+
+  html[data-theme="dark"] {
+    --lined: url("../images/torn/lined-dark.svg");
+    --kraft: url("../images/torn/kraft-dark.svg");
+    --squared: url("../images/torn/squared-dark.svg");
+    --news: url("../images/torn/news-dark.svg");
+    --ruling: rgb(150 180 220 / 12%);
+  }
+
+  .scrap {
+    --scrap: var(--lined);
+    --rules: repeating-linear-gradient(transparent 0 calc(1lh - 1px), var(--ruling) 0 1lh);
+    --tilt: -0.5deg;
+    --faint: var(--muted);
+    --accent: var(--accent-deep);
+
+    position: relative;
+    z-index: 0;
+    padding: 1.1rem 1.4rem 1.3rem;
+  }
+
+  /* what opens over a card's edge stays above the next card */
+  .scrap:is(:hover, :focus-within) {
+    z-index: 1;
+  }
+
+  .scrap--kraft {
+    --scrap: var(--kraft);
+    --rules: none;
+    --tilt: 0.7deg;
+  }
+
+  .scrap--squared {
+    --ruling: rgb(90 130 170 / 13%);
+    --scrap: var(--squared);
+    --rules:
+      repeating-linear-gradient(transparent 0 calc(1lh / 2 - 1px), var(--ruling) 0 calc(1lh / 2)),
+      repeating-linear-gradient(90deg, transparent 0 calc(1lh / 2 - 1px), var(--ruling) 0 calc(1lh / 2));
+    --tilt: -0.3deg;
+  }
+
+  .scrap--news {
+    --scrap: var(--news);
+    --tilt: 0.4deg;
+  }
+
+  .scrap::before,
+  .scrap--ruled::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8px;
+    border: 32px solid transparent;
+    border-image: var(--scrap) 32 fill / 32px stretch;
+    rotate: var(--tilt);
+    pointer-events: none;
+  }
+
+  .scrap--ruled::after {
+    inset: 1.1rem 8px 18px;
+    border: 0;
+    background: var(--rules);
+  }
+}
