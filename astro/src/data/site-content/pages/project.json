@@ -38,14 +38,14 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/kashkol-mac.mp4",
-                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "poster": "assets/images/projects/kashkol/mac-poster.avif",
                   "label": "Kashkol on a Mac",
                   "width": 960,
                   "height": 608
                 },
                 {
                   "src": "assets/videos/projects/kashkol-kindle.mp4",
-                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.avif",
                   "label": "Kashkol on a Kindle, in the simulator",
                   "width": 562,
                   "height": 808
@@ -494,7 +494,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/alrafa.mp4",
-                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.avif",
                   "label": "A tour of the AL RAFA website",
                   "width": 960,
                   "height": 600
@@ -555,7 +555,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/multazim.mp4",
-                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.avif",
                   "label": "A tour of the Multazim Solutions website",
                   "width": 960,
                   "height": 600
@@ -604,14 +604,14 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/kashkol-mac.mp4",
-                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "poster": "assets/images/projects/kashkol/mac-poster.avif",
                   "label": "ম্যাকে কাশকোল",
                   "width": 960,
                   "height": 608
                 },
                 {
                   "src": "assets/videos/projects/kashkol-kindle.mp4",
-                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.avif",
                   "label": "কিন্ডলে কাশকোল, সিমুলেটরে",
                   "width": 562,
                   "height": 808
@@ -1056,7 +1056,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/alrafa.mp4",
-                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.avif",
                   "label": "AL RAFA-র ওয়েবসাইট ঘুরে দেখা",
                   "width": 960,
                   "height": 600
@@ -1117,7 +1117,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/multazim.mp4",
-                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.avif",
                   "label": "মুলতাজিম সলিউশনসের ওয়েবসাইট ঘুরে দেখা",
                   "width": 960,
                   "height": 600
@@ -1166,14 +1166,14 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/kashkol-mac.mp4",
-                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "poster": "assets/images/projects/kashkol/mac-poster.avif",
                   "label": "كشكول على الماك",
                   "width": 960,
                   "height": 608
                 },
                 {
                   "src": "assets/videos/projects/kashkol-kindle.mp4",
-                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.avif",
                   "label": "كشكول على كِينْدِل، في الْمُحَاكِي",
                   "width": 562,
                   "height": 808
@@ -1620,7 +1620,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/alrafa.mp4",
-                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.avif",
                   "label": "جولة في موقع أَلْ رَافَا",
                   "width": 960,
                   "height": 600
@@ -1681,7 +1681,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/multazim.mp4",
-                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.avif",
                   "label": "جولة في موقع ملتزم سُولُوشِنْز",
                   "width": 960,
                   "height": 600
@@ -1730,14 +1730,14 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/kashkol-mac.mp4",
-                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "poster": "assets/images/projects/kashkol/mac-poster.avif",
                   "label": "میک پر کشکول",
                   "width": 960,
                   "height": 608
                 },
                 {
                   "src": "assets/videos/projects/kashkol-kindle.mp4",
-                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.avif",
                   "label": "کنڈل پر کشکول، سمیولیٹر میں",
                   "width": 562,
                   "height": 808
@@ -2188,7 +2188,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/alrafa.mp4",
-                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.avif",
                   "label": "اَل رافا کی ویب سائٹ کی سیر",
                   "width": 960,
                   "height": 600
@@ -2249,7 +2249,7 @@
               "videos": [
                 {
                   "src": "assets/videos/projects/multazim.mp4",
-                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.avif",
                   "label": "ملتزم سلوشنز کی ویب سائٹ کی سیر",
                   "width": 960,
                   "height": 600

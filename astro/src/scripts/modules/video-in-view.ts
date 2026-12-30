@@ -2,6 +2,8 @@
 // when scrolled away. A click (or Space or Enter) pauses one, and it then stays paused until
 // the next. While the page scrolls they hold still: decoding them takes the frames a smooth
 // scroll needs. With reduced motion or data saving nothing starts until it is clicked.
+// The files are 60 frames a second (the extra ones are repeats): Chrome slows the whole page to
+// 30 while two or more slower recordings play.
 const connection: unknown = Reflect.get(navigator, "connection");
 const savesData = typeof connection === "object" && connection !== null && Reflect.get(connection, "saveData") === true;
 const waits = savesData || window.matchMedia("(prefers-reduced-motion: reduce)").matches;

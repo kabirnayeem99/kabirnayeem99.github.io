@@ -33,7 +33,7 @@
               "mark": "learning",
               "html": "<strong>To read Urdu.</strong> Tried Manto's <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong>, gave up after two afsanas. Now trying <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> instead (literary value is not the priority).",
               "image": {
-                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "src": "assets/images/now/hijaz-ki-aandhi.avif",
                 "alt": "Cover of Hijaz ki Aandhi by Inayatullah",
                 "width": 400,
                 "height": 635
@@ -44,7 +44,7 @@
               "mark": "reading",
               "html": "Just finished <strong><em><last-finished/></em></strong>. Now on Dr. Mufti Yasir Nadim al-Wajidi's <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>, and reading <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> out loud to practise speaking clearly.",
               "image": {
-                "src": "assets/images/now/tahafutul-malahida.webp",
+                "src": "assets/images/now/tahafutul-malahida.avif",
                 "alt": "Cover of Tahafutul Malahida by Dr. Mufti Yasir Nadim al-Wajidi",
                 "width": 400,
                 "height": 396
@@ -159,7 +159,7 @@
               "mark": "learning",
               "html": "<strong>উর্দু পড়া।</strong> মান্টোর <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> ধরেছিলাম। দুটো আফসানা পড়ে হাল ছেড়ে দিয়েছি। এখন চেষ্টা করছি <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> দিয়ে (কতটা উঁচু দরের সাহিত্য, সেটা এখানে আসল কথা না)।",
               "image": {
-                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "src": "assets/images/now/hijaz-ki-aandhi.avif",
                 "alt": "ইনায়াতুল্লাহর লেখা হিজাজ কি আঁধি বইয়ের মলাট",
                 "width": 400,
                 "height": 635
@@ -170,7 +170,7 @@
               "mark": "reading",
               "html": "সবে শেষ করলাম <strong><em><last-finished/></em></strong>। এখন পড়ছি ড. মুফতি ইয়াসির নাদিম আল-ওয়াজিদির <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong>। আর পরিষ্কার করে কথা বলাটা রপ্ত করতে <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> জোরে জোরে পড়ছি।",
               "image": {
-                "src": "assets/images/now/tahafutul-malahida.webp",
+                "src": "assets/images/now/tahafutul-malahida.avif",
                 "alt": "ড. মুফতি ইয়াসির নাদিম আল-ওয়াজিদির তাহাফুতুল মালাহিদা বইয়ের মলাট",
                 "width": 400,
                 "height": 396
@@ -285,7 +285,7 @@
               "mark": "learning",
               "html": "<strong>قراءة الأردية.</strong> جربت <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> لمنتو، وتوقفت بعد قصتين. وأجرب الآن <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> بدلا منه (فالقيمة الأدبية ليست هي المهمة هنا).",
               "image": {
-                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "src": "assets/images/now/hijaz-ki-aandhi.avif",
                 "alt": "غلاف كتاب «حجاز کی آندھی» لعناية الله",
                 "width": 400,
                 "height": 635
@@ -296,7 +296,7 @@
               "mark": "reading",
               "html": "فرغت للتو من <strong><em><last-finished/></em></strong>. وأقرأ الآن <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong> للدكتور المفتي ياسر نديم الواجدي. وأقرأ <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> بصوت عال، لأتدرب على الكلام الواضح.",
               "image": {
-                "src": "assets/images/now/tahafutul-malahida.webp",
+                "src": "assets/images/now/tahafutul-malahida.avif",
                 "alt": "غلاف كتاب «تهافت الملاحدة» للدكتور المفتي ياسر نديم الواجدي",
                 "width": 400,
                 "height": 396
@@ -411,7 +411,7 @@
               "mark": "learning",
               "html": "<strong>اردو پڑھنا۔</strong> منٹو کی <strong lang=\"ur\" dir=\"rtl\">آتش پارے</strong> شروع کی، دو افسانوں کے بعد ہمت ہار دی۔ اب اس کی جگہ <strong lang=\"ur\" dir=\"rtl\">حجاز کی آندھی</strong> آزما رہا ہوں (ادبی قدر یہاں ترجیح نہیں)۔",
               "image": {
-                "src": "assets/images/now/hijaz-ki-aandhi.webp",
+                "src": "assets/images/now/hijaz-ki-aandhi.avif",
                 "alt": "عنایت اللہ کی «حجاز کی آندھی» کا سرورق",
                 "width": 400,
                 "height": 635
@@ -422,7 +422,7 @@
               "mark": "reading",
               "html": "ابھی ابھی <strong><em><last-finished/></em></strong> ختم کی۔ اب ڈاکٹر مفتی یاسر ندیم الواجدی کی <strong lang=\"ur\" dir=\"rtl\">تہافت الملاحدہ</strong> زیرِ مطالعہ ہے۔ اور صاف بولنے کی مشق کے لیے <strong lang=\"bn\">সন্দ্বীপিডিয়া</strong> بلند آواز سے پڑھ رہا ہوں۔",
               "image": {
-                "src": "assets/images/now/tahafutul-malahida.webp",
+                "src": "assets/images/now/tahafutul-malahida.avif",
                 "alt": "ڈاکٹر مفتی یاسر ندیم الواجدی کی «تہافت الملاحدہ» کا سرورق",
                 "width": 400,
                 "height": 396
