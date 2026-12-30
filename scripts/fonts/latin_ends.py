@@ -58,12 +58,14 @@ FORMS_PATH = HERE / "latin_ends.toml"
 FONT_PATH = REPO_ROOT / "astro/public/assets/fonts/hand-latin.woff2"
 
 UNITS_PER_EM = 1024  # as in the Arabic and Bangla parts
-PEN = 70  # as thick as the letters of Caveat around it
+PEN = 70  # as thick as the letters of Caveat, before TRIM
+TRIM = 9  # taken off the width of every line, which leaves it as thick as the other two parts
 PEN_END = 0.57  # how much of its width is left at the end of a sweep
 THINNING = 5  # above 1, the pen stays thick longer before it thins
 STEPS = 20  # straight pieces in each curve of a stroke
 CLEARANCE = 4  # how many letters a sweep from the start of a word may run under or over
 CURVE_ERROR = 1.2  # how far a quadratic outline may stray from the cubic one, in font units
+MITER_LIMIT = 4
 ROUND = 0.5523  # the control arm of a quarter circle, as a share of its radius
 
 FEATURES = {"titles": "swsh", "text": "calt"}  # in the order they apply: titles first
@@ -204,6 +206,34 @@ def usual_letter(font: TTFont, glyph: str, x: int) -> pathops.Path:
     return path
 
 
+def trimmed(shape: pathops.Path) -> pathops.Path:
+    """Return a shape as a pen TRIM units finer would have written it."""
+    edge = pathops.Path(shape)
+    edge.stroke(TRIM, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, MITER_LIMIT)
+    edge.convertConicsToQuads()
+    return pathops.op(shape, edge, pathops.PathOp.DIFFERENCE)
+
+
+def outline(shape: pathops.Path) -> Glyph:
+    """Return a shape as a glyph."""
+    shape.simplify(fix_winding=True, clockwise=True)
+    pen = TTGlyphPen(None)
+    shape.draw(Cu2QuPen(pen, CURVE_ERROR, reverse_direction=False))
+    return pen.glyph()
+
+
+def trim_letters(font: TTFont) -> None:
+    """Make the base font's own letters finer. An accented one follows from its parts."""
+    outlines, metrics = font["glyf"], font["hmtx"]
+    for name in font.getGlyphOrder():
+        if outlines[name].isComposite() or outlines[name].numberOfContours == 0:
+            continue
+        glyph = outline(trimmed(usual_letter(font, name, 0)))
+        outlines.glyphs[name] = glyph
+        glyph.recalcBounds(outlines)
+        metrics[name] = (metrics[name][0], glyph.xMin)
+
+
 def draw_form(font: TTFont, form: Form) -> Glyph:
     """Return a form's glyph: its letters and strokes merged into one outline."""
     whole = pathops.Path()
@@ -213,15 +243,13 @@ def draw_form(font: TTFont, form: Form) -> Glyph:
         whole = join(whole, pen_stroke(stroke, form.pen, form.pen))
     for stroke in form.sweeps:
         whole = join(whole, pen_stroke(stroke, form.pen, form.pen * PEN_END))
-    whole.simplify(fix_winding=True, clockwise=True)
-    pen = TTGlyphPen(None)
-    whole.draw(Cu2QuPen(pen, CURVE_ERROR, reverse_direction=False))
-    return pen.glyph()
+    return outline(trimmed(whole))
 
 
 def add_glyphs(font: TTFont, forms: Sequence[Form]) -> None:
     """Put the new letters in the font."""
     drawn = {form.glyph: draw_form(font, form) for form in forms}
+    trim_letters(font)  # after the names are drawn, which hold letters of the base font
     font.setGlyphOrder([*font.getGlyphOrder(), *drawn])
     outlines, metrics = font["glyf"], font["hmtx"]
     outlines.glyphOrder = font.getGlyphOrder()

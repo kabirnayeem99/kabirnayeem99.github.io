@@ -9,8 +9,8 @@
     font-size: 17px;
 
     /* contrast on --bg: text 18:1, soft 16:1, muted 11.5:1, faint 7.6:1 (all ≥ WCAG AAA) */
-    --ink-gain: 0.4px; /* added to every letter's stroke (base.css) */
-    --ink-gain-title: 1px; /* the same, for titles */
+    --ink-gain: 0.25px; /* added to every letter's stroke (base.css) */
+    --ink-gain-title: 0.75px; /* the same, for titles */
     --bg: #faf8f3;
     --surface: #f2eee5;
     --text: #17140f;

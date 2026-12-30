@@ -19,7 +19,6 @@
         "struck": "Writer",
         "sketch_alt": "Ink sketch of Naimul Kabir"
       },
-      "colophon": "Written by hand in Caveat, Arslan Wessam and Kobiguru. Written in Chattogram. Desk drawings adapted from SVG Repo and Google Noto Emoji.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
         "Nayeem here. Grew up on <mark>an isolated island in Bangladesh</mark>, dreaming of becoming a writer someday. I still carry the love of reading. These days it is almost my only entertainment.",
@@ -65,7 +64,7 @@
           ]
         },
         {
-          "title": "Work",
+          "title": "Projects",
           "paragraphs": [
             "I build software end to end: backends, web apps, e-commerce sites, internal tools, and mobile apps, where most of my years have gone."
           ],
@@ -81,42 +80,16 @@
               "variant": "secondary"
             }
           ],
-          "images": [
-            {
-              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-              "alt": "Mr. Perfume online shop homepage on desktop",
-              "width": 960,
-              "height": 600,
-              "caption": "Mr. Perfume, e-commerce"
-            },
-            {
-              "src": "assets/images/projects/al-hadith/hadith-books.webp",
-              "alt": "Al-Hadith app, list of hadith books",
-              "width": 360,
-              "height": 640,
-              "caption": "Al-Hadith"
-            },
-            {
-              "src": "assets/images/projects/islamqa/home.webp",
-              "alt": "IslamQA Android app home screen",
-              "width": 360,
-              "height": 760,
-              "caption": "IslamQA"
-            },
-            {
-              "src": "assets/images/projects/edumax/home-desktop.webp",
-              "alt": "Edumax Consultancy homepage on desktop",
-              "width": 960,
-              "height": 600,
-              "caption": "Edumax"
-            },
-            {
-              "src": "assets/images/projects/samabay/home-desktop.webp",
-              "alt": "সমবায় নথি homepage on desktop",
-              "width": 960,
-              "height": 600,
-              "caption": "সমবায় নথি"
-            }
+          "projects": [
+            "kashkol",
+            "daftarly",
+            "mr-perfume",
+            "edumax",
+            "al-rafa",
+            "samabay-nothi",
+            "multazim-solutions",
+            "al-hadith",
+            "islamqa"
           ]
         },
         {
@@ -143,7 +116,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> Naimul Kabir. Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>.",
+      "footer_html": "Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>.",
       "top_actions_title": "Send me an email",
       "top_actions": [
         {
@@ -172,7 +145,6 @@
         "struck": "লেখক",
         "sketch_alt": "নাঈমুল কবিরের কালির স্কেচ"
       },
-      "colophon": "ক্যাভিয়াট, আরসালান ওয়েসাম আর কবিগুরু হরফে হাতে লেখা। লেখা হয়েছে চট্টগ্রামে। টেবিলের ছবিগুলো SVG Repo আর Google Noto Emoji থেকে নিয়ে একটু বদলে নেওয়া।",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
         "আমি নাঈম। বড় হয়েছি <mark>বাংলাদেশের এক বিচ্ছিন্ন দ্বীপে</mark>, স্বপ্ন ছিল একদিন লেখক হব। পড়ার ভালোবাসাটা এখনো রয়ে গেছে। আজকাল বই পড়াই বলতে গেলে আমার একমাত্র বিনোদন।",
@@ -218,7 +190,7 @@
           ]
         },
         {
-          "title": "কাজ",
+          "title": "প্রজেক্ট",
           "paragraphs": [
             "শুরু থেকে শেষ পর্যন্ত সফটওয়্যার বানাই: ব্যাকএন্ড, ওয়েব অ্যাপ, ই-কমার্স সাইট, ইন্টার্নাল টুল আর মোবাইল অ্যাপ। বেশিরভাগ বছর অবশ্য গেছে মোবাইল অ্যাপেই।"
           ],
@@ -234,42 +206,16 @@
               "variant": "secondary"
             }
           ],
-          "images": [
-            {
-              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-              "alt": "ডেস্কটপে Mr. Perfume অনলাইন দোকানের হোমপেজ",
-              "width": 960,
-              "height": 600,
-              "caption": "Mr. Perfume, ই-কমার্স"
-            },
-            {
-              "src": "assets/images/projects/al-hadith/hadith-books.webp",
-              "alt": "আল-হাদিস অ্যাপ, হাদিসের কিতাবের তালিকা",
-              "width": 360,
-              "height": 640,
-              "caption": "আল-হাদিস"
-            },
-            {
-              "src": "assets/images/projects/islamqa/home.webp",
-              "alt": "IslamQA অ্যান্ড্রয়েড অ্যাপের হোম স্ক্রিন",
-              "width": 360,
-              "height": 760,
-              "caption": "IslamQA"
-            },
-            {
-              "src": "assets/images/projects/edumax/home-desktop.webp",
-              "alt": "ডেস্কটপে Edumax Consultancy-র হোমপেজ",
-              "width": 960,
-              "height": 600,
-              "caption": "Edumax"
-            },
-            {
-              "src": "assets/images/projects/samabay/home-desktop.webp",
-              "alt": "ডেস্কটপে সমবায় নথির হোমপেজ",
-              "width": 960,
-              "height": 600,
-              "caption": "সমবায় নথি"
-            }
+          "projects": [
+            "kashkol",
+            "daftarly",
+            "mr-perfume",
+            "edumax",
+            "al-rafa",
+            "samabay-nothi",
+            "multazim-solutions",
+            "al-hadith",
+            "islamqa"
           ]
         },
         {
@@ -296,7 +242,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।",
+      "footer_html": "<a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।",
       "top_actions_title": "আমাকে ইমেইল করুন",
       "top_actions": [
         {
@@ -325,7 +271,6 @@
         "struck": "كاتب",
         "sketch_alt": "رسم بالحبر لنعيم الكبير"
       },
-      "colophon": "مكتوب بخط اليد، بخطوط كَافِيَات وأرسلان وسام وَكُوبِيغُورُو. كتب في شِيتَاغُونْغ. رسوم المكتب مأخوذة بتصرف من إِس في جِي رِيبُو وغوغل نُوتُو إِيمُوجِي.",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
         "معكم نعيم. نشأت في <mark>جزيرة معزولة في بنغلاديش</mark>، وكنت أحلم أن أصير كاتبا يوما ما. وما زال حب القراءة معي. وهي اليوم تكاد تكون تسليتي الوحيدة.",
@@ -371,7 +316,7 @@
           ]
         },
         {
-          "title": "العمل",
+          "title": "المشاريع",
           "paragraphs": [
             "أبني البرمجيات من أولها إلى آخرها: الْبَاك إند، وتطبيقات الويب، ومواقع التجارة الإلكترونية، والأدوات الداخلية، وتطبيقات الْمُوبَايِل. وفي تطبيقات الْمُوبَايِل قضيت أكثر سنواتي."
           ],
@@ -387,42 +332,16 @@
               "variant": "secondary"
             }
           ],
-          "images": [
-            {
-              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-              "alt": "الصفحة الرئيسية لمتجر مِسْتَر بِيرْفْيُوم على الحاسوب",
-              "width": 960,
-              "height": 600,
-              "caption": "مِسْتَر بيرفيوم، تجارة إلكترونية"
-            },
-            {
-              "src": "assets/images/projects/al-hadith/hadith-books.webp",
-              "alt": "تطبيق الحديث: قائمة كتب الحديث",
-              "width": 360,
-              "height": 640,
-              "caption": "الحديث"
-            },
-            {
-              "src": "assets/images/projects/islamqa/home.webp",
-              "alt": "الشاشة الرئيسية لتطبيق إسلام كِيُو إِيه على أَنْدْرُوِيد",
-              "width": 360,
-              "height": 760,
-              "caption": "إسلام كِيُو إِيه"
-            },
-            {
-              "src": "assets/images/projects/edumax/home-desktop.webp",
-              "alt": "الصفحة الرئيسية لموقع إِيدُومَاكْس كُونْسَلْتَنْسِي على الحاسوب",
-              "width": 960,
-              "height": 600,
-              "caption": "إِيدُومَاكْس"
-            },
-            {
-              "src": "assets/images/projects/samabay/home-desktop.webp",
-              "alt": "الصفحة الرئيسية لـ«সমবায় নথি» على الحاسوب",
-              "width": 960,
-              "height": 600,
-              "caption": "সমবায় নথি"
-            }
+          "projects": [
+            "kashkol",
+            "daftarly",
+            "mr-perfume",
+            "edumax",
+            "al-rafa",
+            "samabay-nothi",
+            "multazim-solutions",
+            "al-hadith",
+            "islamqa"
           ]
         },
         {
@@ -449,7 +368,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> نعيم الكبير. تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>.",
+      "footer_html": "تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>.",
       "top_actions_title": "راسلني بالبريد",
       "top_actions": [
         {
@@ -478,7 +397,6 @@
         "struck": "ادیب",
         "sketch_alt": "نعیم الکبیر کا سیاہی سے بنا خاکہ"
       },
-      "colophon": "کیویٹ، ارسلان وسام اور کوبی گرو کے حروف میں ہاتھ سے لکھا۔ چٹوگرام میں لکھا گیا۔ میز کی تصویریں ایس وی جی ریپو اور گوگل نوٹو ایموجی سے لے کر ڈھالی گئی ہیں۔",
       "summary_card": [
         "<span lang=\"ar\" dir=\"rtl\">السلام عليكم ورحمة الله وبركاته</span>",
         "میں نعیم ہوں۔ <mark>بنگلہ دیش کے ایک دور افتادہ جزیرے</mark> پر پلا بڑھا، اور خواب تھا کہ ایک دن ادیب بنوں گا۔ پڑھنے کا شوق آج بھی ساتھ ہے۔ اب یہی تقریباً میری واحد تفریح ہے۔",
@@ -524,7 +442,7 @@
           ]
         },
         {
-          "title": "کام",
+          "title": "پراجیکٹس",
           "paragraphs": [
             "سافٹ ویئر شروع سے آخر تک بناتا ہوں: بیک اینڈ، ویب ایپس، ای کامرس سائٹس، انٹرنل ٹولز اور موبائل ایپس۔ زیادہ تر سال موبائل ایپس میں گزرے۔"
           ],
@@ -540,42 +458,16 @@
               "variant": "secondary"
             }
           ],
-          "images": [
-            {
-              "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-              "alt": "ڈیسک ٹاپ پر مسٹر پرفیوم کی آن لائن دکان کا ہوم پیج",
-              "width": 960,
-              "height": 600,
-              "caption": "مسٹر پرفیوم، ای کامرس"
-            },
-            {
-              "src": "assets/images/projects/al-hadith/hadith-books.webp",
-              "alt": "الحدیث ایپ، حدیث کی کتابوں کی فہرست",
-              "width": 360,
-              "height": 640,
-              "caption": "الحدیث"
-            },
-            {
-              "src": "assets/images/projects/islamqa/home.webp",
-              "alt": "اسلام کیو اے اینڈرائیڈ ایپ کی ہوم اسکرین",
-              "width": 360,
-              "height": 760,
-              "caption": "اسلام کیو اے"
-            },
-            {
-              "src": "assets/images/projects/edumax/home-desktop.webp",
-              "alt": "ڈیسک ٹاپ پر ایڈومیکس کنسلٹنسی کا ہوم پیج",
-              "width": 960,
-              "height": 600,
-              "caption": "ایڈومیکس"
-            },
-            {
-              "src": "assets/images/projects/samabay/home-desktop.webp",
-              "alt": "ڈیسک ٹاپ پر «সমবায় নথি» کا ہوم پیج",
-              "width": 960,
-              "height": 600,
-              "caption": "সমবায় নথি"
-            }
+          "projects": [
+            "kashkol",
+            "daftarly",
+            "mr-perfume",
+            "edumax",
+            "al-rafa",
+            "samabay-nothi",
+            "multazim-solutions",
+            "al-hadith",
+            "islamqa"
           ]
         },
         {
@@ -604,7 +496,7 @@
           ]
         }
       ],
-      "footer_html": "&copy; <span id=\"year\">2025</span> نعیم الکبیر۔ <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔",
+      "footer_html": "<a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔",
       "top_actions_title": "مجھے ای میل کریں",
       "top_actions": [
         {

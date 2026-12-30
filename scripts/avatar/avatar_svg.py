@@ -26,6 +26,7 @@ import math
 import sys
 import tomllib
 from dataclasses import dataclass, replace
+from itertools import pairwise
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -207,8 +208,24 @@ def direction(line: Sequence[Point], i: int) -> Point:
 
 
 def closed_path(points: Sequence[Point], digits: int) -> str:
-    """Return a filled shape's path data."""
-    return "M" + "L".join(f"{x:.{digits}f} {y:.{digits}f}" for x, y in points) + "Z"
+    """Return a filled shape's path data: its first point, then the step to each next one.
+
+    Steps are shorter to write than places. They are taken between the rounded points, so the
+    rounding does not add up along the way.
+    """
+    unit = 10**digits
+    grid = [(round(x * unit), round(y * unit)) for x, y in points]
+    steps = [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in pairwise(grid)]
+
+    def number(value: int) -> str:
+        text = f"{value / unit:g}"
+        return text.replace("0.", ".", 1) if abs(value) < unit else text
+
+    def pair(x: int, y: int) -> str:
+        return f"{number(x)}{'' if y < 0 else ' '}{number(y)}"
+
+    line = " ".join(pair(*step) for step in steps if step != (0, 0))
+    return f"M{pair(*grid[0])}l{line.replace(' -', '-')}Z"
 
 
 def ink(stroke: Stroke, nib: Nib) -> str:

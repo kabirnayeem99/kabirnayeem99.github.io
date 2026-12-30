@@ -184,29 +184,6 @@
     color: var(--muted);
   }
 
-  /* what it is built with: small stickers, each with its own mark */
-  .project-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .project-stack li {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin: 0;
-    padding: 4px 11px 4px 8px;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--tint) 12%, var(--bg));
-    color: var(--text);
-    font-size: var(--type-small);
-    line-height: 1.4;
-  }
-
   /* the lead: both recordings at one height, its text, then all its screenshots in a row */
   .project-card--lead {
     grid-column: 1 / -1;

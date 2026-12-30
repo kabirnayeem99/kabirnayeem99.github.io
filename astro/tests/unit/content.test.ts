@@ -168,8 +168,8 @@ const FAILURES: readonly Failure[] = [
   [
     "a missing image",
     index,
-    (d) => (at(d, "locales", "en", "sections", 1, "images", 0)["src"] = "assets/images/none.webp"),
-    "images[0].src [en]",
+    (d) => (at(d, "locales", "en", "sections", 0, "items", 0, "image")["src"] = "assets/images/none.webp"),
+    "items[0].image.src [en]",
     "no such file",
   ],
   [

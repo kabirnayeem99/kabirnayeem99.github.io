@@ -29,18 +29,23 @@
   .footer-signoff {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 10px 22px;
   }
 
   .footer-signature {
+    white-space: nowrap;
+  }
+
+  .footer-name {
     position: relative;
+    display: inline-block;
+    margin-inline-start: 4px;
     color: var(--text);
-    font-weight: 500;
   }
 
   /* a flourish under the name (images/flourish.svg) */
-  .footer-signature::after {
+  .footer-name::after {
     content: "";
     position: absolute;
     inset-inline-start: 0;
@@ -51,47 +56,40 @@
     mask: url("../images/flourish.svg") center / contain no-repeat;
   }
 
-  /* in the Latin hand the name brings its own (scripts/fonts/latin_ends.toml) */
-  .footer-signature:lang(en)::after {
+  /* in Latin the name is the signature that opens the home page, with its own lines
+     (scripts/fonts/latin_ends.toml); its letters are as high as the text beside it, and the
+     padding is the room its lines take */
+  .footer-name:lang(en) {
+    padding-block: 0.2em 1em;
+    font-feature-settings: "swsh", "calt";
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .footer-name:lang(en)::after {
     content: none;
   }
 
-  [dir="rtl"] .footer-signature::after {
+  [dir="rtl"] .footer-name::after {
     scale: -1 1;
   }
 
-  .footer-last-updated {
+  .site-colophon .footer-last-updated {
+    margin-inline-start: auto;
     font-family: var(--serif);
     font-size: var(--type-tiny);
     white-space: nowrap;
   }
 
-  .footer-copy {
-    margin-block-start: 8px !important;
-  }
-
-  /* the colophon line, with a small pencil compass */
-  .footer-colophon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-block-start: 14px;
-  }
-
   /* drawn in images/desk/compass.svg, so it costs no markup on every page */
   .footer-compass {
     flex: none;
+    align-self: center;
     inline-size: 36px;
     block-size: 36px;
     /* drawn in the text's ink and pen, the same in light and dark */
     background: var(--text);
     mask: url("../images/desk/compass.svg") center / contain no-repeat;
-    transition: rotate 1.6s cubic-bezier(0.3, 0, 0.2, 1) 0.3s;
-  }
-
-  .motion .is-waiting .footer-compass {
-    rotate: -75deg;
   }
 
   /* phones move the contact links from the sidebar to the footer */
@@ -100,6 +98,17 @@
   }
 
   @media (max-width: 760px) {
+    /* no room for one row: the name and the compass, then the text, then the date */
+    .footer-signature {
+      flex: 1;
+    }
+
+    .site-colophon :is(.footer-copy, .footer-last-updated) {
+      order: 1;
+      inline-size: 100%;
+      margin-inline-start: 0;
+    }
+
     .footer-contacts {
       display: flex;
       flex-wrap: wrap;

@@ -119,7 +119,7 @@
         "ratings_average": "average of all",
         "author_names": {}
       },
-      "footer_html": "&copy; <span id=\"year\">2025</span> Naimul Kabir. Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>."
+      "footer_html": "Also on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>."
     },
     "bn": {
       "meta": {
@@ -252,7 +252,7 @@
           "Holly Jackson": "হলি জ্যাকসন"
         }
       },
-      "footer_html": "&copy; <span id=\"year\">2025</span> নাঈমুল কবির। <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।"
+      "footer_html": "<a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এও আছি।"
     },
     "ar": {
       "meta": {
@@ -385,7 +385,7 @@
           "Holly Jackson": "هولي جاكسون"
         }
       },
-      "footer_html": "&copy; <span id=\"year\">2025</span> نعيم الكبير. تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>."
+      "footer_html": "تجدني أيضا على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>."
     },
     "ur": {
       "meta": {
@@ -518,7 +518,7 @@
           "Holly Jackson": "ہولی جیکسن"
         }
       },
-      "footer_html": "&copy; <span id=\"year\">2025</span> نعیم الکبیر۔ <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔"
+      "footer_html": "<a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر بھی ہوں۔"
     }
   }
 }

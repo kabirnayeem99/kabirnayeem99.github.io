@@ -1,0 +1,190 @@
+/* Home "projects": the Projects page in small. The first project runs across the top with its
+   recordings and a few words, the next stand four to a row, each on a mat of its own colour, and
+   the others are named under them. */
+
+@layer pages {
+  .index-section:has(> .home-projects) {
+    max-inline-size: none;
+  }
+
+  .home-project--lead p {
+    margin: 8px 0 14px;
+    color: var(--soft);
+  }
+
+  .index-section:has(> .home-projects) > p {
+    max-inline-size: var(--measure);
+  }
+
+  .home-projects {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-projects-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 26px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-projects-more li {
+    margin: 0;
+  }
+
+  .home-projects-more a {
+    display: block;
+    padding: 4px 13px;
+    border: 1px solid color-mix(in srgb, var(--tint) 45%, var(--hair-strong));
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--tint) 10%, var(--bg));
+    font-size: var(--type-small);
+    text-decoration: none;
+  }
+
+  .home-project h3 a {
+    text-decoration-color: transparent;
+  }
+
+  .home-projects-more a:hover {
+    background: color-mix(in srgb, var(--tint) 22%, var(--bg));
+    color: inherit;
+  }
+
+  .home-project {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-inline-size: 0;
+    margin: 0;
+    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--tint) 3%, var(--bg));
+  }
+
+  .home-project .project-mat {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    border-block-end: 3px solid var(--tint);
+  }
+
+  .home-project .project-video {
+    flex: var(--ar) 1 0;
+    min-inline-size: 0;
+  }
+
+  .home-project .project-video video {
+    border-radius: 6px;
+  }
+
+  .home-project--lead .project-mat {
+    flex: 1;
+    min-inline-size: 0;
+    gap: 14px;
+    padding: 18px;
+    border-block-end: 0;
+    border-inline-end: 3px solid var(--tint);
+  }
+
+  /* an app's screen stands on the foot of its mat, as high as the recordings beside it */
+  .home-project .project-mat:has(> img) {
+    position: relative;
+    flex: 1;
+    min-block-size: 150px;
+  }
+
+  .home-project .project-mat > img {
+    position: absolute;
+    inset-block: 12px 0;
+    inline-size: 116px;
+    block-size: calc(100% - 12px);
+    border: solid #1d1a16;
+    border-width: 4px 4px 0;
+    border-radius: 14px 14px 0 0;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .home-project-text {
+    padding: 6px 14px 8px;
+  }
+
+  .home-project h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .home-project h3 a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .home-project--lead {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .home-project--lead .home-project-text {
+    flex: none;
+    align-self: center;
+    inline-size: 290px;
+    padding: 18px 22px;
+  }
+
+  .home-project--lead h3 {
+    font-size: 2.3rem;
+    line-height: 1.2;
+  }
+
+  .home-project .project-stack {
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .home-projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-project--lead {
+      flex-direction: column;
+    }
+
+    .home-project--lead .project-mat {
+      border-block-end: 3px solid var(--tint);
+      border-inline-end: 0;
+    }
+
+    .home-project--lead .home-project-text {
+      align-self: auto;
+      inline-size: auto;
+      padding-block: 12px 16px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-projects {
+      gap: 10px;
+    }
+
+    .home-project .project-mat {
+      gap: 8px;
+      padding: 9px;
+    }
+
+    .home-project .project-mat:has(> img) {
+      min-block-size: 150px;
+    }
+
+    .home-project-text {
+      padding-inline: 10px;
+    }
+  }
+}

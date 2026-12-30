@@ -5,3 +5,5 @@ import "../modules/book-notes";
 import "../modules/pen-circles";
 import "../modules/goodreads-image-fallback";
 import "../modules/goodreads-loader";
+import "../modules/video-in-view";
+import "../modules/video-zoom";

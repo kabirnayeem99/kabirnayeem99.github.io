@@ -1,6 +1,4 @@
 ---
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
 import { hasText } from "../../scripts/modules/guards";
 import { scriptLang } from "../../lib/script-lang";
 import BackToTopButton from "./BackToTopButton.astro";
@@ -9,6 +7,7 @@ import HeadSeo from "./HeadSeo.astro";
 import HighlightCard from "./HighlightCard.astro";
 import HomeChapterHead from "./HomeChapterHead.astro";
 import HomeContour from "./HomeContour.astro";
+import HomeProjects from "./HomeProjects.astro";
 import IslandInset from "./IslandInset.astro";
 import MapMarks from "./MapMarks.astro";
 import Icon from "./Icon.astro";
@@ -262,20 +261,6 @@ const nowItems: readonly NowLine[] = (() => {
     return image === undefined ? { html } : { html, image };
   });
 })();
-
-// A window shot may have a 480-wide copy beside it (name-480.webp); the small windows, and
-// phones at low density, take that one instead of the full shot.
-function halfSizeSrc(src: string): string | undefined {
-  const half = src.replace(/\.webp$/, "-480.webp");
-  return half !== src && existsSync(resolve(process.cwd(), "public", half)) ? half : undefined;
-}
-
-/** The showcase link's name: its visible captions (for voice control), then where it goes. */
-function showcaseLabel(section: (typeof visibleSections)[number]): string {
-  const captions = section.images.flatMap((image) => image.caption ?? []).join(" ");
-  const destination = section.actions[0]?.label ?? section.title;
-  return captions.length > 0 ? `${captions} — ${destination}` : destination;
-}
 
 function buildSectionClassName(
   section: (typeof visibleSections)[number],
@@ -542,39 +527,7 @@ function buildSectionClassName(
               {section.paragraphs.map((paragraph) => (
                 <p set:html={paragraph} />
               ))}
-              {section.images.length > 0 ? (
-                <a
-                  class="work-showcase"
-                  href={routeHref(currentRoute, routeForAction("project"))}
-                  aria-label={showcaseLabel(section)}
-                  data-nav-page-id="project"
-                  data-nav-source="work-showcase"
-                >
-                  {section.images.map((image, imageIndex) => {
-                    const isPhone = image.height > image.width;
-                    const half = isPhone ? undefined : halfSizeSrc(image.src);
-                    return (
-                      <figure class={isPhone ? "showcase-item showcase-item--phone" : "showcase-item showcase-item--window"}>
-                        <div class={isPhone ? "showcase-phone" : "showcase-window"}>
-                          <img
-                            src={assetHref(currentRoute, image.src)}
-                            srcset={half === undefined ? undefined : `${assetHref(currentRoute, half)} 480w, ${assetHref(currentRoute, image.src)} ${image.width}w`}
-                            sizes={half === undefined ? undefined : imageIndex === 0 ? "(max-width: 760px) 100vw, 620px" : "(max-width: 760px) 50vw, 300px"}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                        {hasText(image.caption) ? <figcaption>{image.caption}</figcaption> : null}
-                        {/* Keeps the captions separate words in the link's visible text. */}
-                        {" "}
-                      </figure>
-                    );
-                  })}
-                </a>
-              ) : null}
+              {section.projects.length > 0 ? <HomeProjects lang={lang} shown={section.projects} /> : null}
               {section.highlights.length > 0 ? (
                 <div class="highlight-list">
                   {section.highlights.map((highlight) => (

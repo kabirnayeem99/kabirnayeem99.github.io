@@ -410,6 +410,11 @@
       center / 100% 100% no-repeat;
   }
 
+  /* the signature has a line of its own, so no highlighter behind it */
+  .hero-highlight:lang(en)::before {
+    content: none;
+  }
+
   .hero-tagline {
     display: inline-block;
     margin: 14px 0 0; /* clear of the stroke under the name */

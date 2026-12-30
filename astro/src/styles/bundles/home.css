@@ -8,4 +8,5 @@
 @import "../components/inline-logo.css";
 @import "../pages/home.css";
 @import "../pages/lede.css";
-@import "../pages/showcase.css";
+@import "../components/project-media.css";
+@import "../pages/home-projects.css";

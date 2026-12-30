@@ -9,7 +9,7 @@
 // is set in a line of text (a company's stamp beside its title), nor a mark inside a drawing
 // (moving one would paint the whole drawing again on every frame). Ornaments standing free in
 // the margins swing wide; pictures and rules beside text only sway.
-const FREE = [".desk-thing", ".desk-pen", ".sleeve-flower", ".footer-compass"].join(",");
+const FREE = [".desk-thing", ".desk-pen", ".sleeve-flower"].join(",");
 // the island map moves whole, with its notes and labels, so a mark never slides off its place
 const NEAR_TEXT = [".print", ".hand-rule", ".island-inset"].join(",");
 

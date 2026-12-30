@@ -27,7 +27,7 @@
         "skip_to_main": "Skip to main content",
         "close_page": "Close page",
         "open_menu": "Menu",
-        "last_updated": "Last updated",
+        "last_updated": "Last built",
         "back_to_top": "Back to top",
         "theme_dark": "Switch to dark mode",
         "theme_light": "Switch to light mode"
@@ -56,7 +56,7 @@
         "skip_to_main": "মূল লেখায় যান",
         "close_page": "পাতা বন্ধ করুন",
         "open_menu": "মেনু",
-        "last_updated": "সবশেষ আপডেট",
+        "last_updated": "সবশেষ বিল্ড",
         "back_to_top": "উপরে ফিরে যান",
         "theme_dark": "ডার্ক মোডে যান",
         "theme_light": "লাইট মোডে যান"
@@ -85,7 +85,7 @@
         "skip_to_main": "تخط إلى المحتوى الرئيسي",
         "close_page": "إغلاق الصفحة",
         "open_menu": "القائمة",
-        "last_updated": "آخر تحديث",
+        "last_updated": "آخر بناء",
         "back_to_top": "العودة إلى الأعلى",
         "theme_dark": "التحول إلى الوضع الداكن",
         "theme_light": "التحول إلى الوضع الفاتح"
@@ -114,7 +114,7 @@
         "skip_to_main": "اصل مواد پر جائیں",
         "close_page": "صفحہ بند کریں",
         "open_menu": "مینو",
-        "last_updated": "آخری اپ ڈیٹ",
+        "last_updated": "آخری بلڈ",
         "back_to_top": "اوپر واپس جائیں",
         "theme_dark": "ڈارک موڈ پر جائیں",
         "theme_light": "لائٹ موڈ پر جائیں"

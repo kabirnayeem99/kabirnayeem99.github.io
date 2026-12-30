@@ -356,6 +356,8 @@ const indexSection = z.strictObject({
   title: text,
   paragraphs: z.array(text).optional(),
   images: z.array(image).optional(),
+  // ids of the projects shown with their pictures, the first one large; the others are named
+  projects: z.array(text).optional(),
   // mark: which small drawing sits beside the item's label, for reading the list at a glance
   items: z
     .array(
@@ -385,8 +387,6 @@ const indexLocale = z.strictObject({
     struck: text,
     sketch_alt: text,
   }),
-  /** The footer's colophon line, on every page. */
-  colophon: text,
   summary_card: z.array(text),
   sections: z.array(indexSection),
   footer_html: text,

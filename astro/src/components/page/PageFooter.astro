@@ -20,7 +20,7 @@ const { footerHtml, lastUpdatedLabel, timestampIso, timestampDisplay, signature 
 const firstSegment = Astro.url.pathname.split("/").find((part) => part.length > 0) ?? "";
 const pathLang = firstSegment.replace(/\.html$/, "");
 const lang: Lang = isLang(pathLang) ? pathLang : "en";
-// when the site was last built, in Bangladesh time, with the hour: "18 Dec 2026, 9:01 pm".
+// when the site was last built, in Bangladesh time, with the hour: "18 Dec 2026, 9:01 pm GMT+6".
 // Intl leaves Bangla and Urdu with a Latin "AM"/"PM"; those pages get their own words.
 const DAY_PERIOD: Readonly<Partial<Record<Lang, Readonly<Record<"am" | "pm", string>>>>> = {
   bn: { am: "পূর্বাহ্ণ", pm: "অপরাহ্ণ" },
@@ -34,6 +34,7 @@ const shortDate = new Intl.DateTimeFormat(READ_DATE_LOCALE[lang], {
   minute: "2-digit",
   hour12: true,
   timeZone: "Asia/Dhaka",
+  timeZoneName: "shortOffset",
 })
   .formatToParts(new Date(timestampIso))
   .map((part) => {
@@ -51,19 +52,16 @@ const contacts = buildContactLinks(index);
     {
       hasText(signature) ? (
         <p class="footer-signature">
-          <span>{signature}</span>
+          &copy; <span id="year">{new Date(timestampIso).getUTCFullYear()}</span> <span class="footer-name">{signature}</span>
         </p>
       ) : null
     }
+    <p class="footer-copy" set:html={footerHtml} />
     <p class="footer-last-updated">
-      <span class="visually-hidden">{`${lastUpdatedLabel}: `}</span>
+      {`${lastUpdatedLabel} `}
       <time datetime={timestampIso} title={`${lastUpdatedLabel}: ${timestampDisplay}`}>{shortDate}</time>
     </p>
-  </div>
-  <p class="footer-copy" set:html={footerHtml} />
-  {/* The colophon, as at the back of a book, with a small pencil compass that turns to north as it arrives. */}
-  <div class="footer-colophon" data-reveal>
-    <p>{index.colophon}</p>
+    {/* a small pencil compass */}
     <span class="footer-compass" aria-hidden="true"></span>
   </div>
   {/* Phones only (the sidebar shows these on wider screens). */}

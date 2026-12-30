@@ -44,17 +44,17 @@ function cardHtml(): string {
 html, body { width: 1200px; height: 630px; }
 body {
   background: #faf8f3; color: #17140f; font-family: Hand, serif; overflow: hidden; position: relative;
-  padding: 50px 84px 0;
+  padding: 34px 84px 0;
 }
 body::before {
   content: ""; position: absolute; inset: auto -40px -90px auto; width: 760px; height: 370px;
   background: url("/assets/images/watermark/index.svg") no-repeat center / contain; opacity: .05;
 }
 .sketch { position: absolute; right: 70px; top: 58px; width: 330px; }
-h1 { font-weight: 400; font-size: 100px; line-height: 1; letter-spacing: -.5px; }
-.rule { display: block; width: 240px; height: 32px; margin: 2px 0 0; color: #1d5c43; }
-.tagline { font-size: 38px; color: #4e483f; margin-top: 10px; }
-ul { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 2px; }
+/* the name is a signature here (scripts/fonts/latin_ends.toml), half of it under its line */
+h1 { font-weight: 400; font-size: 100px; line-height: 1; padding: 34px 0 92px; margin-left: -8px; white-space: nowrap; font-feature-settings: "swsh", "calt"; -webkit-text-stroke: 1px; }
+.tagline { font-size: 38px; color: #4e483f; margin-top: 0; }
+ul { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 0; }
 li { font-size: 31px; color: #4e483f; display: flex; gap: 16px; align-items: baseline; }
 li[dir="rtl"] { justify-content: flex-start; width: max-content; }
 li b { font-weight: 400; color: #17140f; font-size: 36px; }
@@ -65,7 +65,6 @@ footer {
 </style></head><body>
 <img class="sketch" src="/assets/images/avatar-sketch.svg" alt="">
 <h1>${escapeHtml(en.site_title)}</h1>
-<svg class="rule" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M6 26C40 30 70 12 104 18s52 16 88 6 60-18 82-6c10 6 4 14-6 12"/></svg>
 <p class="tagline">${escapeHtml(en.tagline)}</p>
 <ul>${others.join("")}</ul>
 <footer>${escapeHtml(new URL(site.base_url).host)}</footer>

@@ -45,3 +45,8 @@ npm run verify # every check; --help lists the faster groups
 ## Deployment
 
 GitHub Actions builds `astro/dist` and deploys it to GitHub Pages.
+
+## Credits
+
+The handwriting is set in Caveat, Arslan Wessam and Kobiguru. The desk drawings are adapted from
+SVG Repo and Google Noto Emoji.

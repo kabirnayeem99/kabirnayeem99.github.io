@@ -1,0 +1,78 @@
+---
+import type { Lang } from "../../lib/index-content";
+import { newestFirst } from "../../lib/project-order";
+import { assetHref, loadProjectPageContent, routeHref } from "../../lib/work-project-content";
+import ProjectVideo from "./ProjectVideo.astro";
+
+interface Props {
+  readonly lang: Lang;
+  /** Ids of the projects with a tile, the first one large. The others are named below. */
+  readonly shown: readonly string[];
+}
+
+// The Projects page in small. Everything comes from its content; a name leads to its card there.
+const { lang, shown } = Astro.props;
+const route = Astro.url.pathname;
+const page = routeHref(route, lang === "en" ? "project.html" : `${lang}/project.html`);
+const cards = loadProjectPageContent(lang).groups.flatMap((group) => group.items);
+const tiles = shown.map((id) => {
+  const card = cards.find((item) => item.id === id);
+  if (card === undefined) throw new Error(`The home page shows "${id}", which is not a project`);
+  return card;
+});
+const others = newestFirst(cards.filter((card) => card.id === undefined || !shown.includes(card.id)));
+const cardHref = (id: string | undefined): string => (id === undefined ? page : `${page}#${id}`);
+---
+
+<ul class="home-projects">
+  {
+    tiles.map((card, index) => {
+      const lead = index === 0;
+      const videos = card.videos?.slice(0, lead ? undefined : 1) ?? [];
+      const [image] = card.images ?? [];
+      return (
+        <li class:list={["home-project", { "home-project--lead": lead }]} style={`--tint:${card.tint ?? "var(--faint)"}`}>
+          <div class="project-mat">
+            {videos.length > 0 ? (
+              videos.map((video) => <ProjectVideo video={video} />)
+            ) : image === undefined ? null : (
+              <img
+                src={assetHref(route, image.src)}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          <div class="home-project-text">
+            <h3>
+              <a href={cardHref(card.id)} data-nav-page-id="project" data-nav-source="home-projects">{card.title}</a>
+            </h3>
+            {lead ? card.paragraphs.map((paragraph) => <p set:html={paragraph} />) : null}
+            {lead && card.stickers !== undefined ? (
+              <ul class="project-stack">
+                {card.stickers.map((sticker) => (
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href={`/assets/icons/skills.svg#${sticker.icon}`} /></svg>
+                    {sticker.label}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>
+<ul class="home-projects-more">
+  {
+    others.map((card) => (
+      <li style={`--tint:${card.tint ?? "var(--faint)"}`}>
+        <a href={cardHref(card.id)} data-nav-page-id="project" data-nav-source="home-projects">{card.title}</a>
+      </li>
+    ))
+  }
+</ul>

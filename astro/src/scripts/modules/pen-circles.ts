@@ -11,6 +11,9 @@ const STEPS = 30;
 /** Milliseconds before the pen first goes down, and between one loop and the next. */
 const FIRST_DOWN = 500;
 const PEN_LIFT = 170;
+/** How much of a Latin line's height is empty above its letters: the loop starts below it, clear
+    of the tails of the line above. The other scripts have marks up there. */
+const LATIN_HEADROOM = 0.17;
 
 interface Line {
   left: number;
@@ -79,6 +82,7 @@ const phrases = [...(paragraph?.querySelectorAll("mark") ?? [])];
 if (paragraph && phrases.length > 0) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fromRight = getComputedStyle(paragraph).direction === "rtl";
+  const headroom = paragraph.matches(":lang(en)") ? LATIN_HEADROOM : 0;
   const sheet = document.createElementNS(SVG, "svg");
   sheet.classList.add("pen-circles");
   sheet.setAttribute("aria-hidden", "true");
@@ -92,7 +96,8 @@ if (paragraph && phrases.length > 0) {
     sheet.replaceChildren(
       ...lines.map((line, index) => {
         const path = document.createElementNS(SVG, "path");
-        path.setAttribute("d", loop(line, 11 + index * 7, fromRight));
+        const top = line.top + (line.bottom - line.top) * headroom;
+        path.setAttribute("d", loop({ ...line, top }, 11 + index * 7, fromRight));
         path.setAttribute("pathLength", "1");
         if (moving) {
           // a longer loop takes longer, though not in proportion: the hand speeds up

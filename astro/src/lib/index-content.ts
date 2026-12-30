@@ -70,6 +70,8 @@ interface IndexSection {
   readonly paragraphs: readonly string[];
   /** Prints taped beside the section's text (e.g. covers of the books being read). */
   readonly images: readonly IndexImage[];
+  /** Ids of the projects shown with their pictures, the first one large; the others are named. */
+  readonly projects: readonly string[];
   /** "These days": a short labelled list, each line with an optional picture beside it. */
   readonly items: readonly NowItem[];
   readonly highlights: readonly ContentCard[];
@@ -134,8 +136,6 @@ export interface IndexPageContent {
   readonly meta: MetaText;
   readonly header: HeaderText;
   readonly islandInset: IslandInsetText;
-  /** The footer's colophon line, on every page. */
-  readonly colophon: string;
   readonly summaryCard: readonly string[];
   readonly sections: readonly IndexSection[];
   readonly topActions: readonly IndexAction[];
@@ -351,6 +351,7 @@ function readIndexSections(source: Record<string, unknown>, path: string): reado
       title: readString(item, "title", itemPath),
       paragraphs: readOptionalStringArray(item, "paragraphs", itemPath).map(withLastFinished),
       images: readIndexImages(item, "images", itemPath),
+      projects: readOptionalStringArray(item, "projects", itemPath),
       items: readNowItems(item, itemPath),
       highlights: readContentCards(item, "highlights", itemPath),
       tags: readOptionalStringArray(item, "tags", itemPath),
@@ -462,7 +463,6 @@ export function loadIndexPageContent(lang: Lang): IndexPageContent {
       struck: readString(indexIsland, "struck", `root.pages.index.locales.${lang}.island_inset`),
       sketchAlt: readString(indexIsland, "sketch_alt", `root.pages.index.locales.${lang}.island_inset`),
     },
-    colophon: readString(indexLocale, "colophon", `root.pages.index.locales.${lang}`),
     summaryCard: readStringArray(indexLocale, "summary_card", `root.pages.index.locales.${lang}`),
     sections: readIndexSections(indexLocale, `root.pages.index.locales.${lang}`),
     topActions: readActions(indexLocale, "top_actions", `root.pages.index.locales.${lang}`),
