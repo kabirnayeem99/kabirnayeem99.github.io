@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Every language has the same sections under the same ids: keep the reader's place.
     menu.addEventListener("click", (event) => {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
-      if (link !== null && link.hash === "" && window.location.hash !== "") link.hash = window.location.hash;
+      if (link?.hash === "" && window.location.hash !== "") link.hash = window.location.hash;
     });
 
     menu.addEventListener("toggle", (event) => {

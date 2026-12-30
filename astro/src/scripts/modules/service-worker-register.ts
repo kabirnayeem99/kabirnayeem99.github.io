@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const swPathAttribute = document.body.getAttribute("data-sw-path") ?? null;
+  const swPathAttribute = document.body.getAttribute("data-sw-path");
   const swPath =
     typeof swPathAttribute === "string" && swPathAttribute.length > 0 ? swPathAttribute : "service-worker.js";
 

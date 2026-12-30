@@ -12,7 +12,7 @@ const setUpShelf = (): void => {
     return;
   }
 
-  const scriptSource = document.body.getAttribute("data-goodreads-script-src") ?? null;
+  const scriptSource = document.body.getAttribute("data-goodreads-script-src");
   if (typeof scriptSource !== "string" || scriptSource.length === 0) {
     return;
   }
@@ -222,7 +222,10 @@ const setUpShelf = (): void => {
     const locale = lang === "" ? "en" : lang;
     const template =
       new Intl.PluralRules(locale).select(total) === "one" ? count.dataset["countOne"] : count.dataset["countOther"];
-    count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale, { numberingSystem: "latn" }).format(total));
+    count.textContent = (template ?? "{count}").replace(
+      "{count}",
+      new Intl.NumberFormat(locale, { numberingSystem: "latn" }).format(total),
+    );
   };
 
   const addToGroup = (group: HTMLElement, books: readonly HTMLElement[], place: "start" | "end"): boolean => {
@@ -309,7 +312,7 @@ const setUpShelf = (): void => {
   // --- Layer 1: server-rendered snapshot is already visible. -----------------
   // --- Layer 2: local cache is an instant, unanimated sync-up. --------------
   const cached = readCache();
-  const hasMatchingCache = cached !== null && cached.scriptSource === scriptSource;
+  const hasMatchingCache = cached?.scriptSource === scriptSource;
 
   // The index widget's DOM is pre-trimmed to INDEX_BOOK_LIMIT books, so `reconcileBookOrder`
   // would see almost every book in a fuller cached/live response as "not currently on

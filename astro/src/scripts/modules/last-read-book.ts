@@ -93,10 +93,10 @@ export function setupLastReadSlot(widget: HTMLElement): LastReadSlot | null {
   // A cached book the snapshot has since caught up with is stale: the server render wins.
   const cached = readCache();
   if (cached !== null) {
-    if (isNew(cached.reviewId)) {
-      show(cached);
-    } else if (knownReviewIds.has(cached.reviewId)) {
+    if (knownReviewIds.has(cached.reviewId)) {
       writeCache(null);
+    } else if (isNew(cached.reviewId)) {
+      show(cached);
     }
   }
 

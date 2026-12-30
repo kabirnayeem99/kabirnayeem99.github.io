@@ -76,10 +76,15 @@ async function measure(path: string): Promise<Figures> {
   const bytes = { html: 0, css: 0, js: 0, images: 0, total: 0 };
   const bodies: Promise<void>[] = [];
   const failures: string[] = [];
+  // Each file is weighed once: making a picture eager below, while it is already on its way,
+  // can have the browser ask for it again.
+  const weighed = new Set<string>();
   const { origin } = site;
   page.on("response", (response) => {
     if (!response.url().startsWith(origin)) return;
     if (!response.ok()) failures.push(`${response.status()} ${response.url()}`);
+    if (weighed.has(response.url())) return;
+    weighed.add(response.url());
     const type = response.request().resourceType();
     bodies.push(
       response.body().then((body) => {
