@@ -58,7 +58,7 @@ const LANGUAGE_ICONS: Readonly<Record<string, string>> = {
 /** A language shows if I spend a real share of time in it or keep a few repositories in it. */
 const MIN_PERCENT = 1;
 const MIN_REPOS = 2;
-const MAX_ROWS = 8;
+const MAX_ROWS = 10;
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 

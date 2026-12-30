@@ -362,12 +362,13 @@
       font-size: var(--type-tiny);
     }
 
-    /* every other year, so the labels don't collide */
+    /* every third year back from the newest, so the labels don't collide; wider than its
+       bar, each still sits centred under it */
     .reading-years__label {
-      font-size: var(--type-tiny);
+      inset-inline: -16px;
     }
 
-    .reading-years__year:nth-child(even) .reading-years__label {
+    .reading-years__year:not(:nth-last-child(3n + 1)) .reading-years__label {
       visibility: hidden;
     }
   }
