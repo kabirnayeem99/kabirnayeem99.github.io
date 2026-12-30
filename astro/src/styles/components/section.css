@@ -3,7 +3,7 @@
   .section-title {
     position: relative;
     margin: 0 0 28px;
-    font: 400 2rem/1.15 var(--font-site);
+    font: 400 2.6rem/1.15 var(--font-site);
     letter-spacing: -0.015em;
     text-transform: none;
     color: var(--text);
@@ -22,7 +22,7 @@
   html:not(:lang(en)) .section-title {
     text-transform: none;
     font-family: var(--font-site);
-    font-size: 1.85rem;
+    font-size: 2.3rem;
     letter-spacing: 0;
   }
 

@@ -13,40 +13,108 @@
       },
       "articles": [
         {
+          "title": "Ranking the books I've read this year",
+          "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+          "meta": "Medium · books",
+          "date": "2026-12-26",
+          "summary": "95 books, my 18 favourites first. More than half of the list is crime, thrillers and horror.",
+          "image": {
+            "src": "assets/images/writing/books-2026.webp",
+            "alt": "A red and yellow poster: 95 books in 2026, with their covers",
+            "width": 700,
+            "height": 394
+          }
+        },
+        {
+          "title": "Jailbreaking a Kindle Paperwhite",
+          "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+          "meta": "Medium · Kindle",
+          "date": "2025-11-22",
+          "summary": "How I opened up a refurbished 10th-gen Kindle with AdBreak, to read EPUBs and PDFs in KOReader.",
+          "image": {
+            "src": "assets/images/writing/kindle-jailbreak.webp",
+            "alt": "Three photos of a Kindle, before and after the jailbreak",
+            "width": 480,
+            "height": 384
+          }
+        },
+        {
           "title": "If I Had to Restart My Career as a Mobile Dev",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "Medium · career",
-          "summary": "Mistakes I made early in my career, and some advice for anyone starting out."
+          "date": "2025-10-26",
+          "summary": "Mistakes I made early in my career, and some advice for anyone starting out.",
+          "image": {
+            "src": "assets/images/writing/mobile-career.webp",
+            "alt": "An old desktop computer on an office desk",
+            "width": 480,
+            "height": 321
+          }
         },
         {
           "title": "Ktor2Curl: convert Ktor requests into curl logs",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "Medium · tooling",
-          "summary": "A tutorial on Ktor2Curl. It works a lot like Ok2Curl, but is built for Ktor and Kotlin Multiplatform."
+          "date": "2024-10-12",
+          "summary": "A tutorial on Ktor2Curl. It works a lot like Ok2Curl, but is built for Ktor and Kotlin Multiplatform.",
+          "image": {
+            "src": "assets/images/writing/ktor2curl.webp",
+            "alt": "A curl command in a terminal window",
+            "width": 480,
+            "height": 300
+          }
         },
         {
           "title": "Set up Windows for Android development",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
           "meta": "Medium · environment",
-          "summary": "A guide on setting up a Windows PC properly for Android development."
+          "date": "2021-02-10",
+          "summary": "A guide on setting up a Windows PC properly for Android development.",
+          "image": {
+            "src": "assets/images/writing/windows-setup.webp",
+            "alt": "Android Studio on Windows, in a dark theme",
+            "width": 360,
+            "height": 218
+          }
         },
         {
           "title": "Make Arch look like Ubuntu",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
           "meta": "Medium · desktop tweaks",
-          "summary": "Some notes on changing themes and fonts to give GNOME + Arch a more Ubuntu-like look."
-        },
-        {
-          "title": "Manjaro to Arch conversion",
-          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "Medium · distro hopping",
-          "summary": "A tutorial on using a few tricks to turn Manjaro into Arch. It probably does not work anymore. Written in 2019. My most-read blog."
+          "date": "2021-01-25",
+          "summary": "Some notes on changing themes and fonts to give GNOME + Arch a more Ubuntu-like look.",
+          "image": {
+            "src": "assets/images/writing/arch-ubuntu.webp",
+            "alt": "The Ubuntu desktop with a file window open",
+            "width": 360,
+            "height": 225
+          }
         },
         {
           "title": "Keep calm, switch back to Windows",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "Medium · productivity",
-          "summary": "A short, personal post about going back to Windows."
+          "date": "2020-04-12",
+          "summary": "A short, personal post about going back to Windows.",
+          "image": {
+            "src": "assets/images/writing/back-to-windows.webp",
+            "alt": "A Linux desktop with three terminal windows",
+            "width": 360,
+            "height": 204
+          }
+        },
+        {
+          "title": "Manjaro to Arch conversion",
+          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
+          "meta": "Medium · distro hopping",
+          "date": "2019-12-01",
+          "summary": "A tutorial on using a few tricks to turn Manjaro into Arch. It probably does not work anymore. Written in 2019. My most-read blog.",
+          "image": {
+            "src": "assets/images/writing/manjaro-arch.webp",
+            "alt": "The Arch Linux logo drawn in a terminal",
+            "width": 360,
+            "height": 203
+          }
         }
       ],
       "footer_html": "If you want to leave a comment, you can do that on Medium. Or email me."
@@ -63,40 +131,108 @@
       },
       "articles": [
         {
+          "title": "এ বছর পড়া বইগুলোর র‍্যাঙ্কিং",
+          "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+          "meta": "মিডিয়াম · বই",
+          "date": "2026-12-26",
+          "summary": "95টা বই, সবার আগে প্রিয় 18টা। তালিকার অর্ধেকের বেশি ক্রাইম, থ্রিলার আর হরর।",
+          "image": {
+            "src": "assets/images/writing/books-2026.webp",
+            "alt": "লাল-হলুদ পোস্টার: 2026-এ 95টা বই, সঙ্গে প্রচ্ছদ",
+            "width": 700,
+            "height": 394
+          }
+        },
+        {
+          "title": "কিন্ডল পেপারহোয়াইট জেলব্রেক",
+          "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+          "meta": "মিডিয়াম · কিন্ডল",
+          "date": "2025-11-22",
+          "summary": "AdBreak দিয়ে একটা রিফারবিশড 10th-gen কিন্ডল জেলব্রেক করার গল্প। এখন KOReader-এ EPUB আর PDF পড়ি।",
+          "image": {
+            "src": "assets/images/writing/kindle-jailbreak.webp",
+            "alt": "কিন্ডলের তিনটা ছবি, জেলব্রেকের আগে ও পরে",
+            "width": 480,
+            "height": 384
+          }
+        },
+        {
           "title": "মোবাইল ডেভেলপার হিসেবে আবার শুরু করতে হলে",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "মিডিয়াম · ক্যারিয়ার",
-          "summary": "ক্যারিয়ারের শুরুতে যেসব ভুল করেছি। আর যাঁরা নতুন শুরু করছেন, তাঁদের জন্য কিছু পরামর্শ।"
+          "date": "2025-10-26",
+          "summary": "ক্যারিয়ারের শুরুতে যেসব ভুল করেছি। আর যাঁরা নতুন শুরু করছেন, তাঁদের জন্য কিছু পরামর্শ।",
+          "image": {
+            "src": "assets/images/writing/mobile-career.webp",
+            "alt": "অফিসের টেবিলে একটা পুরোনো ডেস্কটপ কম্পিউটার",
+            "width": 480,
+            "height": 321
+          }
         },
         {
           "title": "Ktor2Curl: Ktor রিকোয়েস্টকে curl লগে বদলানো",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "মিডিয়াম · টুলিং",
-          "summary": "Ktor2Curl-এর একটা টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে। তবে বানানো Ktor আর কটলিন মাল্টিপ্ল্যাটফর্মের জন্য।"
+          "date": "2024-10-12",
+          "summary": "Ktor2Curl-এর একটা টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে। তবে বানানো Ktor আর কটলিন মাল্টিপ্ল্যাটফর্মের জন্য।",
+          "image": {
+            "src": "assets/images/writing/ktor2curl.webp",
+            "alt": "টার্মিনালে একটা curl কমান্ড",
+            "width": 480,
+            "height": 300
+          }
         },
         {
           "title": "অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য উইন্ডোজ সেটআপ",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
           "meta": "মিডিয়াম · এনভায়রনমেন্ট",
-          "summary": "অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য একটা উইন্ডোজ পিসি ঠিকঠাক সেটআপ করার গাইড।"
+          "date": "2021-02-10",
+          "summary": "অ্যান্ড্রয়েড ডেভেলপমেন্টের জন্য একটা উইন্ডোজ পিসি ঠিকঠাক সেটআপ করার গাইড।",
+          "image": {
+            "src": "assets/images/writing/windows-setup.webp",
+            "alt": "উইন্ডোজে অ্যান্ড্রয়েড স্টুডিও, ডার্ক থিমে",
+            "width": 360,
+            "height": 218
+          }
         },
         {
           "title": "আর্চকে উবুন্টুর মতো দেখানো",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
           "meta": "মিডিয়াম · ডেস্কটপ টুইক",
-          "summary": "থিম আর ফন্ট বদলে গ্নোম + আর্চকে আরেকটু উবুন্টুর মতো দেখানোর কিছু নোট।"
-        },
-        {
-          "title": "মানজারো থেকে আর্চে",
-          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "মিডিয়াম · ডিস্ট্রো হপিং",
-          "summary": "কয়েকটা ট্রিক খাটিয়ে মানজারোকে আর্চ বানানোর টিউটোরিয়াল। এখন সম্ভবত আর কাজ করে না। লেখা 2019-এ। আমার সবচেয়ে বেশি পড়া ব্লগ।"
+          "date": "2021-01-25",
+          "summary": "থিম আর ফন্ট বদলে গ্নোম + আর্চকে আরেকটু উবুন্টুর মতো দেখানোর কিছু নোট।",
+          "image": {
+            "src": "assets/images/writing/arch-ubuntu.webp",
+            "alt": "উবুন্টু ডেস্কটপ, একটা ফাইল উইন্ডো খোলা",
+            "width": 360,
+            "height": 225
+          }
         },
         {
           "title": "মাথা ঠান্ডা রাখুন, উইন্ডোজে ফিরে যান",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "মিডিয়াম · প্রোডাক্টিভিটি",
-          "summary": "উইন্ডোজে ফিরে যাওয়া নিয়ে ছোট্ট, নিজের একটা লেখা।"
+          "date": "2020-04-12",
+          "summary": "উইন্ডোজে ফিরে যাওয়া নিয়ে ছোট্ট, নিজের একটা লেখা।",
+          "image": {
+            "src": "assets/images/writing/back-to-windows.webp",
+            "alt": "তিনটা টার্মিনাল খোলা একটা লিনাক্স ডেস্কটপ",
+            "width": 360,
+            "height": 204
+          }
+        },
+        {
+          "title": "মানজারো থেকে আর্চে",
+          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
+          "meta": "মিডিয়াম · ডিস্ট্রো হপিং",
+          "date": "2019-12-01",
+          "summary": "কয়েকটা ট্রিক খাটিয়ে মানজারোকে আর্চ বানানোর টিউটোরিয়াল। এখন সম্ভবত আর কাজ করে না। লেখা 2019-এ। আমার সবচেয়ে বেশি পড়া ব্লগ।",
+          "image": {
+            "src": "assets/images/writing/manjaro-arch.webp",
+            "alt": "টার্মিনালে আঁকা আর্চ লিনাক্সের লোগো",
+            "width": 360,
+            "height": 203
+          }
         }
       ],
       "footer_html": "কমেন্ট করতে চাইলে মিডিয়ামে করতে পারেন। নয়তো আমাকে ইমেইল করুন।"
@@ -113,40 +249,108 @@
       },
       "articles": [
         {
+          "title": "ترتيب الكتب التي قرأتها هذا العام",
+          "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+          "meta": "مِيدِيُوم · كتب",
+          "date": "2026-12-26",
+          "summary": "95 كتابا، أولها 18 هي الأحب إلي. وأكثر من نصف القائمة جريمة وإثارة ورعب.",
+          "image": {
+            "src": "assets/images/writing/books-2026.webp",
+            "alt": "ملصق أحمر وأصفر: 95 كتابا في 2026 مع أغلفتها",
+            "width": 700,
+            "height": 394
+          }
+        },
+        {
+          "title": "كسر حماية كِينْدِل بِيبَرْوَايْت",
+          "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+          "meta": "مِيدِيُوم · كِينْدِل",
+          "date": "2025-11-22",
+          "summary": "كيف فتحت جهاز كِينْدِل مجددا من الجيل العاشر بأداة AdBreak، لأقرأ ملفات EPUB وَPDF في KOReader.",
+          "image": {
+            "src": "assets/images/writing/kindle-jailbreak.webp",
+            "alt": "ثلاث صور لجهاز كِينْدِل قبل كسر الحماية وبعده",
+            "width": 480,
+            "height": 384
+          }
+        },
+        {
           "title": "لو بدأت مسيرتي في تطوير الْمُوبَايِل من جديد",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "مِيدِيُوم · المهنة",
-          "summary": "أخطاء وقعت فيها في أول مسيرتي. وبعض النصائح لكل من يبدأ."
+          "date": "2025-10-26",
+          "summary": "أخطاء وقعت فيها في أول مسيرتي. وبعض النصائح لكل من يبدأ.",
+          "image": {
+            "src": "assets/images/writing/mobile-career.webp",
+            "alt": "حاسوب مكتبي قديم على مكتب",
+            "width": 480,
+            "height": 321
+          }
         },
         {
           "title": "كِيتُور تُو كِيرْل: تحويل طلبات كِيتُور إلى سجلات كِيرْل",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "مِيدِيُوم · أدوات",
-          "summary": "درس عن كِيتُور تُو كِيرْل. يعمل مثل أُوكِي تُو كِيرْل إلى حد بعيد، لكنه مبني لِكِيتُور وَكُوتْلِن مَالْتِي بْلَاتْفُورْم."
+          "date": "2024-10-12",
+          "summary": "درس عن كِيتُور تُو كِيرْل. يعمل مثل أُوكِي تُو كِيرْل إلى حد بعيد، لكنه مبني لِكِيتُور وَكُوتْلِن مَالْتِي بْلَاتْفُورْم.",
+          "image": {
+            "src": "assets/images/writing/ktor2curl.webp",
+            "alt": "أمر curl في نافذة طرفية",
+            "width": 480,
+            "height": 300
+          }
         },
         {
           "title": "إعداد وِينْدُوز لتطوير أَنْدْرُوِيد",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
           "meta": "مِيدِيُوم · بيئة العمل",
-          "summary": "دليل لإعداد جهاز وِينْدُوز إعدادا صحيحا لتطوير أَنْدْرُوِيد."
+          "date": "2021-02-10",
+          "summary": "دليل لإعداد جهاز وِينْدُوز إعدادا صحيحا لتطوير أَنْدْرُوِيد.",
+          "image": {
+            "src": "assets/images/writing/windows-setup.webp",
+            "alt": "أَنْدْرُوِيد سْتُودْيُو على وِينْدُوز بمظهر داكن",
+            "width": 360,
+            "height": 218
+          }
         },
         {
           "title": "اجعل آرْچ يشبه أُوبُونْتُو",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
           "meta": "مِيدِيُوم · تعديلات سطح المكتب",
-          "summary": "ملاحظات عن تغيير الثِّيمَاتِ والخطوط، ليبدو غْنُوم مع آرْچ أقرب إلى أُوبُونْتُو."
-        },
-        {
-          "title": "من مَانْجَارُو إلى آرْچ",
-          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "مِيدِيُوم · التنقل بين التوزيعات",
-          "summary": "درس في بعض الحيل لتحويل مَانْجَارُو إلى آرْچ. لعلها لا تعمل اليوم. كتبته سنة 2019. وهو أكثر تدويناتي قراءة."
+          "date": "2021-01-25",
+          "summary": "ملاحظات عن تغيير الثِّيمَاتِ والخطوط، ليبدو غْنُوم مع آرْچ أقرب إلى أُوبُونْتُو.",
+          "image": {
+            "src": "assets/images/writing/arch-ubuntu.webp",
+            "alt": "سطح مكتب أُوبُونْتُو وفيه نافذة ملفات مفتوحة",
+            "width": 360,
+            "height": 225
+          }
         },
         {
           "title": "اهدأ، وعد إلى وِينْدُوز",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "مِيدِيُوم · الإنتاجية",
-          "summary": "تدوينة قصيرة شخصية عن العودة إلى وِينْدُوز."
+          "date": "2020-04-12",
+          "summary": "تدوينة قصيرة شخصية عن العودة إلى وِينْدُوز.",
+          "image": {
+            "src": "assets/images/writing/back-to-windows.webp",
+            "alt": "سطح مكتب لِينُكْس وفيه ثلاث نوافذ طرفية",
+            "width": 360,
+            "height": 204
+          }
+        },
+        {
+          "title": "من مَانْجَارُو إلى آرْچ",
+          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
+          "meta": "مِيدِيُوم · التنقل بين التوزيعات",
+          "date": "2019-12-01",
+          "summary": "درس في بعض الحيل لتحويل مَانْجَارُو إلى آرْچ. لعلها لا تعمل اليوم. كتبته سنة 2019. وهو أكثر تدويناتي قراءة.",
+          "image": {
+            "src": "assets/images/writing/manjaro-arch.webp",
+            "alt": "شعار آرْچ لِينُكْس مرسوم في طرفية",
+            "width": 360,
+            "height": 203
+          }
         }
       ],
       "footer_html": "إن أردت أن تترك تعليقا، فمكانه على مِيدِيُوم. أو راسلني بالبريد."
@@ -163,40 +367,108 @@
       },
       "articles": [
         {
+          "title": "اس سال پڑھی ہوئی کتابوں کی درجہ بندی",
+          "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+          "meta": "میڈیم · کتابیں",
+          "date": "2026-12-26",
+          "summary": "95 کتابیں، سب سے پہلے میری پسندیدہ 18۔ آدھی سے زیادہ فہرست کرائم، تھرلر اور ہارر ہے۔",
+          "image": {
+            "src": "assets/images/writing/books-2026.webp",
+            "alt": "سرخ اور پیلا پوسٹر: 2026 میں 95 کتابیں، سرورق کے ساتھ",
+            "width": 700,
+            "height": 394
+          }
+        },
+        {
+          "title": "کنڈل پیپر وائٹ کا جیل بریک",
+          "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+          "meta": "میڈیم · کنڈل",
+          "date": "2025-11-22",
+          "summary": "میں نے AdBreak سے دسویں جنریشن کا ایک ریفربشڈ کنڈل کیسے کھولا، تاکہ KOReader میں EPUB اور PDF پڑھ سکوں۔",
+          "image": {
+            "src": "assets/images/writing/kindle-jailbreak.webp",
+            "alt": "کنڈل کی تین تصویریں، جیل بریک سے پہلے اور بعد",
+            "width": 480,
+            "height": 384
+          }
+        },
+        {
           "title": "اگر موبائل ڈویلپر کے طور پر کیریئر دوبارہ شروع کرنا پڑے",
           "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
           "meta": "میڈیم · کیریئر",
-          "summary": "کیریئر کے شروع میں کی گئی غلطیاں۔ اور نئے شروع کرنے والوں کے لیے کچھ مشورے۔"
+          "date": "2025-10-26",
+          "summary": "کیریئر کے شروع میں کی گئی غلطیاں۔ اور نئے شروع کرنے والوں کے لیے کچھ مشورے۔",
+          "image": {
+            "src": "assets/images/writing/mobile-career.webp",
+            "alt": "دفتر کی میز پر ایک پرانا ڈیسک ٹاپ کمپیوٹر",
+            "width": 480,
+            "height": 321
+          }
         },
         {
           "title": "کیٹور ٹو کرل: کیٹور کی ریکویسٹس کو کرل لاگز میں بدلنا",
           "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
           "meta": "میڈیم · ٹولنگ",
-          "summary": "کیٹور ٹو کرل پر ایک ٹیوٹوریل۔ یہ بہت حد تک اوکے ٹو کرل کی طرح کام کرتی ہے۔ مگر کیٹور اور کوٹلن ملٹی پلیٹ فارم کے لیے بنی ہے۔"
+          "date": "2024-10-12",
+          "summary": "کیٹور ٹو کرل پر ایک ٹیوٹوریل۔ یہ بہت حد تک اوکے ٹو کرل کی طرح کام کرتی ہے۔ مگر کیٹور اور کوٹلن ملٹی پلیٹ فارم کے لیے بنی ہے۔",
+          "image": {
+            "src": "assets/images/writing/ktor2curl.webp",
+            "alt": "ٹرمینل میں ایک curl کمانڈ",
+            "width": 480,
+            "height": 300
+          }
         },
         {
           "title": "اینڈرائیڈ ڈویلپمنٹ کے لیے ونڈوز سیٹ اپ کریں",
           "href": "https://kabirnayeem99.medium.com/setup-windows-for-android-development-9d27e1a9d9a4",
           "meta": "میڈیم · انوائرنمنٹ",
-          "summary": "اینڈرائیڈ ڈویلپمنٹ کے لیے ونڈوز پی سی کو ٹھیک سے سیٹ اپ کرنے کی گائیڈ۔"
+          "date": "2021-02-10",
+          "summary": "اینڈرائیڈ ڈویلپمنٹ کے لیے ونڈوز پی سی کو ٹھیک سے سیٹ اپ کرنے کی گائیڈ۔",
+          "image": {
+            "src": "assets/images/writing/windows-setup.webp",
+            "alt": "ونڈوز پر اینڈرائیڈ اسٹوڈیو، ڈارک تھیم میں",
+            "width": 360,
+            "height": 218
+          }
         },
         {
           "title": "آرچ کو اوبنٹو جیسا بنائیں",
           "href": "https://kabirnayeem99.medium.com/make-arch-look-like-ubuntu-f5b88caf761f",
           "meta": "میڈیم · ڈیسک ٹاپ ٹویکس",
-          "summary": "تھیمز اور فونٹس بدل کر گنوم + آرچ کو اوبنٹو سے ملتا جلتا بنانے پر کچھ نوٹس۔"
-        },
-        {
-          "title": "منجارو سے آرچ تک",
-          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
-          "meta": "میڈیم · ڈسٹرو ہاپنگ",
-          "summary": "چند ترکیبوں سے منجارو کو آرچ بنانے کا ٹیوٹوریل۔ اب شاید کام نہ کرے۔ 2019 میں لکھا تھا۔ میرا سب سے زیادہ پڑھا گیا بلاگ۔"
+          "date": "2021-01-25",
+          "summary": "تھیمز اور فونٹس بدل کر گنوم + آرچ کو اوبنٹو سے ملتا جلتا بنانے پر کچھ نوٹس۔",
+          "image": {
+            "src": "assets/images/writing/arch-ubuntu.webp",
+            "alt": "اوبنٹو ڈیسک ٹاپ، فائلوں کی ایک ونڈو کھلی ہوئی",
+            "width": 360,
+            "height": 225
+          }
         },
         {
           "title": "پریشان نہ ہوں، ونڈوز پر واپس آ جائیں",
           "href": "https://kabirnayeem99.medium.com/keep-calm-switch-back-to-windows-11f5f636f870",
           "meta": "میڈیم · پروڈکٹیوٹی",
-          "summary": "ونڈوز پر واپس جانے کے بارے میں ایک مختصر، ذاتی تحریر۔"
+          "date": "2020-04-12",
+          "summary": "ونڈوز پر واپس جانے کے بارے میں ایک مختصر، ذاتی تحریر۔",
+          "image": {
+            "src": "assets/images/writing/back-to-windows.webp",
+            "alt": "لینکس ڈیسک ٹاپ، تین ٹرمینل کھلے ہوئے",
+            "width": 360,
+            "height": 204
+          }
+        },
+        {
+          "title": "منجارو سے آرچ تک",
+          "href": "https://kabirnayeem99.medium.com/manjaro-to-arch-conversation-5fe4c70999f6",
+          "meta": "میڈیم · ڈسٹرو ہاپنگ",
+          "date": "2019-12-01",
+          "summary": "چند ترکیبوں سے منجارو کو آرچ بنانے کا ٹیوٹوریل۔ اب شاید کام نہ کرے۔ 2019 میں لکھا تھا۔ میرا سب سے زیادہ پڑھا گیا بلاگ۔",
+          "image": {
+            "src": "assets/images/writing/manjaro-arch.webp",
+            "alt": "ٹرمینل میں بنا آرچ لینکس کا لوگو",
+            "width": 360,
+            "height": 203
+          }
         }
       ],
       "footer_html": "تبصرہ کرنا ہو تو میڈیم پر کر سکتے ہیں۔ یا مجھے ای میل کر دیں۔"

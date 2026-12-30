@@ -12,11 +12,21 @@ import {
 } from "./content-loader-shared";
 import type { Lang } from "./site-types";
 
-interface BlogArticle {
+interface ArticlePicture {
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface BlogArticle {
   readonly title: string;
   readonly href: string;
   readonly meta: string;
+  /** The day it was published, as YYYY-MM-DD. */
+  readonly date: string;
   readonly summary: string;
+  readonly image: ArticlePicture;
 }
 
 interface BlogSiteData extends SiteData {
@@ -49,11 +59,19 @@ function readBlogArticles(source: Record<string, unknown>, key: string, path: st
   for (let index = 0; index < value.length; index += 1) {
     const articlePath = `${path}.${key}[${index}]`;
     const article = asRecord(value[index], articlePath);
+    const image = asRecord(article["image"], `${articlePath}.image`);
     output.push({
       title: readString(article, "title", articlePath),
       href: readString(article, "href", articlePath),
       meta: readString(article, "meta", articlePath),
+      date: readString(article, "date", articlePath),
       summary: readString(article, "summary", articlePath),
+      image: {
+        src: readString(image, "src", `${articlePath}.image`),
+        alt: readString(image, "alt", `${articlePath}.image`),
+        width: Number(image["width"]),
+        height: Number(image["height"]),
+      },
     });
   }
   return output;

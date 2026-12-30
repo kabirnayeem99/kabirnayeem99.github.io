@@ -1,0 +1,61 @@
+---
+import { Code } from "astro:components";
+import { assetHref, type ContentCard } from "../../lib/work-project-content";
+import Icon from "./Icon.astro";
+import ProjectVideo from "./ProjectVideo.astro";
+
+interface Props {
+  readonly card: ContentCard;
+  /** Near the top of the page: loaded at once. */
+  readonly eager: boolean;
+}
+
+// What stands for a project: its screenshots, else some of its code, else the mark of what
+// it is built with.
+const { card, eager } = Astro.props;
+const route = Astro.url.pathname;
+const images = card.images ?? [];
+// the lead has too many for a phone: there they slide (project-gallery.css)
+const slides = (card.videos?.length ?? 0) > 1;
+// a single recording stands in the row with the screenshots; the lead shows its own above
+const videos = slides ? [] : (card.videos ?? []);
+const shapes = [...videos, ...images].map((item) => item.width / item.height);
+const icon = card.stickers?.[0]?.icon;
+---
+
+{
+  shapes.length > 0 ? (
+    <div
+      class="project-shots"
+      style={`--ars:${shapes.reduce((sum, shape) => sum + shape, 0).toFixed(3)};--gaps:${shapes.length - 1}`}
+      role="group"
+      aria-label={card.title}
+      tabindex={slides ? 0 : undefined}
+    >
+      {videos.map((video) => <ProjectVideo video={video} />)}
+      {images.map((image) => (
+        <img
+          src={assetHref(route, image.src)}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          style={`--ar:${(image.width / image.height).toFixed(3)}`}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ))}
+    </div>
+  ) : card.snippet !== undefined ? (
+    <div class="code-slip project-code">
+      <Code
+        code={card.snippet}
+        lang={card.snippet.startsWith("$ ") ? "bash" : "kotlin"}
+        themes={{ light: "github-light", dark: "github-dark-default" }}
+        defaultColor={false}
+        dir="ltr"
+      />
+    </div>
+  ) : (
+    <div class="project-blank" aria-hidden="true">{icon === undefined ? null : <Icon name={icon} />}</div>
+  )
+}

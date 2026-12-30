@@ -1,4 +1,5 @@
 import { isNewRead, LAST_READ_CACHE_KEY, parseKnownReviewIds, reviewIdOf } from "../../lib/last-read";
+import { sharpCoverUrl } from "../../lib/live-shelf";
 import { displayTitle } from "../../lib/book-title";
 import { applyScriptLang } from "../../lib/script-lang";
 import { isRecord } from "./guards";
@@ -77,7 +78,7 @@ export function setupLastReadSlot(widget: HTMLElement): LastReadSlot | null {
     link.href = entry.href;
     const title = displayTitle(entry.title);
     link.title = title;
-    image.src = entry.imageSrc;
+    image.src = sharpCoverUrl(entry.imageSrc);
     image.alt = entry.title;
     if (titleStrip) {
       titleStrip.textContent = title;

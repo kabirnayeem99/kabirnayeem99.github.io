@@ -91,7 +91,7 @@ const uiLabels = content.site.locale.labels;
         title={content.blog.title}
       />
       <main id={PAGE_LAYOUT.mainContentId}>
-        <BlogEntriesSection articles={content.blog.articles} />
+        <BlogEntriesSection articles={content.blog.articles} lang={lang} />
       </main>
       <PageFooter
         signature={content.site.locale.author}

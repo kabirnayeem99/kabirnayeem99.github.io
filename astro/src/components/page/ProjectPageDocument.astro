@@ -2,9 +2,8 @@
 import BackToTopButton from "./BackToTopButton.astro";
 import ClosePageHeader from "./ClosePageHeader.astro";
 import HeadSeo from "./HeadSeo.astro";
-import MapMarks from "./MapMarks.astro";
 import PageFooter from "./PageFooter.astro";
-import ProjectGroupsSection from "./ProjectGroupsSection.astro";
+import ProjectGallery from "./ProjectGallery.astro";
 import SkillStickers from "./SkillStickers.astro";
 import { computeLegacyBuildTimestamp } from "../../lib/build-timestamp";
 import {
@@ -83,7 +82,6 @@ const uiLabels = content.site.locale.labels;
     manifestHref={pageAssets.manifestHref}
   />
   <body data-page-id="project" data-sw-path={pageAssets.swPath}>
-    <MapMarks marks={["pin"]} />
     <a class={PAGE_LAYOUT.skipLinkClass} href={`#${PAGE_LAYOUT.mainContentId}`}>
       {uiLabels.skipToMain}
     </a>
@@ -95,7 +93,7 @@ const uiLabels = content.site.locale.labels;
         title={content.header.siteTitle}
       />
       <main id={PAGE_LAYOUT.mainContentId}>
-        <ProjectGroupsSection groups={content.groups} lang={content.lang} youAreHere={content.youAreHere} />
+        <ProjectGallery groups={content.groups} labels={content.filters} />
         <SkillStickers lang={lang} title={content.toolsTitle} />
       </main>
       <PageFooter
@@ -109,6 +107,9 @@ const uiLabels = content.site.locale.labels;
     <BackToTopButton label={uiLabels.backToTop} />
     <script>
       import "../../scripts/entries/work-project-page";
+      import "../../scripts/modules/project-filter";
+      import "../../scripts/modules/video-in-view";
+      import "../../scripts/modules/video-zoom";
     </script>
   </body>
 </html>

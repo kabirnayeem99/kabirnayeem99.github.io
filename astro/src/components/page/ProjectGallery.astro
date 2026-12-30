@@ -1,0 +1,135 @@
+---
+import { hasText } from "../../scripts/modules/guards";
+import { newestFirst } from "../../lib/project-order";
+import {
+  loadProjectPageContent,
+  type ContentCard,
+  type ProjectFilterLabels,
+  type ProjectGroup,
+} from "../../lib/work-project-content";
+import { toIconName } from "../../lib/icons";
+import ProjectMedia from "./ProjectMedia.astro";
+import ProjectVideo from "./ProjectVideo.astro";
+
+interface Props {
+  readonly groups: readonly ProjectGroup[];
+  readonly labels: ProjectFilterLabels;
+}
+
+const { groups, labels } = Astro.props;
+
+// Every project as one grid, newest first; the one with several recordings leads, across the full width.
+// The search and the chips over it work in the browser (project-filter.ts).
+const isLead = (card: ContentCard): boolean => (card.videos?.length ?? 0) > 1;
+const english = loadProjectPageContent("en").groups;
+const cards = newestFirst(
+  groups.flatMap((group, groupIndex) =>
+    group.items.map((item, index) => ({
+      ...item,
+      kind: group.id,
+      // found by its English name in every language
+      search: [english[groupIndex]?.items[index]?.title, group.title, ...(item.tags ?? [])].filter(hasText).join(" "),
+    })),
+  ),
+).toSorted((a, b) => Number(isLead(b)) - Number(isLead(a)));
+
+// the most used first
+const uses = new Map<string, number>();
+for (const tag of cards.flatMap((card) => card.tags ?? [])) uses.set(tag, (uses.get(tag) ?? 0) + 1);
+const tech = [...uses.keys()].sort((a, b) => (uses.get(b) ?? 0) - (uses.get(a) ?? 0));
+const total = String(cards.length);
+---
+
+<div class="project-gallery frame-wide" data-project-gallery>
+  <noscript><style is:inline>.project-filters { display: none; }</style></noscript>
+  <div class="project-filters" role="search">
+    <div class="project-search">
+      <svg class="project-lens" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M13.6 4.2c5.6-.3 9.7 3.9 9.5 9.2-.2 5.3-4.3 9-9.5 8.9-5.3-.1-9.2-4.1-9-9.3C4.8 8 8.6 4.3 14.9 4.5M20.3 20.1c2.5 2.3 4.9 4.7 7.6 7.7" />
+      </svg>
+      <input
+        type="search"
+        name="q"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label={labels.search}
+        placeholder={labels.search}
+        data-filter-search
+      />
+      <p class="project-count" role="status" data-filter-count data-template={labels.count}>
+        {labels.count.replace("{shown}", total).replace("{total}", total)}
+      </p>
+    </div>
+    <div class="project-kinds" role="group" aria-label={labels.kind}>
+      <button type="button" class="project-chip" data-filter="kind" data-value="" aria-pressed="true">{labels.all}</button>
+      {groups.map((group) => (
+        <button type="button" class="project-chip" data-filter="kind" data-value={group.id} aria-pressed="false">
+          {group.title}
+        </button>
+      ))}
+    </div>
+    <div class="project-techs" role="group" aria-label={labels.tech}>
+      {tech.map((tag) => (
+        <button type="button" class="project-chip" data-filter="tech" data-value={tag} aria-pressed="false">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href={`/assets/icons/skills.svg#${toIconName(tag.toLowerCase(), "project tags")}`} />
+          </svg>
+          {tag}
+        </button>
+      ))}
+      <button type="button" class="project-clear" data-filter-clear hidden>{labels.clear}</button>
+    </div>
+  </div>
+  <p class="project-none" data-filter-none hidden>{labels.none}</p>
+  <ul class="project-grid">
+    {cards.map((card, index) => {
+      const lead = isLead(card);
+      return (
+        <li
+          class:list={["project-card", { "project-card--lead": lead }]}
+          id={card.id}
+          style={`--tint:${card.tint ?? "var(--faint)"}`}
+          data-project
+          data-kind={card.kind}
+          data-tech={(card.tags ?? []).join("|")}
+          data-search={card.search}
+        >
+          {!lead ? null : (
+            <div class="project-mat project-videos">
+              {card.videos?.map((video) => (
+                <figure style={`--ar:${(video.width / video.height).toFixed(3)}`}>
+                  <ProjectVideo video={video} />
+                  <figcaption>{video.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {/* the lead's name comes right under its recordings, elsewhere the picture is first */}
+          {lead ? null : <div class="project-mat"><ProjectMedia card={card} eager={index < 3} /></div>}
+          <div class="project-text">
+            <h2>
+              {hasText(card.href) ? (
+                <a href={card.href} target="_blank" rel="noreferrer">{card.title}</a>
+              ) : (
+                card.title
+              )}
+            </h2>
+            {hasText(card.meta) ? <p class="meta">{card.meta}</p> : null}
+            {card.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+            {card.stickers === undefined ? null : (
+              <ul class="project-stack">
+                {card.stickers.map((sticker) => (
+                  <li>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href={`/assets/icons/skills.svg#${sticker.icon}`} /></svg>
+                    {sticker.label}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {lead ? <div class="project-mat"><ProjectMedia card={card} eager={false} /></div> : null}
+        </li>
+      );
+    })}
+  </ul>
+</div>

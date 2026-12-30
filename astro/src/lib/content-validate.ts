@@ -161,7 +161,7 @@ function isGoodHtmlLink(link: string, routes: ReadonlySet<string>, publicDir: st
 function referenceIssues(root: string, file: string, data: unknown, routes: ReadonlySet<string>): ContentIssue[] {
   const issues: ContentIssue[] = [];
   walkStrings(data, [], (value, path) => {
-    if (path.at(-1) === "src" && value.startsWith("assets/") && !existsSync(resolve(root, "public", value))) {
+    if ((path.at(-1) === "src" || path.at(-1) === "poster") && value.startsWith("assets/") && !existsSync(resolve(root, "public", value))) {
       issues.push({ file, path, message: `no such file: public/${value}` });
     }
     for (const match of value.matchAll(HTML_LINK)) {

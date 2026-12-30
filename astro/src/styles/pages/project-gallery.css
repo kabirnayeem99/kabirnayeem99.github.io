@@ -1,0 +1,323 @@
+/* Projects: a search box and filter chips (project-filter.ts) over a grid of cards, pictures
+   first. A card's pictures share one height and all fit. The project with recordings leads,
+   across the whole frame; only on a phone do its screenshots slide sideways. */
+
+@layer pages {
+  /* written, not boxed: a line to write the search on, the choices beside it in the hand */
+  .project-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 48px;
+    align-items: end;
+    margin-block-end: 32px;
+  }
+
+  .project-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block-end: 8px;
+    background: var(--pencil-rule) left bottom / 100% 6px no-repeat;
+  }
+
+  .project-search:focus-within {
+    background: var(--pencil-mark) left bottom / 100% 9px no-repeat;
+  }
+
+  .project-lens {
+    flex: none;
+    inline-size: 30px;
+    block-size: 30px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  .project-search input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    outline: 0; /* the line under it turns green and thickens instead */
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.5rem;
+  }
+
+  .project-search input::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+
+  .project-count {
+    flex: none;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--type-small);
+  }
+
+  .project-kinds,
+  .project-techs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .project-techs {
+    grid-column: 1 / -1;
+  }
+
+  /* paper chips outlined by hand (the uneven corners), solid ink when chosen */
+  .project-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 42px;
+    padding: 5px 16px;
+    border: 1.5px solid var(--faint);
+    border-radius: 24px 18px 26px 16px / 18px 26px 16px 24px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--type-note);
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) ease,
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+  }
+
+  .project-chip:nth-child(even) {
+    border-radius: 18px 26px 16px 24px / 24px 16px 26px 18px;
+  }
+
+  .project-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .project-chip[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .project-chip:disabled {
+    border-color: var(--hair-strong);
+    background: none;
+    color: var(--faint);
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .project-clear {
+    min-block-size: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: var(--type-small);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .project-none {
+    margin-block: 24px;
+    color: var(--muted);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* each its own sheet: framed, its pictures on a mat in its own colour, a strip of that
+     colour under them */
+  .project-card {
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--tint) 3%, var(--bg));
+    box-shadow: 0 10px 24px -20px rgb(40 30 15 / 45%);
+    scroll-margin-block-start: 24px;
+  }
+
+  .project-card:not(.project-card--lead) .project-mat {
+    border-block-end: 3px solid var(--tint);
+  }
+
+  .project-card[hidden] {
+    display: none;
+  }
+
+  .project-text {
+    padding: 14px 18px 18px;
+  }
+
+  .project-text h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .project-text p {
+    margin: 0 0 8px;
+    color: var(--soft);
+  }
+
+  .project-text .meta {
+    color: var(--muted);
+  }
+
+  /* what it is built with: small stickers, each with its own mark */
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-stack li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 4px 11px 4px 8px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tint) 12%, var(--bg));
+    color: var(--text);
+    font-size: var(--type-small);
+    line-height: 1.4;
+  }
+
+  /* the lead: both recordings at one height, its text, then all its screenshots in a row */
+  .project-card--lead {
+    grid-column: 1 / -1;
+    display: grid;
+  }
+
+  .project-videos {
+    display: flex;
+    gap: 20px;
+  }
+
+  .project-videos figure {
+    flex: var(--ar) 1 0;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .project-videos video {
+    border-radius: var(--radius);
+  }
+
+  .project-videos figcaption {
+    margin-block-start: 6px;
+    color: var(--muted);
+    font-size: var(--type-tiny);
+    line-height: 1.4;
+  }
+
+  .project-card--lead .project-text {
+    max-inline-size: calc(var(--measure) + 40px);
+    padding: 18px 22px 20px;
+  }
+
+  .project-card--lead .project-text h2 {
+    font-size: 2.2rem;
+  }
+
+  .project-card--lead .project-shots {
+    block-size: auto;
+    max-inline-size: none;
+  }
+
+  @media (max-width: 1000px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card--lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card--lead .project-shots {
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+    }
+
+    .project-card--lead .project-shots img {
+      flex: none;
+      inline-size: calc(250px * var(--ar));
+    }
+
+    .project-blank {
+      block-size: 110px;
+    }
+
+    .project-filters {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* each a row to slide along, out to the screen's edges */
+    .project-kinds,
+    .project-techs {
+      flex-wrap: nowrap;
+      margin-inline: calc(-1 * var(--gap));
+      padding-inline: var(--gap);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+    }
+
+    .project-chip,
+    .project-clear {
+      flex: none;
+    }
+
+    .project-kinds {
+      gap: 7px;
+    }
+
+    .project-kinds .project-chip {
+      padding-inline: 13px;
+    }
+
+    .project-videos {
+      flex-direction: column;
+    }
+
+    .project-videos figure {
+      flex: none;
+    }
+
+    .project-videos figure:nth-child(2) {
+      inline-size: 70%;
+      margin-inline: auto;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { displayTitle } from "../../lib/book-title";
+import { groupArrivals, sharpCoverUrl } from "../../lib/live-shelf";
 import { applyScriptLang } from "../../lib/script-lang";
 import { onFirstInteraction } from "./first-interaction";
 import { isRecord } from "./guards";
@@ -17,11 +18,12 @@ const setUpShelf = (): void => {
   }
 
   const widgetId = widget.id === "" ? "default" : widget.id;
+  // v6: v5 entries hold new books filed under "date not recorded".
   // v5: earlier reconcile logic could get tricked into permanently caching a bloated,
   // wrongly-ordered widget snapshot (see reconcileBookOrder below) - bump the version so
   // browsers holding that corrupted entry fall back to the correct server-rendered order
   // instead of re-injecting the same junk from Layer 2 on every future load.
-  const cacheKey = `goodreads-widget-cache:v5:${widgetId}:${encodeURIComponent(scriptSource)}`;
+  const cacheKey = `goodreads-widget-cache:v6:${widgetId}:${encodeURIComponent(scriptSource)}`;
 
   interface GoodreadsCacheEntry {
     readonly fetchedAt: number;
@@ -171,6 +173,8 @@ const setUpShelf = (): void => {
     book.querySelectorAll(".book-catalogue-title").forEach((el) => {
       el.remove();
     });
+    const cover = book.querySelector("img");
+    if (cover) cover.src = sharpCoverUrl(cover.src);
     const link = book.querySelector<HTMLAnchorElement>("a[href]");
     if (link instanceof HTMLAnchorElement) {
       if (book.querySelector(".book-strip--title") === null) {
@@ -209,34 +213,50 @@ const setUpShelf = (): void => {
   // as the snapshot generator's own convention for undated books, unknowns are appended
   // at the end rather than assumed-recent and pushed to the front.
   // The reading page folds its shelf into one grid per year. Known books stay where they
-  // are; unknown (so undated) ones join the "date not recorded" group at the end.
-  const addToYearShelf = (undatedGroup: HTMLElement, source: ParentNode): boolean => {
-    const grid = getGridContainer(undatedGroup);
-    if (!grid) return false;
-    const known = keyedBooks(widget);
-    const fresh = [...keyedBooks(source)].filter(([key]) => !known.has(key));
-    if (fresh.length === 0) return false;
+  // are; new ones join "recently added" at the top, or "date not recorded" at the end
+  // when Goodreads lists them below a book we have a date for.
+  const updateGroupCount = (group: HTMLElement, total: number): void => {
+    const count = group.querySelector<HTMLElement>(".shelf-year-count");
+    if (!count) return;
+    const { lang } = document.documentElement;
+    const locale = lang === "" ? "en" : lang;
+    const template =
+      new Intl.PluralRules(locale).select(total) === "one" ? count.dataset["countOne"] : count.dataset["countOther"];
+    count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale, { numberingSystem: "latn" }).format(total));
+  };
 
-    fresh.forEach(([, node]) => {
-      grid.appendChild(tapeBook(document.importNode(node, true)));
-    });
-    undatedGroup.hidden = false;
-    const count = undatedGroup.querySelector<HTMLElement>(".shelf-year-count");
-    if (count) {
-      const total = grid.querySelectorAll(BOOK_SELECTOR).length;
-      const { lang } = document.documentElement;
-      const locale = lang === "" ? "en" : lang;
-      const template =
-        new Intl.PluralRules(locale).select(total) === "one" ? count.dataset["countOne"] : count.dataset["countOther"];
-      count.textContent = (template ?? "{count}").replace("{count}", new Intl.NumberFormat(locale, { numberingSystem: "latn" }).format(total));
-    }
+  const addToGroup = (group: HTMLElement, books: readonly HTMLElement[], place: "start" | "end"): boolean => {
+    const grid = getGridContainer(group);
+    if (!grid || books.length === 0) return false;
+    const nodes = books.map((node) => tapeBook(document.importNode(node, true)));
+    if (place === "start") grid.prepend(...nodes);
+    else grid.append(...nodes);
+    group.hidden = false;
+    updateGroupCount(group, grid.querySelectorAll(BOOK_SELECTOR).length);
     return true;
+  };
+
+  const addToYearShelf = (recentGroup: HTMLElement, undatedGroup: HTMLElement, source: ParentNode): boolean => {
+    const live = keyedBooks(source);
+    const dated = new Set(
+      [...widget.querySelectorAll<HTMLElement>("[data-shelf-dated]")].flatMap((group) => [...keyedBooks(group).keys()]),
+    );
+    const arrivals = groupArrivals([...live.keys()], new Set(keyedBooks(widget).keys()), dated);
+    const nodesFor = (keys: readonly string[]): HTMLElement[] =>
+      keys.flatMap((key) => {
+        const node = live.get(key);
+        return node ? [node] : [];
+      });
+    const addedRecent = addToGroup(recentGroup, nodesFor(arrivals.recent), "start");
+    const addedUndated = addToGroup(undatedGroup, nodesFor(arrivals.undated), "end");
+    return addedRecent || addedUndated;
   };
 
   const mergeBooks = (source: HTMLElement): boolean => {
     const undatedGroup = widget.querySelector<HTMLElement>("[data-shelf-undated]");
-    if (undatedGroup) {
-      return addToYearShelf(undatedGroup, source);
+    const recentGroup = widget.querySelector<HTMLElement>("[data-shelf-recent]");
+    if (recentGroup && undatedGroup) {
+      return addToYearShelf(recentGroup, undatedGroup, source);
     }
     const sourceGrid = getGridContainer(source);
     const targetGrid = getGridContainer(widget);

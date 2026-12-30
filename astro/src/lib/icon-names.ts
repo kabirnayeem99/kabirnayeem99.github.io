@@ -23,6 +23,7 @@ export const ICON_NAMES = [
   "github",
   "go",
   "googlegemini",
+  "googlemaps",
   "jetpackcompose",
   "kotlin",
   "ktor",
@@ -33,9 +34,12 @@ export const ICON_NAMES = [
   "opencode",
   "php",
   "python",
+  "react",
+  "rust",
   "swift",
   "tensorflow",
   "typescript",
+  "woocommerce",
   "wordpress",
 ] as const;
 

@@ -1,134 +1,167 @@
-/* Writing page: posts as a spread, not a list. The newest is the dominant thing, its
-   headline and summary set large; the rest sit smaller in two uneven columns, the narrow one
-   dropped half a step so the two never line up. A fountain pen and a blot of ink lie in the
-   space beside the newest. Phones: one column, the newest still larger. */
+/* Writing page: every post with its own picture, in three sizes. The newest runs across the
+   page, the next three stand side by side, the older ones are smaller. Phones: the newest
+   whole, the others a small picture beside the headline, so the list stays short. */
 
 @layer pages {
-  /* blog: field notes */
-  .field-notes {
+  .post-row {
+    display: grid;
+    gap: 22px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .field-note-label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin: 0 0 12px;
+  .post {
+    position: relative;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin: 0;
   }
 
-  /* the route-stop ring (MapMarks.astro #map-stop), drawn by CSS: no sprite, no nodes */
-  .field-note-label::before {
+  .post-picture {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    outline: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    outline-offset: -1px;
+    transition: rotate var(--dur-fast) ease;
+  }
+
+  /* the whole post is the link */
+  .post .headline a::after {
     content: "";
-    flex: none;
-    inline-size: 14px;
-    block-size: 14px;
-    background: var(--map-ink);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M8 2.2c3.4-.1 5.9 2.5 5.8 5.9-.1 3.2-2.7 5.7-5.9 5.7S2.1 11.3 2.2 8 4.8 2.3 8 2.2z'/%3E%3Cpath d='M7.4 7.2c.6-.4 1.4 0 1.3.8-.1.6-.9.9-1.3.4'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    position: absolute;
+    inset: 0;
   }
 
-  @media (forced-colors: active) {
-    .field-note-label::before {
-      forced-color-adjust: none;
-      background: CanvasText;
-    }
+  .post-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 0 0 4px;
+  }
+
+  .post-label time {
+    color: var(--faint);
+  }
+
+  .post .headline {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.25;
   }
 
   /* hover: a pencil stroke sketches in under the headline, line by line */
-  .field-note .headline a {
+  .post .headline a {
     color: inherit;
     text-decoration: none;
     background: var(--pencil-mark) left 92% / 0 0.24em no-repeat;
     transition: background-size 600ms var(--ease);
   }
 
-  [dir="rtl"] .field-note .headline a {
+  [dir="rtl"] .post .headline a {
     background-position: right 92%;
   }
 
-  .field-note .headline a:is(:hover, :focus-visible) {
+  .post:hover .headline a,
+  .post .headline a:focus-visible {
     background-size: 100% 0.24em;
   }
 
-  .field-note-summary {
-    margin: 14px 0 0;
+  .post-summary {
+    margin: 6px 0 0;
+    font-size: var(--type-note);
     color: var(--soft);
   }
 
-  .field-notes-desk {
-    position: relative;
+  .post-row--lead .post {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .field-note .hand-rule {
-    margin-block: 28px;
+  .post-row--lead .post-picture {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+  }
+
+  .post-row--lead .headline {
+    font-size: clamp(2.1rem, 1.6rem + 1.6vw, 2.9rem);
+    line-height: 1.12;
+  }
+
+  .post-row--lead .post-summary {
+    margin-block-start: 12px;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .post:hover .post-picture {
+    rotate: -0.8deg;
+  }
+
+  .posts > .hand-rule {
+    margin-block: 24px;
   }
 
   .desk-pen {
     display: none;
   }
 
-  /* the newest post */
-  .field-note:first-child .headline {
-    font-size: clamp(1.8rem, 1.5rem + 1vw, 2.2rem);
-    line-height: 1.15;
-  }
-
-  .field-note:first-child .field-note-summary {
-    margin-block-start: 16px;
-    font-size: 1.3rem;
-    line-height: 1.55;
-    color: var(--text);
-  }
-
-  .field-note:not(:first-child) .headline {
-    font-size: 1.55rem;
-  }
-
-  .field-note:not(:first-child) .field-note-summary {
-    font-size: var(--type-note);
+  @media (max-width: 640px) {
+    .post-row:not(.post-row--lead) .post-summary {
+      display: none;
+    }
   }
 
   @media (min-width: 1001px) {
-    main > .field-notes-desk {
+    main > .posts {
       max-inline-size: none;
     }
 
-    .field-notes {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 40px;
-      align-items: start;
+    .post-row--lead .post {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 36px;
     }
 
-    .field-note {
-      grid-column: 1 / span 7;
+    .post-row--recent {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
     }
 
-    .field-note:first-child {
-      grid-column: 1 / span 9;
-      padding-block-end: 24px;
+    .post-row--older {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
     }
 
-    /* the second, fourth, ... posts take the wide column; the others the narrow one, dropped */
-    .field-note:nth-child(odd):not(:first-child) {
-      grid-column: 8 / -1;
-      margin-block-start: 48px;
+    .post-row:not(.post-row--lead) .post {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-content: start;
     }
 
-    .field-note .hand-rule {
-      margin-block: 20px 24px;
+    .post-row:not(.post-row--lead) .post-picture {
+      aspect-ratio: 16 / 10;
     }
-  }
 
-  @media (min-width: 1001px) {
+    .post-row--recent .headline {
+      font-size: 1.75rem;
+    }
+
+    .post-row--older .post-summary {
+      font-size: var(--type-small);
+    }
+
     .desk-pen {
       position: absolute;
-      inset-block-start: 28px;
-      inset-inline-end: 4%;
+      inset-block-end: 0;
+      inset-inline-end: 3%;
       display: block;
-      inline-size: 132px;
+      inline-size: 104px;
       pointer-events: none;
       user-select: none;
     }
@@ -143,10 +176,10 @@
 
     .desk-pen svg {
       position: absolute;
-      inset-block-start: 74%;
+      inset-block-start: 70%;
       inset-inline-start: 62%;
-      inline-size: 54px;
-      block-size: 54px;
+      inline-size: 44px;
+      block-size: 44px;
       fill: var(--accent);
       opacity: 0.6;
     }
@@ -157,13 +190,17 @@
   }
 }
 
-/* the notes arrive one after another when several come into view together (after motion.css) */
+/* the posts of a row arrive one after another (after motion.css) */
 @layer utilities {
-  .motion .field-note:nth-child(3n + 2) {
+  .motion .post:nth-child(2) {
     transition-delay: 90ms;
   }
 
-  .motion .field-note:nth-child(3n + 3) {
+  .motion .post:nth-child(3) {
     transition-delay: 180ms;
+  }
+
+  .motion .post:nth-child(4) {
+    transition-delay: 270ms;
   }
 }

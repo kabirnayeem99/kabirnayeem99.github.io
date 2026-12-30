@@ -1,6 +1,46 @@
 {
-  "generatedAt": "2026-12-19T10:46:42Z",
+  "generatedAt": "2026-12-30T08:31:07Z",
   "books": {
+    "16305": {
+      "title": "Evil Under the Sun",
+      "author": "Agatha Christie",
+      "pages": 220,
+      "published": 1941,
+      "language": "English",
+      "genres": ["Mystery", "Agatha Christie", "Fiction", "Crime", "Classics", "Audiobook"],
+      "averageRating": 3.97,
+      "ratingsCount": 95321
+    },
+    "11093329": {
+      "title": "The House of Silk",
+      "author": "Anthony Horowitz",
+      "pages": 294,
+      "published": 2011,
+      "language": "English",
+      "genres": ["Mystery", "Fiction", "Historical Fiction", "Crime", "Audiobook", "Mystery Thriller"],
+      "averageRating": 4.02,
+      "ratingsCount": 64886
+    },
+    "23463279": {
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "pages": 562,
+      "published": 2015,
+      "language": "English",
+      "genres": ["Programming", "Technology", "Computer Science", "Software", "Technical", "Nonfiction"],
+      "averageRating": 4.69,
+      "ratingsCount": 11553
+    },
+    "54898389": {
+      "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "author": "Eric Jorgenson",
+      "pages": 244,
+      "published": 2020,
+      "language": "English",
+      "genres": ["Business", "Nonfiction", "Self Help", "Philosophy", "Finance", "Personal Development"],
+      "averageRating": 4.37,
+      "ratingsCount": 79036
+    },
     "77661": {
       "title": "The Daughter of Time",
       "author": "Josephine Tey",
@@ -40,6 +80,16 @@
       "genres": ["Classics", "Fiction", "Russia", "Russian Literature", "Philosophy", "Literature"],
       "averageRating": 4.14,
       "ratingsCount": 278845
+    },
+    "256008": {
+      "title": "Lonesome Dove",
+      "author": "Larry McMurtry",
+      "pages": 960,
+      "published": 1985,
+      "language": "English",
+      "genres": ["Fiction", "Historical Fiction", "Westerns", "Classics", "Historical", "Audiobook"],
+      "averageRating": 4.61,
+      "ratingsCount": 310318
     },
     "2580306": {
       "title": "জোছনা ও জননীর গল্প",

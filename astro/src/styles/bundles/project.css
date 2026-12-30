@@ -3,8 +3,7 @@
 
 @layer reset, tokens, base, layout, chrome, components, pages, widgets, ornaments, utilities;
 
-@import "../components/route-road.css";
 @import "../components/skills.css";
 @import "../components/code-slip.css";
-@import "../pages/journal.css";
-@import "../pages/project-route.css";
+@import "../components/project-media.css";
+@import "../pages/project-gallery.css";

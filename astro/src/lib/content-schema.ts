@@ -317,13 +317,35 @@ const action = z
 
 const article = z.strictObject({ title: text, href, summary: text });
 
+const video = z.strictObject({
+  src: z.string().regex(/^assets\/[^\s?#]+\.mp4$/, { error: 'must be an .mp4 path starting "assets/"' }),
+  poster: assetPath,
+  label: text,
+  width: dimension,
+  height: dimension,
+});
+
+const projectId = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { error: "must be a lower-case name such as al-khair" });
+
 const card = z.strictObject({
+  /** Projects: the card's anchor, and how a job on the work page names it. */
+  id: projectId.optional(),
+  /** Projects: its brand's colour, behind its pictures. */
+  tint: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/, { error: "must be a colour such as #1d4ed8" })
+    .optional(),
+  /** Work: the projects (by id) shown together under the job. */
+  projects: z.array(projectId).optional(),
   title: text,
   href: href.optional(),
   meta: text.optional(),
   paragraphs: z.array(text).optional(),
   bullets: z.array(text).optional(),
   images: z.array(image).optional(),
+  videos: z.array(video).optional(),
   logo: image.optional(),
   stickers: z.array(z.strictObject({ icon, label: text })).optional(),
   tags: z.array(text).optional(),
@@ -403,10 +425,21 @@ const projectPageSchema = z.strictObject({
     z.strictObject({
       meta,
       header,
-      you_are_here: text,
+      /** The search box and filter chips; count holds {shown} and {total}. */
+      filters: z.strictObject({
+        search: text,
+        kind: text,
+        tech: text,
+        all: text,
+        count: text.regex(/^(?=.*\{shown\})(?=.*\{total\})/, { error: "needs {shown} and {total}" }),
+        none: text,
+        clear: text,
+      }),
       /** The heading over the tool stickers (skills.json). */
       tools_title: text,
-      groups: z.array(z.strictObject({ title: text, layout: z.literal("compact").optional(), items: z.array(card) })),
+      groups: z.array(
+        z.strictObject({ id: z.enum(["apps", "libraries", "websites"]), title: text, items: z.array(card) }),
+      ),
       footer_html: text,
     }),
   ),
@@ -418,7 +451,7 @@ const blogPageSchema = z.strictObject({
     z.strictObject({
       meta,
       header,
-      articles: z.array(z.strictObject({ title: text, href, meta: text, summary: text })),
+      articles: z.array(z.strictObject({ title: text, href, meta: text, date: z.iso.date(), summary: text, image })),
       footer_html: text,
     }),
   ),
@@ -540,8 +573,8 @@ const statsPageSchema = z.strictObject({
         most_used: text,
         time_key: text,
         repos_key: text,
-      contributions_row: text,
-      past_year: text,
+        contributions_row: text,
+        past_year: text,
       }),
       footer_html: text,
     }),

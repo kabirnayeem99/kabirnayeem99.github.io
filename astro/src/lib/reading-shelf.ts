@@ -57,10 +57,11 @@ export function groupShelfByYear<T extends { readonly dateRead?: string | null |
   });
 
   const years = [...byYear.keys()].sort((a, b) => b - a);
+  // The first and last groups are always present (hidden while empty): goodreads-loader
+  // files newly fetched books there.
   return [
-    ...(recent.length > 0 ? [group("recent", text.recentLabel, recent)] : []),
+    group("recent", text.recentLabel, recent),
     ...years.map((year) => group(String(year), yearName.format(year), byYear.get(year) ?? [])),
-    // Always present (hidden while empty): goodreads-loader files newly fetched books here.
     group("undated", text.undatedLabel, undated),
   ];
 }

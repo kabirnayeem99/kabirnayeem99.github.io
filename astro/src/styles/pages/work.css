@@ -76,6 +76,11 @@
 
   /* the company's mark as a rubber stamp, pressed just after the job's title: a ruled frame in
      the accent ink, a few degrees off true, the ink a little uneven */
+  .journal--work .journal-entry h3 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+
   .journal--work .journal-entry-head {
     column-gap: 20px;
   }
@@ -155,6 +160,73 @@
 
   .journal-contour {
     margin-block: 28px;
+  }
+
+  /* what was built there, together: each on its own colour, its name under it */
+  .journal--work .journal-entry > .work-demos {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 18px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-demo {
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--tint) 40%, var(--hair-strong));
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .work-demo .project-mat {
+    --shot-h: 124px;
+    padding: 14px;
+    border-block-end: 3px solid var(--tint);
+  }
+
+  .work-demo > a {
+    display: block;
+    padding: 8px 14px 10px;
+    font-size: var(--type-note);
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .work-demo > a:hover {
+    text-decoration: underline;
+  }
+
+  /* a phone: two across, so the group is seen together */
+  @media (max-width: 640px) {
+    .journal--work .journal-entry > .work-demos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .work-demo .project-mat {
+      --shot-h: 84px;
+      padding: 10px;
+    }
+
+    .work-demo .project-shots {
+      gap: 5px;
+    }
+
+    .work-demo > a {
+      padding: 6px 10px 8px;
+      font-size: var(--type-small);
+    }
+  }
+
+  @media (min-width: 1001px) {
+    .journal--work .journal-entry > .work-demos {
+      grid-column: 2 / -1;
+    }
   }
 
   main > .work-journal {

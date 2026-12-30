@@ -1,0 +1,85 @@
+/* A project's pictures on a mat in its brand's colour (--tint, set in the markup): the same on
+   the projects page and, grouped by job, on the work page. */
+
+@layer pages {
+  .project-mat {
+    --shot-h: 160px;
+    padding: 18px;
+    background: color-mix(in srgb, var(--tint) 20%, var(--bg));
+  }
+
+  /* side by side at one height, every picture whole: each takes width by its shape (--ar), and
+     the row stops growing where they reach --shot-h (--ars: their shapes added up) */
+  .project-shots {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    block-size: var(--shot-h);
+    max-inline-size: calc(var(--shot-h) * var(--ars) + 10px * var(--gaps));
+    margin-inline: auto;
+  }
+
+  .project-shots > * {
+    flex: var(--ar) 1 0;
+    min-inline-size: 0;
+  }
+
+  /* holds the recording's place while it is enlarged (video-zoom.ts) */
+  .project-video {
+    display: block;
+    aspect-ratio: var(--ar);
+    cursor: pointer;
+  }
+
+  .project-video video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* the mouse goes through to the frame, so leaving the frame is what sends it back */
+  .project-video video:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px -12px rgb(20 15 5 / 55%);
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  .project-shots :is(img, video) {
+    block-size: auto;
+    border-radius: 4px;
+    outline: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    outline-offset: -1px;
+  }
+
+  .project-shots:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  /* small enough that the longest line fits a card */
+  .project-code pre.astro-code {
+    block-size: var(--shot-h);
+    padding: 12px;
+    background: var(--bg) !important;
+    font-size: 0.66rem;
+  }
+
+  /* no picture: the mark of what it is built with */
+  .project-blank {
+    display: grid;
+    place-items: center;
+    block-size: var(--shot-h);
+    color: color-mix(in srgb, var(--tint) 75%, var(--text));
+  }
+
+  .project-blank .icon {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+}

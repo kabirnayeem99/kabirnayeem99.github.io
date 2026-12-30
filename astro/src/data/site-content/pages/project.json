@@ -4,112 +4,171 @@
     "en": {
       "meta": {
         "title": "Projects: Apps, Libraries and Websites · Naimul Kabir",
-        "description": "Projects by Naimul Kabir: the Ktor2Curl and kVINInfo libraries, Android apps such as Al-Khair, Daftarly and IslamQA, and websites like Mr. Perfume.",
+        "description": "Projects by Naimul Kabir: Kashkol, an e-book reader for Kindle and Mac, Android apps such as Al-Khair, Kotlin libraries, and websites like Mr. Perfume.",
         "keywords": "Naimul Kabir projects, full-stack, web apps, backend, mobile apps, Kotlin Multiplatform, Ktor library"
       },
       "header": {
         "site_title": "Projects",
         "tagline": "Some projects I’ve worked on, on my own, for clients, and at past jobs."
       },
-      "you_are_here": "You are here",
+      "filters": {
+        "search": "Search projects",
+        "kind": "Type",
+        "tech": "Built with",
+        "all": "All",
+        "count": "{shown} of {total}",
+        "none": "Nothing matches. Try another word or filter.",
+        "clear": "Clear filters"
+      },
       "tools_title": "Tools I use",
       "groups": [
         {
-          "title": "Libraries & Tools",
+          "id": "apps",
+          "title": "Apps",
           "items": [
             {
-              "title": "Ktor2Curl",
-              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
-              "meta": "2024 - Kotlin · Server/Client",
+              "id": "kashkol",
+              "tint": "#8a5a2b",
+              "title": "Kashkol",
+              "href": "https://github.com/kabirnayeem99/kashkol",
+              "meta": "2026",
               "paragraphs": [
-                "On native Android, there is a library called Ok2Curl for debugging OkHttp requests. It logs requests as curl commands, which can then be run in a terminal or shared with the backend team. Since Ktor did not have something like that, I built this for my own use.",
-                "<strong>Tech stack:</strong> Kotlin, Ktor"
+                "An e-book reader for jailbroken Kindles and the Mac. It reads English, Bangla and Urdu. It is an early beta, tested on one Kindle."
               ],
-              "stickers": [
+              "videos": [
                 {
-                  "icon": "kotlin",
-                  "label": "Kotlin"
+                  "src": "assets/videos/projects/kashkol-mac.mp4",
+                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "label": "Kashkol on a Mac",
+                  "width": 960,
+                  "height": 608
+                },
+                {
+                  "src": "assets/videos/projects/kashkol-kindle.mp4",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "label": "Kashkol on a Kindle, in the simulator",
+                  "width": 562,
+                  "height": 808
                 }
               ],
-              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'"
+              "images": [
+                {
+                  "src": "assets/images/projects/kashkol/kindle-highlighted.webp",
+                  "alt": "Kashkol on a Kindle: a highlighted sentence",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-night.webp",
+                  "alt": "Kashkol on a Kindle: night mode",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-details.webp",
+                  "alt": "Kashkol on a Kindle: details of a book",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-week.webp",
+                  "alt": "Kashkol on a Kindle: reading statistics for the week",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/mac-urdu.webp",
+                  "alt": "Kashkol on a Mac: reading an Urdu ghazal",
+                  "width": 600,
+                  "height": 601
+                }
+              ],
+              "tags": ["Rust", "Swift"],
+              "stickers": [
+                {
+                  "icon": "rust",
+                  "label": "Rust"
+                },
+                {
+                  "icon": "swift",
+                  "label": "Swift"
+                }
+              ]
             },
             {
-              "title": "kVINInfo",
-              "href": "https://github.com/kabirnayeem99/kVinInfo",
-              "meta": "2024 - Kotlin · Multiplatform",
-              "paragraphs": [
-                "A VIN library written in pure Kotlin. It can validate VINs, verify checksums, and also generate mock VINs.",
-                "<strong>Tech stack:</strong> Kotlin Multiplatform"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "Kotlin"
-                }
-              ],
-              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}"
-            }
-          ]
-        },
-        {
-          "title": "Mobile Apps",
-          "items": [
-            {
+              "id": "al-khair",
+              "tint": "#2f7d5b",
               "title": "Al-Khair",
-              "meta": "2026 - Kotlin · Compose Multiplatform",
+              "meta": "2026",
               "paragraphs": [
-                "A Bangla-first daily companion for Muslims in Bangladesh: prayer and jamat times, Quran, hadith, duas, azkar, tasbih and Qibla, following the Hanafi madhhab. Built for Multazim Solutions, and now in beta with scholars.",
-                "It has its own Quran font, Al-Khair Nurani. Religious text comes only from published sources, and the scholars review it during the beta.",
-                "<strong>Tech stack:</strong> Kotlin Multiplatform, Compose Multiplatform"
+                "A daily app for Muslims in Bangladesh: prayer times, Quran, hadith and duas. It is in beta with scholars."
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "Kotlin"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "Android"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
                 }
               ]
             },
             {
+              "id": "daftarly",
+              "tint": "#1d4ed8",
               "title": "Daftarly",
-              "href": "https://daftarty.multazimsolutions.com/",
-              "meta": "2026 - Kotlin · Laravel",
+              "href": "https://daftarly.multazimsolutions.com/",
+              "meta": "2026",
               "paragraphs": [
-                "A personal finance app for Bangladeshi households: income, spending, loans, instalments and savings, in Bangla and English. Built for Multazim Solutions, as a web app and an Android app.",
-                "<strong>Tech stack:</strong> Kotlin Multiplatform, Compose Multiplatform, Laravel, React"
+                "A money app for families in Bangladesh. It records income, spending, loans and savings, on the web and on Android."
               ],
+              "tags": ["Kotlin", "Android", "Laravel"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "Kotlin"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "Android"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                },
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "react",
+                  "label": "React"
+                }
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/daftarly/home-mobile.webp",
+                  "alt": "Daftarly homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/daftarly.mp4",
+                  "poster": "assets/images/projects/daftarly/home-desktop-480.webp",
+                  "label": "A tour of the Daftarly website",
+                  "width": 960,
+                  "height": 600
                 }
               ]
             },
             {
+              "id": "islamqa",
+              "tint": "#5b6b8c",
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
-              "meta": "2022 - Kotlin · Jetpack Compose",
+              "meta": "2022",
               "paragraphs": [
-                "The app scraped content from IslamQA.org directly on mobile and stored it locally in a database so users could search it easily. Later I stopped updating it out of respect for IslamQA’s terms of use.",
-                "Fatwas you can search offline.",
-                "<strong>Tech stack:</strong> Kotlin, Jetpack Compose, WorkManager"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "Kotlin"
-                },
-                {
-                  "icon": "android",
-                  "label": "Android"
-                }
+                "An app to search IslamQA.org answers offline. I stopped the updates to respect the site’s terms."
               ],
               "images": [
                 {
@@ -130,16 +189,27 @@
                   "width": 360,
                   "height": 760
                 }
+              ],
+              "tags": ["Kotlin", "Android"],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                }
               ]
             },
             {
+              "id": "al-hadith",
+              "tint": "#0f8a5f",
               "title": "আল হাদিস",
               "href": "https://play.google.com/store/apps/details?id=com.ihadis.ihadis&hl=en-US",
-              "meta": "2022 - Dart · Flutter",
+              "meta": "2022",
               "paragraphs": [
-                "One of the most popular Islamic apps in Bangladesh. A mobile app for reading and searching more than 49,000 Bangla hadith. I did much of the Flutter rewrite myself. Alhamdulillah.",
-                "The rewrite brought the app to iOS and gave it a fresh UI.",
-                "<strong>Tech stack:</strong> Dart, Flutter"
+                "A popular app to read and search more than 49,000 Bangla hadith. I did much of the Flutter rewrite."
               ],
               "images": [
                 {
@@ -161,21 +231,26 @@
                   "height": 640
                 }
               ],
+              "tags": ["Flutter"],
               "stickers": [
                 {
                   "icon": "flutter",
                   "label": "Flutter"
+                },
+                {
+                  "icon": "dart",
+                  "label": "Dart"
                 }
               ]
             },
             {
+              "id": "basehubs",
+              "tint": "#a14a2a",
               "title": "BaseHubs",
               "href": "https://play.google.com/store/apps/details?id=com.basehubs.app&hl=en",
-              "meta": "2021 - Kotlin · Clean Architecture",
-              "paragraphs": [
-                "Built mainly to help military families access information about local businesses.",
-                "<strong>Tech stack:</strong> Kotlin, Clean Architecture, Firebase, Parse SDK"
-              ],
+              "meta": "2021",
+              "paragraphs": ["This app helps military families find local businesses."],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
@@ -184,18 +259,20 @@
                 {
                   "icon": "android",
                   "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
                 }
               ]
             },
             {
+              "id": "boulevard-mentorship",
+              "tint": "#1583c7",
               "title": "Boulevard Mentorship",
               "href": "https://play.google.com/store/apps/details?id=com.thefivenetwork.five&hl=en",
-              "meta": "2021 - Kotlin · Multi-module",
-              "paragraphs": [
-                "Android app for Boulevard’s mentorship program, where students and early-career people meet mentors. Built as a multi-module app.",
-                "Included course modules and one-to-one mentorship flows.",
-                "<strong>Tech stack:</strong> Kotlin, multi-module Android"
-              ],
+              "meta": "2021",
+              "paragraphs": ["This app connects students with mentors. It also has courses."],
               "images": [
                 {
                   "src": "assets/images/projects/boulevard-mentorship/promotion.webp",
@@ -204,6 +281,7 @@
                   "height": 449
                 }
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
@@ -216,14 +294,12 @@
               ]
             },
             {
+              "id": "marriott-bonvoy",
+              "tint": "#8f1d2c",
               "title": "Marriott Bonvoy",
               "href": "https://play.google.com/store/apps/details?id=com.marriott.mrt&hl=en",
-              "meta": "2022 · Android · Experiment",
-              "paragraphs": [
-                "Marriott’s loyalty app. I worked on a few A/B-tested features.",
-                "My first app with millions of users.",
-                "<strong>Tech stack:</strong> Android"
-              ],
+              "meta": "2022",
+              "paragraphs": ["Marriott’s loyalty app, with millions of users. I worked on a few A/B-tested features."],
               "images": [
                 {
                   "src": "assets/images/projects/marriott-bonvoy/brand.webp",
@@ -232,6 +308,7 @@
                   "height": 492
                 }
               ],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
@@ -240,139 +317,252 @@
               ]
             },
             {
+              "id": "patient-access",
+              "tint": "#0e7490",
               "title": "PatientAccess",
-              "meta": "2021 - Android · Healthcare",
-              "paragraphs": [
-                "A healthcare app. I worked on doctor appointment booking and map integration.",
-                "<strong>Tech stack:</strong> Android, Firestore, Jetpack, Google Maps"
-              ],
+              "meta": "2021",
+              "paragraphs": ["A healthcare app. I worked on doctor appointments and maps."],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
                   "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
+                },
+                {
+                  "icon": "googlemaps",
+                  "label": "Google Maps"
                 }
               ]
             }
           ]
         },
         {
-          "title": "Other Websites",
+          "id": "libraries",
+          "title": "Libraries",
           "items": [
             {
-              "title": "Mr. Perfume",
-              "href": "https://mrperfumeshop.com/",
-              "meta": "2026 - WooCommerce · PHP",
-              "paragraphs": [
-                "Online shop for Mr. Perfume, a perfume store in Bangladesh, with a wishlist and ordering by phone or WhatsApp.",
-                "<strong>Tech stack:</strong> WordPress, WooCommerce, PHP"
-              ],
-              "images": [
+              "id": "ktor2curl",
+              "tint": "#7c3aed",
+              "title": "Ktor2Curl",
+              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
+              "meta": "2024",
+              "paragraphs": ["This library logs Ktor requests as curl commands. You can run them in a terminal."],
+              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-                  "alt": "Mr. Perfume online shop homepage on desktop",
-                  "width": 960,
-                  "height": 600
+                  "icon": "kotlin",
+                  "label": "Kotlin"
                 },
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
-                  "alt": "Mr. Perfume online shop homepage on mobile",
-                  "width": 390,
-                  "height": 844
+                  "icon": "ktor",
+                  "label": "Ktor"
                 }
               ]
             },
             {
-              "title": "Edumax Consultancy",
-              "href": "https://edumaxconsultancy.com/",
-              "meta": "2026 - WordPress · PHP",
-              "paragraphs": [
-                "Website for Edumax, a study-abroad consultancy in Bangladesh, with guides to universities, scholarships and IELTS.",
-                "<strong>Tech stack:</strong> WordPress, PHP"
-              ],
-              "images": [
+              "id": "kvininfo",
+              "tint": "#b45309",
+              "title": "kVINInfo",
+              "href": "https://github.com/kabirnayeem99/kVinInfo",
+              "meta": "2024",
+              "paragraphs": ["This library validates vehicle identification numbers (VINs). It also makes mock VINs."],
+              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/edumax/home-desktop.webp",
-                  "alt": "Edumax Consultancy homepage on desktop",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/edumax/home-mobile.webp",
-                  "alt": "Edumax Consultancy homepage on mobile",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "AL RAFA & PSDHS",
-              "meta": "2026 - WordPress · PHP",
-              "paragraphs": [
-                "Websites for two non-profits, <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">AL RAFA</a> in Dhaka and <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">PSDHS</a> in Bangladesh, each in English, Bangla and Arabic. On AL RAFA, people can donate to its projects. The PSDHS team updates its site themselves.",
-                "<strong>Tech stack:</strong> WordPress, PHP (PSDHS: custom block theme and content plugin)"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/alrafa/home-desktop.webp",
-                  "alt": "AL RAFA homepage on desktop",
-                  "width": 960,
-                  "height": 600,
-                  "caption": "Screenshots: AL RAFA"
-                },
-                {
-                  "src": "assets/images/projects/alrafa/home-mobile.webp",
-                  "alt": "AL RAFA homepage on mobile",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "সমবায় নথি",
-              "href": "https://samabaynothi.multazimsolutions.com/",
-              "meta": "2025 - PHP · Laravel",
-              "paragraphs": [
-                "A Bangla-first web app for cooperative societies. Staff and installment collectors keep member records, log monthly deposits and receipts, and check the month's collections in one place. A public demo runs on sample data.",
-                "Helps small cooperatives move off paper ledgers.",
-                "<strong>Tech stack:</strong> PHP, Laravel"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/samabay/home-desktop.webp",
-                  "alt": "সমবায় নথি homepage on desktop",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/samabay/home-mobile.webp",
-                  "alt": "সমবায় নথি homepage on mobile",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "Multazim Solutions",
-              "href": "https://multazimsolutions.com/",
-              "meta": "2026",
-              "paragraphs": ["Website for my studio: past work and how to reach us."],
-              "images": [
-                {
-                  "src": "assets/images/projects/multazim/home-desktop.webp",
-                  "alt": "Multazim Solutions homepage on desktop",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/multazim/home-mobile.webp",
-                  "alt": "Multazim Solutions homepage on mobile",
-                  "width": 390,
-                  "height": 844
+                  "icon": "kotlin",
+                  "label": "Kotlin Multiplatform"
                 }
               ]
             }
-          ],
-          "layout": "compact"
+          ]
+        },
+        {
+          "id": "websites",
+          "title": "Websites",
+          "items": [
+            {
+              "id": "mr-perfume",
+              "tint": "#16264f",
+              "title": "Mr. Perfume",
+              "href": "https://mrperfumeshop.com/",
+              "meta": "2026",
+              "paragraphs": ["An online perfume shop. It has a wishlist and takes orders by phone or WhatsApp."],
+              "images": [
+                {
+                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
+                  "alt": "Mr. Perfume online shop homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "woocommerce",
+                  "label": "WooCommerce"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/mr-perfume.mp4",
+                  "poster": "assets/images/projects/mrperfumeshop/home-desktop-480.webp",
+                  "label": "A tour of the Mr. Perfume shop",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "edumax",
+              "tint": "#c81e2b",
+              "title": "Edumax Consultancy",
+              "href": "https://edumaxconsultancy.com/",
+              "meta": "2026",
+              "paragraphs": [
+                "A website for a study-abroad consultancy. It has guides to universities, scholarships and IELTS."
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/edumax/home-mobile.webp",
+                  "alt": "Edumax Consultancy homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/edumax.mp4",
+                  "poster": "assets/images/projects/edumax/home-desktop-480.webp",
+                  "label": "A tour of the Edumax website",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "al-rafa",
+              "tint": "#14532d",
+              "title": "AL RAFA & PSDHS",
+              "meta": "2026",
+              "paragraphs": [
+                "Websites for two non-profits, <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">AL RAFA</a> and <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">PSDHS</a>, in three languages. People can donate on the AL RAFA site."
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/alrafa/home-mobile.webp",
+                  "alt": "AL RAFA homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/alrafa.mp4",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "label": "A tour of the AL RAFA website",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "samabay-nothi",
+              "tint": "#c9982b",
+              "title": "সমবায় নথি",
+              "href": "https://samabaynothi.multazimsolutions.com/",
+              "meta": "2025",
+              "paragraphs": ["A web app for cooperatives. It keeps members, deposits and receipts in one place."],
+              "images": [
+                {
+                  "src": "assets/images/projects/samabay/home-mobile.webp",
+                  "alt": "সমবায় নথি homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["Laravel", "PHP"],
+              "stickers": [
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/samabay.mp4",
+                  "poster": "assets/images/projects/samabay/home-desktop-480.webp",
+                  "label": "A tour of the সমবায় নথি website",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "multazim-solutions",
+              "tint": "#e08a10",
+              "title": "Multazim Solutions",
+              "href": "https://multazimsolutions.com/",
+              "meta": "2026",
+              "paragraphs": ["The website of my studio. It shows past work and contact details."],
+              "images": [
+                {
+                  "src": "assets/images/projects/multazim/home-mobile.webp",
+                  "alt": "Multazim Solutions homepage on mobile",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/multazim.mp4",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "label": "A tour of the Multazim Solutions website",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            }
+          ]
         }
       ],
       "footer_html": "More projects are on <a href=\"https://github.com/kabirnayeem99\" target=\"_blank\" rel=\"noreferrer\">GitHub</a>."
@@ -380,113 +570,170 @@
     "bn": {
       "meta": {
         "title": "প্রজেক্ট: অ্যাপ, লাইব্রেরি আর ওয়েবসাইট · নাঈমুল কবির",
-        "description": "নাঈমুল কবিরের প্রজেক্ট: Ktor2Curl আর kVINInfo লাইব্রেরি, আল-খাইর, দাফতারলি আর IslamQA-র মতো অ্যান্ড্রয়েড অ্যাপ, আর Mr. Perfume-এর মতো ওয়েবসাইট।",
+        "description": "নাঈমুল কবিরের প্রজেক্ট: কিন্ডল আর ম্যাকের ই-বুক রিডার কাশকোল, আল-খাইরের মতো অ্যান্ড্রয়েড অ্যাপ, কটলিন লাইব্রেরি, আর Mr. Perfume-এর মতো ওয়েবসাইট।",
         "keywords": "নাঈমুল কবির প্রজেক্ট, ফুল-স্ট্যাক, ওয়েব অ্যাপ, ব্যাকএন্ড, মোবাইল অ্যাপ, কটলিন মাল্টিপ্ল্যাটফর্ম, Ktor লাইব্রেরি"
       },
       "header": {
         "site_title": "প্রজেক্ট",
         "tagline": "যেসব প্রজেক্টে কাজ করেছি, তার কয়েকটা। কিছু নিজে, কিছু ক্লায়েন্টের জন্য, কিছু আগের চাকরিতে।"
       },
-      "you_are_here": "আপনি এখানে",
+      "filters": {
+        "search": "প্রজেক্ট খুঁজুন",
+        "kind": "ধরন",
+        "tech": "যা দিয়ে বানানো",
+        "all": "সব",
+        "count": "{total}টার মধ্যে {shown}টা",
+        "none": "কিছু পাওয়া গেল না। অন্য শব্দ বা ফিল্টার দিয়ে দেখুন।",
+        "clear": "ফিল্টার সরান"
+      },
       "tools_title": "যা দিয়ে কাজ করি",
       "groups": [
         {
-          "title": "লাইব্রেরি ও টুল",
+          "id": "apps",
+          "title": "অ্যাপ",
           "items": [
             {
-              "title": "Ktor2Curl",
-              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
-              "meta": "2024 - কটলিন · সার্ভার/ক্লায়েন্ট",
+              "id": "kashkol",
+              "tint": "#8a5a2b",
+              "title": "কাশকোল",
+              "href": "https://github.com/kabirnayeem99/kashkol",
+              "meta": "2026",
               "paragraphs": [
-                "নেটিভ অ্যান্ড্রয়েডে OkHttp রিকোয়েস্ট ডিবাগ করার জন্য Ok2Curl নামে একটা লাইব্রেরি আছে। এটা রিকোয়েস্টগুলো curl কমান্ড হিসেবে লগ করে। সেই কমান্ড টার্মিনালে চালানো যায়, বা ব্যাকএন্ড টিমকে পাঠানো যায়। Ktor-এ এমন কিছু ছিল না। তাই নিজের কাজের জন্য এটা বানিয়েছি।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন, Ktor"
+                "জেলব্রেক করা কিন্ডল আর ম্যাকের জন্য ই-বুক রিডার। ইংরেজি, বাংলা আর উর্দু পড়া যায়। এখনো শুরুর দিকের বেটা, পরীক্ষা হয়েছে একটা কিন্ডলে।"
               ],
-              "stickers": [
+              "videos": [
                 {
-                  "icon": "kotlin",
-                  "label": "কটলিন"
+                  "src": "assets/videos/projects/kashkol-mac.mp4",
+                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "label": "ম্যাকে কাশকোল",
+                  "width": 960,
+                  "height": 608
+                },
+                {
+                  "src": "assets/videos/projects/kashkol-kindle.mp4",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "label": "কিন্ডলে কাশকোল, সিমুলেটরে",
+                  "width": 562,
+                  "height": 808
                 }
               ],
-              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'"
+              "images": [
+                {
+                  "src": "assets/images/projects/kashkol/kindle-highlighted.webp",
+                  "alt": "কিন্ডলে কাশকোল: হাইলাইট করা একটা বাক্য",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-night.webp",
+                  "alt": "কিন্ডলে কাশকোল: নাইট মোড",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-details.webp",
+                  "alt": "কিন্ডলে কাশকোল: একটা বইয়ের বিবরণ",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-week.webp",
+                  "alt": "কিন্ডলে কাশকোল: সপ্তাহের পড়ার পরিসংখ্যান",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/mac-urdu.webp",
+                  "alt": "ম্যাকে কাশকোল: উর্দু গজল পড়া",
+                  "width": 600,
+                  "height": 601
+                }
+              ],
+              "tags": ["Rust", "Swift"],
+              "stickers": [
+                {
+                  "icon": "rust",
+                  "label": "Rust"
+                },
+                {
+                  "icon": "swift",
+                  "label": "Swift"
+                }
+              ]
             },
             {
-              "title": "kVINInfo",
-              "href": "https://github.com/kabirnayeem99/kVinInfo",
-              "meta": "2024 - কটলিন · মাল্টিপ্ল্যাটফর্ম",
-              "paragraphs": [
-                "খাঁটি কটলিনে লেখা একটা VIN লাইব্রেরি। এটা VIN যাচাই করে, চেকসাম মিলিয়ে দেখে। মক VIN-ও বানাতে পারে।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন মাল্টিপ্ল্যাটফর্ম"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "কটলিন"
-                }
-              ],
-              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}"
-            }
-          ]
-        },
-        {
-          "title": "মোবাইল অ্যাপ",
-          "items": [
-            {
+              "id": "al-khair",
+              "tint": "#2f7d5b",
               "title": "আল-খাইর",
-              "meta": "2026 - কটলিন · কম্পোজ মাল্টিপ্ল্যাটফর্ম",
+              "meta": "2026",
               "paragraphs": [
-                "বাংলাদেশের মুসলমানদের রোজকার সঙ্গী, বাংলাকে আগে রেখে বানানো। এতে আছে নামাজ ও জামাতের সময়, কুরআন, হাদিস, দোয়া, আজকার, তাসবিহ আর কিবলা। সব হানাফি মাজহাব অনুযায়ী। মুলতাজিম সলিউশনসের জন্য বানানো। এখন আলেমদের সঙ্গে এর বেটা চলছে।",
-                "এর নিজের একটা কুরআনের ফন্ট আছে, আল-খাইর নূরানী। দ্বীনি লেখা নেওয়া হয় শুধু প্রকাশিত উৎস থেকে। বেটার সময় আলেমরা সেগুলো যাচাই করছেন।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন মাল্টিপ্ল্যাটফর্ম, কম্পোজ মাল্টিপ্ল্যাটফর্ম"
+                "বাংলাদেশের মুসলমানদের রোজকার অ্যাপ: নামাজের সময়, কুরআন, হাদিস আর দোয়া। আলেমদের সঙ্গে বেটা চলছে।"
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "কটলিন"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
                 }
               ]
             },
             {
+              "id": "daftarly",
+              "tint": "#1d4ed8",
               "title": "দাফতারলি",
-              "href": "https://daftarty.multazimsolutions.com/",
-              "meta": "2026 - কটলিন · লারাভেল",
+              "href": "https://daftarly.multazimsolutions.com/",
+              "meta": "2026",
               "paragraphs": [
-                "বাংলাদেশের সংসারের টাকাপয়সার হিসাব রাখার অ্যাপ: আয়, খরচ, ধারদেনা, কিস্তি আর জমানো টাকা। বাংলা আর ইংরেজি দুই ভাষাতেই। মুলতাজিম সলিউশনসের জন্য বানানো, ওয়েব অ্যাপ আর অ্যান্ড্রয়েড অ্যাপ দুটোই।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন মাল্টিপ্ল্যাটফর্ম, কম্পোজ মাল্টিপ্ল্যাটফর্ম, লারাভেল, রিঅ্যাক্ট"
+                "বাংলাদেশের পরিবারের টাকার হিসাবের অ্যাপ। আয়, খরচ, ধার আর জমা লিখে রাখা যায়, ওয়েবে আর অ্যান্ড্রয়েডে।"
               ],
+              "tags": ["Kotlin", "Android", "Laravel"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "কটলিন"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                },
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "react",
+                  "label": "React"
+                }
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/daftarly/home-mobile.webp",
+                  "alt": "মোবাইলে দাফতারলির হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/daftarly.mp4",
+                  "poster": "assets/images/projects/daftarly/home-desktop-480.webp",
+                  "label": "দাফতারলির ওয়েবসাইট ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
                 }
               ]
             },
             {
+              "id": "islamqa",
+              "tint": "#5b6b8c",
               "title": "IslamQA Android",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
-              "meta": "2022 - কটলিন · জেটপ্যাক কম্পোজ",
-              "paragraphs": [
-                "অ্যাপটা মোবাইলেই IslamQA.org থেকে লেখা স্ক্র্যাপ করত। তারপর ফোনের ডেটাবেসে জমিয়ে রাখত, যাতে ইউজার সহজে সার্চ করতে পারেন। পরে IslamQA-র ব্যবহারের শর্তের প্রতি সম্মান রেখে এর আপডেট বন্ধ করে দিয়েছি।",
-                "অফলাইনে খোঁজা যায় এমন ফতোয়া।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন, জেটপ্যাক কম্পোজ, ওয়ার্কম্যানেজার"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "কটলিন"
-                },
-                {
-                  "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
-                }
-              ],
+              "meta": "2022",
+              "paragraphs": ["IslamQA.org-এর উত্তর অফলাইনে খোঁজার অ্যাপ। সাইটের শর্তের সম্মানে আপডেট বন্ধ করেছি।"],
               "images": [
                 {
                   "src": "assets/images/projects/islamqa/home.webp",
@@ -506,16 +753,27 @@
                   "width": 360,
                   "height": 760
                 }
+              ],
+              "tags": ["Kotlin", "Android"],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                }
               ]
             },
             {
+              "id": "al-hadith",
+              "tint": "#0f8a5f",
               "title": "আল হাদিস",
               "href": "https://play.google.com/store/apps/details?id=com.ihadis.ihadis&hl=en-US",
-              "meta": "2022 - ডার্ট · ফ্লাটার",
+              "meta": "2022",
               "paragraphs": [
-                "বাংলাদেশের সবচেয়ে জনপ্রিয় ইসলামি অ্যাপগুলোর একটা। 49,000-এর বেশি বাংলা হাদিস পড়া আর খোঁজার মোবাইল অ্যাপ। ফ্লাটারে নতুন করে লেখার বড় অংশটা আমি নিজেই করেছি। আলহামদুলিল্লাহ।",
-                "নতুন করে লেখার পর অ্যাপটা iOS-এ এসেছে, UI-ও নতুন হয়েছে।",
-                "<strong>টেক স্ট্যাক:</strong> ডার্ট, ফ্লাটার"
+                "49,000-এর বেশি বাংলা হাদিস পড়া ও খোঁজার জনপ্রিয় অ্যাপ। ফ্লাটারে নতুন করে লেখার অনেকটাই আমার করা।"
               ],
               "images": [
                 {
@@ -537,41 +795,48 @@
                   "height": 640
                 }
               ],
+              "tags": ["Flutter"],
               "stickers": [
                 {
                   "icon": "flutter",
-                  "label": "ফ্লাটার"
+                  "label": "Flutter"
+                },
+                {
+                  "icon": "dart",
+                  "label": "Dart"
                 }
               ]
             },
             {
+              "id": "basehubs",
+              "tint": "#a14a2a",
               "title": "BaseHubs",
               "href": "https://play.google.com/store/apps/details?id=com.basehubs.app&hl=en",
-              "meta": "2021 - কটলিন · ক্লিন আর্কিটেকচার",
-              "paragraphs": [
-                "মূলত মিলিটারি পরিবারগুলোর জন্য বানানো, যাতে তারা আশপাশের ব্যবসার খোঁজখবর পায়।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন, ক্লিন আর্কিটেকচার, ফায়ারবেস, Parse SDK"
-              ],
+              "meta": "2021",
+              "paragraphs": ["সেনা পরিবারকে আশপাশের ব্যবসা খুঁজে পেতে সাহায্য করে।"],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "কটলিন"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
                 }
               ]
             },
             {
+              "id": "boulevard-mentorship",
+              "tint": "#1583c7",
               "title": "Boulevard Mentorship",
               "href": "https://play.google.com/store/apps/details?id=com.thefivenetwork.five&hl=en",
-              "meta": "2021 - কটলিন · মাল্টি-মডিউল",
-              "paragraphs": [
-                "Boulevard-এর মেন্টরশিপ প্রোগ্রামের অ্যান্ড্রয়েড অ্যাপ। এখানে ছাত্রছাত্রী আর ক্যারিয়ারের শুরুতে থাকা মানুষ মেন্টরের দেখা পান। অ্যাপটা মাল্টি-মডিউল করে বানানো।",
-                "এতে কোর্স মডিউল ছিল, ওয়ান-টু-ওয়ান মেন্টরশিপের ফ্লো-ও ছিল।",
-                "<strong>টেক স্ট্যাক:</strong> কটলিন, মাল্টি-মডিউল অ্যান্ড্রয়েড"
-              ],
+              "meta": "2021",
+              "paragraphs": ["শিক্ষার্থীদের সঙ্গে মেন্টরদের যোগাযোগ করায়। কোর্সও আছে।"],
               "images": [
                 {
                   "src": "assets/images/projects/boulevard-mentorship/promotion.webp",
@@ -580,26 +845,25 @@
                   "height": 449
                 }
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "কটলিন"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "marriott-bonvoy",
+              "tint": "#8f1d2c",
               "title": "Marriott Bonvoy",
               "href": "https://play.google.com/store/apps/details?id=com.marriott.mrt&hl=en",
-              "meta": "2022 · অ্যান্ড্রয়েড · এক্সপেরিমেন্ট",
-              "paragraphs": [
-                "Marriott-এর লয়্যালটি অ্যাপ। কয়েকটা A/B টেস্ট করা ফিচারে কাজ করেছি।",
-                "লাখ লাখ ইউজারের অ্যাপে এটাই আমার প্রথম কাজ।",
-                "<strong>টেক স্ট্যাক:</strong> অ্যান্ড্রয়েড"
-              ],
+              "meta": "2022",
+              "paragraphs": ["ম্যারিয়টের লয়্যালটি অ্যাপ, ইউজার লাখ লাখ। কয়েকটা A/B টেস্ট করা ফিচারে কাজ করেছি।"],
               "images": [
                 {
                   "src": "assets/images/projects/marriott-bonvoy/brand.webp",
@@ -608,147 +872,259 @@
                   "height": 492
                 }
               ],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "patient-access",
+              "tint": "#0e7490",
               "title": "PatientAccess",
-              "meta": "2021 - অ্যান্ড্রয়েড · হেলথকেয়ার",
-              "paragraphs": [
-                "একটা হেলথকেয়ার অ্যাপ। ডাক্তারের অ্যাপয়েন্টমেন্ট বুকিং আর ম্যাপ ইন্টিগ্রেশনে কাজ করেছি।",
-                "<strong>টেক স্ট্যাক:</strong> অ্যান্ড্রয়েড, ফায়ারস্টোর, জেটপ্যাক, গুগল ম্যাপস"
-              ],
+              "meta": "2021",
+              "paragraphs": ["স্বাস্থ্যসেবার অ্যাপ। ডাক্তারের অ্যাপয়েন্টমেন্ট আর ম্যাপে কাজ করেছি।"],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "অ্যান্ড্রয়েড"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
+                },
+                {
+                  "icon": "googlemaps",
+                  "label": "Google Maps"
                 }
               ]
             }
           ]
         },
         {
-          "title": "অন্যান্য ওয়েবসাইট",
+          "id": "libraries",
+          "title": "লাইব্রেরি",
           "items": [
             {
-              "title": "Mr. Perfume",
-              "href": "https://mrperfumeshop.com/",
-              "meta": "2026 - উকমার্স · PHP",
-              "paragraphs": [
-                "Mr. Perfume-এর অনলাইন দোকান। বাংলাদেশের একটা পারফিউমের দোকান। সাইটে আছে উইশলিস্ট, আর ফোন বা হোয়াটসঅ্যাপে অর্ডারের ব্যবস্থা।",
-                "<strong>টেক স্ট্যাক:</strong> ওয়ার্ডপ্রেস, উকমার্স, PHP"
-              ],
-              "images": [
+              "id": "ktor2curl",
+              "tint": "#7c3aed",
+              "title": "Ktor2Curl",
+              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
+              "meta": "2024",
+              "paragraphs": ["Ktor-এর রিকোয়েস্ট curl কমান্ড হিসেবে লগ করে। সেগুলো টার্মিনালে চালানো যায়।"],
+              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-                  "alt": "ডেস্কটপে Mr. Perfume অনলাইন দোকানের হোমপেজ",
-                  "width": 960,
-                  "height": 600
+                  "icon": "kotlin",
+                  "label": "Kotlin"
                 },
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
-                  "alt": "মোবাইলে Mr. Perfume অনলাইন দোকানের হোমপেজ",
-                  "width": 390,
-                  "height": 844
+                  "icon": "ktor",
+                  "label": "Ktor"
                 }
               ]
             },
             {
-              "title": "Edumax Consultancy",
-              "href": "https://edumaxconsultancy.com/",
-              "meta": "2026 - ওয়ার্ডপ্রেস · PHP",
-              "paragraphs": [
-                "Edumax-এর ওয়েবসাইট। বাংলাদেশের একটা বিদেশে পড়াশোনার কনসালটেন্সি। সাইটে আছে ইউনিভার্সিটি, স্কলারশিপ আর IELTS নিয়ে গাইড।",
-                "<strong>টেক স্ট্যাক:</strong> ওয়ার্ডপ্রেস, PHP"
-              ],
-              "images": [
+              "id": "kvininfo",
+              "tint": "#b45309",
+              "title": "kVINInfo",
+              "href": "https://github.com/kabirnayeem99/kVinInfo",
+              "meta": "2024",
+              "paragraphs": ["গাড়ির VIN নম্বর যাচাই করে। মক VIN-ও বানায়।"],
+              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/edumax/home-desktop.webp",
-                  "alt": "ডেস্কটপে Edumax Consultancy-র হোমপেজ",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/edumax/home-mobile.webp",
-                  "alt": "মোবাইলে Edumax Consultancy-র হোমপেজ",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "AL RAFA ও PSDHS",
-              "meta": "2026 - ওয়ার্ডপ্রেস · PHP",
-              "paragraphs": [
-                "দুটো নন-প্রফিটের ওয়েবসাইট: ঢাকার <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">AL RAFA</a> আর বাংলাদেশের <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">PSDHS</a>। দুটো সাইটই ইংরেজি, বাংলা আর আরবিতে। AL RAFA-র সাইটে মানুষ ওদের প্রজেক্টে দান করতে পারেন। PSDHS-এর সাইট ওদের টিম নিজেরাই আপডেট করে।",
-                "<strong>টেক স্ট্যাক:</strong> ওয়ার্ডপ্রেস, PHP (PSDHS: কাস্টম ব্লক থিম আর কনটেন্ট প্লাগইন)"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/alrafa/home-desktop.webp",
-                  "alt": "ডেস্কটপে AL RAFA-র হোমপেজ",
-                  "width": 960,
-                  "height": 600,
-                  "caption": "স্ক্রিনশট: AL RAFA"
-                },
-                {
-                  "src": "assets/images/projects/alrafa/home-mobile.webp",
-                  "alt": "মোবাইলে AL RAFA-র হোমপেজ",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "সমবায় নথি",
-              "href": "https://samabaynothi.multazimsolutions.com/",
-              "meta": "2025 - PHP · লারাভেল",
-              "paragraphs": [
-                "সমবায় সমিতির জন্য ওয়েব অ্যাপ, বাংলাকে আগে রেখে বানানো। সমিতির কর্মী আর কিস্তি আদায়কারীরা এখানে সদস্যদের হিসাব রাখেন। মাসের জমা আর রসিদ লিখে রাখেন। মাসে কত আদায় হলো, তা-ও এক জায়গায় দেখে নেন। নমুনা ডেটা দিয়ে একটা পাবলিক ডেমোও চলছে।",
-                "ছোট সমিতিগুলো এতে কাগজের খাতা ছেড়ে আসতে পারে।",
-                "<strong>টেক স্ট্যাক:</strong> PHP, লারাভেল"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/samabay/home-desktop.webp",
-                  "alt": "ডেস্কটপে সমবায় নথির হোমপেজ",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/samabay/home-mobile.webp",
-                  "alt": "মোবাইলে সমবায় নথির হোমপেজ",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "মুলতাজিম সলিউশনস",
-              "href": "https://multazimsolutions.com/",
-              "meta": "2026",
-              "paragraphs": ["আমার স্টুডিওর ওয়েবসাইট। আগের কাজ আর আমাদের সঙ্গে যোগাযোগের উপায়।"],
-              "images": [
-                {
-                  "src": "assets/images/projects/multazim/home-desktop.webp",
-                  "alt": "ডেস্কটপে মুলতাজিম সলিউশনসের হোমপেজ",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/multazim/home-mobile.webp",
-                  "alt": "মোবাইলে মুলতাজিম সলিউশনসের হোমপেজ",
-                  "width": 390,
-                  "height": 844
+                  "icon": "kotlin",
+                  "label": "Kotlin Multiplatform"
                 }
               ]
             }
-          ],
-          "layout": "compact"
+          ]
+        },
+        {
+          "id": "websites",
+          "title": "ওয়েবসাইট",
+          "items": [
+            {
+              "id": "mr-perfume",
+              "tint": "#16264f",
+              "title": "Mr. Perfume",
+              "href": "https://mrperfumeshop.com/",
+              "meta": "2026",
+              "paragraphs": ["পারফিউমের অনলাইন দোকান। উইশলিস্ট আছে, অর্ডার করা যায় ফোনে বা হোয়াটসঅ্যাপে।"],
+              "images": [
+                {
+                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
+                  "alt": "মোবাইলে Mr. Perfume অনলাইন দোকানের হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "woocommerce",
+                  "label": "WooCommerce"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/mr-perfume.mp4",
+                  "poster": "assets/images/projects/mrperfumeshop/home-desktop-480.webp",
+                  "label": "Mr. Perfume-এর দোকান ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "edumax",
+              "tint": "#c81e2b",
+              "title": "Edumax Consultancy",
+              "href": "https://edumaxconsultancy.com/",
+              "meta": "2026",
+              "paragraphs": ["বিদেশে পড়াশোনার কনসালটেন্সির ওয়েবসাইট। ইউনিভার্সিটি, স্কলারশিপ আর IELTS-এর গাইড আছে।"],
+              "images": [
+                {
+                  "src": "assets/images/projects/edumax/home-mobile.webp",
+                  "alt": "মোবাইলে Edumax Consultancy-র হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/edumax.mp4",
+                  "poster": "assets/images/projects/edumax/home-desktop-480.webp",
+                  "label": "Edumax-এর ওয়েবসাইট ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "al-rafa",
+              "tint": "#14532d",
+              "title": "AL RAFA ও PSDHS",
+              "meta": "2026",
+              "paragraphs": [
+                "দুটো নন-প্রফিটের ওয়েবসাইট, <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">AL RAFA</a> আর <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">PSDHS</a>, তিন ভাষায়। AL RAFA-র সাইটে দান করা যায়।"
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/alrafa/home-mobile.webp",
+                  "alt": "মোবাইলে AL RAFA-র হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/alrafa.mp4",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "label": "AL RAFA-র ওয়েবসাইট ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "samabay-nothi",
+              "tint": "#c9982b",
+              "title": "সমবায় নথি",
+              "href": "https://samabaynothi.multazimsolutions.com/",
+              "meta": "2025",
+              "paragraphs": ["সমবায় সমিতির ওয়েব অ্যাপ। সদস্য, জমা আর রসিদ এক জায়গায় থাকে।"],
+              "images": [
+                {
+                  "src": "assets/images/projects/samabay/home-mobile.webp",
+                  "alt": "মোবাইলে সমবায় নথির হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["Laravel", "PHP"],
+              "stickers": [
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/samabay.mp4",
+                  "poster": "assets/images/projects/samabay/home-desktop-480.webp",
+                  "label": "সমবায় নথির ওয়েবসাইট ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "multazim-solutions",
+              "tint": "#e08a10",
+              "title": "মুলতাজিম সলিউশনস",
+              "href": "https://multazimsolutions.com/",
+              "meta": "2026",
+              "paragraphs": ["আমার স্টুডিওর ওয়েবসাইট। আগের কাজ আর যোগাযোগের ঠিকানা আছে।"],
+              "images": [
+                {
+                  "src": "assets/images/projects/multazim/home-mobile.webp",
+                  "alt": "মোবাইলে মুলতাজিম সলিউশনসের হোমপেজ",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/multazim.mp4",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "label": "মুলতাজিম সলিউশনসের ওয়েবসাইট ঘুরে দেখা",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            }
+          ]
         }
       ],
       "footer_html": "আরও প্রজেক্ট আছে <a href=\"https://github.com/kabirnayeem99\" target=\"_blank\" rel=\"noreferrer\">গিটহাব</a>-এ।"
@@ -756,113 +1132,170 @@
     "ar": {
       "meta": {
         "title": "المشاريع: تطبيقات ومكتبات ومواقع · نعيم الكبير",
-        "description": "مشاريع نعيم الكبير: مكتبتا كيتور تو كيرل وكي فين إنفو، وتطبيقات أندرويد مثل الخير ودفترلي وإسلام كيو إيه، ومواقع مثل مستر بيرفيوم.",
+        "description": "مشاريع نعيم الكبير: كشكول، قارئ كتب لكيندل والماك، وتطبيقات أندرويد مثل الخير، ومكتبات كوتلن، ومواقع مثل مستر بيرفيوم.",
         "keywords": "مشاريع نعيم الكبير، فول ستاك، تطبيقات ويب، باك إند، تطبيقات موبايل، كوتلن مالتي بلاتفورم، مكتبة كيتور"
       },
       "header": {
         "site_title": "المشاريع",
         "tagline": "بعض المشاريع التي عملت عليها: وحدي، وللعملاء، وفي وظائفي السابقة."
       },
-      "you_are_here": "أنت هنا",
+      "filters": {
+        "search": "ابحث في المشاريع",
+        "kind": "النوع",
+        "tech": "التقنية",
+        "all": "الكل",
+        "count": "{shown} من {total}",
+        "none": "لا نتائج. جرب كلمة أخرى أو مرشحا آخر.",
+        "clear": "إزالة المرشحات"
+      },
       "tools_title": "أدوات أستعملها",
       "groups": [
         {
-          "title": "المكتبات والأدوات",
+          "id": "apps",
+          "title": "التطبيقات",
           "items": [
             {
-              "title": "كِيتُور تُو كِيرْل",
-              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
-              "meta": "2024 - كُوتْلِن · سِيرْفَر/كْلَايِنْت",
+              "id": "kashkol",
+              "tint": "#8a5a2b",
+              "title": "كشكول",
+              "href": "https://github.com/kabirnayeem99/kashkol",
+              "meta": "2026",
               "paragraphs": [
-                "في أَنْدْرُوِيد النِّيتِف مكتبة اسمها أُوكِي تُو كيرل، لعمل دِيبَغ لطلبات أُوكِي إِتْش تِي تِي بِي. تسجل الطلبات في صورة أوامر كِيرْل. ثم يمكن تشغيلها في التيرمنال، أو إرسالها إلى فريق الْبَاك إند. ولم يكن في كِيتُور شيء كهذا، فبنيت هذه المكتبة لاستعمالي.",
-                "<strong>التقنيات:</strong> كوتلن، كِيتُور"
+                "قارئ كتب لأجهزة كِينْدِل المفتوحة بالْجِيلْبْرِيك وللماك. يقرأ الإنجليزية والبنغالية والأردية. نسخة بِيتَا مبكرة، جربت على جهاز كِينْدِل واحد."
               ],
-              "stickers": [
+              "videos": [
                 {
-                  "icon": "kotlin",
-                  "label": "كُوتْلِن"
+                  "src": "assets/videos/projects/kashkol-mac.mp4",
+                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "label": "كشكول على الماك",
+                  "width": 960,
+                  "height": 608
+                },
+                {
+                  "src": "assets/videos/projects/kashkol-kindle.mp4",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "label": "كشكول على كِينْدِل، في الْمُحَاكِي",
+                  "width": 562,
+                  "height": 808
                 }
               ],
-              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'"
+              "images": [
+                {
+                  "src": "assets/images/projects/kashkol/kindle-highlighted.webp",
+                  "alt": "كشكول على كِينْدِل: جملة مظللة",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-night.webp",
+                  "alt": "كشكول على كِينْدِل: الوضع الليلي",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-details.webp",
+                  "alt": "كشكول على كِينْدِل: تفاصيل كتاب",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-week.webp",
+                  "alt": "كشكول على كِينْدِل: إحصاءات القراءة لهذا الأسبوع",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/mac-urdu.webp",
+                  "alt": "كشكول على الماك: قراءة غزل أردي",
+                  "width": 600,
+                  "height": 601
+                }
+              ],
+              "tags": ["Rust", "Swift"],
+              "stickers": [
+                {
+                  "icon": "rust",
+                  "label": "Rust"
+                },
+                {
+                  "icon": "swift",
+                  "label": "Swift"
+                }
+              ]
             },
             {
-              "title": "كِي فِين إِنْفُو",
-              "href": "https://github.com/kabirnayeem99/kVinInfo",
-              "meta": "2024 - كُوتْلِن · مَالْتِي بْلَاتْفُورْم",
-              "paragraphs": [
-                "مكتبة لأرقام الهيكل، مكتوبة بِكُوتْلِن خالصة. تتحقق من صحة الرقم، وتفحص التْشِيكْسَم. وتولد أيضا أرقاما وهمية للتجربة.",
-                "<strong>التقنيات:</strong> كُوتْلِن مَالْتِي بْلَاتْفُورْم"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "كُوتْلِن"
-                }
-              ],
-              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}"
-            }
-          ]
-        },
-        {
-          "title": "تطبيقات الْمُوبَايِل",
-          "items": [
-            {
+              "id": "al-khair",
+              "tint": "#2f7d5b",
               "title": "الخير",
-              "meta": "2026 - كُوتْلِن · كُومْبُوز مَالْتِي بْلَاتْفُورْم",
+              "meta": "2026",
               "paragraphs": [
-                "رفيق يومي للمسلمين في بنغلاديش، بالبنغالية أولا. فيه أوقات الصلاة والجماعة، والقرآن، والحديث، والأدعية، والأذكار، والتسبيح، والقبلة، على المذهب الحنفي. صنع لملتزم سولوشنز، وهو الآن في نسخة بِيتَا مع العلماء.",
-                "له خط قرآني خاص اسمه «الخير نوراني». ولا تؤخذ النصوص الدينية إلا من مصادر منشورة. ويراجعها العلماء في أثناء الْبِيتَا.",
-                "<strong>التقنيات:</strong> كُوتْلِن مَالْتِي بلاتفورم، كُومْبُوز مَالْتِي بْلَاتْفُورْم"
+                "تطبيق يومي للمسلمين في بنغلاديش: أوقات الصلاة والقرآن والحديث والأدعية. هو الآن في نسخة بِيتَا مع العلماء."
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "كُوتْلِن"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
                 }
               ]
             },
             {
+              "id": "daftarly",
+              "tint": "#1d4ed8",
               "title": "دَفْتَرْلِي",
-              "href": "https://daftarty.multazimsolutions.com/",
-              "meta": "2026 - كُوتْلِن · لَارَافِيل",
+              "href": "https://daftarly.multazimsolutions.com/",
+              "meta": "2026",
               "paragraphs": [
-                "تطبيق للمالية الشخصية للأسر البنغلاديشية: الدخل، والمصروف، والقروض، والأقساط، والمدخرات، بالبنغالية والإنجليزية. صنع لملتزم سولوشنز، تطبيق ويب وتطبيق أَنْدْرُوِيد.",
-                "<strong>التقنيات:</strong> كُوتْلِن مَالْتِي بلاتفورم، كُومْبُوز مَالْتِي بلاتفورم، لارافيل، رِيآكْت"
+                "تطبيق لمال الأسرة في بنغلاديش. يسجل الدخل والمصروف والقروض والمدخرات، على الويب وعلى أَنْدْرُوِيد."
               ],
+              "tags": ["Kotlin", "Android", "Laravel"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "كُوتْلِن"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                },
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "react",
+                  "label": "React"
+                }
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/daftarly/home-mobile.webp",
+                  "alt": "صفحة دَفْتَرْلِي الرئيسية على الْمُوبَايِل",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/daftarly.mp4",
+                  "poster": "assets/images/projects/daftarly/home-desktop-480.webp",
+                  "label": "جولة في موقع دَفْتَرْلِي",
+                  "width": 960,
+                  "height": 600
                 }
               ]
             },
             {
+              "id": "islamqa",
+              "tint": "#5b6b8c",
               "title": "إسلام كِيُو إِيه أَنْدْرُوِيد",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
-              "meta": "2022 - كُوتْلِن · جِيتْبَاك كُومْبُوز",
-              "paragraphs": [
-                "كان التطبيق يسحب محتوى موقع إسلام كِيُو إِيه على الْمُوبَايِل مباشرة. ثم يحفظه في قاعدة بيانات على الجهاز، ليبحث فيه المستخدم بسهولة. ثم توقفت عن تحديثه، احتراما لشروط استخدام إسلام كِيُو إِيه.",
-                "فتاوى يمكن البحث فيها أُوفْلَايْن.",
-                "<strong>التقنيات:</strong> كوتلن، جِيتْبَاك كومبوز، وورك مَانِيجَر"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "كُوتْلِن"
-                },
-                {
-                  "icon": "android",
-                  "label": "أَنْدْرُوِيد"
-                }
-              ],
+              "meta": "2022",
+              "paragraphs": ["تطبيق للبحث في أجوبة إسلام كِيُو إِيه بلا إنترنت. أوقفت تحديثه احتراما لشروط الموقع."],
               "images": [
                 {
                   "src": "assets/images/projects/islamqa/home.webp",
@@ -882,16 +1315,27 @@
                   "width": 360,
                   "height": 760
                 }
+              ],
+              "tags": ["Kotlin", "Android"],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                }
               ]
             },
             {
+              "id": "al-hadith",
+              "tint": "#0f8a5f",
               "title": "আল হাদিস",
               "href": "https://play.google.com/store/apps/details?id=com.ihadis.ihadis&hl=en-US",
-              "meta": "2022 - دارت · فْلَاتَر",
+              "meta": "2022",
               "paragraphs": [
-                "من أشهر التطبيقات الإسلامية في بنغلاديش. تطبيق مُوبَايِل لقراءة أكثر من 49,000 حديث بالبنغالية، والبحث فيها. وقمت بنفسي بجزء كبير من إعادة كتابته بِفْلَاتَر. الحمد لله.",
-                "جاءت إعادة الكتابة بالتطبيق إلى آي أو إس، وأعطته واجهة جديدة.",
-                "<strong>التقنيات:</strong> دارت، فْلَاتَر"
+                "تطبيق مشهور لقراءة أكثر من 49,000 حديث بالبنغالية والبحث فيها. كتبت جزءا كبيرا من نسخته الجديدة بِفْلَاتَر."
               ],
               "images": [
                 {
@@ -913,41 +1357,48 @@
                   "height": 640
                 }
               ],
+              "tags": ["Flutter"],
               "stickers": [
                 {
                   "icon": "flutter",
-                  "label": "فْلَاتَر"
+                  "label": "Flutter"
+                },
+                {
+                  "icon": "dart",
+                  "label": "Dart"
                 }
               ]
             },
             {
+              "id": "basehubs",
+              "tint": "#a14a2a",
               "title": "بَيْس هَبْز",
               "href": "https://play.google.com/store/apps/details?id=com.basehubs.app&hl=en",
-              "meta": "2021 - كُوتْلِن · كْلِين آرْكِيتِكْتْشَر",
-              "paragraphs": [
-                "بني أساسا ليساعد الأسر العسكرية على الوصول إلى معلومات عن الأعمال المحلية.",
-                "<strong>التقنيات:</strong> كوتلن، كْلِين آركيتكتشر، فايربيس، بَارْس إِس دِي كِي"
-              ],
+              "meta": "2021",
+              "paragraphs": ["يساعد أسر العسكريين على إيجاد المتاجر والخدمات القريبة."],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "كُوتْلِن"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
                 }
               ]
             },
             {
+              "id": "boulevard-mentorship",
+              "tint": "#1583c7",
               "title": "بُولِيفَارْد مِنْتُورْشِب",
               "href": "https://play.google.com/store/apps/details?id=com.thefivenetwork.five&hl=en",
-              "meta": "2021 - كُوتْلِن · مَالْتِي مُودْيُول",
-              "paragraphs": [
-                "تطبيق أَنْدْرُوِيد لبرنامج الإرشاد في بُولِيفَارْد. فيه يلتقي الطلاب والمبتدئون في مسيرتهم المهنية بمرشدين. وبني تطبيقا متعدد الْمُودْيُولَات.",
-                "ضم وحدات دراسية، ومسارات للإرشاد الفردي.",
-                "<strong>التقنيات:</strong> كوتلن، أَنْدْرُوِيد مَالْتِي مُودْيُول"
-              ],
+              "meta": "2021",
+              "paragraphs": ["يصل الطلاب بالمرشدين. وفيه دورات أيضا."],
               "images": [
                 {
                   "src": "assets/images/projects/boulevard-mentorship/promotion.webp",
@@ -956,25 +1407,26 @@
                   "height": 449
                 }
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "كُوتْلِن"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "marriott-bonvoy",
+              "tint": "#8f1d2c",
               "title": "مَارِيُوت بُونْفُوي",
               "href": "https://play.google.com/store/apps/details?id=com.marriott.mrt&hl=en",
-              "meta": "2022 · أَنْدْرُوِيد · تجربة",
+              "meta": "2022",
               "paragraphs": [
-                "تطبيق الولاء من مَارِيُوت. عملت فيه على بعض الميزات التي خضعت لاختبارات إِيه/بِي.",
-                "أول تطبيق أعمل عليه يستخدمه الملايين.",
-                "<strong>التقنيات:</strong> أَنْدْرُوِيد"
+                "تطبيق الولاء لِمَارِيُوت، ومستخدموه بالملايين. عملت على بعض الميزات التي اختبرت باختبار A/B."
               ],
               "images": [
                 {
@@ -984,147 +1436,259 @@
                   "height": 492
                 }
               ],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "patient-access",
+              "tint": "#0e7490",
               "title": "بَاشِنْت أَكْسِس",
-              "meta": "2021 - أَنْدْرُوِيد · رعاية صحية",
-              "paragraphs": [
-                "تطبيق للرعاية الصحية. عملت فيه على حجز مواعيد الأطباء، وعلى ربط الخرائط.",
-                "<strong>التقنيات:</strong> أندرويد، فايرستور، جيتباك، خرائط جُوجِل"
-              ],
+              "meta": "2021",
+              "paragraphs": ["تطبيق صحي. عملت على حجز مواعيد الأطباء وعلى الخرائط."],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "أَنْدْرُوِيد"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
+                },
+                {
+                  "icon": "googlemaps",
+                  "label": "Google Maps"
                 }
               ]
             }
           ]
         },
         {
-          "title": "مواقع أخرى",
+          "id": "libraries",
+          "title": "المكتبات",
           "items": [
             {
-              "title": "مِسْتَر بِيرْفْيُوم",
-              "href": "https://mrperfumeshop.com/",
-              "meta": "2026 - وُوكُومِرْس · بِي إِتْش بِي",
-              "paragraphs": [
-                "متجر إلكتروني لِمِسْتَر بيرفيوم، وهو محل عطور في بنغلاديش. فيه قائمة أمنيات، ويمكن الطلب بالهاتف أو واتساب.",
-                "<strong>التقنيات:</strong> ووردبريس، ووكومرس، بِي إِتْش بِي"
-              ],
-              "images": [
+              "id": "ktor2curl",
+              "tint": "#7c3aed",
+              "title": "كِيتُور تُو كِيرْل",
+              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
+              "meta": "2024",
+              "paragraphs": ["مكتبة تسجل طلبات كِيتُور في صورة أوامر كِيرْل. ويمكن تشغيلها في التِّيرْمِنَال."],
+              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-                  "alt": "الصفحة الرئيسية لمتجر مِسْتَر بِيرْفْيُوم على الحاسوب",
-                  "width": 960,
-                  "height": 600
+                  "icon": "kotlin",
+                  "label": "Kotlin"
                 },
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
-                  "alt": "الصفحة الرئيسية لمتجر مِسْتَر بِيرْفْيُوم على الجوال",
-                  "width": 390,
-                  "height": 844
+                  "icon": "ktor",
+                  "label": "Ktor"
                 }
               ]
             },
             {
-              "title": "إِيدُومَاكْس كُونْسَلْتَنْسِي",
-              "href": "https://edumaxconsultancy.com/",
-              "meta": "2026 - وُورْدْبْرِيس · بِي إِتْش بِي",
-              "paragraphs": [
-                "موقع إيدوماكس، وهي شركة استشارات للدراسة في الخارج، في بنغلاديش. فيه أدلة للجامعات، والمنح، واختبار آيِلْتْس.",
-                "<strong>التقنيات:</strong> ووردبريس، بِي إِتْش بِي"
-              ],
-              "images": [
+              "id": "kvininfo",
+              "tint": "#b45309",
+              "title": "كِي فِين إِنْفُو",
+              "href": "https://github.com/kabirnayeem99/kVinInfo",
+              "meta": "2024",
+              "paragraphs": ["مكتبة تتحقق من أرقام هياكل السيارات. وتولد أرقاما وهمية للتجربة."],
+              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/edumax/home-desktop.webp",
-                  "alt": "الصفحة الرئيسية لموقع إِيدُومَاكْس كُونْسَلْتَنْسِي على الحاسوب",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/edumax/home-mobile.webp",
-                  "alt": "الصفحة الرئيسية لموقع إِيدُومَاكْس كُونْسَلْتَنْسِي على الجوال",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "أَلْ رَافَا وَبِي إِس دِي إِتْش إِس",
-              "meta": "2026 - وُورْدْبْرِيس · بِي إِتْش بِي",
-              "paragraphs": [
-                "موقعان لمنظمتين غير ربحيتين: <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">أَلْ رَافَا</a> في دكا، و<a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">بِي إِس دِي إِتْش إِس</a> في بنغلاديش. كل موقع بالإنجليزية والبنغالية والعربية. في موقع أَلْ رَافَا يستطيع الناس التبرع لمشاريعها. وفريق بِي إِس دِي إِتْش إِس يحدث موقعه بنفسه.",
-                "<strong>التقنيات:</strong> ووردبريس، بِي إِتْش بِي (بِي إِس دِي إِتْش إِس: ثِيم بْلُوكَات مخصص، وَپْلَغِن للمحتوى)"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/alrafa/home-desktop.webp",
-                  "alt": "الصفحة الرئيسية لموقع أَلْ رَافَا على الحاسوب",
-                  "width": 960,
-                  "height": 600,
-                  "caption": "لقطات الشاشة: أَلْ رَافَا"
-                },
-                {
-                  "src": "assets/images/projects/alrafa/home-mobile.webp",
-                  "alt": "الصفحة الرئيسية لموقع أَلْ رَافَا على الجوال",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "সমবায় নথি",
-              "href": "https://samabaynothi.multazimsolutions.com/",
-              "meta": "2025 - بِي إِتْش بِي · لَارَافِيل",
-              "paragraphs": [
-                "تطبيق ويب للجمعيات التعاونية، بالبنغالية أولا. يحفظ فيه الموظفون وجامعو الأقساط سجلات الأعضاء. ويسجلون الودائع الشهرية والإيصالات. ويراجعون تحصيل الشهر في مكان واحد. وهناك دِيمُو عام يعمل ببيانات تجريبية.",
-                "يساعد الجمعيات الصغيرة على ترك الدفاتر الورقية.",
-                "<strong>التقنيات:</strong> بِي إِتْش بي، لَارَافِيل"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/samabay/home-desktop.webp",
-                  "alt": "الصفحة الرئيسية لـ«সমবায় নথি» على الحاسوب",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/samabay/home-mobile.webp",
-                  "alt": "الصفحة الرئيسية لـ«সমবায় নথি» على الجوال",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "ملتزم سُولُوشِنْز",
-              "href": "https://multazimsolutions.com/",
-              "meta": "2026",
-              "paragraphs": ["موقع الاستوديو الذي أديره: أعمالنا السابقة، وطرق التواصل معنا."],
-              "images": [
-                {
-                  "src": "assets/images/projects/multazim/home-desktop.webp",
-                  "alt": "الصفحة الرئيسية لموقع ملتزم سُولُوشِنْز على الحاسوب",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/multazim/home-mobile.webp",
-                  "alt": "الصفحة الرئيسية لموقع ملتزم سُولُوشِنْز على الجوال",
-                  "width": 390,
-                  "height": 844
+                  "icon": "kotlin",
+                  "label": "Kotlin Multiplatform"
                 }
               ]
             }
-          ],
-          "layout": "compact"
+          ]
+        },
+        {
+          "id": "websites",
+          "title": "المواقع",
+          "items": [
+            {
+              "id": "mr-perfume",
+              "tint": "#16264f",
+              "title": "مِسْتَر بِيرْفْيُوم",
+              "href": "https://mrperfumeshop.com/",
+              "meta": "2026",
+              "paragraphs": ["متجر عطور على الإنترنت. فيه قائمة أمنيات، والطلب بالهاتف أو واتساب."],
+              "images": [
+                {
+                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
+                  "alt": "الصفحة الرئيسية لمتجر مِسْتَر بِيرْفْيُوم على الجوال",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "woocommerce",
+                  "label": "WooCommerce"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/mr-perfume.mp4",
+                  "poster": "assets/images/projects/mrperfumeshop/home-desktop-480.webp",
+                  "label": "جولة في متجر مِسْتَر بِيرْفْيُوم",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "edumax",
+              "tint": "#c81e2b",
+              "title": "إِيدُومَاكْس كُونْسَلْتَنْسِي",
+              "href": "https://edumaxconsultancy.com/",
+              "meta": "2026",
+              "paragraphs": ["موقع لشركة استشارات للدراسة في الخارج. فيه أدلة للجامعات والمنح واختبار آيِلْتْس."],
+              "images": [
+                {
+                  "src": "assets/images/projects/edumax/home-mobile.webp",
+                  "alt": "الصفحة الرئيسية لموقع إِيدُومَاكْس كُونْسَلْتَنْسِي على الجوال",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/edumax.mp4",
+                  "poster": "assets/images/projects/edumax/home-desktop-480.webp",
+                  "label": "جولة في موقع إِيدُومَاكْس",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "al-rafa",
+              "tint": "#14532d",
+              "title": "أَلْ رَافَا وَبِي إِس دِي إِتْش إِس",
+              "meta": "2026",
+              "paragraphs": [
+                "موقعان لمنظمتين غير ربحيتين، <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">أَلْ رَافَا</a> و<a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">بِي إِس دِي إِتْش إِس</a>، بثلاث لغات. ويمكن التبرع في موقع أَلْ رَافَا."
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/alrafa/home-mobile.webp",
+                  "alt": "الصفحة الرئيسية لموقع أَلْ رَافَا على الجوال",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/alrafa.mp4",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "label": "جولة في موقع أَلْ رَافَا",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "samabay-nothi",
+              "tint": "#c9982b",
+              "title": "সমবায় নথি",
+              "href": "https://samabaynothi.multazimsolutions.com/",
+              "meta": "2025",
+              "paragraphs": ["تطبيق ويب للجمعيات التعاونية. يجمع الأعضاء والودائع والإيصالات في مكان واحد."],
+              "images": [
+                {
+                  "src": "assets/images/projects/samabay/home-mobile.webp",
+                  "alt": "الصفحة الرئيسية لـ«সমবায় নথি» على الجوال",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["Laravel", "PHP"],
+              "stickers": [
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/samabay.mp4",
+                  "poster": "assets/images/projects/samabay/home-desktop-480.webp",
+                  "label": "جولة في موقع সমবায় নথি",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "multazim-solutions",
+              "tint": "#e08a10",
+              "title": "ملتزم سُولُوشِنْز",
+              "href": "https://multazimsolutions.com/",
+              "meta": "2026",
+              "paragraphs": ["موقع الاستوديو الذي أديره. فيه أعمالنا السابقة وطرق التواصل."],
+              "images": [
+                {
+                  "src": "assets/images/projects/multazim/home-mobile.webp",
+                  "alt": "الصفحة الرئيسية لموقع ملتزم سُولُوشِنْز على الجوال",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/multazim.mp4",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "label": "جولة في موقع ملتزم سُولُوشِنْز",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            }
+          ]
         }
       ],
       "footer_html": "مشاريع أخرى على <a href=\"https://github.com/kabirnayeem99\" target=\"_blank\" rel=\"noreferrer\">غِيتْهَاب</a>."
@@ -1132,112 +1696,171 @@
     "ur": {
       "meta": {
         "title": "پراجیکٹس: ایپس، لائبریریاں اور ویب سائٹس · نعیم الکبیر",
-        "description": "نعیم الکبیر کے پراجیکٹس: کیٹور ٹو کرل اور کے وِن انفو لائبریریاں، الخیر، دفترلی اور اسلام کیو اے جیسی اینڈرائیڈ ایپس، اور مسٹر پرفیوم جیسی ویب سائٹس۔",
+        "description": "نعیم الکبیر کے پراجیکٹس: کنڈل اور میک کا ای بک ریڈر کشکول، الخیر جیسی اینڈرائیڈ ایپس، کوٹلن لائبریریاں، اور مسٹر پرفیوم جیسی ویب سائٹس۔",
         "keywords": "نعیم الکبیر پراجیکٹس، فل اسٹیک، ویب ایپس، بیک اینڈ، موبائل ایپس، کوٹلن ملٹی پلیٹ فارم، کیٹور لائبریری"
       },
       "header": {
         "site_title": "پراجیکٹس",
         "tagline": "کچھ پراجیکٹس جن پر کام کیا: کچھ اپنے طور پر، کچھ کلائنٹس کے لیے، کچھ پچھلی نوکریوں میں۔"
       },
-      "you_are_here": "آپ یہاں ہیں",
+      "filters": {
+        "search": "پراجیکٹس میں تلاش کریں",
+        "kind": "قسم",
+        "tech": "کس سے بنا",
+        "all": "سب",
+        "count": "{total} میں سے {shown}",
+        "none": "کچھ نہیں ملا۔ کوئی اور لفظ یا فلٹر آزمائیں۔",
+        "clear": "فلٹر ہٹائیں"
+      },
       "tools_title": "جن ٹولز سے کام لیتا ہوں",
       "groups": [
         {
-          "title": "لائبریریاں اور ٹولز",
+          "id": "apps",
+          "title": "ایپس",
           "items": [
             {
-              "title": "کیٹور ٹو کرل",
-              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
-              "meta": "2024 - کوٹلن · سرور/کلائنٹ",
+              "id": "kashkol",
+              "tint": "#8a5a2b",
+              "title": "کشکول",
+              "href": "https://github.com/kabirnayeem99/kashkol",
+              "meta": "2026",
               "paragraphs": [
-                "نیٹو اینڈرائیڈ میں اوکے ایچ ٹی ٹی پی کی ریکویسٹس ڈیبگ کرنے کے لیے اوکے ٹو کرل نام کی ایک لائبریری ہے۔ یہ ریکویسٹس کو کرل کمانڈز کی شکل میں لاگ کرتی ہے۔ پھر انہیں ٹرمینل میں چلایا جا سکتا ہے، یا بیک اینڈ ٹیم کو بھیجا جا سکتا ہے۔ کیٹور میں ایسی کوئی چیز نہیں تھی۔ اس لیے اپنے کام کے لیے یہ بنا لی۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن، کیٹور"
+                "جیل بریک کیے ہوئے کنڈل اور میک کے لیے ای بک ریڈر۔ انگریزی، بنگلہ اور اردو پڑھتا ہے۔ ابھی ابتدائی بیٹا ہے، ایک کنڈل پر آزمایا گیا۔"
               ],
-              "stickers": [
+              "videos": [
                 {
-                  "icon": "kotlin",
-                  "label": "کوٹلن"
+                  "src": "assets/videos/projects/kashkol-mac.mp4",
+                  "poster": "assets/images/projects/kashkol/mac-poster.webp",
+                  "label": "میک پر کشکول",
+                  "width": 960,
+                  "height": 608
+                },
+                {
+                  "src": "assets/videos/projects/kashkol-kindle.mp4",
+                  "poster": "assets/images/projects/kashkol/kindle-poster.webp",
+                  "label": "کنڈل پر کشکول، سمیولیٹر میں",
+                  "width": 562,
+                  "height": 808
                 }
               ],
-              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'"
+              "images": [
+                {
+                  "src": "assets/images/projects/kashkol/kindle-highlighted.webp",
+                  "alt": "کنڈل پر کشکول: ہائی لائٹ کیا ہوا جملہ",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-night.webp",
+                  "alt": "کنڈل پر کشکول: نائٹ موڈ",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-details.webp",
+                  "alt": "کنڈل پر کشکول: ایک کتاب کی تفصیل",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/kindle-week.webp",
+                  "alt": "کنڈل پر کشکول: ہفتے بھر کے پڑھنے کے اعداد و شمار",
+                  "width": 450,
+                  "height": 608
+                },
+                {
+                  "src": "assets/images/projects/kashkol/mac-urdu.webp",
+                  "alt": "میک پر کشکول: اردو غزل پڑھتے ہوئے",
+                  "width": 600,
+                  "height": 601
+                }
+              ],
+              "tags": ["Rust", "Swift"],
+              "stickers": [
+                {
+                  "icon": "rust",
+                  "label": "Rust"
+                },
+                {
+                  "icon": "swift",
+                  "label": "Swift"
+                }
+              ]
             },
             {
-              "title": "کے وِن انفو",
-              "href": "https://github.com/kabirnayeem99/kVinInfo",
-              "meta": "2024 - کوٹلن · ملٹی پلیٹ فارم",
-              "paragraphs": [
-                "خالص کوٹلن میں لکھی ایک وی آئی این لائبریری۔ یہ وی آئی این کی جانچ کرتی ہے اور چیک سم پرکھتی ہے۔ موک وی آئی این بھی بنا سکتی ہے۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن ملٹی پلیٹ فارم"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "کوٹلن"
-                }
-              ],
-              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}"
-            }
-          ]
-        },
-        {
-          "title": "موبائل ایپس",
-          "items": [
-            {
+              "id": "al-khair",
+              "tint": "#2f7d5b",
               "title": "الخیر",
-              "meta": "2026 - کوٹلن · کمپوز ملٹی پلیٹ فارم",
+              "meta": "2026",
               "paragraphs": [
-                "بنگلہ دیش کے مسلمانوں کے لیے روزمرہ کا ساتھی، جس میں بنگلہ سب سے پہلے ہے۔ اس میں نماز اور جماعت کے اوقات، قرآن، حدیث، دعائیں، اذکار، تسبیح اور قبلہ ہیں، حنفی مسلک کے مطابق۔ ملتزم سلوشنز کے لیے بنائی گئی۔ اب علما کے ساتھ اس کی بیٹا ٹیسٹنگ چل رہی ہے۔",
-                "اس کا اپنا قرآنی فونٹ ہے، الخیر نورانی۔ دینی متن صرف شائع شدہ مآخذ سے لیا جاتا ہے۔ بیٹا ٹیسٹنگ کے دوران علما اس کی جانچ کرتے ہیں۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن ملٹی پلیٹ فارم، کمپوز ملٹی پلیٹ فارم"
+                "بنگلہ دیش کے مسلمانوں کی روزمرہ ایپ: نماز کے اوقات، قرآن، حدیث اور دعائیں۔ علما کے ساتھ بیٹا چل رہا ہے۔"
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "کوٹلن"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
                 }
               ]
             },
             {
+              "id": "daftarly",
+              "tint": "#1d4ed8",
               "title": "دفترلی",
-              "href": "https://daftarty.multazimsolutions.com/",
-              "meta": "2026 - کوٹلن · لاراویل",
+              "href": "https://daftarly.multazimsolutions.com/",
+              "meta": "2026",
               "paragraphs": [
-                "بنگلہ دیشی گھرانوں کے لیے پیسوں کے حساب کی ایپ: آمدنی، خرچ، قرض، قسطیں اور بچت۔ بنگلہ اور انگریزی دونوں میں۔ ملتزم سلوشنز کے لیے بنائی گئی، ویب ایپ بھی اور اینڈرائیڈ ایپ بھی۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن ملٹی پلیٹ فارم، کمپوز ملٹی پلیٹ فارم، لاراویل، ری ایکٹ"
+                "بنگلہ دیشی گھرانوں کے پیسوں کی ایپ۔ آمدنی، خرچ، قرض اور بچت لکھی جاتی ہے، ویب اور اینڈرائیڈ پر۔"
               ],
+              "tags": ["Kotlin", "Android", "Laravel"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "کوٹلن"
+                  "label": "Kotlin Multiplatform"
                 },
                 {
-                  "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                },
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "react",
+                  "label": "React"
+                }
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/daftarly/home-mobile.webp",
+                  "alt": "موبائل پر دفترلی کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/daftarly.mp4",
+                  "poster": "assets/images/projects/daftarly/home-desktop-480.webp",
+                  "label": "دفترلی کی ویب سائٹ کی سیر",
+                  "width": 960,
+                  "height": 600
                 }
               ]
             },
             {
+              "id": "islamqa",
+              "tint": "#5b6b8c",
               "title": "اسلام کیو اے اینڈرائیڈ",
               "href": "https://github.com/kabirnayeem99/islam_qa_org_android",
-              "meta": "2022 - کوٹلن · جیٹ پیک کمپوز",
+              "meta": "2022",
               "paragraphs": [
-                "یہ ایپ موبائل پر ہی اسلام کیو اے کی ویب سائٹ سے مواد اسکریپ کرتی تھی۔ پھر اسے فون کے ڈیٹا بیس میں محفوظ کر لیتی، تاکہ یوزر آسانی سے سرچ کر سکے۔ بعد میں اسلام کیو اے کی شرائطِ استعمال کے احترام میں اسے اپ ڈیٹ کرنا چھوڑ دیا۔",
-                "فتوے جنہیں آف لائن تلاش کیا جا سکتا ہے۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن، جیٹ پیک کمپوز، ورک مینیجر"
-              ],
-              "stickers": [
-                {
-                  "icon": "kotlin",
-                  "label": "کوٹلن"
-                },
-                {
-                  "icon": "android",
-                  "label": "اینڈرائیڈ"
-                }
+                "اسلام کیو اے کے جواب آف لائن تلاش کرنے کی ایپ۔ سائٹ کی شرائط کے احترام میں اپ ڈیٹ بند کر دی۔"
               ],
               "images": [
                 {
@@ -1258,16 +1881,27 @@
                   "width": 360,
                   "height": 760
                 }
+              ],
+              "tags": ["Kotlin", "Android"],
+              "stickers": [
+                {
+                  "icon": "kotlin",
+                  "label": "Kotlin"
+                },
+                {
+                  "icon": "jetpackcompose",
+                  "label": "Compose"
+                }
               ]
             },
             {
+              "id": "al-hadith",
+              "tint": "#0f8a5f",
               "title": "আল হাদিস",
               "href": "https://play.google.com/store/apps/details?id=com.ihadis.ihadis&hl=en-US",
-              "meta": "2022 - ڈارٹ · فلَٹر",
+              "meta": "2022",
               "paragraphs": [
-                "بنگلہ دیش کی مقبول ترین اسلامی ایپس میں سے ایک۔ 49,000 سے زیادہ بنگلہ احادیث پڑھنے اور تلاش کرنے کی موبائل ایپ۔ فلَٹر میں اسے دوبارہ لکھنے کا بڑا حصہ میں نے خود کیا۔ الحمد للہ۔",
-                "دوبارہ لکھنے سے ایپ آئی او ایس پر آ گئی، اور اسے نیا یو آئی ملا۔",
-                "<strong>ٹیک اسٹیک:</strong> ڈارٹ، فلَٹر"
+                "49,000 سے زیادہ بنگلہ احادیث پڑھنے اور تلاش کرنے کی مقبول ایپ۔ فلٹر میں نئے سرے سے لکھنے کا بڑا حصہ میں نے کیا۔"
               ],
               "images": [
                 {
@@ -1289,41 +1923,48 @@
                   "height": 640
                 }
               ],
+              "tags": ["Flutter"],
               "stickers": [
                 {
                   "icon": "flutter",
-                  "label": "فلَٹر"
+                  "label": "Flutter"
+                },
+                {
+                  "icon": "dart",
+                  "label": "Dart"
                 }
               ]
             },
             {
+              "id": "basehubs",
+              "tint": "#a14a2a",
               "title": "بیس ہبز",
               "href": "https://play.google.com/store/apps/details?id=com.basehubs.app&hl=en",
-              "meta": "2021 - کوٹلن · کلین آرکیٹیکچر",
-              "paragraphs": [
-                "یہ بنیادی طور پر فوجی خاندانوں کے لیے بنی، تاکہ انہیں مقامی کاروباروں کی معلومات مل سکیں۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن، کلین آرکیٹیکچر، فائر بیس، پارس ایس ڈی کے"
-              ],
+              "meta": "2021",
+              "paragraphs": ["فوجی گھرانوں کو قریبی کاروبار ڈھونڈنے میں مدد دیتی ہے۔"],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "کوٹلن"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
                 }
               ]
             },
             {
+              "id": "boulevard-mentorship",
+              "tint": "#1583c7",
               "title": "بولیوارڈ مینٹرشپ",
               "href": "https://play.google.com/store/apps/details?id=com.thefivenetwork.five&hl=en",
-              "meta": "2021 - کوٹلن · ملٹی ماڈیول",
-              "paragraphs": [
-                "بولیوارڈ کے مینٹرشپ پروگرام کی اینڈرائیڈ ایپ۔ یہاں طلبہ اور کیریئر کے شروع والے لوگ مینٹرز سے ملتے ہیں۔ ایپ ملٹی ماڈیول بنائی گئی۔",
-                "اس میں کورس ماڈیولز اور ون ٹو ون مینٹرشپ کے فلو تھے۔",
-                "<strong>ٹیک اسٹیک:</strong> کوٹلن، ملٹی ماڈیول اینڈرائیڈ"
-              ],
+              "meta": "2021",
+              "paragraphs": ["طلبہ کو رہنماؤں سے ملاتی ہے۔ کورس بھی ہیں۔"],
               "images": [
                 {
                   "src": "assets/images/projects/boulevard-mentorship/promotion.webp",
@@ -1332,26 +1973,25 @@
                   "height": 449
                 }
               ],
+              "tags": ["Kotlin", "Android"],
               "stickers": [
                 {
                   "icon": "kotlin",
-                  "label": "کوٹلن"
+                  "label": "Kotlin"
                 },
                 {
                   "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "marriott-bonvoy",
+              "tint": "#8f1d2c",
               "title": "میریٹ بونوائے",
               "href": "https://play.google.com/store/apps/details?id=com.marriott.mrt&hl=en",
-              "meta": "2022 · اینڈرائیڈ · تجربہ",
-              "paragraphs": [
-                "میریٹ کی لائلٹی ایپ۔ میں نے کچھ ایسے فیچرز پر کام کیا جن کی اے/بی ٹیسٹنگ ہوئی۔",
-                "لاکھوں یوزرز والی میری پہلی ایپ۔",
-                "<strong>ٹیک اسٹیک:</strong> اینڈرائیڈ"
-              ],
+              "meta": "2022",
+              "paragraphs": ["میریٹ کی لائلٹی ایپ، جس کے لاکھوں یوزر ہیں۔ چند A/B ٹیسٹ والے فیچرز پر کام کیا۔"],
               "images": [
                 {
                   "src": "assets/images/projects/marriott-bonvoy/brand.webp",
@@ -1360,147 +2000,263 @@
                   "height": 492
                 }
               ],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "label": "Android"
                 }
               ]
             },
             {
+              "id": "patient-access",
+              "tint": "#0e7490",
               "title": "پیشنٹ ایکسیس",
-              "meta": "2021 - اینڈرائیڈ · ہیلتھ کیئر",
-              "paragraphs": [
-                "ایک ہیلتھ کیئر ایپ۔ میں نے ڈاکٹر کی اپائنٹمنٹ بکنگ اور میپ انٹیگریشن پر کام کیا۔",
-                "<strong>ٹیک اسٹیک:</strong> اینڈرائیڈ، فائر اسٹور، جیٹ پیک، گوگل میپس"
-              ],
+              "meta": "2021",
+              "paragraphs": ["صحت کی ایپ۔ ڈاکٹر کی اپائنٹمنٹ اور نقشوں پر کام کیا۔"],
+              "tags": ["Android"],
               "stickers": [
                 {
                   "icon": "android",
-                  "label": "اینڈرائیڈ"
+                  "label": "Android"
+                },
+                {
+                  "icon": "firebase",
+                  "label": "Firebase"
+                },
+                {
+                  "icon": "googlemaps",
+                  "label": "Google Maps"
                 }
               ]
             }
           ]
         },
         {
-          "title": "دیگر ویب سائٹس",
+          "id": "libraries",
+          "title": "لائبریریاں",
           "items": [
             {
-              "title": "مسٹر پرفیوم",
-              "href": "https://mrperfumeshop.com/",
-              "meta": "2026 - ووکامرس · پی ایچ پی",
+              "id": "ktor2curl",
+              "tint": "#7c3aed",
+              "title": "کیٹور ٹو کرل",
+              "href": "https://github.com/kabirnayeem99/Ktor2Curl",
+              "meta": "2024",
               "paragraphs": [
-                "مسٹر پرفیوم کی آن لائن دکان۔ یہ بنگلہ دیش میں پرفیوم کی ایک دکان ہے۔ سائٹ پر وِش لسٹ ہے، اور فون یا واٹس ایپ پر آرڈر کی سہولت۔",
-                "<strong>ٹیک اسٹیک:</strong> ورڈپریس، ووکامرس، پی ایچ پی"
+                "یہ لائبریری کیٹور کی ریکویسٹس کو کرل کمانڈز کی شکل میں لاگ کرتی ہے۔ انہیں ٹرمینل میں چلایا جا سکتا ہے۔"
               ],
-              "images": [
+              "snippet": "$ curl \\\n  -H 'Authorization: [masked]' \\\n  -H 'Content-Type: application/json' \\\n  'https://api.example.com/users' \\\n  --data-binary '{\"name\":\"Alice\"}'",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-desktop.webp",
-                  "alt": "ڈیسک ٹاپ پر مسٹر پرفیوم کی آن لائن دکان کا ہوم پیج",
-                  "width": 960,
-                  "height": 600
+                  "icon": "kotlin",
+                  "label": "Kotlin"
                 },
                 {
-                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
-                  "alt": "موبائل پر مسٹر پرفیوم کی آن لائن دکان کا ہوم پیج",
-                  "width": 390,
-                  "height": 844
+                  "icon": "ktor",
+                  "label": "Ktor"
                 }
               ]
             },
             {
-              "title": "ایڈومیکس کنسلٹنسی",
-              "href": "https://edumaxconsultancy.com/",
-              "meta": "2026 - ورڈپریس · پی ایچ پی",
-              "paragraphs": [
-                "ایڈومیکس کی ویب سائٹ، جو بنگلہ دیش میں بیرونِ ملک تعلیم کی ایک کنسلٹنسی ہے۔ اس میں یونیورسٹیوں، اسکالرشپس اور آئیلٹس کی گائیڈز ہیں۔",
-                "<strong>ٹیک اسٹیک:</strong> ورڈپریس، پی ایچ پی"
-              ],
-              "images": [
+              "id": "kvininfo",
+              "tint": "#b45309",
+              "title": "کے وِن انفو",
+              "href": "https://github.com/kabirnayeem99/kVinInfo",
+              "meta": "2024",
+              "paragraphs": ["یہ لائبریری گاڑیوں کے وی آئی این نمبر جانچتی ہے۔ موک نمبر بھی بناتی ہے۔"],
+              "snippet": "\"WBA3A5G59DNP26082\".withVinInfo {\n  year          // 2013\n  region        // Europe\n  manufacturer  // BMW AG\n  isValid       // true\n}",
+              "tags": ["Kotlin"],
+              "stickers": [
                 {
-                  "src": "assets/images/projects/edumax/home-desktop.webp",
-                  "alt": "ڈیسک ٹاپ پر ایڈومیکس کنسلٹنسی کا ہوم پیج",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/edumax/home-mobile.webp",
-                  "alt": "موبائل پر ایڈومیکس کنسلٹنسی کا ہوم پیج",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "اَل رافا اور پی ایس ڈی ایچ ایس",
-              "meta": "2026 - ورڈپریس · پی ایچ پی",
-              "paragraphs": [
-                "دو غیر منافع بخش اداروں کی ویب سائٹس: ڈھاکہ کا <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">اَل رافا</a> اور بنگلہ دیش کا <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">پی ایس ڈی ایچ ایس</a>۔ دونوں انگریزی، بنگلہ اور عربی میں ہیں۔ اَل رافا کی سائٹ پر لوگ اس کے پراجیکٹس کے لیے عطیہ دے سکتے ہیں۔ پی ایس ڈی ایچ ایس کی ٹیم اپنی سائٹ خود اپ ڈیٹ کرتی ہے۔",
-                "<strong>ٹیک اسٹیک:</strong> ورڈپریس، پی ایچ پی (پی ایس ڈی ایچ ایس: کسٹم بلاک تھیم اور کانٹینٹ پلگ اِن)"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/alrafa/home-desktop.webp",
-                  "alt": "ڈیسک ٹاپ پر اَل رافا کا ہوم پیج",
-                  "width": 960,
-                  "height": 600,
-                  "caption": "اسکرین شاٹس: اَل رافا"
-                },
-                {
-                  "src": "assets/images/projects/alrafa/home-mobile.webp",
-                  "alt": "موبائل پر اَل رافا کا ہوم پیج",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "সমবায় নথি",
-              "href": "https://samabaynothi.multazimsolutions.com/",
-              "meta": "2025 - پی ایچ پی · لاراویل",
-              "paragraphs": [
-                "کوآپریٹو سوسائٹیوں کے لیے ویب ایپ، جس میں بنگلہ سب سے پہلے ہے۔ عملہ اور قسطیں جمع کرنے والے یہاں ممبروں کا ریکارڈ رکھتے ہیں۔ ماہانہ جمع رقم اور رسیدیں درج کرتے ہیں۔ اور مہینے کی وصولی ایک جگہ دیکھ لیتے ہیں۔ نمونے کے ڈیٹا پر ایک پبلک ڈیمو بھی چلتا ہے۔",
-                "چھوٹی کوآپریٹو سوسائٹیوں کو کاغذی کھاتوں سے نجات دلاتی ہے۔",
-                "<strong>ٹیک اسٹیک:</strong> پی ایچ پی، لاراویل"
-              ],
-              "images": [
-                {
-                  "src": "assets/images/projects/samabay/home-desktop.webp",
-                  "alt": "ڈیسک ٹاپ پر «সমবায় নথি» کا ہوم پیج",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/samabay/home-mobile.webp",
-                  "alt": "موبائل پر «সমবায় নথি» کا ہوم پیج",
-                  "width": 390,
-                  "height": 844
-                }
-              ]
-            },
-            {
-              "title": "ملتزم سلوشنز",
-              "href": "https://multazimsolutions.com/",
-              "meta": "2026",
-              "paragraphs": ["میرے اسٹوڈیو کی ویب سائٹ: پچھلا کام، اور ہم سے رابطے کا طریقہ۔"],
-              "images": [
-                {
-                  "src": "assets/images/projects/multazim/home-desktop.webp",
-                  "alt": "ڈیسک ٹاپ پر ملتزم سلوشنز کا ہوم پیج",
-                  "width": 960,
-                  "height": 600
-                },
-                {
-                  "src": "assets/images/projects/multazim/home-mobile.webp",
-                  "alt": "موبائل پر ملتزم سلوشنز کا ہوم پیج",
-                  "width": 390,
-                  "height": 844
+                  "icon": "kotlin",
+                  "label": "Kotlin Multiplatform"
                 }
               ]
             }
-          ],
-          "layout": "compact"
+          ]
+        },
+        {
+          "id": "websites",
+          "title": "ویب سائٹس",
+          "items": [
+            {
+              "id": "mr-perfume",
+              "tint": "#16264f",
+              "title": "مسٹر پرفیوم",
+              "href": "https://mrperfumeshop.com/",
+              "meta": "2026",
+              "paragraphs": ["پرفیوم کی آن لائن دکان۔ وِش لسٹ ہے، اور آرڈر فون یا واٹس ایپ پر۔"],
+              "images": [
+                {
+                  "src": "assets/images/projects/mrperfumeshop/home-mobile.webp",
+                  "alt": "موبائل پر مسٹر پرفیوم کی آن لائن دکان کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "woocommerce",
+                  "label": "WooCommerce"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/mr-perfume.mp4",
+                  "poster": "assets/images/projects/mrperfumeshop/home-desktop-480.webp",
+                  "label": "مسٹر پرفیوم کی دکان کی سیر",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "edumax",
+              "tint": "#c81e2b",
+              "title": "ایڈومیکس کنسلٹنسی",
+              "href": "https://edumaxconsultancy.com/",
+              "meta": "2026",
+              "paragraphs": [
+                "بیرونِ ملک تعلیم کی کنسلٹنسی کی ویب سائٹ۔ یونیورسٹیوں، اسکالرشپس اور آئیلٹس کی گائیڈز ہیں۔"
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/edumax/home-mobile.webp",
+                  "alt": "موبائل پر ایڈومیکس کنسلٹنسی کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/edumax.mp4",
+                  "poster": "assets/images/projects/edumax/home-desktop-480.webp",
+                  "label": "ایڈومیکس کی ویب سائٹ کی سیر",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "al-rafa",
+              "tint": "#14532d",
+              "title": "اَل رافا اور پی ایس ڈی ایچ ایس",
+              "meta": "2026",
+              "paragraphs": [
+                "دو غیر منافع بخش اداروں کی ویب سائٹس، <a href=\"https://alrafa.org/\" target=\"_blank\" rel=\"noreferrer\">اَل رافا</a> اور <a href=\"https://psdhs.org/\" target=\"_blank\" rel=\"noreferrer\">پی ایس ڈی ایچ ایس</a>، تین زبانوں میں۔ اَل رافا کی سائٹ پر عطیہ دیا جا سکتا ہے۔"
+              ],
+              "images": [
+                {
+                  "src": "assets/images/projects/alrafa/home-mobile.webp",
+                  "alt": "موبائل پر اَل رافا کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["WordPress", "PHP"],
+              "stickers": [
+                {
+                  "icon": "wordpress",
+                  "label": "WordPress"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/alrafa.mp4",
+                  "poster": "assets/images/projects/alrafa/home-desktop-480.webp",
+                  "label": "اَل رافا کی ویب سائٹ کی سیر",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "samabay-nothi",
+              "tint": "#c9982b",
+              "title": "সমবায় নথি",
+              "href": "https://samabaynothi.multazimsolutions.com/",
+              "meta": "2025",
+              "paragraphs": ["کوآپریٹو سوسائٹیوں کی ویب ایپ۔ ارکان، رقوم اور رسیدیں ایک جگہ رہتی ہیں۔"],
+              "images": [
+                {
+                  "src": "assets/images/projects/samabay/home-mobile.webp",
+                  "alt": "موبائل پر «সমবায় নথি» کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "tags": ["Laravel", "PHP"],
+              "stickers": [
+                {
+                  "icon": "laravel",
+                  "label": "Laravel"
+                },
+                {
+                  "icon": "php",
+                  "label": "PHP"
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/samabay.mp4",
+                  "poster": "assets/images/projects/samabay/home-desktop-480.webp",
+                  "label": "সমবায় নথি کی ویب سائٹ کی سیر",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            },
+            {
+              "id": "multazim-solutions",
+              "tint": "#e08a10",
+              "title": "ملتزم سلوشنز",
+              "href": "https://multazimsolutions.com/",
+              "meta": "2026",
+              "paragraphs": ["میرے اسٹوڈیو کی ویب سائٹ۔ پچھلا کام اور رابطے کا پتا ہے۔"],
+              "images": [
+                {
+                  "src": "assets/images/projects/multazim/home-mobile.webp",
+                  "alt": "موبائل پر ملتزم سلوشنز کا ہوم پیج",
+                  "width": 240,
+                  "height": 519
+                }
+              ],
+              "videos": [
+                {
+                  "src": "assets/videos/projects/multazim.mp4",
+                  "poster": "assets/images/projects/multazim/home-desktop-480.webp",
+                  "label": "ملتزم سلوشنز کی ویب سائٹ کی سیر",
+                  "width": 960,
+                  "height": 600
+                }
+              ]
+            }
+          ]
         }
       ],
       "footer_html": "مزید پراجیکٹس <a href=\"https://github.com/kabirnayeem99\" target=\"_blank\" rel=\"noreferrer\">گٹ ہب</a> پر ہیں۔"

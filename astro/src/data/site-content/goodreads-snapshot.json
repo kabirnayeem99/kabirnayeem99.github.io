@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-12-19T09:30:36.218609Z",
+  "generatedAt": "2026-12-30T08:03:50.206541Z",
   "books": [
+    {
+      "title": "Evil Under the Sun (Hercule Poirot, #23)",
+      "href": "https://www.goodreads.com/review/show/9219239369?utm_medium=api&utm_source=grid_widget",
+      "alt": "Evil Under the Sun",
+      "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386922974l/16305.jpg",
+      "imageLocal": "/assets/images/goodreads/16305-evil-under-the-sun-hercule-poirot-23.webp",
+      "imageFileName": "16305-evil-under-the-sun-hercule-poirot-23.webp",
+      "dateRead": null
+    },
+    {
+      "title": "The House of Silk (Horowitz's Holmes, #1)",
+      "href": "https://www.goodreads.com/review/show/9198513507?utm_medium=api&utm_source=grid_widget",
+      "alt": "The House of Silk",
+      "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327877129l/11093329.jpg",
+      "imageLocal": "/assets/images/goodreads/11093329-the-house-of-silk-horowitz-s-holmes-1.webp",
+      "imageFileName": "11093329-the-house-of-silk-horowitz-s-holmes-1.webp",
+      "dateRead": null
+    },
+    {
+      "title": "Designing Data-Intensive Applications",
+      "href": "https://www.goodreads.com/review/show/9037659561?utm_medium=api&utm_source=grid_widget",
+      "alt": "Designing Data-Intensive Applications",
+      "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1415816873l/23463279.jpg",
+      "imageLocal": "/assets/images/goodreads/23463279-designing-data-intensive-applications.webp",
+      "imageFileName": "23463279-designing-data-intensive-applications.webp",
+      "dateRead": null
+    },
+    {
+      "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "href": "https://www.goodreads.com/review/show/8605417813?utm_medium=api&utm_source=grid_widget",
+      "alt": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1598011736l/54898389.jpg",
+      "imageLocal": "/assets/images/goodreads/54898389-the-almanack-of-naval-ravikant-a-guide-to-wealth-and-happine.webp",
+      "imageFileName": "54898389-the-almanack-of-naval-ravikant-a-guide-to-wealth-and-happine.webp",
+      "dateRead": null
+    },
     {
       "title": "The Daughter of Time (Inspector Alan Grant, #5)",
       "href": "https://www.goodreads.com/review/show/9130661364?utm_medium=api&utm_source=grid_widget",

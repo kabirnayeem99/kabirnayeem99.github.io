@@ -28,7 +28,7 @@ interface WorkProjectSiteData extends SiteData {
   readonly locale: LocaleInfo;
 }
 
-export interface CardImage {
+interface CardImage {
   readonly src: string;
   readonly alt: string;
   readonly width: number;
@@ -38,23 +38,39 @@ export interface CardImage {
   readonly place?: boolean;
 }
 
+export interface CardVideo {
+  readonly src: string;
+  readonly poster: string;
+  readonly label: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 interface CardSticker {
   readonly icon: IconName;
   readonly label: string;
 }
 
 export interface ContentCard {
+  /** Projects: the card's anchor, and how a job on the work page names it. */
+  readonly id?: string;
+  /** Projects: its brand's colour, behind its pictures. */
+  readonly tint?: string;
+  /** Work: the projects (by id) shown together under the job. */
+  readonly projects?: readonly string[];
   readonly title: string;
   readonly href?: string;
   readonly meta?: string;
   readonly paragraphs: readonly string[];
   readonly bullets: readonly string[];
   readonly images?: readonly CardImage[];
+  /** Silent screen recordings, played on request. */
+  readonly videos?: readonly CardVideo[];
   /** Work page only: company mark stamped beside the title. */
   readonly logo?: CardImage;
   /** Work page only: small tool/platform marks stuck on the photo stack. */
   readonly stickers?: readonly CardSticker[];
-  /** Work page only: handwritten name tags (client products and the like). */
+  /** Work page: handwritten name tags (client products and the like). Projects: the tech it is filtered by. */
   readonly tags?: readonly string[];
   /** A few lines of code or terminal output, shown as a taped slip in place of a photo. */
   readonly snippet?: string;
@@ -99,6 +115,31 @@ function readCardImages(source: Record<string, unknown>, key: string, path: stri
   return value.map((raw, index) => readCardImage(raw, `${path}.${key}[${index}]`));
 }
 
+function readCardVideos(source: Record<string, unknown>, path: string): readonly CardVideo[] {
+  const value = source["videos"];
+  if (value === undefined) {
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    throw new Error(`Expected array at ${path}.videos`);
+  }
+  return value.map((raw, index) => {
+    const videoPath = `${path}.videos[${index}]`;
+    const video = asRecord(raw, videoPath);
+    const { width, height } = video;
+    if (typeof width !== "number" || typeof height !== "number") {
+      throw new Error(`Expected numeric width/height at ${videoPath}`);
+    }
+    return {
+      src: readString(video, "src", videoPath),
+      poster: readString(video, "poster", videoPath),
+      label: readString(video, "label", videoPath),
+      width,
+      height,
+    };
+  });
+}
+
 function readCardStickers(source: Record<string, unknown>, path: string): readonly CardSticker[] {
   const value = source["stickers"];
   if (value === undefined) {
@@ -140,9 +181,9 @@ function readPictureCredits(source: Record<string, unknown>, path: string): read
 
 export interface ProjectGroup {
   readonly title: string;
+  /** The same in every language: used in the page's address when filtered. */
+  readonly id: string;
   readonly items: readonly ContentCard[];
-  /** "compact": a plain grid of small cards for minor work; otherwise journal spreads. */
-  readonly layout?: "compact";
 }
 
 interface AlternateLink {
@@ -170,10 +211,20 @@ export interface WorkPageContent extends CommonPageContent {
   readonly pictureCredits: readonly PictureCredit[];
 }
 
+export interface ProjectFilterLabels {
+  readonly search: string;
+  readonly kind: string;
+  readonly tech: string;
+  readonly all: string;
+  /** Holds {shown} and {total}. */
+  readonly count: string;
+  readonly none: string;
+  readonly clear: string;
+}
+
 export interface ProjectPageContent extends CommonPageContent {
   readonly groups: readonly ProjectGroup[];
-  /** Label beside the pin on the newest stop of the route. */
-  readonly youAreHere: string;
+  readonly filters: ProjectFilterLabels;
   /** The heading over the tool stickers. */
   readonly toolsTitle: string;
 }
@@ -194,9 +245,13 @@ function readContentCards(source: Record<string, unknown>, key: string, path: st
       title: string;
       paragraphs: readonly string[];
       bullets: readonly string[];
+      id?: string;
+      tint?: string;
+      projects?: readonly string[];
       href?: string;
       meta?: string;
       images?: readonly CardImage[];
+      videos?: readonly CardVideo[];
       logo?: CardImage;
       stickers?: readonly CardSticker[];
       tags?: readonly string[];
@@ -207,6 +262,18 @@ function readContentCards(source: Record<string, unknown>, key: string, path: st
       bullets: readOptionalStringArray(item, "bullets", itemPath),
     };
 
+    const id = readOptionalString(item, "id", itemPath);
+    if (id !== undefined) {
+      card.id = id;
+    }
+    const tint = readOptionalString(item, "tint", itemPath);
+    if (tint !== undefined) {
+      card.tint = tint;
+    }
+    const projects = readOptionalStringArray(item, "projects", itemPath);
+    if (projects.length > 0) {
+      card.projects = projects;
+    }
     if (href !== undefined) {
       card.href = href;
     }
@@ -216,6 +283,10 @@ function readContentCards(source: Record<string, unknown>, key: string, path: st
     const images = readCardImages(item, "images", itemPath);
     if (images.length > 0) {
       card.images = images;
+    }
+    const videos = readCardVideos(item, itemPath);
+    if (videos.length > 0) {
+      card.videos = videos;
     }
     if (item["logo"] !== undefined) {
       card.logo = readCardImage(item["logo"], `${itemPath}.logo`);
@@ -249,14 +320,10 @@ function readProjectGroups(source: Record<string, unknown>, path: string): reado
   for (let index = 0; index < groupsRaw.length; index += 1) {
     const groupPath = `${path}.groups[${index}]`;
     const group = asRecord(groupsRaw[index], groupPath);
-    const layout = readOptionalString(group, "layout", groupPath);
-    if (layout !== undefined && layout !== "compact") {
-      throw new Error(`Unknown layout "${layout}" at ${groupPath}.layout`);
-    }
     groups.push({
+      id: readString(group, "id", groupPath),
       title: readString(group, "title", groupPath),
       items: newestFirst(readContentCards(group, "items", groupPath)),
-      ...(layout === undefined ? {} : { layout }),
     });
   }
 
@@ -361,10 +428,20 @@ export function loadWorkPageContent(lang: Lang): WorkPageContent {
 
 export function loadProjectPageContent(lang: Lang): ProjectPageContent {
   const { localePage, common } = readCommonPageContent(lang, "project");
+  const filtersPath = `root.pages.project.locales.${lang}.filters`;
+  const filters = asRecord(localePage["filters"], filtersPath);
   return {
     ...common,
     groups: readProjectGroups(localePage, `root.pages.project.locales.${lang}`),
-    youAreHere: readString(localePage, "you_are_here", `root.pages.project.locales.${lang}`),
+    filters: {
+      search: readString(filters, "search", filtersPath),
+      kind: readString(filters, "kind", filtersPath),
+      tech: readString(filters, "tech", filtersPath),
+      all: readString(filters, "all", filtersPath),
+      count: readString(filters, "count", filtersPath),
+      none: readString(filters, "none", filtersPath),
+      clear: readString(filters, "clear", filtersPath),
+    },
     toolsTitle: readString(localePage, "tools_title", `root.pages.project.locales.${lang}`),
   };
 }

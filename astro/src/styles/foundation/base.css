@@ -17,6 +17,10 @@
     font-optical-sizing: auto;
     font-synthesis-style: none; /* no fake slant on Arabic, Urdu or Bangla */
     -webkit-font-smoothing: antialiased;
+
+    /* the hand has one thin weight: a hairline of its own ink round each letter makes it
+       heavier in every script. In px, so small text gains the most. */
+    -webkit-text-stroke: var(--ink-gain) currentColor;
     transition:
       background-color var(--dur-fast) ease,
       color var(--dur-fast) ease;
@@ -62,6 +66,20 @@
     outline: 1.5px solid var(--focus);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+
+  /* three clear levels: titles in a heavy pen, reading text in the everyday one, and dates,
+     labels and notes smaller and lighter (--muted, --faint) */
+  h1,
+  h2,
+  h3 {
+    -webkit-text-stroke-width: var(--ink-gain-title);
+  }
+
+  /* code has a face and a weight of its own */
+  code,
+  pre {
+    -webkit-text-stroke-width: 0;
   }
 
   p {

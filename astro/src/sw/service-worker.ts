@@ -99,6 +99,8 @@ async function staleWhileRevalidate(request: Request, event: FetchEvent): Promis
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  // video is asked for in pieces, and a partial answer cannot be cached
+  if (request.headers.has("range")) return;
   if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;

@@ -1,0 +1,29 @@
+---
+import { assetHref, type CardVideo } from "../../lib/work-project-content";
+
+interface Props {
+  readonly video: CardVideo;
+}
+
+// Plays while on screen, like a GIF (video-in-view.ts). The frame keeps its place in the page
+// while the mouse is over it and the recording is enlarged (video-zoom.ts).
+const { video } = Astro.props;
+const route = Astro.url.pathname;
+---
+
+<span class="project-video" style={`--ar:${(video.width / video.height).toFixed(3)}`} data-video-zoom>
+<video
+  src={assetHref(route, video.src)}
+  poster={assetHref(route, video.poster)}
+  width={video.width}
+  height={video.height}
+  aria-label={video.label}
+  tabindex="0"
+  loop
+  disablepictureinpicture
+  muted
+  playsinline
+  preload="none"
+  data-play-in-view
+/>
+</span>

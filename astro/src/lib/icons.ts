@@ -23,6 +23,7 @@ import git from "simple-icons/icons/git.svg?raw";
 import github from "simple-icons/icons/github.svg?raw";
 import go from "simple-icons/icons/go.svg?raw";
 import googlegemini from "simple-icons/icons/googlegemini.svg?raw";
+import googlemaps from "simple-icons/icons/googlemaps.svg?raw";
 import jetpackcompose from "simple-icons/icons/jetpackcompose.svg?raw";
 import kotlin from "simple-icons/icons/kotlin.svg?raw";
 import ktor from "simple-icons/icons/ktor.svg?raw";
@@ -32,9 +33,13 @@ import linux from "simple-icons/icons/linux.svg?raw";
 import opencode from "simple-icons/icons/opencode.svg?raw";
 import php from "simple-icons/icons/php.svg?raw";
 import python from "simple-icons/icons/python.svg?raw";
+import react from "simple-icons/icons/react.svg?raw";
+import rust from "simple-icons/icons/rust.svg?raw";
 import swift from "simple-icons/icons/swift.svg?raw";
 import tensorflow from "simple-icons/icons/tensorflow.svg?raw";
 import typescript from "simple-icons/icons/typescript.svg?raw";
+// the short mark: the full WooCommerce one is a wordmark, unreadable at icon size
+import woocommerce from "simple-icons/icons/woo.svg?raw";
 import wordpress from "simple-icons/icons/wordpress.svg?raw";
 import type { IconName } from "./icon-names";
 
@@ -88,6 +93,7 @@ export const ICONS = {
   github: brand(github),
   go: brand(go),
   googlegemini: brand(googlegemini),
+  googlemaps: brand(googlemaps),
   jetpackcompose: brand(jetpackcompose),
   kotlin: brand(kotlin),
   ktor: brand(ktor),
@@ -98,9 +104,12 @@ export const ICONS = {
   opencode: brand(opencode),
   php: brand(php),
   python: brand(python),
+  react: brand(react),
+  rust: brand(rust),
   swift: brand(swift),
   tensorflow: brand(tensorflow),
   typescript: brand(typescript),
+  woocommerce: brand(woocommerce),
   wordpress: brand(wordpress),
 } as const satisfies Readonly<Record<IconName, IconShape>>;
 

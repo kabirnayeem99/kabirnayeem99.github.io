@@ -112,6 +112,9 @@ function buildProjectSection(): string {
       lines.push(`### ${toMarkdownText(item.title)}`);
       if (item.meta !== undefined) lines.push(`- Meta: ${toMarkdownText(item.meta)}`);
       if (item.href !== undefined) lines.push(`- Link: ${item.href}`);
+      if (item.stickers !== undefined) {
+        lines.push(`- Built with: ${item.stickers.map((sticker) => sticker.label).join(", ")}`);
+      }
       for (const p of item.paragraphs) {
         const text = toMarkdownText(p);
         if (text.length > 0) lines.push(`- ${text}`);

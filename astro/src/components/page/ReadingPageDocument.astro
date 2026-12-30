@@ -83,6 +83,8 @@ const shelfBooks = goodreadsSnapshot.books.map((book) => ({
   readDate: formatReadDate(dateOf(book), lang),
 }));
 const shelfGroups = groupShelfByYear(shelfBooks, content.shelf, lang);
+// A hidden, empty "recently added" group doesn't age the years below it.
+const emptyLead = shelfGroups[0]?.books.length === 0 ? 1 : 0;
 
 
 // Lines from reviews: all rendered, the first shown; review-line shows a random one instead.
@@ -233,12 +235,14 @@ const reviews = content.reviews.items.flatMap((item) => {
             <script type="application/json" id="goodreads-known-reviews" is:inline set:html={JSON.stringify(knownReviewIds)} />
             <div class="goodreads-widget" id={`gr_grid_widget_${goodreads.widgetId}`}>
               {/* the newest shelf stands largest; each older year is set a little smaller (--age) */}
-              {shelfGroups.map((group, age) => (
+              {shelfGroups.map((group, index) => (
                 <details
                   class="shelf-year"
-                  style={`--age:${String(Math.min(age, 6))}`}
+                  style={`--age:${String(Math.min(Math.max(index - emptyLead, 0), 6))}`}
                   open
                   hidden={group.books.length === 0}
+                  data-shelf-recent={group.key === "recent" ? "" : undefined}
+                  data-shelf-dated={group.key === "recent" || group.key === "undated" ? undefined : ""}
                   data-shelf-undated={group.key === "undated" ? "" : undefined}
                 >
                   <summary>

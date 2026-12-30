@@ -1,56 +1,76 @@
 ---
 import { hasText } from "../../scripts/modules/guards";
+import type { BlogArticle } from "../../lib/blog-content";
 import { handLoop } from "../../lib/hand-line";
-import { clippingMast } from "../../lib/notebook";
+import { clippingMast, formatReadDate } from "../../lib/notebook";
+import type { Lang } from "../../lib/site-types";
+import { assetHref } from "../../lib/work-project-content";
 import HandRule from "./HandRule.astro";
-
-interface BlogArticle {
-  readonly title: string;
-  readonly href: string;
-  readonly meta?: string;
-  readonly summary: string;
-}
 
 interface Props {
   readonly articles: readonly BlogArticle[];
+  readonly lang: Lang;
 }
 
-const { articles } = Astro.props;
+const { articles, lang } = Astro.props;
+const route = Astro.url.pathname;
 // A blot where the pen was set down, and two drops beside it.
 const blot = handLoop(24, 22, 13, 10, 41, 0.22);
+// The newest post leads, the three after it follow, the older ones are smaller still.
+const rows = [
+  { name: "lead", from: 0, to: 1 },
+  { name: "recent", from: 1, to: 4 },
+  { name: "older", from: 4, to: articles.length },
+];
 ---
 
-{/* Field notes: each post a headline under a small pencilled label, contour lines between. */}
-<section class="field-notes-desk">
-  {/* a fountain pen set down beside the list, and the blot it left (wide screens only) */}
-  <div class="desk-pen" aria-hidden="true">
-    <span class="desk-pen-drawing"></span>
-    <svg viewBox="0 0 54 54" focusable="false">
-      <path d={blot} />
-      <circle cx="45" cy="12" r="2.2" />
-      <circle cx="8" cy="41" r="1.4" />
-    </svg>
-  </div>
-  <ol class="field-notes">
-    {
-      articles.map((article, index) => {
-        const mast = clippingMast(article.href, article.meta);
-        return (
-          <li class="field-note" data-reveal>
-            {index > 0 ? <HandRule seed={5 + index * 13} /> : null}
-            <p class="map-label field-note-label">
-              {mast.publication}
-              {hasText(mast.topic) ? <span> · {mast.topic}</span> : null}
-            </p>
-            <h2 class="headline">
-              <a href={article.href} target="_blank" rel="noreferrer" data-umami-track-article="true">
-                {article.title}
-              </a>
-            </h2>
-            <p class="field-note-summary">{article.summary}</p>
-          </li>
-        );
-      })
-    }
-  </ol>
+{/* Posts with their own pictures, newest first, in three sizes. */}
+<section class="posts">
+  {
+    rows.map(({ name, from, to }) => (
+      <>
+        {from > 0 ? <HandRule seed={5 + from * 13} /> : null}
+        <ol class={`post-row post-row--${name}`} start={from + 1}>
+          {articles.slice(from, to).map((article) => {
+            const { topic, publication } = clippingMast(article.href, article.meta);
+            return (
+              <li class="post" data-reveal>
+                <img
+                  class="post-picture"
+                  src={assetHref(route, article.image.src)}
+                  alt={article.image.alt}
+                  width={article.image.width}
+                  height={article.image.height}
+                  loading={from === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+                <div class="post-text">
+                  <p class="map-label post-label">
+                    <span>{hasText(topic) ? topic : publication}</span>
+                    <time datetime={article.date}>{formatReadDate(article.date, lang)}</time>
+                  </p>
+                  <h2 class="headline">
+                    <a href={article.href} target="_blank" rel="noreferrer" data-umami-track-article="true">
+                      {article.title}
+                    </a>
+                  </h2>
+                  <p class="post-summary">{article.summary}</p>
+                </div>
+                {from === 0 ? (
+                  <div class="desk-pen" aria-hidden="true">
+                    <span class="desk-pen-drawing" />
+                    <svg viewBox="0 0 54 54" focusable="false">
+                      <path d={blot} />
+                      <circle cx="45" cy="12" r="2.2" />
+                      <circle cx="8" cy="41" r="1.4" />
+                    </svg>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </>
+    ))
+  }
 </section>

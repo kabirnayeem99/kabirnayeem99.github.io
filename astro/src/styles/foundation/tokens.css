@@ -8,13 +8,15 @@
     color-scheme: light;
     font-size: 17px;
 
-    /* contrast on --bg: text 18:1, soft 14:1, muted 8.6:1, faint 5.3:1 (all ≥ WCAG AA) */
+    /* contrast on --bg: text 18:1, soft 16:1, muted 11.5:1, faint 7.6:1 (all ≥ WCAG AAA) */
+    --ink-gain: 0.4px; /* added to every letter's stroke (base.css) */
+    --ink-gain-title: 1px; /* the same, for titles */
     --bg: #faf8f3;
     --surface: #f2eee5;
     --text: #17140f;
-    --soft: #2b2721;
-    --muted: #4e483f;
-    --faint: #6d665b;
+    --soft: #221e18;
+    --muted: #39342b;
+    --faint: #544e44;
     --hair: #e5e0d5;
     --hair-strong: #cdc6b7;
     --accent: #1d5c43;
@@ -80,9 +82,9 @@
     --bg: #12100d;
     --surface: #1c1915;
     --text: #f3efe7;
-    --soft: #ddd6ca;
-    --muted: #b7ae9f;
-    --faint: #928a7c;
+    --soft: #e8e2d7;
+    --muted: #cfc7b9;
+    --faint: #aea596;
     --hair: #2a2620;
     --hair-strong: #3e3830;
     --accent: #8fd1b0;

@@ -34,7 +34,8 @@
               "label": "Laravel"
             }
           ],
-          "tags": ["Mr. Perfume", "Edumax Consultancy", "AL RAFA", "PSDHS", "সমবায় নথি"]
+          "tags": ["Mr. Perfume", "Edumax Consultancy", "AL RAFA", "PSDHS", "সমবায় নথি"],
+          "projects": ["multazim-solutions", "mr-perfume", "edumax", "al-rafa", "samabay-nothi", "daftarly"]
         },
         {
           "title": "Syarah · Mobile Software Engineer",
@@ -75,7 +76,8 @@
               "icon": "flutter",
               "label": "Flutter"
             }
-          ]
+          ],
+          "projects": ["al-hadith"]
         },
         {
           "title": "Fiverr · Freelance Bug Fixer",
@@ -107,7 +109,8 @@
               "label": "Android"
             }
           ],
-          "tags": ["Patient Access", "BaseHubs", "Jobamax", "Marriott Bonvoy", "Ema 2"]
+          "tags": ["Patient Access", "BaseHubs", "Jobamax", "Marriott Bonvoy", "Ema 2"],
+          "projects": ["marriott-bonvoy"]
         }
       ],
       "footer_html": "Need more detail? Email <a href=\"mailto:kabirnayeem.99@gmail.com\">kabirnayeem.99@gmail.com</a>, or find me on <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a>.",
@@ -150,7 +153,8 @@
               "label": "লারাভেল"
             }
           ],
-          "tags": ["Mr. Perfume", "Edumax Consultancy", "AL RAFA", "PSDHS", "সমবায় নথি"]
+          "tags": ["Mr. Perfume", "Edumax Consultancy", "AL RAFA", "PSDHS", "সমবায় নথি"],
+          "projects": ["multazim-solutions", "mr-perfume", "edumax", "al-rafa", "samabay-nothi", "daftarly"]
         },
         {
           "title": "সাইয়ারাহ · মোবাইল সফটওয়্যার ইঞ্জিনিয়ার",
@@ -191,7 +195,8 @@
               "icon": "flutter",
               "label": "ফ্লাটার"
             }
-          ]
+          ],
+          "projects": ["al-hadith"]
         },
         {
           "title": "ফাইভার · ফ্রিল্যান্স বাগ ফিক্সার",
@@ -223,7 +228,8 @@
               "label": "অ্যান্ড্রয়েড"
             }
           ],
-          "tags": ["Patient Access", "BaseHubs", "Jobamax", "Marriott Bonvoy", "Ema 2"]
+          "tags": ["Patient Access", "BaseHubs", "Jobamax", "Marriott Bonvoy", "Ema 2"],
+          "projects": ["marriott-bonvoy"]
         }
       ],
       "footer_html": "আরও খুঁটিনাটি জানতে চান? ইমেইল করুন <a href=\"mailto:kabirnayeem.99@gmail.com\">kabirnayeem.99@gmail.com</a>-এ, নয়তো আমাকে পাবেন <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">লিংকডইন</a>-এ।",
@@ -264,7 +270,8 @@
               "label": "لَارَافِيل"
             }
           ],
-          "tags": ["مِسْتَر بِيرْفْيُوم", "إِيدُومَاكْس كُونْسَلْتَنْسِي", "أَلْ رَافَا", "بِي إِس دِي إِتْش إِس", "সমবায় নথি"]
+          "tags": ["مِسْتَر بِيرْفْيُوم", "إِيدُومَاكْس كُونْسَلْتَنْسِي", "أَلْ رَافَا", "بِي إِس دِي إِتْش إِس", "সমবায় নথি"],
+          "projects": ["multazim-solutions", "mr-perfume", "edumax", "al-rafa", "samabay-nothi", "daftarly"]
         },
         {
           "title": "سيارة · مهندس برمجيات الْمُوبَايِل",
@@ -303,7 +310,8 @@
               "icon": "flutter",
               "label": "فْلَاتَر"
             }
-          ]
+          ],
+          "projects": ["al-hadith"]
         },
         {
           "title": "فَايْفَر · فْرِيلَانْسَر لإصلاح الأخطاء",
@@ -335,7 +343,8 @@
               "label": "أَنْدْرُوِيد"
             }
           ],
-          "tags": ["بَاشِنْت أَكْسِس", "بَيْس هَبْز", "جُوبَامَاكْس", "مَارِيُوت بُونْفُوي", "إِيمَا 2"]
+          "tags": ["بَاشِنْت أَكْسِس", "بَيْس هَبْز", "جُوبَامَاكْس", "مَارِيُوت بُونْفُوي", "إِيمَا 2"],
+          "projects": ["marriott-bonvoy"]
         }
       ],
       "footer_html": "تريد تفاصيل أكثر؟ راسلني على <a href=\"mailto:kabirnayeem.99@gmail.com\">kabirnayeem.99@gmail.com</a>، أو تجدني على <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لِينْكِدْإِن</a>.",
@@ -378,7 +387,8 @@
               "label": "لاراویل"
             }
           ],
-          "tags": ["مسٹر پرفیوم", "ایڈومیکس کنسلٹنسی", "اَل رافا", "پی ایس ڈی ایچ ایس", "সমবায় নথি"]
+          "tags": ["مسٹر پرفیوم", "ایڈومیکس کنسلٹنسی", "اَل رافا", "پی ایس ڈی ایچ ایس", "সমবায় নথি"],
+          "projects": ["multazim-solutions", "mr-perfume", "edumax", "al-rafa", "samabay-nothi", "daftarly"]
         },
         {
           "title": "سیارہ · موبائل سافٹ ویئر انجینئر",
@@ -419,7 +429,8 @@
               "icon": "flutter",
               "label": "فلَٹر"
             }
-          ]
+          ],
+          "projects": ["al-hadith"]
         },
         {
           "title": "فائیور · فری لانس بگ فکسر",
@@ -451,7 +462,8 @@
               "label": "اینڈرائیڈ"
             }
           ],
-          "tags": ["پیشنٹ ایکسیس", "بیس ہبز", "جوبامیکس", "میریٹ بونوائے", "ایما 2"]
+          "tags": ["پیشنٹ ایکسیس", "بیس ہبز", "جوبامیکس", "میریٹ بونوائے", "ایما 2"],
+          "projects": ["marriott-bonvoy"]
         }
       ],
       "footer_html": "مزید تفصیل چاہیے؟ <a href=\"mailto:kabirnayeem.99@gmail.com\">kabirnayeem.99@gmail.com</a> پر ای میل کریں، یا <a href=\"https://www.linkedin.com/in/kabirnayeem99/\" target=\"_blank\" rel=\"noreferrer\">لنکڈ اِن</a> پر مل لیں۔",

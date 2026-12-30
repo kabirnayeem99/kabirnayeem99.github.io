@@ -1,9 +1,10 @@
 ---
 import { yearSpan } from "../../lib/chapter";
 import type { Lang } from "../../lib/locale-config";
-import type { ContentCard, PictureCredit } from "../../lib/work-project-content";
+import { loadProjectPageContent, type ContentCard, type PictureCredit } from "../../lib/work-project-content";
 import HandArrow from "./HandArrow.astro";
 import JournalEntry from "./JournalEntry.astro";
+import ProjectMedia from "./ProjectMedia.astro";
 
 interface Props {
   readonly lang: Lang;
@@ -17,6 +18,19 @@ interface Props {
 
 const { lang, sectionTitle, entries, tagsLabel, projectsLink, creditsTitle, pictureCredits } =
   Astro.props;
+
+// Under a job, the projects done there as a group, each as it is shown on the projects page.
+const projects = new Map(
+  loadProjectPageContent(lang)
+    .groups.flatMap((group) => group.items)
+    .map((item) => [item.id, item]),
+);
+const demosOf = (entry: ContentCard): readonly ContentCard[] =>
+  (entry.projects ?? []).map((id) => {
+    const project = projects.get(id);
+    if (project === undefined) throw new Error(`Unknown project "${id}" under the job "${entry.title}"`);
+    return project;
+  });
 ---
 
 <section class="work-journal">
@@ -33,7 +47,18 @@ const { lang, sectionTitle, entries, tagsLabel, projectsLink, creditsTitle, pict
           numeral={yearSpan(entry.meta, lang) ?? entry.meta}
           contourSeed={index > 0 ? 11 + index * 7 : undefined}
           reveal
-        />
+        >
+          {entry.projects === undefined ? null : (
+            <ul class="work-demos">
+              {demosOf(entry).map((project) => (
+                <li class="work-demo" style={`--tint:${project.tint ?? "var(--faint)"}`}>
+                  <div class="project-mat"><ProjectMedia card={project} eager={false} /></div>
+                  <a href={`${projectsLink.href}#${project.id ?? ""}`}>{project.title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </JournalEntry>
       ))
     }
   </ol>

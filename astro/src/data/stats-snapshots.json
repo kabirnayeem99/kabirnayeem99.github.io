@@ -1,36 +1,36 @@
 {
   "wakatime": {
-    "generatedAt": "2026-12-20T07:54:04.942Z",
+    "generatedAt": "2026-12-30T08:03:28.666Z",
     "languagePayload": {
       "data": [
         {
           "name": "Kotlin",
-          "percent": 52.05,
+          "percent": 52,
           "color": "#A97BFF"
         },
         {
           "name": "Dart",
-          "percent": 17.04,
+          "percent": 16.98,
           "color": "#00B4AB"
         },
         {
           "name": "XML",
-          "percent": 6.25,
+          "percent": 6.24,
           "color": "#0060ac"
         },
         {
           "name": "Other",
-          "percent": 5.99,
+          "percent": 5.97,
           "color": "#16ce40"
         },
         {
           "name": "Java",
-          "percent": 4.65,
+          "percent": 4.63,
           "color": "#b07219"
         },
         {
           "name": "Markdown",
-          "percent": 2.2,
+          "percent": 2.34,
           "color": "#083fa1"
         },
         {
@@ -40,7 +40,7 @@
         },
         {
           "name": "C++",
-          "percent": 1.27,
+          "percent": 1.26,
           "color": "#f34b7d"
         },
         {
@@ -55,7 +55,7 @@
         },
         {
           "name": "Gradle",
-          "percent": 0.63,
+          "percent": 0.62,
           "color": "#02303a"
         },
         {
@@ -85,22 +85,22 @@
         },
         {
           "name": "CSS",
-          "percent": 0.37,
+          "percent": 0.38,
           "color": "#663399"
         },
         {
           "name": "TypeScript",
-          "percent": 0.35,
+          "percent": 0.36,
           "color": "#3178c6"
         },
         {
           "name": "Blade Template",
-          "percent": 0.34,
+          "percent": 0.33,
           "color": "#dc9658"
         },
         {
           "name": "Text",
-          "percent": 0.31,
+          "percent": 0.32,
           "color": "#d62728"
         },
         {
@@ -130,7 +130,7 @@
         },
         {
           "name": "Astro",
-          "percent": 0.11,
+          "percent": 0.12,
           "color": "#ff5a03"
         },
         {
@@ -158,21 +158,21 @@
     "summaryPayload": {
       "data": {
         "grand_total": {
-          "daily_average": 12992,
-          "daily_average_including_other_language": 13819,
-          "human_readable_daily_average": "3 hrs 36 mins",
+          "daily_average": 13022,
+          "daily_average_including_other_language": 13848,
+          "human_readable_daily_average": "3 hrs 37 mins",
           "human_readable_daily_average_including_other_language": "3 hrs 50 mins",
-          "human_readable_total": "5,384 hrs 34 mins",
-          "human_readable_total_including_other_language": "5,727 hrs 24 mins",
-          "total_seconds": 19384467.227035,
-          "total_seconds_including_other_language": 20618647.67013
+          "human_readable_total": "5,404 hrs 5 mins",
+          "human_readable_total_including_other_language": "5,747 hrs 7 mins",
+          "total_seconds": 19454753.175035,
+          "total_seconds_including_other_language": 20689639.16813
         },
         "range": {
           "start": "2021-02-11T18:00:00Z",
-          "end": "2026-12-19T17:59:59Z",
+          "end": "2026-12-21T17:59:59Z",
           "range": "all_time",
-          "days_including_holidays": 2137,
-          "days_minus_holidays": 1492,
+          "days_including_holidays": 2139,
+          "days_minus_holidays": 1494,
           "holidays": 645
         }
       }
@@ -205,11 +205,11 @@
       },
       {
         "year": 2026,
-        "hours": 785.83,
-        "aiHours": 436.56
+        "hours": 897.26,
+        "aiHours": 547.95
       }
     ],
-    "weekdays": [3.32, 3.36, 3.35, 2.95, 0.98, 1.53, 3.28],
+    "weekdays": [3.34, 3.38, 3.35, 2.95, 0.98, 1.53, 3.31],
     "daily": {
       "from": "2021-02-13",
       "hours": [
@@ -295,12 +295,12 @@
         0, 9.9, 4.6, 0, 0, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6.8, 0, 0, 3.3, 6.7, 7.1, 5.5, 0, 0, 0,
         5.5, 0, 8, 2.1, 7.5, 6.3, 6.4, 0, 0.9, 8.7, 9.2, 2.9, 2.3, 0, 0, 0, 0, 2.3, 0, 0, 2.2, 4.9, 1.9, 9.2, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        3.4, 0.8
+        3.4, 8.9, 10.8, 10.4, 14.2, 13.7, 17.1, 2, 11.4, 12.1, 10.5, 1.1
       ]
     }
   },
   "githubCommits": {
-    "generatedAt": "2026-12-20T07:54:05.009Z",
+    "generatedAt": "2026-12-30T08:03:28.684Z",
     "total": {
       "2018": 1,
       "2019": 16,
@@ -310,7 +310,7 @@
       "2023": 537,
       "2024": 334,
       "2025": 601,
-      "2026": 3438
+      "2026": 4255
     },
     "daily": {
       "from": "2018-01-01",
@@ -404,13 +404,13 @@
         0, 0, 0, 0, 13, 2, 28, 0, 0, 0, 0, 0, 0, 0, 20, 4, 0, 0, 0, 12, 0, 1, 5, 0, 0, 2, 5, 15, 29, 0, 0, 0, 16, 21, 0,
         0, 0, 6, 0, 8, 0, 0, 11, 1, 17, 45, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 10, 27, 35, 230, 6,
         162, 14, 29, 0, 37, 12, 16, 33, 9, 0, 6, 12, 4, 1, 2, 0, 0, 0, 1, 1, 0, 14, 5, 42, 24, 38, 0, 27, 1, 54, 0, 0,
-        36, 23, 50, 45, 0, 1, 9, 7, 25, 46, 45, 55, 0, 39, 39, 4, 42, 35, 32, 0, 6, 117, 92, 154, 81, 34, 0, 121, 55, 1,
-        6, 3, 0, 5, 21, 0
+        36, 23, 50, 45, 0, 1, 9, 7, 25, 46, 45, 55, 0, 39, 39, 4, 42, 35, 32, 0, 7, 117, 92, 154, 81, 40, 0, 128, 68, 1,
+        6, 3, 0, 5, 21, 12, 8, 6, 2, 10, 104, 0, 278, 256, 112, 2
       ]
     }
   },
   "githubProfile": {
-    "generatedAt": "2026-11-26T07:51:48.025Z",
+    "generatedAt": "2026-12-30T08:03:28.684Z",
     "repos": [
       {
         "name": "Ktor2Curl",
@@ -463,11 +463,11 @@
       "Python": 1,
       "Java": 1,
       "Swift": 6,
-      "HTML": 2,
+      "TypeScript": 2,
       "CSS": 1,
       "Go": 7,
-      "TypeScript": 1,
-      "Rust": 1,
+      "Rust": 2,
+      "HTML": 1,
       "C++": 1,
       "PHP": 1
     }

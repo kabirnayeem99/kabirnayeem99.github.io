@@ -24,6 +24,9 @@ export function GET(): Response {
       if (item.href !== undefined) {
         lines.push(`- Link: ${item.href}`);
       }
+      if (item.stickers !== undefined) {
+        lines.push(`- Built with: ${item.stickers.map((sticker) => sticker.label).join(", ")}`);
+      }
       for (const paragraph of item.paragraphs) {
         const text = toMarkdownText(paragraph);
         if (text.length > 0) {

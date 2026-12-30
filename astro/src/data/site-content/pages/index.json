@@ -124,14 +124,14 @@
           "paragraphs": ["Occasional posts on software, Linux, career lessons, and things worth documenting."],
           "articles": [
             {
-              "title": "If I Had to Restart My Career as a Mobile Dev",
-              "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "Lessons from my early mistakes, plus practical advice for junior mobile developers."
+              "title": "Ranking the books I've read this year",
+              "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+              "summary": "95 books, my 18 favourites first. More than half of the list is crime, thrillers and horror."
             },
             {
-              "title": "Ktor2Curl: convert Ktor requests into curl logs",
-              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
-              "summary": "A tutorial on Ktor2Curl. It works a lot like Ok2Curl, but is built for Ktor and Kotlin Multiplatform."
+              "title": "Jailbreaking a Kindle Paperwhite",
+              "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+              "summary": "How I opened up a refurbished 10th-gen Kindle with AdBreak, to read EPUBs and PDFs in KOReader."
             }
           ],
           "actions": [
@@ -277,14 +277,14 @@
           "paragraphs": ["মাঝেমধ্যে লিখি। সফটওয়্যার, লিনাক্স, ক্যারিয়ারে শেখা জিনিস, আর যা কিছু লিখে রাখার মতো।"],
           "articles": [
             {
-              "title": "মোবাইল ডেভেলপার হিসেবে আবার শুরু করতে হলে",
-              "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "শুরুর দিকের ভুল থেকে যা শিখেছি। সঙ্গে জুনিয়র মোবাইল ডেভেলপারদের জন্য কাজে লাগার মতো কিছু পরামর্শ।"
+              "title": "এ বছর পড়া বইগুলোর র‍্যাঙ্কিং",
+              "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+              "summary": "95টা বই, সবার আগে প্রিয় 18টা। তালিকার অর্ধেকের বেশি ক্রাইম, থ্রিলার আর হরর।"
             },
             {
-              "title": "Ktor2Curl: Ktor রিকোয়েস্টকে curl লগে বদলানো",
-              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
-              "summary": "Ktor2Curl-এর একটা টিউটোরিয়াল। এটা অনেকটা Ok2Curl-এর মতো কাজ করে। তবে বানানো Ktor আর কটলিন মাল্টিপ্ল্যাটফর্মের জন্য।"
+              "title": "কিন্ডল পেপারহোয়াইট জেলব্রেক",
+              "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+              "summary": "AdBreak দিয়ে একটা রিফারবিশড 10th-gen কিন্ডল জেলব্রেক করার গল্প। এখন KOReader-এ EPUB আর PDF পড়ি।"
             }
           ],
           "actions": [
@@ -430,14 +430,14 @@
           "paragraphs": ["أكتب بين حين وآخر عن البرمجيات، ولينكس، ودروس المهنة، وأشياء تستحق التدوين."],
           "articles": [
             {
-              "title": "لو بدأت مسيرتي في تطوير الْمُوبَايِل من جديد",
-              "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "دروس من أخطائي الأولى. ومعها نصائح عملية لمطوري الْمُوبَايِل المبتدئين."
+              "title": "ترتيب الكتب التي قرأتها هذا العام",
+              "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+              "summary": "95 كتابا، أولها 18 هي الأحب إلي. وأكثر من نصف القائمة جريمة وإثارة ورعب."
             },
             {
-              "title": "كِيتُور تُو كِيرْل: تحويل طلبات كِيتُور إلى سجلات كِيرْل",
-              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
-              "summary": "درس عن كِيتُور تُو كِيرْل. يعمل مثل أُوكِي تُو كِيرْل إلى حد بعيد، لكنه مبني لِكِيتُور وَكُوتْلِن مَالْتِي بْلَاتْفُورْم."
+              "title": "كسر حماية كِينْدِل بِيبَرْوَايْت",
+              "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+              "summary": "كيف فتحت جهاز كِينْدِل مجددا من الجيل العاشر بأداة AdBreak، لأقرأ ملفات EPUB وَPDF في KOReader."
             }
           ],
           "actions": [
@@ -585,14 +585,14 @@
           ],
           "articles": [
             {
-              "title": "اگر موبائل ڈویلپر کے طور پر کیریئر دوبارہ شروع کرنا پڑے",
-              "href": "https://kabirnayeem99.medium.com/if-i-had-to-restart-my-career-as-a-mobile-dev-bda9999909b8",
-              "summary": "ابتدائی غلطیوں سے ملے سبق۔ ساتھ میں جونیئر موبائل ڈویلپرز کے لیے کام کے مشورے۔"
+              "title": "اس سال پڑھی ہوئی کتابوں کی درجہ بندی",
+              "href": "https://kabirnayeem99.medium.com/ranking-the-books-ive-read-this-year-74d0cc6cde87",
+              "summary": "95 کتابیں، سب سے پہلے میری پسندیدہ 18۔ آدھی سے زیادہ فہرست کرائم، تھرلر اور ہارر ہے۔"
             },
             {
-              "title": "کیٹور ٹو کرل: کیٹور کی ریکویسٹس کو کرل لاگز میں بدلنا",
-              "href": "https://kabirnayeem99.medium.com/ktor2curl-convert-ktor-requests-into-curl-log-3e573d427485",
-              "summary": "کیٹور ٹو کرل پر ایک ٹیوٹوریل۔ یہ بہت حد تک اوکے ٹو کرل کی طرح کام کرتی ہے۔ مگر کیٹور اور کوٹلن ملٹی پلیٹ فارم کے لیے بنی ہے۔"
+              "title": "کنڈل پیپر وائٹ کا جیل بریک",
+              "href": "https://kabirnayeem99.medium.com/jailbreaking-kindle-paperwhite-10th-gen-adbreak-7ebc807253b2",
+              "summary": "میں نے AdBreak سے دسویں جنریشن کا ایک ریفربشڈ کنڈل کیسے کھولا، تاکہ KOReader میں EPUB اور PDF پڑھ سکوں۔"
             }
           ],
           "actions": [

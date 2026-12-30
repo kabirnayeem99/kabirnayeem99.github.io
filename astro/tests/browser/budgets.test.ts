@@ -20,8 +20,9 @@ const CSS = 61;
 // script bundles the figures), and 35% where every Goodreads book is shown, which only grows.
 const BUDGETS = {
   home: { html: 82, css: CSS, js: 62, images: 600, total: 1350, nodes: 550 },
-  work: { html: 48, css: CSS, js: 10, images: 145, total: 720, nodes: 370 },
-  project: { html: 84, css: CSS, js: 10, images: 660, total: 1270, nodes: 700 },
+  // the projects done at each job, with their pictures and the first frames of their recordings
+  work: { html: 52, css: CSS, js: 10, images: 280, total: 720, nodes: 420 },
+  project: { html: 84, css: CSS, js: 11, images: 660, total: 1270, nodes: 700 },
   blog: { html: 36, css: CSS, js: 9, images: 125, total: 630, nodes: 290 },
   // the same page in every language: Bangla, Arabic and Urdu run a little longer in bytes
   stats: { html: 42, css: CSS, js: 93, images: 125, total: 570, nodes: 1175 },
