@@ -14,6 +14,9 @@
     font-size: var(--body-size);
     line-height: 1.6;
     font-kerning: normal;
+    /* on by default, but browsers drop it where letters are spaced, unless it is named: the
+       word starts, ends and names of the Latin hand (scripts/fonts/latin_ends.toml) */
+    font-feature-settings: "calt";
     font-optical-sizing: auto;
     font-synthesis-style: none; /* no fake slant on Arabic, Urdu or Bangla */
     -webkit-font-smoothing: antialiased;
@@ -74,6 +77,13 @@
   h2,
   h3 {
     -webkit-text-stroke-width: var(--ink-gain-title);
+  }
+
+  /* large titles take the wide word endings of the Latin hand (scripts/fonts/latin_ends.toml);
+     on smaller ones, a line of them would be a tangle */
+  h1,
+  h2 {
+    font-feature-settings: "swsh", "calt";
   }
 
   /* code has a face and a weight of its own */

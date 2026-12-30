@@ -4,6 +4,7 @@
     position: relative;
     margin: 0 0 28px;
     font: 400 2.6rem/1.15 var(--font-site);
+    font-feature-settings: "swsh", "calt"; /* reset by "font" */
     letter-spacing: -0.015em;
     text-transform: none;
     color: var(--text);

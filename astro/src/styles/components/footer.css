@@ -51,6 +51,11 @@
     mask: url("../images/flourish.svg") center / contain no-repeat;
   }
 
+  /* in the Latin hand the name brings its own (scripts/fonts/latin_ends.toml) */
+  .footer-signature:lang(en)::after {
+    content: none;
+  }
+
   [dir="rtl"] .footer-signature::after {
     scale: -1 1;
   }

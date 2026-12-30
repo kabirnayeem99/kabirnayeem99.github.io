@@ -1,5 +1,5 @@
-# The parts of uharfbuzz (a compiled module that ships no stubs) that watermark_svgs.py and
-# salam_svg.py use.
+# The parts of uharfbuzz (a compiled module that ships no stubs) that watermark_svgs.py,
+# salam_svg.py and the tests use.
 
 class Face:
     upem: int

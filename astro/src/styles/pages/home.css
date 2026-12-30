@@ -250,6 +250,13 @@
     --map-stroke: 1.6px;
   }
 
+  /* the signature stands taller than a name set in type */
+  @media (min-width: 1001px) {
+    .island-inset:lang(en) {
+      margin-block-start: 10rem;
+    }
+  }
+
   .island-map {
     display: block;
     inline-size: 100%;
@@ -378,6 +385,13 @@
     line-height: 1;
   }
 
+  /* in Latin the name is a signature (scripts/fonts/latin_ends.toml), its second half under the
+     line it stands on */
+  .hero-name .site-title:lang(en) {
+    padding-block: 0.25em 0.85em;
+    white-space: nowrap;
+  }
+
   .hero-highlight,
   .hero-tagline,
   .island-name {
@@ -398,7 +412,7 @@
 
   .hero-tagline {
     display: inline-block;
-    margin: 6px 0 0;
+    margin: 14px 0 0; /* clear of the stroke under the name */
     padding-block-end: 6px;
     font-size: 1.45rem;
     line-height: 1.25;

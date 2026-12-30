@@ -104,6 +104,10 @@
     rotate: -0.8deg;
   }
 
+  .post-row:not(.post-row--lead) .headline {
+    font-feature-settings: "calt";
+  }
+
   .posts > .hand-rule {
     margin-block: 24px;
   }

@@ -41,6 +41,7 @@
   .meta {
     margin: 0 0 6px;
     font: 400 var(--type-tiny)/1.5 var(--serif);
+    font-feature-settings: "calt"; /* reset by "font" */
     letter-spacing: 0.02em;
     color: var(--muted);
   }

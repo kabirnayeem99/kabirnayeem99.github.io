@@ -1,8 +1,8 @@
-/* One handwritten font for the whole site, every language in one font: Grape Nuts
-   for Latin, Arslan Wessam B for Arabic and Urdu (the Urdu letters it lacked built from
+/* One handwritten font for the whole site, every language in one font: Caveat
+   for Latin (its word starts, ends and names drawn by scripts/fonts/latin_ends.py), Arslan Wessam B for Arabic and Urdu (the Urdu letters it lacked built from
    its own strokes), Kobiguru for Bangla. Each script was scaled so its letters stand as tall as
    the Latin x-height and its strokes thickened or thinned to one pen (about 5% of the em).
-   Built by a font script kept outside the repo, then cut by script into three files that share
+   Built by font scripts, then cut by script into three files that share
    the one family, a page downloading only the scripts it shows (unicode-range). Each keeps
    only what the site writes: its script's letters and marks, the punctuation in use, and the
    shaping it needs. Numbers are Latin digits in every language, so only Latin has digits.

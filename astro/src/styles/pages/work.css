@@ -12,6 +12,7 @@
   .picture-credits h2 {
     margin: 0 0 6px;
     font: 400 var(--type-tiny)/1.4 var(--serif);
+    font-feature-settings: "calt"; /* reset by "font" */
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--faint);
@@ -58,6 +59,7 @@
   .journal--work .journal-entry-text > .meta {
     margin: 0 0 20px;
     font: 400 var(--type-tiny)/1.3 var(--serif);
+    font-feature-settings: "calt"; /* reset by "font" */
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }

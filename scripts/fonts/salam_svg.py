@@ -56,6 +56,9 @@ LINE_HEIGHT = 1.4
 # How far inside the text's line box the SVG's box keeps (font units, about 1.5px here), more
 # than the browser's rounding of the font's ascent and descent can move that line box.
 INSET = 60
+# The Arabic pen is finer than the Latin beside it (58 units against 66), and text gets a hairline
+# of its own ink that a drawing does not (--ink-gain): this much ink round the path makes up both.
+INK = 24
 LONE_ARABIC = re.compile(r'<span lang="ar" dir="rtl">([^<]+)</span>')
 
 
@@ -189,7 +192,8 @@ def build() -> str:
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" class="salam" role="img" lang="ar" dir="rtl"'
         f' aria-label="{label}" viewBox="0 {top} {advance} {line}"'
-        f' width="{advance * em:.3f}em" height="{line * em:.5f}em" fill="currentColor">'
+        f' width="{advance * em:.3f}em" height="{line * em:.5f}em" fill="currentColor"'
+        f' stroke="currentColor" stroke-width="{INK}" stroke-linejoin="round">'
         f'<path d="{path}"/></svg>\n'
     )
     OUT_PATH.write_text(svg, encoding="utf-8")
